@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="es">
-
-<head>
+<!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8">
 <!--
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -16,19 +13,24 @@
 <link rel="stylesheet" href="../../reveal/dist/theme/white.css" id="theme">
 <link rel="stylesheet" href="../../reveal/plugin/highlight/monokai.css">
 <!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
-</head>
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
 
 <body>   
  <div class="reveal">
     <div class="slides">
-            <section data-markdown 
-                data-separator="^\n---\n"
-                        data-separator-vertical="^\n--\n"
-                        data-separator-notes="^Note:"
-                        data-charset="utf-8">>
-                <textarea data-template id="mdcontent">
-                      
-<!-- .slide: data-background="#2C3E50" -->
+            <section data-markdown="" data-separator="^\n---\n" data-separator-vertical="^\n--\n" data-separator-notes="^Note:" data-charset="utf-8">&gt;
+                <textarea data-template="" id="mdcontent">                      
+&lt;!-- .slide: data-background="#2C3E50" --&gt;
 # Seguridad pasiva
 ## Almacenamiento
 
@@ -77,7 +79,7 @@
 		* Gestionado por proveedor.
 
 ---
-<!-- .slide: data-background="#A8DADC" -->
+&lt;!-- .slide: data-background="#A8DADC" --&gt;
 ## Unidades de Almacenamiento
 
 ---
@@ -97,18 +99,18 @@
 
 [Unidades capacidad binarias](https://es.wikipedia.org/wiki/Prefijo_binario)
 
-| Múltiplos de [bytes](https://es.wikipedia.org/wiki/Byte "Byte")                                                                        |                                                                                                             |                                                                                           |         |
+| Múltiplos de&nbsp;[bytes](https://es.wikipedia.org/wiki/Byte "Byte")                                                                        |                                                                                                             |                                                                                           |         |
 | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------- |
 | [Sistema Internacional (decimal)](https://es.wikipedia.org/wiki/Sistema_Internacional_de_Unidades "Sistema Internacional de Unidades") |                                                                                                             | [ISO/IEC 80000-13 (binario)](https://es.wikipedia.org/wiki/ISO/IEC_80000 "ISO/IEC 80000") |         |
 | Múltiplo (símbolo)                                                                                                                     | [SI](https://es.wikipedia.org/wiki/Prefijos_del_Sistema_Internacional "Prefijos del Sistema Internacional") | Múltiplo (símbolo)                                                                        | ISO/IEC |
-| _[kilobyte](https://es.wikipedia.org/wiki/Kilobyte "Kilobyte")_ (kB)                                                                   | 10^3                                                                                                        | _[kibibyte](https://es.wikipedia.org/wiki/Kibibyte "Kibibyte")_ (KiB)                     | 2^10    |
-| _[megabyte](https://es.wikipedia.org/wiki/Megabyte "Megabyte")_ (MB)                                                                   | 10^6                                                                                                        | _[mebibyte](https://es.wikipedia.org/wiki/Mebibyte "Mebibyte")_ (MiB)                     | 2^20    |
-| _[gigabyte](https://es.wikipedia.org/wiki/Gigabyte "Gigabyte")_ (GB)                                                                   | 10^9                                                                                                        | _[gibibyte](https://es.wikipedia.org/wiki/Gibibyte "Gibibyte")_ (GiB)                     | 2^30    |
-| _[terabyte](https://es.wikipedia.org/wiki/Terabyte "Terabyte")_ (TB)                                                                   | 10^12                                                                                                       | _[tebibyte](https://es.wikipedia.org/wiki/Tebibyte "Tebibyte")_ (TiB)                     | 2^40    |
-| _[petabyte](https://es.wikipedia.org/wiki/Petabyte "Petabyte")_ (PB)                                                                   | 10^15                                                                                                       | _[pebibyte](https://es.wikipedia.org/wiki/Pebibyte "Pebibyte")_ (PiB)                     | 2^50    |
-| _[exabyte](https://es.wikipedia.org/wiki/Exabyte "Exabyte")_ (EB)                                                                      | 10^18                                                                                                       | _[exbibyte](https://es.wikipedia.org/wiki/Exbibyte "Exbibyte")_ (EiB)                     | 2^60    |
-| _[zettabyte](https://es.wikipedia.org/wiki/Zettabyte "Zettabyte")_ (ZB)                                                                | 10^21                                                                                                       | _[zebibyte](https://es.wikipedia.org/wiki/Zebibyte "Zebibyte")_ (ZiB)                     | 2^70    |
-| _[yottabyte](https://es.wikipedia.org/wiki/Yottabyte "Yottabyte")_ (YB)                                                                | 10^24                                                                                                       | _[yobibyte](https://es.wikipedia.org/wiki/Yobibyte "Yobibyte")_ (YiB)                     | 2^80    |
+| _[kilobyte](https://es.wikipedia.org/wiki/Kilobyte "Kilobyte")_&nbsp;(kB)                                                                   | 10^3                                                                                                        | _[kibibyte](https://es.wikipedia.org/wiki/Kibibyte "Kibibyte")_&nbsp;(KiB)                     | 2^10    |
+| _[megabyte](https://es.wikipedia.org/wiki/Megabyte "Megabyte")_&nbsp;(MB)                                                                   | 10^6                                                                                                        | _[mebibyte](https://es.wikipedia.org/wiki/Mebibyte "Mebibyte")_&nbsp;(MiB)                     | 2^20    |
+| _[gigabyte](https://es.wikipedia.org/wiki/Gigabyte "Gigabyte")_&nbsp;(GB)                                                                   | 10^9                                                                                                        | _[gibibyte](https://es.wikipedia.org/wiki/Gibibyte "Gibibyte")_&nbsp;(GiB)                     | 2^30    |
+| _[terabyte](https://es.wikipedia.org/wiki/Terabyte "Terabyte")_&nbsp;(TB)                                                                   | 10^12                                                                                                       | _[tebibyte](https://es.wikipedia.org/wiki/Tebibyte "Tebibyte")_&nbsp;(TiB)                     | 2^40    |
+| _[petabyte](https://es.wikipedia.org/wiki/Petabyte "Petabyte")_&nbsp;(PB)                                                                   | 10^15                                                                                                       | _[pebibyte](https://es.wikipedia.org/wiki/Pebibyte "Pebibyte")_&nbsp;(PiB)                     | 2^50    |
+| _[exabyte](https://es.wikipedia.org/wiki/Exabyte "Exabyte")_&nbsp;(EB)                                                                      | 10^18                                                                                                       | _[exbibyte](https://es.wikipedia.org/wiki/Exbibyte "Exbibyte")_&nbsp;(EiB)                     | 2^60    |
+| _[zettabyte](https://es.wikipedia.org/wiki/Zettabyte "Zettabyte")_&nbsp;(ZB)                                                                | 10^21                                                                                                       | _[zebibyte](https://es.wikipedia.org/wiki/Zebibyte "Zebibyte")_&nbsp;(ZiB)                     | 2^70    |
+| _[yottabyte](https://es.wikipedia.org/wiki/Yottabyte "Yottabyte")_&nbsp;(YB)                                                                | 10^24                                                                                                       | _[yobibyte](https://es.wikipedia.org/wiki/Yobibyte "Yobibyte")_&nbsp;(YiB)                     | 2^80    |
 
 --
 
@@ -212,7 +214,7 @@ _Ejemplo:_ Un SSD NVMe conectado mediante PCIe 3.0 x4 puede alcanzar velocidades
 ### Discos duros: Partes
 
 
-![](../img/02/partesHDD.png)<!-- .element width="50%" -->
+![](../img/02/partesHDD.png)&lt;!-- .element width="50%" --&gt;
 
 --
 
@@ -234,10 +236,10 @@ _Ejemplo:_ Un SSD NVMe conectado mediante PCIe 3.0 x4 puede alcanzar velocidades
 
 ### Ejemplo: WD gold 
 
-- [Precio e información del producto](https://www.westerndigital.com/es-es/products/internal-drives/wd-gold-sata-hdd?gclid=Cj0KCQjwpP63BhDYARIsAOQkATY2zaQzQvIkiXRZzOsUF5D-bWXWR2yRtaX1q6axnIiN5FT22nMjRxMaAn-MEALw_wcB&gad_source=1&s_kwcid=AL!15012!3!643722222663!p!!g!!wd&ef_id=YyudvwAAAODXlhnb:20241004095245:s&sku=WD4004FRYZ)
+- [Precio e información del producto](https://www.westerndigital.com/es-es/products/internal-drives/wd-gold-sata-hdd?gclid=Cj0KCQjwpP63BhDYARIsAOQkATY2zaQzQvIkiXRZzOsUF5D-bWXWR2yRtaX1q6axnIiN5FT22nMjRxMaAn-MEALw_wcB&amp;gad_source=1&amp;s_kwcid=AL!15012!3!643722222663!p!!g!!wd&amp;ef_id=YyudvwAAAODXlhnb:20241004095245:s&amp;sku=WD4004FRYZ)
 - [Detalles del producto](https://documents.westerndigital.com/content/dam/doc-library/es_mx/assets/public/western-digital/product/internal-drives/wd-gold/product-brief-wd-gold-hdd.pdf)
 
-![](../img/HDD_WD_gold.jpeg)<!-- .element width="40%" -->
+![](../img/HDD_WD_gold.jpeg)&lt;!-- .element width="40%" --&gt;
 
 
 ---
@@ -258,7 +260,7 @@ _Ejemplo:_ Un SSD NVMe conectado mediante PCIe 3.0 x4 puede alcanzar velocidades
 
 [Información del producto](https://www.samsung.com/es/memory-storage/nvme-ssd/980-pro-2tb-nvme-pcie-gen-4-mz-v8p2t0bw/)
 
-![](../img/02/SSD1.png)<!-- .element width="60%" -->
+![](../img/02/SSD1.png)&lt;!-- .element width="60%" --&gt;
 
 --
 ### Discos de estado sólido (SDD SATA)
@@ -267,13 +269,13 @@ _Ejemplo:_ Un SSD NVMe conectado mediante PCIe 3.0 x4 puede alcanzar velocidades
 
 
 
-![](samsung_ssd_sata.png)<!-- .element width="30%" -->
+![](samsung_ssd_sata.png)&lt;!-- .element width="30%" --&gt;
 
 --
 
 ### Discos de estado sólido (SDD) NVMe PCIe
 
-![](../img/02/SSD2.png)<!-- .element width="60%" -->
+![](../img/02/SSD2.png)&lt;!-- .element width="60%" --&gt;
 
 
 --
@@ -283,7 +285,7 @@ _Ejemplo:_ Un SSD NVMe conectado mediante PCIe 3.0 x4 puede alcanzar velocidades
 - [Detalles del producto](https://documents.westerndigital.com/content/dam/doc-library/es_mx/assets/public/western-digital/product/internal-drives/wd-gold-ssd/product-brief-wd-gold-enterprise-class-nvme-ssd.pdf)
 
 
-![](../img/SDD_NVMe_WD.jpg)<!-- .element width="30%" -->
+![](../img/SDD_NVMe_WD.jpg)&lt;!-- .element width="30%" --&gt;
 
 ---
 
@@ -296,14 +298,14 @@ _Ejemplo:_ Un SSD NVMe conectado mediante PCIe 3.0 x4 puede alcanzar velocidades
 
 ---
 
-<!-- .slide: data-background="#E74C3C" -->
+&lt;!-- .slide: data-background="#E74C3C" --&gt;
 
 # Ejercicios
 
 ### [EJ1: Investigación de Especificaciones de Fiabilidad de Discos Duros y Unidades SSD](../exercises/especificaciones_fiabilidad.html)
 
 ---
-<!-- .slide: data-background="#A8DADC" -->
+&lt;!-- .slide: data-background="#A8DADC" --&gt;
 ## Estadísticas SMART
 
 ---
@@ -362,7 +364,7 @@ Van del número 1 al 253, siendo 1 el peor valor. Los valores normales son entre
 
 ---
 
-<!-- .slide: data-background="#E74C3C" -->
+&lt;!-- .slide: data-background="#E74C3C" --&gt;
 # Ejercicios
 
 ### [EJ2: Comprensión de la Fiabilidad de los Discos Duros según el Estudio de Google](../exercises/fiabilidadDiscosGoogle.solucion.html)
@@ -398,7 +400,7 @@ Van del número 1 al 253, siendo 1 el peor valor. Los valores normales son entre
 
 ---
 
-<!-- .slide: data-background="#A8DADC" -->
+&lt;!-- .slide: data-background="#A8DADC" --&gt;
 ## Arrays de discos (RAID)
 
 ---
@@ -438,7 +440,7 @@ Van del número 1 al 253, siendo 1 el peor valor. Los valores normales son entre
 * **No hay redundancia de información.**
 * **Mejora** el rendimiento de **lectura y escritura**
 
-![RAID 0](../img/02/Raid0.png)<!-- .element width="20%" -->
+![RAID 0](../img/02/Raid0.png)&lt;!-- .element width="20%" --&gt;
 
 --
 
@@ -466,7 +468,7 @@ Van del número 1 al 253, siendo 1 el peor valor. Los valores normales son entre
 
 
 
-![RAID 1](../img/02/Raid1.png)<!-- .element width="20%" -->
+![RAID 1](../img/02/Raid1.png)&lt;!-- .element width="20%" --&gt;
 
 --
 
@@ -494,7 +496,7 @@ Van del número 1 al 253, siendo 1 el peor valor. Los valores normales son entre
 
 
 
-![RAID 5](../img/02/Raid5.png)<!-- .element width="30%" -->
+![RAID 5](../img/02/Raid5.png)&lt;!-- .element width="30%" --&gt;
 
 
 --
@@ -530,19 +532,19 @@ XOR (1, 1) = 0
 
  Tenemos 3 discos:
 
- | 101 | 010 | 011 |
+ | 101&nbsp;| 010 | 011 |
 
 Calculamos y añadimos paridad en un cuarto disco
 
-	* XOR (101, 010, 011) = 100    
+	* XOR (101, 010, 011) = 100&nbsp;&nbsp;&nbsp;&nbsp;
 
- | 101 | 010 | 011 | **100** |
+ | 101 | 010 | 011 |&nbsp;**100**&nbsp;|
 
 --
 
 Si ahora perdemos un disco
 
- | 101 | _*----*_ | 011 | 100 |
+ | 101 |&nbsp;_*----*_&nbsp;| 011 | 100 |
 
  Para reconstruir los datos, XOR de los datos restantes:
 
@@ -564,7 +566,7 @@ XOR (101, 011, 100) = 010
 * Peor rendimiento en escritura que RAID 5
 
 
-![RAID 6](../img/02/Raid6.png)<!-- .element width="40%" -->
+![RAID 6](../img/02/Raid6.png)&lt;!-- .element width="40%" --&gt;
 
 --
 
@@ -615,7 +617,7 @@ Depende de varios factores, tales como:
 
 [https://www.memset.com/support/resources/raid-calculator/](https://www.memset.com/support/resources/raid-calculator/) 
 
-![Hot Spare](../img/02/RaidSpare.jpg)<!-- .element width="30%" -->
+![Hot Spare](../img/02/RaidSpare.jpg)&lt;!-- .element width="30%" --&gt;
 
 
 
@@ -654,7 +656,7 @@ Depende de varios factores, tales como:
 
 
 
-![RAID 10](../img/02/Raid10.png)<!-- .element width="50%" -->
+![RAID 10](../img/02/Raid10.png)&lt;!-- .element width="50%" --&gt;
 
 --
 
@@ -663,10 +665,10 @@ Depende de varios factores, tales como:
 
 
 
-![RAID 0+1](../img/02/Raid01.png)<!-- .element width="25%" -->
+![RAID 0+1](../img/02/Raid01.png)&lt;!-- .element width="25%" --&gt;
 
 
-![RAID 10](../img/02/Raid10.png)<!-- .element width="25%" -->
+![RAID 10](../img/02/Raid10.png)&lt;!-- .element width="25%" --&gt;
 
 ---
 
@@ -682,13 +684,13 @@ Depende de varios factores, tales como:
 
 --
 
-![RAID 50](../img/02/Raid50.jpg)<!-- .element width="60%" -->
+![RAID 50](../img/02/Raid50.jpg)&lt;!-- .element width="60%" --&gt;
 
 
 
 ---
 
-<!-- .slide: data-background="#A8DADC" -->
+&lt;!-- .slide: data-background="#A8DADC" --&gt;
 ## NAS y SAN
 
 ### Almacenamiento en red
@@ -714,7 +716,7 @@ Depende de varios factores, tales como:
 
 ### SAN vs NAS
 
-![Diferencias entre SAN y NAS](../img/02/SAN-vs-NAS.jpg)<!-- .element: class="r-stretch" -->
+![Diferencias entre SAN y NAS](../img/02/SAN-vs-NAS.jpg)&lt;!-- .element: class="r-stretch" --&gt;
 
 ---
 
@@ -723,18 +725,18 @@ Depende de varios factores, tales como:
 * Servidores de ficheros
 * Protocolos: NFS, CIFS (SMB)
 
-![Red NAS](../img/02/redNAS.png)<!-- .element width="70%" -->
+![Red NAS](../img/02/redNAS.png)&lt;!-- .element width="70%" --&gt;
 
 --
 ### NAS Synolgoy
 
-![](../img/02/NAS2.png)<!-- .element width="60%" -->
+![](../img/02/NAS2.png)&lt;!-- .element width="60%" --&gt;
 
 --
 
 ### NAS
 
-![](../img/02/NAS1.jpg)<!-- .element width="70%" -->
+![](../img/02/NAS1.jpg)&lt;!-- .element width="70%" --&gt;
 
 
 ---
@@ -746,25 +748,25 @@ Depende de varios factores, tales como:
 - FCoE and iSCI protocols upto 10-40Gb/s+
 
 
-![Red SAN](../img/02/redSAN.png)<!-- .element width="60%" -->
+![Red SAN](../img/02/redSAN.png)&lt;!-- .element width="60%" --&gt;
 
 --
 
 # [SAN HITACHI](https://www.hitachivantara.com/es-latam/insights/faq/what-is-storage-area-network.html)
 
-![](ventara.jpeg)<!-- .element width="20%" -->
+![](ventara.jpeg)&lt;!-- .element width="20%" --&gt;
 
 --
 # [SAN DELL](https://www.dell.com/en-us/dt/learn/data-storage/san-storage.htm)
 
-![SAN DELL](../img/02/SAN_DELL.jpg)<!-- .element width="40%" -->
+![SAN DELL](../img/02/SAN_DELL.jpg)&lt;!-- .element width="40%" --&gt;
 
 
 ---
 
 ### Convergencia SAN y NAS
 
-> Hoy en día es posible dar servicio con NAS que antes era solo posible con SAN.
+&gt; Hoy en día es posible dar servicio con NAS que antes era solo posible con SAN.
 
 * Aumento de la velocidad de ethernet 
 	* Algunos SAN pasan de usar canal de fibra (FC) a usar enfoque basado en IP.
@@ -775,7 +777,7 @@ Depende de varios factores, tales como:
 
 ---
 
-<!-- .slide: data-background="#A8DADC" -->
+&lt;!-- .slide: data-background="#A8DADC" --&gt;
 ## Almacenamiento en la nube (Cloud)
 
 --
@@ -816,14 +818,14 @@ Depende de varios factores, tales como:
 
 ---
 
-<!-- .slide: data-background="#A8DADC" -->
+&lt;!-- .slide: data-background="#A8DADC" --&gt;
 ## P2P
 
 --
 
 ### Almacenamiento P2P
 
-![](../img/02/resilio.png)<!-- .element width="70%" -->
+![](../img/02/resilio.png)&lt;!-- .element width="70%" --&gt;
 
 --
 ### Almacenamiento P2P: Peer to Peer
@@ -875,8 +877,11 @@ Depende de varios factores, tales como:
                 plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
         });
     </script>
-</body>
-</html>
 
 
 
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

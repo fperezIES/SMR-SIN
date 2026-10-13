@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="es">
-
-<head>
+<!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8">
 <!--
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -16,18 +13,23 @@
 <link rel="stylesheet" href="../../reveal/dist/theme/white.css" id="theme">
 <link rel="stylesheet" href="../../reveal/plugin/highlight/monokai.css">
 <!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
-</head>
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
 
 <body>   
  <div class="reveal">
     <div class="slides">
-            <section data-markdown 
-                data-separator="^\n---\n"
-                        data-separator-vertical="^\n--\n"
-                        data-separator-notes="^Note:"
-                        data-charset="utf-8">>
-                <textarea data-template id="mdcontent">
-                    <!-- .slide: data-background="#2C3E50" -->
+            <section data-markdown="" data-separator="^\n---\n" data-separator-vertical="^\n--\n" data-separator-notes="^Note:" data-charset="utf-8">&gt;
+                <textarea data-template="" id="mdcontent">                    &lt;!-- .slide: data-background="#2C3E50" --&gt;
 # Seguridad pasiva
 ## Ubicación Equipos
 
@@ -49,7 +51,7 @@ Los equipos informáticos importantes para la empresa se sitúan en una sala esp
 --
 ### CPD/Datacenter
 
-![CPD](../img/02/CPD_DataCenter.jpg)<!-- .element height="80%" -->
+![CPD](../img/02/CPD_DataCenter.jpg)&lt;!-- .element height="80%" --&gt;
 
 ---
 
@@ -201,7 +203,7 @@ La temperatura recomendable es de **20 a 24 grados Celsius**.
 
 ### Ventilación III
 
-![](../img/02/CPD_pasillos.png)<!-- .element height="80%" -->
+![](../img/02/CPD_pasillos.png)&lt;!-- .element height="80%" --&gt;
 
 ---
 ### Suministro eléctrico
@@ -252,9 +254,9 @@ EMedidas en instalaciones importantes:
 
 ### Centro de respaldo 
 
-> ¿Qué sucede si una catástrofe destruye nuestro CPD?
-> 
->  Ej: inundación, terremoto, sabotaje
+&gt; ¿Qué sucede si una catástrofe destruye nuestro CPD?
+&gt; 
+&gt;  Ej: inundación, terremoto, sabotaje
 
 La empresa no puede depender de un **punto único de fallo**
 
@@ -274,7 +276,7 @@ Si disponemos de presupuesto suficiente: **instalar un segundo CPD**.
 
 ### Centro de respaldo 
 
-![CPD respaldo](../img/02/CPD_respaldo.png)<!-- .element height="80%" -->
+![CPD respaldo](../img/02/CPD_respaldo.png)&lt;!-- .element height="80%" --&gt;
 
 --
 ### Centro de respaldo
@@ -315,7 +317,7 @@ El CR está en **stand-by** para sustituir al CP en caso de fallo.
 
 [Datos y seguridad en Centros de Datos de Google](https://www.google.com/about/datacenters/data-security/)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/kd33UVZhnAA?si=OzwRvQ_EcCVhFmR7"" frameborder="0" allowfullscreen></iframe>
+&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/kd33UVZhnAA?si=OzwRvQ_EcCVhFmR7"" frameborder="0" allowfullscreen&gt;&lt;/iframe&gt;
                 </textarea>
             </section>
         </div>
@@ -347,8 +349,11 @@ El CR está en **stand-by** para sustituir al CP en caso de fallo.
                 plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
         });
     </script>
-</body>
-</html>
 
 
 
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

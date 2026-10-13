@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="es">
-
-<head>
+<!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8">
 <!--
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -16,18 +13,23 @@
 <link rel="stylesheet" href="../../reveal/dist/theme/white.css" id="theme">
 <link rel="stylesheet" href="../../reveal/plugin/highlight/monokai.css">
 <!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
-</head>
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
 
 <body>   
  <div class="reveal">
     <div class="slides">
-            <section data-markdown 
-                data-separator="^\n---\n"
-                        data-separator-vertical="^\n--\n"
-                        data-separator-notes="^Note:"
-                        data-charset="utf-8">>
-                <textarea data-template id="mdcontent">
-                    <!-- .slide: data-background="#2C3E50" -->
+            <section data-markdown="" data-separator="^\n---\n" data-separator-vertical="^\n--\n" data-separator-notes="^Note:" data-charset="utf-8">&gt;
+                <textarea data-template="" id="mdcontent">                    &lt;!-- .slide: data-background="#2C3E50" --&gt;
 # Sistemas de copias de seguridad
 
 ---
@@ -48,13 +50,13 @@
 
 ## Etapas del proceso de pérdida I
 
-![](../img/03/infografia-fases-del-duelo-kubler-ross-h.png)<!-- .element width="100%" -->
+![](../img/03/infografia-fases-del-duelo-kubler-ross-h.png)&lt;!-- .element width="100%" --&gt;
 
 --
 
 ## Etapas del proceso de pérdida II
 
-![Etapas del proceso de pérdida de datos](../img/03/data-Loss-stages.jpg)<!-- .element width="100%" -->
+![Etapas del proceso de pérdida de datos](../img/03/data-Loss-stages.jpg)&lt;!-- .element width="100%" --&gt;
 
 ---
 
@@ -65,7 +67,7 @@
 
 --
 
-![Yoda](../img/03/yoda_star_wars_backup_meme.jpg)<!-- .element width="50%" -->
+![Yoda](../img/03/yoda_star_wars_backup_meme.jpg)&lt;!-- .element width="50%" --&gt;
 
 ---
 
@@ -152,11 +154,11 @@ Primero, debemos identificar los datos a copiar. Hay que distinguir entre:
 	* La **concurrencia** elevada. Posibilidad de guardar estados **inconsistentes**
 	* Los servidores de base de datos tienen sus propios mecanismos de exportación del contenido de las tablas
 
-> Para cada tipo de información hay que **acordar la frecuencia de respaldo**. Dependerá su frecuencia de cambios
+&gt; Para cada tipo de información hay que **acordar la frecuencia de respaldo**. Dependerá su frecuencia de cambios
 
-<!--
-> Ej: Supermercado: lista empleados vs stock de tienda
--->
+&lt;!--
+&gt; Ej: Supermercado: lista empleados vs stock de tienda
+--&gt;
 
 --
 
@@ -173,7 +175,7 @@ Primero, debemos identificar los datos a copiar. Hay que distinguir entre:
 
 ## Tipos de copias
 
-![Tipos de copias](../img/03/tipos_de_backup.jpg)<!-- .element width="80%" -->
+![Tipos de copias](../img/03/tipos_de_backup.jpg)&lt;!-- .element width="80%" --&gt;
 
 --
 
@@ -190,7 +192,7 @@ Primero, debemos identificar los datos a copiar. Hay que distinguir entre:
 	*  Son más rápidas sólo copian archivos con cambios
 	*  Recuperamos la información aplicando la última copia completa y la última diferencial (o la última completa y todas las incrementales).
 	
-> Se suelen utilizar **combinaciones** de copias completas periódicas combinadas con copias diferenciales o incrementales
+&gt; Se suelen utilizar **combinaciones** de copias completas periódicas combinadas con copias diferenciales o incrementales
 
 
 --
@@ -236,7 +238,7 @@ Recomendaciones:
 
 ## Robot de cintas
 
-![Robot de cintas](../img/03/robot_cintas.png)<!-- .element width="80%" -->
+![Robot de cintas](../img/03/robot_cintas.png)&lt;!-- .element width="80%" --&gt;
 
 ---
 
@@ -266,7 +268,7 @@ La imagen no es un método adecuado de hacer copias de seguridad de datos
 
 Los sistemas Windows incluyen una funcionalidad llamada **puntos de restauración** 
 
-> Recogen el estado de los ejecutables y la configuración del sistema operativo (**no se incluyen los documentos de los usuarios**). 
+&gt; Recogen el estado de los ejecutables y la configuración del sistema operativo (**no se incluyen los documentos de los usuarios**). 
 
 * Importante antes de cambios importantes en el sistema
 	* Instalación o sustitución de drivers 
@@ -350,8 +352,11 @@ Existen varias herramientas e para crear y recuperar imágenes:
                 plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
         });
     </script>
-</body>
-</html>
 
 
 
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

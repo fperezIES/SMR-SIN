@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="es">
-
-<head>
+<!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8">
 <!--
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -16,18 +13,23 @@
 <link rel="stylesheet" href="reveal/dist/theme/white.css" id="theme">
 <link rel="stylesheet" href="reveal/plugin/highlight/monokai.css">
 <!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
-</head>
+<link href="assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
 
 <body>   
  <div class="reveal">
     <div class="slides">
-            <section data-markdown 
-                data-separator="^\n---\n"
-                        data-separator-vertical="^\n--\n"
-                        data-separator-notes="^Note:"
-                        data-charset="utf-8">>
-                <textarea data-template id="mdcontent">
-                    <!-- .slide: data-background="#3d5a80" -->
+            <section data-markdown="" data-separator="^\n---\n" data-separator-vertical="^\n--\n" data-separator-notes="^Note:" data-charset="utf-8">&gt;
+                <textarea data-template="" id="mdcontent">                    &lt;!-- .slide: data-background="#3d5a80" --&gt;
 
 ## 2ºSMR: Seguridad informática
 
@@ -35,7 +37,7 @@
 
 ---
 
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 
 ## Duración y contenidos
 
@@ -45,7 +47,7 @@
 
 - Duración: **133** horas
 	- 4 horas por semana
-	- **22 semanas** (**2 trimestres**) => 22semanas x 4h/semana = **88** horas
+	- **22 semanas** (**2 trimestres**) =&gt; 22semanas x 4h/semana = **88** horas
 	- 2 semanas de exámenes
 	- Resto 133-88 = 45 horas: **Formación en empresa.**
 
@@ -79,7 +81,7 @@
 
 ---
 
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 ## Metodología
 
 --
@@ -128,7 +130,7 @@
 
 
 ---
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 ## Evaluación
 
 --
@@ -137,8 +139,8 @@
 
 | Tarea                   | Porcentaje  | Requisito |
 | ----------------------- | ----------- | --------- |
-| Exámenes                | 60%         | >=4       |
-| Ejercicios obligatorios | 40%         | >=4       |
+| Exámenes                | 60%         | &gt;=4       |
+| Ejercicios obligatorios | 40%         | &gt;=4       |
 | Ejercicios opcionales   | 10% (extra) |           |
 
 --
@@ -147,12 +149,12 @@
 
 | Tarea             | Porcentaje | Requisito |
 | ----------------- | ---------- | --------- |
-| Primer trimestre  | 50%        | >=5       |
-| Segundo trimestre | 50%        | >=5       |
+| Primer trimestre  | 50%        | &gt;=5       |
+| Segundo trimestre | 50%        | &gt;=5       |
 
 ---
 
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 
 ## ¿Dudas?
                 </textarea>
@@ -186,8 +188,11 @@
                 plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
         });
     </script>
-</body>
-</html>
 
 
 
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

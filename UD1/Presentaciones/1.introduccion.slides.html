@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="es">
-
-<head>
+<!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8">
 <!--
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -16,18 +13,23 @@
 <link rel="stylesheet" href="../../reveal/dist/theme/white.css" id="theme">
 <link rel="stylesheet" href="../../reveal/plugin/highlight/monokai.css">
 <!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
-</head>
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
 
 <body>   
  <div class="reveal">
     <div class="slides">
-            <section data-markdown 
-                data-separator="^\n---\n"
-                        data-separator-vertical="^\n--\n"
-                        data-separator-notes="^Note:"
-                        data-charset="utf-8">>
-                <textarea data-template id="mdcontent">
-                    <!-- .slide: data-background="#3d5a80" -->
+            <section data-markdown="" data-separator="^\n---\n" data-separator-vertical="^\n--\n" data-separator-notes="^Note:" data-charset="utf-8">&gt;
+                <textarea data-template="" id="mdcontent">                    &lt;!-- .slide: data-background="#3d5a80" --&gt;
 
 ## Seguridad y alta disponibilidad
 
@@ -35,25 +37,25 @@
 
 ---
 
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 ## Introducción
 
 --
 
 ### Antigua máxima en seguridad:
 
->**"Cuando no ocurre nada, nos quejamos de lo mucho que gastamos en seguridad. Cuando ocurre algo, nos quejamos de lo poco que gastamos en seguridad."**
+&gt;**"Cuando no ocurre nada, nos quejamos de lo mucho que gastamos en seguridad. Cuando ocurre algo, nos quejamos de lo poco que gastamos en seguridad."**
 *Bruce Schneier*, un reconocido experto en criptografía y ciberseguridad.
 
-Lamentablemente no se es consciente de la falta de seguridad hasta que ya es demasiado tarde.<!-- .element: class="fragment"  fade-up -->
+Lamentablemente no se es consciente de la falta de seguridad hasta que ya es demasiado tarde.&lt;!-- .element: class="fragment"  fade-up --&gt;
 
 --
 
 ### Introducción: Copias de seguridad
 
->“**Existen dos tipos de personas, las que hacen copias de seguridad y las que todavía no han perdido alguna vez todos sus datos**.”
+&gt;“**Existen dos tipos de personas, las que hacen copias de seguridad y las que todavía no han perdido alguna vez todos sus datos**.”
 
-* ¿De qué tipo sois? <!-- .element: class="fragment"  fade-up -->
+* ¿De qué tipo sois? &lt;!-- .element: class="fragment"  fade-up --&gt;
 
 --
 
@@ -61,27 +63,27 @@ Lamentablemente no se es consciente de la falta de seguridad hasta que ya es dem
 
 * ¿Son vuestras **contraseñas** seguras?
 	* Comprobad vuestro email en:  https://haveibeenpwned.com/  
-* ¿Reutilizas contraseñas en diferentes servicios? <!-- .element: class="fragment"  fade-up -->
+* ¿Reutilizas contraseñas en diferentes servicios? &lt;!-- .element: class="fragment"  fade-up --&gt;
 
 --
 
 ### Introducción: Punto de vista empresarial
 
 
->"Se necesitan 20 años para construir una reputación y unos minutos de ciberataque para arruinarla". *Stephane Nappo*, CISO de Société Générale International Banking.
+&gt;"Se necesitan 20 años para construir una reputación y unos minutos de ciberataque para arruinarla". *Stephane Nappo*, CISO de Société Générale International Banking.
 
-Es muy difícil recobrarse de determinados daños, especialmente los que cambian la percepción de los clientes.<!-- .element: class="fragment"  fade-up -->
+Es muy difícil recobrarse de determinados daños, especialmente los que cambian la percepción de los clientes.&lt;!-- .element: class="fragment"  fade-up --&gt;
 
 ---
 
 ### La seguridad absoluta no es posible
 
 
-> "**El único sistema verdaderamente seguro es uno que está apagado, guardado dentro de un bloque de hormigón y sellado en una habitación revestida de plomo llena de guardias armados - y aún así tengo mis dudas.**" 
-> *Gene Spafford*
+&gt; "**El único sistema verdaderamente seguro es uno que está apagado, guardado dentro de un bloque de hormigón y sellado en una habitación revestida de plomo llena de guardias armados - y aún así tengo mis dudas.**" 
+&gt; *Gene Spafford*
 
-> "The only truly secure system is one that is powered off, cast in a block of concrete and sealed in a lead-lined room with armed guards - and even then I have my doubts.”  
-> *Gene Spafford*
+&gt; "The only truly secure system is one that is powered off, cast in a block of concrete and sealed in a lead-lined room with armed guards - and even then I have my doubts.”  
+&gt; *Gene Spafford*
 
 --
 
@@ -116,17 +118,17 @@ Los elementos principales a proteger :
 
 ## Capas de protección en una ciudad medieval
 
-![Carcassonne](../img/01/ciudadela.jpg)<!-- .element: class="r-stretch" -->
+![Carcassonne](../img/01/ciudadela.jpg)&lt;!-- .element: class="r-stretch" --&gt;
 
-<!-- ::: notes
+&lt;!-- ::: notes
 https://es.wikipedia.org/wiki/Carcasona
-::: -->
+::: --&gt;
 
 --
 
 ## Capas de protección de un sistema informático
 
-![Capas de protección de un sistema informático](../img/01/defensa_profundiad.png)<!-- .element: class="r-stretch" -->
+![Capas de protección de un sistema informático](../img/01/defensa_profundiad.png)&lt;!-- .element: class="r-stretch" --&gt;
 
 
 ---
@@ -174,7 +176,7 @@ Los principales objetivos de la seguridad informática son:
 
 ---
 
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 ## Definición de seguridad informática
 
 ### Triada CIA: Confidencialidad, Integridad y Disponibilidad
@@ -248,7 +250,7 @@ La **trazabilidad** se refiere a la capacidad de rastrear as actividades y trans
 
 
 
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 
 ## Seguridad Física y Seguridad Lógica
 
@@ -295,7 +297,7 @@ La **trazabilidad** se refiere a la capacidad de rastrear as actividades y trans
 
 ---
 
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 ## Seguridad Activa y Seguridad Pasiva
 
 --
@@ -342,7 +344,7 @@ Ambas son necesarias para una protección integral:
 
 ---
 
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 ## Alta Disponibilidad
 
 --
@@ -399,7 +401,7 @@ $$D=\frac{MTBF}{MTTR + MTBF}$$
 
 ---
 
-<!-- .slide: data-background="#98c1d9" -->
+&lt;!-- .slide: data-background="#98c1d9" --&gt;
 ## Ejercicios
 
 - [Ej 1.1 Análisis de riesgos](../exercises/1.1.ariesgos.html)
@@ -438,8 +440,11 @@ $$D=\frac{MTBF}{MTTR + MTBF}$$
                 plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
         });
     </script>
-</body>
-</html>
 
 
 
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

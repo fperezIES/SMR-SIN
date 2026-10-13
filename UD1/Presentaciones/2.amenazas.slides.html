@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="es">
-
-<head>
+<!DOCTYPE html><html lang="es"><head>
 <meta charset="utf-8">
 <!--
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -16,18 +13,23 @@
 <link rel="stylesheet" href="../../reveal/dist/theme/white.css" id="theme">
 <link rel="stylesheet" href="../../reveal/plugin/highlight/monokai.css">
 <!-- link rel="icon" type="image/x-icon" href="../images/logo.svg" -->
-</head>
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
 
 <body>   
  <div class="reveal">
     <div class="slides">
-            <section data-markdown 
-                data-separator="^\n---\n"
-                        data-separator-vertical="^\n--\n"
-                        data-separator-notes="^Note:"
-                        data-charset="utf-8">>
-                <textarea data-template id="mdcontent">
-                    <!-- .slide: data-background="#2C3E50" -->
+            <section data-markdown="" data-separator="^\n---\n" data-separator-vertical="^\n--\n" data-separator-notes="^Note:" data-charset="utf-8">&gt;
+                <textarea data-template="" id="mdcontent">                    &lt;!-- .slide: data-background="#2C3E50" --&gt;
 # Seguridad y Alta disponibilidad
 ## Vulnerabilidades y Amenazas
 
@@ -47,7 +49,7 @@
 
 ### Interrelación de los Conceptos
 
-![Interrelación de conceptos](../img/01/elementos_riesgo.png)<!-- .element: class="r-stretch" -->
+![Interrelación de conceptos](../img/01/elementos_riesgo.png)&lt;!-- .element: class="r-stretch" --&gt;
 
 --
 
@@ -108,7 +110,7 @@ El **impacto** de una amenaza puede variar, dependiendo de la vulnerabilidad que
 
 El **riesgo** es la posibilidad de que una amenaza explote una vulnerabilidad y cause un impacto negativo sobre un activo. 
 
-	Riesgo = Probabilidad de la amenaza × Impacto del evento
+	Riesgo = Probabilidad&nbsp;de&nbsp;la&nbsp;amenaza × Impacto&nbsp;del&nbsp;evento
 
 El estudio de riesgos ayuda a las organizaciones a priorizar sus esfuerzos de seguridad.
 
@@ -459,7 +461,7 @@ Para mitigar los riesgos con clave la combinación de:
 
 ---
 
-<!-- .slide: data-background="#E74C3C" -->
+&lt;!-- .slide: data-background="#E74C3C" --&gt;
 # Ejercicio
 
 [2.1 Análisis de amenazas](../exercises/2.1.amenazas.html)
@@ -494,8 +496,11 @@ Para mitigar los riesgos con clave la combinación de:
                 plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
         });
     </script>
-</body>
-</html>
 
 
 
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
