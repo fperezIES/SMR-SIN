@@ -1,0 +1,1151 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T6.borrado.seguro.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Tarea 2.T6: Recuperación de ficheros y borrado seguro - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tarea-2t6-recuperacion-de-ficheros-y-borrado-seguro" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tarea 2.T6: Recuperación de ficheros y borrado seguro
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad Informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD1
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD1
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción a la seguridad informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Conceptos Fundamentales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. SGSI y Análisis de Riesgos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Cumplimiento Legal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD2
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD2
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Almacenamiento de la información
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Almacenamiento redundante y en red
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Copias de seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. Borrado seguro y recuperación de datos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tarea-2t6-recuperacion-de-ficheros-y-borrado-seguro">Tarea 2.T6: Recuperación de ficheros y borrado seguro<a class="headerlink" href="#tarea-2t6-recuperacion-de-ficheros-y-borrado-seguro" title="Permanent link">&para;</a></h1>
+<h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
+<p>La clínica dental va a donar tres ordenadores viejos a una ONG y a tirar varias memorias USB. Antes, el responsable quiere saber si basta con <strong>borrar los ficheros</strong> o <strong>formatear</strong>, porque en esos equipos hubo historias clínicas. Tu trabajo es <strong>demostrarle con pruebas</strong> qué deja rastro y qué no, y proponerle un procedimiento.</p>
+<p>Para que la demostración sea objetiva, cada fichero llevará una <strong>marca</strong> de texto única. Después de cada paso, un script buscará esa marca en el disco <strong>en bruto</strong>: byte a byte, sin pasar por el sistema de ficheros. Si la marca aparece, los datos se pueden recuperar.</p>
+<p>La práctica tiene dos partes:</p>
+<ul>
+<li><strong>Parte 1 (guiada)</strong>: borras, formateas, recuperas con PhotoRec, sobrescribes y cifras, comprobando la marca en cada paso.</li>
+<li><strong>Parte 2 (reto)</strong>: borras de forma segura solo algunos ficheros sin perder el resto y, si quieres, repites la práctica en Windows.</li>
+</ul>
+<p>Al terminar serás capaz de:</p>
+<ul>
+<li>Explicar por qué un fichero borrado o un disco formateado se pueden <strong>recuperar</strong>.</li>
+<li><strong>Recuperar</strong> ficheros borrados con PhotoRec.</li>
+<li>Hacer un <strong>borrado seguro</strong> por sobrescritura y un <strong>borrado criptográfico</strong>, y comprobar que funcionan.</li>
+<li>Elegir el método de borrado según el <strong>soporte</strong> y redactar un <strong>procedimiento</strong> de borrado para una empresa.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio de evaluación</th>
+<th style="text-align: left;">Dónde se trabaja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3f (RA3). Técnicas de recuperación de datos</td>
+<td style="text-align: left;">Recuperación con PhotoRec y comprobación de qué se puede recuperar tras cada paso</td>
+</tr>
+<tr>
+<td style="text-align: left;">2h (RA2). Características de los medios extraíbles</td>
+<td style="text-align: left;">El disco de prácticas simula una memoria USB (FAT32)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-punto-de-partida">2. Punto de partida<a class="headerlink" href="#2-punto-de-partida" title="Permanent link">&para;</a></h2>
+<h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Una máquina virtual <strong>AlmaLinux 9</strong>. Puedes usar la del servidor de citas de la tarea 2.T5.</li>
+<li>Haber leído el apartado <a href="../6.borradoyrecuperacion.html">6. Borrado seguro y recuperación de datos</a> de los apuntes.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Trabaja solo sobre el disco de prácticas</p>
+<p>En esta práctica vas a <strong>destruir datos</strong> a propósito. Todo se hace sobre un <strong>disco virtual nuevo</strong> de 1 GB, nunca sobre el disco del sistema ni sobre discos reales de tu equipo. Antes de cada comando que escribe en un disco, comprueba con <code>lsblk</code> que es el de 1 GB. El script de comprobación se niega a trabajar sobre el disco del sistema, pero los comandos <code>dd</code> y <code>cryptsetup</code> no tienen esa protección.</p>
+</div>
+<h3 id="22-conceptos-previos">2.2. Conceptos previos<a class="headerlink" href="#22-conceptos-previos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Término</th>
+<th style="text-align: left;">Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Disco en bruto</strong></td>
+<td style="text-align: left;">El disco leído byte a byte, desde el principio hasta el final, como hace <code>/dev/sdb</code>. Así se ve todo lo que tiene, aunque el sistema de ficheros diga que está "vacío".</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FAT32</strong></td>
+<td style="text-align: left;">Sistema de ficheros de las memorias USB y tarjetas. Al borrar un fichero solo marca su entrada como borrada y su espacio como libre.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PhotoRec</strong></td>
+<td style="text-align: left;">Herramienta libre de recuperación. Busca en el disco el comienzo de ficheros conocidos (su "firma") sin necesitar la tabla de ficheros: recupera aunque el disco esté formateado.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LUKS</strong></td>
+<td style="text-align: left;">Sistema de cifrado de discos de Linux. Los datos se guardan cifrados con una clave maestra, que a su vez está protegida por tu contraseña en unas zonas del disco llamadas <strong>ranuras de clave</strong> (<em>keyslots</em>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-como-se-evalua">2.3. Cómo se evalúa<a class="headerlink" href="#23-como-se-evalua" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Después de cada paso ejecutas el script <a href="assets/borrado/comprobar.sh"><code>comprobar.sh</code></a>, que <strong>añade</strong> una entrada al fichero <code>~/evidencias_borrado_tuequipo.txt</code>: el paso, la fecha, el estado del disco y cuántas veces aparece tu marca.</li>
+<li>Entregas ese fichero y una hoja de respuestas con las preguntas.</li>
+</ol>
+<details class="example">
+<summary>Contenido del script</summary>
+<div class="language-bash highlight"><span class="filename">comprobar.sh</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Cuenta cuántas veces aparece tu marca en el disco de prácticas, leyéndolo</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># en bruto (sin pasar por el sistema de ficheros), y lo añade a las evidencias.</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Uso:  sudo bash comprobar.sh &quot;Descripción del paso&quot;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Por defecto usa /dev/sdb. Para otro disco:  sudo DISCO=/dev/sdc bash comprobar.sh &quot;...&quot;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">DISCO</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">DISCO</span><span class="k">:-</span><span class="p">/dev/sdb</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">USUARIO</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SUDO_USER</span><span class="k">:-$(</span>id<span class="w"> </span>-un<span class="k">)</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">CASA</span><span class="o">=</span><span class="k">$(</span>getent<span class="w"> </span>passwd<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$USUARIO</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d:<span class="w"> </span>-f6<span class="k">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nv">CASA</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">CASA</span><span class="k">:-</span><span class="nv">$HOME</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nv">SALIDA</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$CASA</span><span class="s2">/evidencias_borrado_</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">.txt&quot;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nv">MARCA</span><span class="o">=</span><span class="s2">&quot;MARCA-</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">&quot;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>-ne<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Ejecútalo con sudo: sudo bash comprobar.sh \&quot;Descripción del paso\&quot;&quot;</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">fi</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-b<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DISCO</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;No existe el disco </span><span class="nv">$DISCO</span><span class="s2">. Comprueba el nombre con lsblk.&quot;</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">fi</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="c1"># Protección: nunca trabajar sobre el disco del sistema</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nv">RAIZ</span><span class="o">=</span><span class="k">$(</span>findmnt<span class="w"> </span>-n<span class="w"> </span>-o<span class="w"> </span>SOURCE<span class="w"> </span>/<span class="k">)</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="k">if</span><span class="w"> </span>lsblk<span class="w"> </span>-n<span class="w"> </span>-o<span class="w"> </span>NAME<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DISCO</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-qx<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$RAIZ</span><span class="s2">&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DISCO</span><span class="s2"> contiene el sistema operativo. Usa el disco de prácticas.&quot;</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="k">fi</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="o">{</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;\n========== %s ==========\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="nv">Sin</span><span class="p"> descripción</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Equipo: </span><span class="k">$(</span>hostname<span class="k">)</span><span class="s2">   Fecha: </span><span class="k">$(</span>date<span class="w"> </span><span class="s1">&#39;+%F %T&#39;</span><span class="k">)</span><span class="s2">&quot;</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">    </span>lsblk<span class="w"> </span>-o<span class="w"> </span>NAME,SIZE,FSTYPE,LABEL,UUID,MOUNTPOINT<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DISCO</span><span class="s2">&quot;</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Marca buscada: </span><span class="nv">$MARCA</span><span class="s2">&quot;</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Apariciones en el disco en bruto: </span><span class="k">$(</span>grep<span class="w"> </span>-a<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$MARCA</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DISCO</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2">&quot;</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="o">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SALIDA</span><span class="s2">&quot;</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>chown<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$USUARIO</span><span class="s2">&quot;</span>:<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SALIDA</span><span class="s2">&quot;</span>
+</span></code></pre></div>
+</details>
+<h2 id="3-parte-1-practica-guiada">3. Parte 1: práctica guiada<a class="headerlink" href="#3-parte-1-practica-guiada" title="Permanent link">&para;</a></h2>
+<h3 id="31-preparar-el-equipo">3.1. Preparar el equipo<a class="headerlink" href="#31-preparar-el-equipo" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Con la máquina <strong>apagada</strong>, en VirtualBox ve a <strong>Configuración &gt; Almacenamiento</strong> y añade al controlador SATA un <strong>disco nuevo</strong> de <strong>1 GB</strong> llamado <code>practica_borrado.vdi</code>.</li>
+<li>
+<p>Arranca la máquina y ponle un nombre con tu apellido (si ya lo tiene de la tarea 2.T5, déjalo):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span class="w"> </span>pc-tuapellido
+</span></code></pre></div>
+</li>
+<li>
+<p>Identifica el disco nuevo. Debe ser un disco de <strong>1G</strong> sin particiones; normalmente <code>sdb</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>lsblk
+</span></code></pre></div>
+<p>Si tu disco de prácticas no es <code>sdb</code>, cambia <code>sdb</code> por el nombre correcto en <strong>todos</strong> los comandos y ejecuta el script como <code>sudo DISCO=/dev/sdX bash comprobar.sh "..."</code>.</p>
+</li>
+<li>
+<p>Instala las herramientas. PhotoRec viene en el paquete <code>testdisk</code> del repositorio <strong>EPEL</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>epel-release
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>testdisk<span class="w"> </span>dosfstools<span class="w"> </span>cryptsetup
+</span></code></pre></div>
+</li>
+<li>
+<p>Descarga <a href="assets/borrado/comprobar.sh"><code>comprobar.sh</code></a> en tu carpeta personal (con <code>curl -O</code> y la dirección del enlace, o copiando el contenido con <code>nano</code>).</p>
+</li>
+</ol>
+<h3 id="32-crear-una-memoria-usb-con-datos">3.2. Crear una "memoria USB" con datos<a class="headerlink" href="#32-crear-una-memoria-usb-con-datos" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Formatea el disco de prácticas en <strong>FAT32</strong>, como una memoria USB, y móntalo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>mkfs.vfat<span class="w"> </span>-F<span class="w"> </span><span class="m">32</span><span class="w"> </span>-n<span class="w"> </span>PRUEBA<span class="w"> </span>/dev/sdb
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/prueba
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>sudo<span class="w"> </span>mount<span class="w"> </span>-o<span class="w"> </span><span class="nv">uid</span><span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>,gid<span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="w"> </span>/dev/sdb<span class="w"> </span>/mnt/prueba
+</span></code></pre></div>
+</li>
+<li>
+<p>Crea 20 "historias clínicas" con tu marca:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">20</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;Historia clínica %d. MARCA-%s\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$i</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/mnt/prueba/paciente_<span class="nv">$i</span>.txt
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">done</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ls<span class="w"> </span>/mnt/prueba
+</span></code></pre></div>
+</li>
+<li>
+<p>Desmonta (para que todo se escriba en el disco) y comprueba:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>umount<span class="w"> </span>/mnt/prueba
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar.sh<span class="w"> </span><span class="s2">&quot;1. Ficheros creados&quot;</span>
+</span></code></pre></div>
+<p>Debe salir <strong>20</strong>: una marca por fichero.</p>
+</li>
+</ol>
+<h3 id="33-borrar-los-ficheros">3.3. Borrar los ficheros<a class="headerlink" href="#33-borrar-los-ficheros" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>mount<span class="w"> </span>-o<span class="w"> </span><span class="nv">uid</span><span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>,gid<span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="w"> </span>/dev/sdb<span class="w"> </span>/mnt/prueba
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>rm<span class="w"> </span>/mnt/prueba/paciente_*.txt
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ls<span class="w"> </span>/mnt/prueba
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>sudo<span class="w"> </span>umount<span class="w"> </span>/mnt/prueba
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar.sh<span class="w"> </span><span class="s2">&quot;2. Ficheros borrados&quot;</span>
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 1</p>
+<p><code>ls</code> dice que la carpeta está vacía, pero ¿cuántas marcas encuentra el script? Explica por qué con lo visto en el apartado 6.1 de los apuntes.</p>
+</div>
+<h3 id="34-recuperar-con-photorec">3.4. Recuperar con PhotoRec<a class="headerlink" href="#34-recuperar-con-photorec" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Crea la carpeta donde se guardará lo recuperado. <strong>Nunca</strong> se recupera sobre el mismo disco: se sobrescribiría lo que intentas rescatar.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>mkdir<span class="w"> </span>~/recuperados
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>photorec<span class="w"> </span>/dev/sdb
+</span></code></pre></div>
+</li>
+<li>
+<p>En PhotoRec (se maneja con las flechas e <strong>Intro</strong>):</p>
+<ol>
+<li>Selecciona el disco de 1 GB y <strong>Proceed</strong>.</li>
+<li>Si pregunta por el tipo de tabla de particiones, elige <strong>None</strong> (<em>Non partitioned media</em>).</li>
+<li>Selecciona la partición <strong>FAT32</strong> (el disco entero) y <strong>Search</strong>.</li>
+<li>En el tipo de sistema de ficheros, elige <strong>Other</strong> (FAT, NTFS...).</li>
+<li>Elige <strong>Whole</strong> para analizar todo el disco.</li>
+<li>Navega hasta tu carpeta <code>recuperados</code>, entra en ella y pulsa <strong>C</strong> para confirmar.</li>
+<li>Cuando termine, sal con <strong>Quit</strong>.</li>
+</ol>
+</li>
+<li>
+<p>Cuenta los ficheros recuperados que contienen tu marca y añádelo a las evidencias:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;PhotoRec tras el borrado: </span><span class="k">$(</span>grep<span class="w"> </span>-rl<span class="w"> </span><span class="s2">&quot;MARCA-</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>~/recuperados<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2"> ficheros con la marca&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>~/evidencias_borrado_<span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span>.txt
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 2</p>
+<p>¿Cuántos ficheros has recuperado? ¿Conservan su nombre original? ¿Por qué PhotoRec no necesita la tabla de ficheros para encontrarlos?</p>
+</div>
+<h3 id="35-formateo-rapido">3.5. Formateo rápido<a class="headerlink" href="#35-formateo-rapido" title="Permanent link">&para;</a></h3>
+<p>Ahora formatea el disco, como haría alguien antes de regalar una memoria USB:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>mkfs.vfat<span class="w"> </span>-F<span class="w"> </span><span class="m">32</span><span class="w"> </span>-n<span class="w"> </span>PRUEBA<span class="w"> </span>/dev/sdb
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar.sh<span class="w"> </span><span class="s2">&quot;3. Formateo rápido&quot;</span>
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 3</p>
+<p>¿Cuántas marcas quedan después de formatear? ¿Qué escribe en el disco un formateo rápido y qué deja sin tocar? ¿Podría recuperar los datos quien recibiera esa memoria?</p>
+</div>
+<h3 id="36-borrado-seguro-por-sobrescritura">3.6. Borrado seguro por sobrescritura<a class="headerlink" href="#36-borrado-seguro-por-sobrescritura" title="Permanent link">&para;</a></h3>
+<p>Sobrescribe <strong>todo el disco</strong> con ceros, una sola pasada:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/zero<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/sdb<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>1M<span class="w"> </span><span class="nv">status</span><span class="o">=</span>progress
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar.sh<span class="w"> </span><span class="s2">&quot;4. Disco sobrescrito con ceros&quot;</span>
+</span></code></pre></div>
+<p><code>dd</code> termina con el mensaje <code>No space left on device</code>: es normal, ha escrito hasta el final del disco.</p>
+<p>Vuelve a ejecutar PhotoRec sobre <code>/dev/sdb</code> con una carpeta nueva, <code>~/recuperados2</code>. Como el disco ya no tiene sistema de ficheros, PhotoRec mostrará el disco entero como <em>Unknown</em>: selecciónalo y analízalo igual. Después, añade el resultado a las evidencias:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;PhotoRec tras sobrescribir: </span><span class="k">$(</span>grep<span class="w"> </span>-rl<span class="w"> </span><span class="s2">&quot;MARCA-</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>~/recuperados2<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2"> ficheros con la marca&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>~/evidencias_borrado_<span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span>.txt
+</span></code></pre></div>
+<h3 id="37-borrado-criptografico">3.7. Borrado criptográfico<a class="headerlink" href="#37-borrado-criptografico" title="Permanent link">&para;</a></h3>
+<p>Si un disco está <strong>cifrado</strong> desde el principio, no hace falta sobrescribirlo entero para borrarlo: basta con destruir la clave.</p>
+<ol>
+<li>
+<p>Cifra el disco con LUKS. Pide escribir <code>YES</code> en mayúsculas y una contraseña:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksFormat<span class="w"> </span>/dev/sdb
+</span></code></pre></div>
+</li>
+<li>
+<p>Ábrelo, dale formato y crea otra vez las 20 historias clínicas:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>cryptsetup<span class="w"> </span>open<span class="w"> </span>/dev/sdb<span class="w"> </span>cifrado
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>sudo<span class="w"> </span>mkfs.ext4<span class="w"> </span>-q<span class="w"> </span>/dev/mapper/cifrado
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>sudo<span class="w"> </span>mount<span class="w"> </span>/dev/mapper/cifrado<span class="w"> </span>/mnt/prueba
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>sudo<span class="w"> </span>chown<span class="w"> </span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>:<span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="w"> </span>/mnt/prueba
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">20</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;Historia clínica %d. MARCA-%s\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$i</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/mnt/prueba/paciente_<span class="nv">$i</span>.txt
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="k">done</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>sync
+</span></code></pre></div>
+</li>
+<li>
+<p>Compara lo que se ve <strong>dentro</strong> del volumen abierto y en el <strong>disco en bruto</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Dentro del volumen cifrado abierto: </span><span class="k">$(</span>sudo<span class="w"> </span>grep<span class="w"> </span>-a<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;MARCA-</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>/dev/mapper/cifrado<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>~/evidencias_borrado_<span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span>.txt
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar.sh<span class="w"> </span><span class="s2">&quot;5. Disco cifrado con LUKS y abierto&quot;</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Cierra el volumen y <strong>destruye las ranuras de clave</strong>. Pide escribir <code>YES</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>umount<span class="w"> </span>/mnt/prueba
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sudo<span class="w"> </span>cryptsetup<span class="w"> </span>close<span class="w"> </span>cifrado
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksErase<span class="w"> </span>/dev/sdb
+</span></code></pre></div>
+</li>
+<li>
+<p>Intenta abrirlo con tu contraseña, que es la correcta:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>cryptsetup<span class="w"> </span>open<span class="w"> </span>/dev/sdb<span class="w"> </span>cifrado<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>~/evidencias_borrado_<span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span>.txt
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar.sh<span class="w"> </span><span class="s2">&quot;6. Tras destruir las claves (luksErase)&quot;</span>
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 4</p>
+<p>a) ¿Por qué el script no encuentra la marca en el disco en bruto aunque los 20 ficheros están ahí?</p>
+<p>b) ¿Qué pasa al intentar abrir el disco después de <code>luksErase</code>? ¿Se podrían recuperar los datos con PhotoRec? ¿Y si un atacante supiera la contraseña?</p>
+<p>c) ¿Cuánto ha tardado <code>luksErase</code> comparado con <code>dd</code>? Imagina un disco de 4 TB.</p>
+</div>
+<h2 id="4-parte-2-reto">4. Parte 2: reto<a class="headerlink" href="#4-parte-2-reto" title="Permanent link">&para;</a></h2>
+<h3 id="41-reto-a-borrar-solo-unos-ficheros">4.1. Reto A: borrar solo unos ficheros<a class="headerlink" href="#41-reto-a-borrar-solo-unos-ficheros" title="Permanent link">&para;</a></h3>
+<p>Un médico deja la clínica y hay que eliminar de forma <strong>irrecuperable</strong> sus 10 pacientes, pero <strong>sin perder</strong> los otros 10 ni formatear la memoria.</p>
+<p><strong>Requisitos</strong>:</p>
+<ul>
+<li>Borra las firmas del cifrado anterior con <code>sudo wipefs -a /dev/sdb</code>, formatea otra vez el disco en FAT32 y crea las 20 historias clínicas como en el apartado 3.2.</li>
+<li>Elimina <code>paciente_1.txt</code> a <code>paciente_10.txt</code> de forma que <strong>no se puedan recuperar</strong>.</li>
+<li><code>paciente_11.txt</code> a <code>paciente_20.txt</code> deben seguir en el disco y abrirse sin problemas.</li>
+</ul>
+<p><strong>Cómo comprobarlo</strong>: <code>sudo bash comprobar.sh "Reto A"</code> debe dar <strong>exactamente 10</strong> marcas, y PhotoRec no debe recuperar ninguno de los 10 borrados.</p>
+<details class="tip">
+<summary>Pistas del reto A</summary>
+<ul>
+<li>Borrar un fichero deja su contenido en el espacio libre. ¿Cómo puedes <strong>sobrescribir solo el espacio libre</strong> sin tocar los ficheros que siguen existiendo?</li>
+<li>Un fichero muy grande lleno de ceros ocupa todo el espacio libre que encuentra...</li>
+<li>En Linux, <code>shred -u</code> sobrescribe un fichero antes de borrarlo. En un HDD y con FAT32 funciona bien; piensa por qué no sería fiable en un SSD.</li>
+<li>En Windows, el comando <code>cipher /w:E:\</code> sobrescribe el espacio libre de la unidad <code>E:</code>.</li>
+</ul>
+</details>
+<h3 id="42-reto-b-opcional-la-misma-prueba-en-windows">4.2. Reto B (opcional): la misma prueba en Windows<a class="headerlink" href="#42-reto-b-opcional-la-misma-prueba-en-windows" title="Permanent link">&para;</a></h3>
+<p>Repite los apartados 3.2 a 3.6 en una máquina virtual <strong>Windows</strong>, con un segundo disco virtual formateado en FAT32 o NTFS:</p>
+<ul>
+<li>Recupera los ficheros borrados con <strong>Recuva</strong>.</li>
+<li>Haz el borrado seguro con <strong>Eraser</strong> o con <code>cipher /w</code>.</li>
+<li>Como no tienes <code>comprobar.sh</code>, demuestra el resultado con <strong>dos capturas</strong>: Recuva encontrando los ficheros después de borrarlos y Recuva sin encontrarlos después del borrado seguro.</li>
+</ul>
+<h2 id="5-preguntas">5. Preguntas<a class="headerlink" href="#5-preguntas" title="Permanent link">&para;</a></h2>
+<p>Responde en la hoja de respuestas. Respuestas cortas: de tres a seis líneas cada una.</p>
+<ol>
+<li><strong>Preguntas 1 a 4</strong> de la parte guiada.</li>
+<li><strong>Pregunta 5</strong>: clasifica cada paso según los niveles de NIST 800-88 (limpiar, purgar o destruir) o indica que no es un borrado seguro: borrar los ficheros, formateo rápido, sobrescribir con <code>dd</code>, <code>luksErase</code>.</li>
+<li><strong>Pregunta 6</strong>: si el disco de prácticas fuera un <strong>SSD</strong>, ¿obtendrías los mismos resultados en los apartados 3.3 y 3.6? ¿Qué método usarías para borrar de forma segura el SSD de un portátil antes de donarlo?</li>
+<li><strong>Pregunta 7</strong>: redacta para la clínica un <strong>procedimiento</strong> de borrado de equipos y soportes (media página): qué método usar según el soporte, quién lo hace, qué se <strong>registra</strong> de cada soporte y qué hacer con un disco averiado que no se puede borrar.</li>
+</ol>
+<h2 id="6-entrega-y-evaluacion">6. Entrega y evaluación<a class="headerlink" href="#6-entrega-y-evaluacion" title="Permanent link">&para;</a></h2>
+<h3 id="61-que-entregar">6.1. Qué entregar<a class="headerlink" href="#61-que-entregar" title="Permanent link">&para;</a></h3>
+<p>Un <strong>zip</strong> llamado <code>Apellido_Nombre_Borrado.zip</code> con:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fichero</th>
+<th style="text-align: left;">Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>evidencias_borrado_tuequipo.txt</code></td>
+<td style="text-align: left;">Generado por <code>comprobar.sh</code> y los comandos <code>echo</code> de la práctica. <strong>No lo edites.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>respuestas.pdf</code></td>
+<td style="text-align: left;">Preguntas 1 a 7 y, si haces el reto A, cómo lo has resuelto (comandos y explicación).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>captura1.png</code>, <code>captura2.png</code></td>
+<td style="text-align: left;">Solo si haces el reto B.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-rubrica">6.2. Rúbrica<a class="headerlink" href="#62-rubrica" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: center;">Puntos</th>
+<th style="text-align: left;">Dónde se comprueba</th>
+<th style="text-align: left;">Completo</th>
+<th style="text-align: left;">Parcial</th>
+<th style="text-align: left;">No conseguido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Borrado y formateo</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Evidencias: pasos 1, 2 y 3</td>
+<td style="text-align: left;">Las tres comprobaciones con 20 marcas</td>
+<td style="text-align: left;">Falta alguna comprobación</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Recuperación con PhotoRec</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Evidencias: líneas de PhotoRec</td>
+<td style="text-align: left;">Ficheros recuperados tras el borrado y ninguno tras sobrescribir</td>
+<td style="text-align: left;">Solo una de las dos</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sobrescritura</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Evidencias: paso 4</td>
+<td style="text-align: left;">0 marcas tras <code>dd</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Borrado criptográfico</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Evidencias: pasos 5 y 6</td>
+<td style="text-align: left;">20 marcas dentro del volumen, 0 en bruto y el volumen no se abre tras <code>luksErase</code></td>
+<td style="text-align: left;">Cifrado sin destruir las claves</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preguntas y procedimiento</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Hoja de respuestas</td>
+<td style="text-align: left;">Respuestas correctas y procedimiento completo, adaptado a cada soporte</td>
+<td style="text-align: left;">Respuestas incompletas o procedimiento genérico</td>
+<td style="text-align: left;">No entregado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reto A</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Evidencias: "Reto A" + explicación</td>
+<td style="text-align: left;">10 marcas exactas y los 10 ficheros restantes intactos</td>
+<td style="text-align: left;">Borra los 10 pero quedan restos o se pierden otros</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reto B (opcional)</td>
+<td style="text-align: center;">+0,5</td>
+<td style="text-align: left;">Capturas</td>
+<td style="text-align: left;">Recuperación y borrado seguro demostrados en Windows</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>CGSecurity. <a href="https://www.cgsecurity.org/wiki/PhotoRec_Step_By_Step">Guía paso a paso de PhotoRec</a> (en inglés).</li>
+<li><a href="https://man7.org/linux/man-pages/man8/cryptsetup.8.html">Manual de cryptsetup</a> (en inglés).</li>
+<li>INCIBE. <a href="https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_ciberseguridad_borrado_seguro_metad_0.pdf">Guía sobre borrado seguro de la información</a> (PDF).</li>
+<li>NIST. <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final">SP 800-88 Rev. 2: Guidelines for Media Sanitization</a> (en inglés).</li>
+<li><a href="https://www.ccleaner.com/recuva">Recuva</a> y <a href="https://eraser.heidi.ie/">Eraser</a>, para el reto B.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

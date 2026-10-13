@@ -1,0 +1,1148 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T1.dimensionar.sai.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Tarea 2.T1: Dimensionar el SAI de una clínica - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tarea-2t1-dimensionar-el-sai-de-una-clinica" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tarea 2.T1: Dimensionar el SAI de una clínica
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad Informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD1
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD1
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción a la seguridad informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Conceptos Fundamentales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. SGSI y Análisis de Riesgos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Cumplimiento Legal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD2
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD2
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Almacenamiento de la información
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Almacenamiento redundante y en red
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Copias de seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. Borrado seguro y recuperación de datos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tarea-2t1-dimensionar-el-sai-de-una-clinica">Tarea 2.T1: Dimensionar el SAI de una clínica<a class="headerlink" href="#tarea-2t1-dimensionar-el-sai-de-una-clinica" title="Permanent link">&para;</a></h1>
+<h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">&para;</a></h2>
+<p>Una clínica dental ha sufrido dos apagones este año. En el segundo, el servidor de citas se apagó de golpe y la base de datos tardó una mañana en recuperarse. Te piden elegir un <strong>SAI</strong> para el armario de comunicaciones y preparar el apagado automático de los equipos.</p>
+<p>Al terminar esta tarea serás capaz de:</p>
+<ul>
+<li>Leer la ficha técnica de un SAI y comparar modelos de <strong>distinto tipo</strong>.</li>
+<li>Decidir <strong>qué equipos</strong> se conectan al SAI y cuáles no.</li>
+<li><strong>Dimensionar</strong> el SAI: potencia, VA y autonomía.</li>
+<li>Planificar el <strong>apagado ordenado</strong> y el <strong>mantenimiento</strong> del SAI.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio de evaluación</th>
+<th style="text-align: left;">Dónde se trabaja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1e. Verificar el funcionamiento de los SAI</td>
+<td style="text-align: left;">Autonomía, plan de apagado y mantenimiento (niveles 2 y 3)</td>
+</tr>
+<tr>
+<td style="text-align: left;">1f. Seleccionar los puntos de aplicación de los SAI</td>
+<td style="text-align: left;">Equipos que se protegen y elección del modelo (niveles 2 y 3)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-punto-de-partida">2. Punto de partida<a class="headerlink" href="#2-punto-de-partida" title="Permanent link">&para;</a></h2>
+<h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Haber leído el apartado <a href="../2.SAI.html">2. Sistemas de alimentación ininterrumpida</a> de los apuntes, en especial el 2.5 (características), el 2.6 (dimensionamiento) y el 2.9 (monitorización).</li>
+<li>Una calculadora o una hoja de cálculo.</li>
+<li>Las fichas técnicas de estos tres SAI de APC. En cada página, el enlace <strong>Hoja de datos de producto</strong> descarga la ficha en PDF y <strong>Tiempo de funcionamiento</strong> abre la gráfica de autonomía.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">SAI</th>
+<th style="text-align: left;">Gama</th>
+<th style="text-align: left;">Página del producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">APC <strong>Back-UPS 1600</strong> (<code>BX1600MI-GR</code>)</td>
+<td style="text-align: left;">Doméstica y pequeña oficina</td>
+<td style="text-align: left;"><a href="https://www.se.com/es/es/product/BX1600MI-GR/">BX1600MI-GR</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">APC <strong>Smart-UPS 1500</strong> (<code>SMT1500RMI2UC</code>)</td>
+<td style="text-align: left;">Profesional</td>
+<td style="text-align: left;"><a href="https://www.se.com/es/es/product/SMT1500RMI2UC/">SMT1500RMI2UC</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">APC <strong>Smart-UPS On-Line 1500</strong> (<code>SRT1500XLI</code>)</td>
+<td style="text-align: left;">Profesional, doble conversión</td>
+<td style="text-align: left;"><a href="https://www.se.com/es/es/product/SRT1500XLI/">SRT1500XLI</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-vocabulario-de-las-fichas">2.2. Vocabulario de las fichas<a class="headerlink" href="#22-vocabulario-de-las-fichas" title="Permanent link">&para;</a></h3>
+<p>Las fichas de APC mezclan español e inglés. Estos son los términos que necesitas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Término en la ficha</th>
+<th style="text-align: left;">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>Rated power in VA</em> / <em>in W</em></td>
+<td style="text-align: left;">Potencia aparente (VA) y potencia real (W) que puede dar el SAI.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Cos phi</em></td>
+<td style="text-align: left;">Factor de potencia (FP): W / VA.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>UPS topology</em>: Interactivo / En línea</td>
+<td style="text-align: left;">Tipo de SAI: <em>line-interactive</em> u <em>online</em> de doble conversión (apartado 2.4).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Waveform type</em></td>
+<td style="text-align: left;">Forma de onda en batería: senoidal pura o "aproximación escalonada" (onda simulada).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Transfer time</em></td>
+<td style="text-align: left;">Tiempo que tarda en pasar a batería cuando falla la red.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Output connection</em></td>
+<td style="text-align: left;">Tomas de salida: Schuko (CEE 7/3) o IEC C13, la habitual en servidores.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Full load runtime</em> / <em>Half load runtime</em></td>
+<td style="text-align: left;">Autonomía a plena carga y a media carga.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Battery capacity</em>, <em>Battery voltage</em></td>
+<td style="text-align: left;">Capacidad (Ah) y tensión (V) de las baterías.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Batería extraíble: El usuario puede reemplazar</em></td>
+<td style="text-align: left;">Las baterías se pueden cambiar sin enviar el SAI al fabricante.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Heat dissipation</em> (BTU/h)</td>
+<td style="text-align: left;">Calor que desprende el SAI: energía que se pierde. 1 BTU/h ≈ 0,293 W.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Acoustic level</em> (dBA)</td>
+<td style="text-align: left;">Ruido. 40 dBA es una biblioteca; 50 dBA, una conversación tranquila.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-los-equipos-de-la-clinica">2.3. Los equipos de la clínica<a class="headerlink" href="#23-los-equipos-de-la-clinica" title="Permanent link">&para;</a></h3>
+<p>Un compañero ha medido con un vatímetro el <strong>consumo real</strong> de los equipos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Equipo</th>
+<th style="text-align: left;">Dónde está</th>
+<th style="text-align: right;">Consumo real</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Servidor de citas e historias clínicas</td>
+<td style="text-align: left;">Armario de comunicaciones (rack)</td>
+<td style="text-align: right;">160 W</td>
+</tr>
+<tr>
+<td style="text-align: left;">NAS con 4 discos (copias y radiografías)</td>
+<td style="text-align: left;">Armario de comunicaciones (rack)</td>
+<td style="text-align: right;">60 W</td>
+</tr>
+<tr>
+<td style="text-align: left;">Router y cortafuegos</td>
+<td style="text-align: left;">Armario de comunicaciones (rack)</td>
+<td style="text-align: right;">25 W</td>
+</tr>
+<tr>
+<td style="text-align: left;">Switch de 24 puertos</td>
+<td style="text-align: left;">Armario de comunicaciones (rack)</td>
+<td style="text-align: right;">30 W</td>
+</tr>
+<tr>
+<td style="text-align: left;">Centralita telefónica IP</td>
+<td style="text-align: left;">Armario de comunicaciones (rack)</td>
+<td style="text-align: right;">15 W</td>
+</tr>
+<tr>
+<td style="text-align: left;">PC de recepción con monitor</td>
+<td style="text-align: left;">Recepción</td>
+<td style="text-align: right;">90 W</td>
+</tr>
+<tr>
+<td style="text-align: left;">4 PC de los gabinetes, con monitor</td>
+<td style="text-align: left;">Gabinetes</td>
+<td style="text-align: right;">90 W cada uno</td>
+</tr>
+<tr>
+<td style="text-align: left;">Impresora láser multifunción</td>
+<td style="text-align: left;">Recepción</td>
+<td style="text-align: right;">30 W en reposo, más de 800 W al imprimir</td>
+</tr>
+</tbody>
+</table>
+<p>Otros datos:</p>
+<ul>
+<li>El servidor guarda la base de datos en el NAS. Tarda <strong>3 minutos</strong> en apagarse de forma ordenada y el NAS, <strong>2 minutos</strong>.</li>
+<li>Según el registro de la compañía eléctrica, casi todos los cortes de la zona duran <strong>menos de 1 minuto</strong>.</li>
+<li>El armario es un rack con huecos libres. Los equipos del rack usan cables de alimentación con conector <strong>IEC C13/C14</strong>.</li>
+</ul>
+<h2 id="3-nivel-1-leer-las-fichas">3. Nivel 1: leer las fichas<a class="headerlink" href="#3-nivel-1-leer-las-fichas" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 1: tabla comparativa</p>
+<p>Copia y completa esta tabla con los datos de las tres fichas. Si un dato no aparece en la ficha, escribe <strong>"No publicado"</strong> y búscalo en la página del producto.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dato</th>
+<th style="text-align: center;">Back-UPS 1600</th>
+<th style="text-align: center;">Smart-UPS 1500</th>
+<th style="text-align: center;">Smart-UPS On-Line 1500</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tipo (topología)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Potencia (VA)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Potencia (W)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Factor de potencia (calculado)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Forma de onda en batería</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tiempo de transferencia</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tomas de salida (número y tipo)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Formato (torre o rack)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Comunicaciones</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">¿Baterías reemplazables por el usuario?</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Vida de las baterías</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tiempo de recarga</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ruido (dBA)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Garantía</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 2: lo que dicen las fichas</p>
+<p>a) Los tres SAI tienen un número parecido en el nombre (1500-1600). ¿Cuál da <strong>más vatios</strong>? ¿Por qué el de 1600 VA da menos que los otros?</p>
+<p>b) La ficha de la Back-UPS avisa de que el modelo <strong>dejará de fabricarse</strong>. ¿En qué fecha? ¿Qué problema supone para una empresa comprar un modelo así?</p>
+<p>c) ¿Qué SAI <strong>no</strong> permite cambiar las baterías? ¿Qué pasará con él dentro de 3 a 5 años?</p>
+<p>d) ¿Cuál de los tres encaja físicamente en el rack de la clínica y tiene tomas compatibles con los equipos del rack?</p>
+</div>
+<h2 id="4-nivel-2-dimensionar">4. Nivel 2: dimensionar<a class="headerlink" href="#4-nivel-2-dimensionar" title="Permanent link">&para;</a></h2>
+<h3 id="41-puntos-de-aplicacion">4.1. Puntos de aplicación<a class="headerlink" href="#41-puntos-de-aplicacion" title="Permanent link">&para;</a></h3>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 3: qué se conecta al SAI</p>
+<p>a) ¿Qué equipos de la tabla del apartado 2.3 conectarías al SAI del rack? Justifícalo con la prioridad de los apuntes (apartado 2.7).</p>
+<p>b) ¿Qué harías con el PC de recepción? ¿Y con la impresora?</p>
+<p>c) Los PC de los gabinetes no van al SAI del rack. ¿Qué riesgo se asume y cómo se puede reducir sin gastar en más SAI?</p>
+</div>
+<h3 id="42-potencia">4.2. Potencia<a class="headerlink" href="#42-potencia" title="Permanent link">&para;</a></h3>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 4: potencia necesaria</p>
+<p>a) Suma el consumo de los equipos que van al SAI del rack.</p>
+<p>b) Añade un margen del <strong>25 %</strong>.</p>
+<p>c) Calcula los <strong>VA</strong> necesarios con el factor de potencia de cada uno de los tres SAI. ¿Cuáles tienen potencia suficiente?</p>
+<p>d) Calcula el <strong>porcentaje de carga</strong> al que trabajaría cada SAI con el consumo real (sin margen).</p>
+</div>
+<h3 id="43-autonomia">4.3. Autonomía<a class="headerlink" href="#43-autonomia" title="Permanent link">&para;</a></h3>
+<p>La ficha de la Back-UPS publica dos datos de autonomía y la capacidad de sus baterías. Úsalos para comprobar hasta qué punto se puede fiar de la fórmula aproximada de los apuntes:</p>
+<blockquote>
+<p><strong>Autonomía (horas) ≈ (Voltaje batería × Capacidad en Ah × 0,85) / Consumo (W)</strong></p>
+</blockquote>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 5: fórmula frente a datos reales</p>
+<p>a) Copia de la ficha de la Back-UPS la autonomía a plena carga (900 W) y a media carga (450 W), la tensión de la batería y su capacidad.</p>
+<p>b) Calcula con la fórmula la autonomía a 900 W y a 450 W. Compárala con la de la ficha: ¿cuántas veces más da la fórmula?</p>
+<p>c) Al <strong>reducir la carga a la mitad</strong>, ¿cuántas veces aumenta la autonomía real? ¿Es proporcional?</p>
+<p>d) ¿Qué conclusión sacas sobre la fórmula y sobre dónde mirar la autonomía de un SAI?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 6: el plan de apagado</p>
+<p>a) Los cortes de la zona suelen durar menos de 1 minuto. Si el SAI ordena apagar los equipos <strong>en cuanto falla la red</strong>, ¿qué pasaría en cada corte? Propón cuánto tiempo esperar en batería antes de empezar a apagar.</p>
+<p>b) ¿En qué <strong>orden</strong> hay que apagar el servidor y el NAS? ¿Por qué?</p>
+<p>c) Suma la espera y los tiempos de apagado. Añade un margen del 30 %. ¿Qué <strong>autonomía mínima</strong> necesita el SAI con la carga del rack?</p>
+<p>d) Abre la gráfica <strong>Tiempo de funcionamiento</strong> del Smart-UPS 1500 y lee la autonomía con la carga real del rack. ¿Cumple?</p>
+</div>
+<h2 id="5-nivel-3-decidir-y-verificar">5. Nivel 3: decidir y verificar<a class="headerlink" href="#5-nivel-3-decidir-y-verificar" title="Permanent link">&para;</a></h2>
+<p>Este nivel es para quien quiera subir nota.</p>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 7: la elección</p>
+<p>Elige el SAI para el rack y justifícalo con los datos de las fichas: tipo, forma de onda, potencia, formato, tomas, comunicaciones y baterías. Explica por qué descartas los otros dos.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 8: ¿y si fuera online?</p>
+<p>El dueño de la clínica pregunta si no sería mejor el SAI online, "que es el que protege de todo".</p>
+<p>a) Con el dato <em>Heat dissipation</em> de las fichas, calcula los vatios que pierde en calor el Smart-UPS 1500 y los que pierde el On-Line.</p>
+<p>b) Si los dos están encendidos todo el año, ¿cuántos kWh más gasta el online? ¿Cuánto cuesta al año a <strong>0,15 €/kWh</strong>?</p>
+<p>c) ¿En qué situación sí recomendarías el online a la clínica?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 9: un USB para dos equipos</p>
+<p>El SAI elegido tiene <strong>un solo</strong> puerto USB, pero hay que apagar el servidor (Linux) y el NAS (TrueNAS). Explica cómo lo resolverías con <strong>NUT</strong> (apartado 2.9). Indica qué equipo hace de <em>primary</em>, cuál de <em>secondary</em> y qué valor de <code>ups.status</code> dispara el apagado.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 10: verificación y mantenimiento</p>
+<p>Redacta un plan de mantenimiento del SAI para la clínica con: qué se comprueba, <strong>cada cuánto</strong>, quién lo hace y cuándo se cambian las baterías. Incluye una <strong>prueba de corte controlada</strong>: cuándo la harías y qué comprobarías.</p>
+</div>
+<h2 id="6-entrega-y-rubrica">6. Entrega y rúbrica<a class="headerlink" href="#6-entrega-y-rubrica" title="Permanent link">&para;</a></h2>
+<p>Entrega un <strong>PDF</strong> con el nombre <code>Apellido_Nombre_SAI.pdf</code> que contenga:</p>
+<ol>
+<li>Las respuestas, numeradas como en el enunciado.</li>
+<li>La tabla de la pregunta 1 completa.</li>
+<li>En cada cálculo, la <strong>fórmula</strong>, los <strong>datos</strong> que usas y el <strong>resultado con unidades</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: center;">Puntos</th>
+<th style="text-align: left;">Excelente</th>
+<th style="text-align: left;">Suficiente</th>
+<th style="text-align: left;">Insuficiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tabla de las fichas (P1)</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Todos los datos correctos</td>
+<td style="text-align: left;">Algún dato erróneo</td>
+<td style="text-align: left;">Muchos errores o tabla incompleta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Interpretación de las fichas (P2)</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Explica VA frente a W, fin de fabricación, baterías y compatibilidad</td>
+<td style="text-align: left;">Localiza los datos sin explicarlos</td>
+<td style="text-align: left;">Respuestas incorrectas</td>
+</tr>
+<tr>
+<td style="text-align: left;">Puntos de aplicación (P3)</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Equipos bien elegidos y justificados, con alternativa para el resto</td>
+<td style="text-align: left;">Elección correcta sin justificar</td>
+<td style="text-align: left;">Conecta equipos que no deben ir al SAI</td>
+</tr>
+<tr>
+<td style="text-align: left;">Potencia (P4)</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">VA y porcentaje de carga correctos para los tres SAI</td>
+<td style="text-align: left;">Algún error de cálculo</td>
+<td style="text-align: left;">Confunde VA y W</td>
+</tr>
+<tr>
+<td style="text-align: left;">Autonomía y plan de apagado (P5-P6)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Compara fórmula y ficha, y el plan tiene espera, orden y autonomía mínima</td>
+<td style="text-align: left;">Cálculos correctos con plan incompleto</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Decisión y verificación (P7-P10)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Elección justificada con datos, coste del online, NUT y plan de mantenimiento completos</td>
+<td style="text-align: left;">Elección válida con justificación parcial</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://networkupstools.org/docs/user-manual.chunked/index.html">Network UPS Tools: manual de usuario</a>.</li>
+<li><a href="https://www.truenas.com/docs/scale/scaleuireference/systemsettings/services/upsservicesscreenscale/">Documentación de TrueNAS: pantalla del servicio UPS</a>: cómo un NAS TrueNAS se apaga con un SAI conectado a él o a otro equipo de la red.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
