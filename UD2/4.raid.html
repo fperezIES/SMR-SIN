@@ -856,11 +856,14 @@
 <li><strong>Hot spare</strong> (disco de reserva): disco instalado pero sin uso que <strong>sustituye automáticamente</strong> a uno averiado y empieza la reconstrucción sin esperar al técnico. Puede ser <strong>local</strong> (para un solo <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>) o <strong>global</strong> (para cualquier <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> del equipo).</li>
 </ul>
 <h2 id="42-niveles-raid-basicos">4.2. Niveles <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> básicos<a class="headerlink" href="#42-niveles-raid-basicos" title="Permanent link">¶</a></h2>
+<p>En este apartado y en el siguiente, <strong>n</strong> es el número de discos y <strong>C</strong> la capacidad de cada uno.</p>
 <h3 id="raid-0-striping"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0 (striping)<a class="headerlink" href="#raid-0-striping" title="Permanent link">¶</a></h3>
 <p>Reparte los datos entre los discos <strong>sin redundancia</strong>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/raid0.svg" data-desc-position="bottom"><img alt="RAID 0" class="center" src="img/02/raid0.svg" style="width: 40%;"></a></p>
 <ul>
 <li><strong>Mínimo</strong>: 2 discos.</li>
+<li><strong>Capacidad útil</strong>: n × C, toda.</li>
+<li><strong>Fallos tolerados</strong>: ninguno.</li>
 <li><strong>Ventajas</strong>: máximo rendimiento y se aprovecha toda la capacidad.</li>
 <li><strong>Inconvenientes</strong>: si falla <strong>un</strong> disco, se pierden <strong>todos</strong> los datos. Con más discos, más probabilidad de fallo.</li>
 <li><strong>Uso</strong>: datos temporales donde prima la velocidad (edición de vídeo, cachés). Nunca para datos importantes.</li>
@@ -870,8 +873,10 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/raid1.svg" data-desc-position="bottom"><img alt="RAID 1" class="center" src="img/02/raid1.svg" style="width: 40%;"></a></p>
 <ul>
 <li><strong>Mínimo</strong>: 2 discos.</li>
+<li><strong>Capacidad útil</strong>: C, la de un solo disco, se usen los que se usen.</li>
+<li><strong>Fallos tolerados</strong>: n − 1. Basta con que quede un disco.</li>
 <li><strong>Ventajas</strong>: muy sencillo y fiable; reconstrucción rápida (es una copia directa). Mejora la lectura.</li>
-<li><strong>Inconvenientes</strong>: solo se aprovecha el 50 % de la capacidad. No mejora la escritura.</li>
+<li><strong>Inconvenientes</strong>: solo se aprovecha la capacidad de un disco (el 50 % con dos discos). No mejora la escritura.</li>
 <li><strong>Uso</strong>: disco del sistema operativo en servidores, pequeños servidores.</li>
 </ul>
 <h3 id="raid-5-paridad-distribuida"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 (paridad distribuida)<a class="headerlink" href="#raid-5-paridad-distribuida" title="Permanent link">¶</a></h3>
@@ -879,6 +884,8 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/raid5.svg" data-desc-position="bottom"><img alt="RAID 5" class="center" src="img/02/raid5.svg" style="width: 65%;"></a></p>
 <ul>
 <li><strong>Mínimo</strong>: 3 discos.</li>
+<li><strong>Capacidad útil</strong>: (n − 1) × C.</li>
+<li><strong>Fallos tolerados</strong>: 1.</li>
 <li><strong>Ventajas</strong>: buen equilibrio. Solo se "pierde" un disco de capacidad y tolera un fallo.</li>
 <li><strong>Inconvenientes</strong>: escritura más lenta (hay que recalcular la paridad). Durante la reconstrucción, si falla un segundo disco, se pierde todo.</li>
 <li><strong>Uso</strong>: servidores de ficheros y <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con discos de capacidad moderada.</li>
@@ -888,87 +895,36 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/raid6.svg" data-desc-position="bottom"><img alt="RAID 6" class="center" src="img/02/raid6.svg" style="width: 75%;"></a></p>
 <ul>
 <li><strong>Mínimo</strong>: 4 discos.</li>
+<li><strong>Capacidad útil</strong>: (n − 2) × C.</li>
+<li><strong>Fallos tolerados</strong>: 2 cualesquiera.</li>
 <li><strong>Ventajas</strong>: tolera el fallo de <strong>dos</strong> discos a la vez.</li>
 <li><strong>Inconvenientes</strong>: escritura aún más lenta y se "pierden" dos discos de capacidad.</li>
 <li><strong>Uso</strong>: <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> y cabinas con discos grandes (varios TB), donde la reconstrucción dura muchas horas y el riesgo de un segundo fallo es real.</li>
 </ul>
-<h3 id="comparativa">Comparativa<a class="headerlink" href="#comparativa" title="Permanent link">¶</a></h3>
-<p>Con <strong>n</strong> discos de capacidad <strong>C</strong>:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Nivel</th>
-<th style="text-align: center;">Mín. discos</th>
-<th style="text-align: left;">Capacidad útil</th>
-<th style="text-align: left;">Fallos tolerados</th>
-<th style="text-align: center;">Lectura</th>
-<th style="text-align: center;">Escritura</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: left;">n × C</td>
-<td style="text-align: left;">0</td>
-<td style="text-align: center;">⬆⬆</td>
-<td style="text-align: center;">⬆⬆</td>
-</tr>
-<tr>
-<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 1</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: left;">C</td>
-<td style="text-align: left;">n − 1</td>
-<td style="text-align: center;">⬆</td>
-<td style="text-align: center;">=</td>
-</tr>
-<tr>
-<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: left;">(n − 1) × C</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: center;">⬆</td>
-<td style="text-align: center;">⬇</td>
-</tr>
-<tr>
-<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: left;">(n − 2) × C</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: center;">⬆</td>
-<td style="text-align: center;">⬇⬇</td>
-</tr>
-<tr>
-<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: left;">n/2 × C</td>
-<td style="text-align: left;">1 por espejo</td>
-<td style="text-align: center;">⬆⬆</td>
-<td style="text-align: center;">⬆</td>
-</tr>
-<tr>
-<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 50</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: left;">(n − grupos) × C</td>
-<td style="text-align: left;">1 por grupo</td>
-<td style="text-align: center;">⬆⬆</td>
-<td style="text-align: center;">⬇</td>
-</tr>
-</tbody>
-</table>
+<div class="admonition note">
+<p class="admonition-title">Comparativa</p>
+<p>Cuando conozcas también los <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> anidados (apartado 4.3) y la reconstrucción (apartado 4.4), tendrás todos los niveles comparados en el <a href="#46-elegir-el-nivel-de-raid">apartado 4.6</a>.</p>
+</div>
 <h2 id="43-raid-anidados">4.3. <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> anidados<a class="headerlink" href="#43-raid-anidados" title="Permanent link">¶</a></h2>
 <p>Los <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> <strong>anidados</strong> combinan dos niveles: los discos forman <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> de un nivel y, sobre ellos, se construye un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> de otro nivel. Se leen de abajo arriba: <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10 = <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 1 abajo y <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0 arriba.</p>
 <h3 id="raid-10-10"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10 (1+0)<a class="headerlink" href="#raid-10-10" title="Permanent link">¶</a></h3>
 <p>Se crean parejas en espejo (<abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 1) y se reparten los datos entre ellas (<abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0).</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/raid10.svg" data-desc-position="bottom"><img alt="RAID 10" class="center" src="img/02/raid10.svg" style="width: 75%;"></a></p>
 <ul>
-<li><strong>Mínimo</strong>: 4 discos. <strong>Capacidad</strong>: 50 %.</li>
+<li><strong>Mínimo</strong>: 4 discos, en número par.</li>
+<li><strong>Capacidad útil</strong>: n/2 × C, el 50 %.</li>
+<li><strong>Fallos tolerados</strong>: 1 seguro; hasta uno por espejo si caen en espejos distintos.</li>
 <li><strong>Ventajas</strong>: alto rendimiento también en escritura y reconstrucción rápida (solo se copia el espejo afectado). Soporta varios fallos si son de espejos distintos.</li>
 <li><strong>Uso</strong>: bases de datos y virtualización.</li>
 </ul>
 <h3 id="raid-01"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0+1<a class="headerlink" href="#raid-01" title="Permanent link">¶</a></h3>
 <p>Al revés que <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10: se crean dos <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0 y se ponen en espejo.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/raid01.svg" data-desc-position="bottom"><img alt="RAID 0+1" class="center" src="img/02/raid01.svg" style="width: 75%;"></a></p>
+<ul>
+<li><strong>Mínimo</strong>: 4 discos, en número par.</li>
+<li><strong>Capacidad útil</strong>: n/2 × C, el 50 %, igual que <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10.</li>
+<li><strong>Fallos tolerados</strong>: 1 seguro; más solo si todos son del mismo <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0.</li>
+</ul>
 <div class="admonition warning">
 <p class="admonition-title">Mejor <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10 que <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0+1</p>
 <p>Con los mismos discos y la misma capacidad, <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0+1 es más frágil. Al fallar un disco, todo su <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0 deja de funcionar. Si después falla cualquier disco del otro lado, se pierden los datos. En <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10, en cambio, solo es grave que falle el compañero de espejo. Por eso <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0+1 apenas se usa.</p>
@@ -977,7 +933,9 @@
 <p>Se crean varios <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 y se reparten los datos entre ellos con <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/raid50.svg" data-desc-position="bottom"><img alt="RAID 50" class="center" src="img/02/raid50.svg" style="width: 90%;"></a></p>
 <ul>
-<li><strong>Mínimo</strong>: 6 discos.</li>
+<li><strong>Mínimo</strong>: 6 discos (dos grupos de 3).</li>
+<li><strong>Capacidad útil</strong>: (n − g) × C, donde <strong>g</strong> es el número de grupos <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5: cada grupo pierde un disco para la paridad.</li>
+<li><strong>Fallos tolerados</strong>: 1 seguro; hasta uno por grupo.</li>
 <li><strong>Ventajas</strong>: más rendimiento que un único <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 grande. La reconstrucción solo afecta a un grupo.</li>
 <li><strong>Inconvenientes</strong>: si fallan dos discos del <strong>mismo</strong> grupo, se pierde todo.</li>
 <li><strong>Uso</strong>: cabinas con muchos discos.</li>
@@ -1191,6 +1149,88 @@
 </ol>
 </details>
 <h2 id="46-elegir-el-nivel-de-raid">4.6. Elegir el nivel de <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr><a class="headerlink" href="#46-elegir-el-nivel-de-raid" title="Permanent link">¶</a></h2>
+<h3 id="comparativa-de-los-niveles">Comparativa de los niveles<a class="headerlink" href="#comparativa-de-los-niveles" title="Permanent link">¶</a></h3>
+<p>Con <strong>n</strong> discos de capacidad <strong>C</strong> (y <strong>g</strong> grupos en <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 50):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nivel</th>
+<th style="text-align: center;">Mín. discos</th>
+<th style="text-align: left;">Capacidad útil</th>
+<th style="text-align: left;">Fallos tolerados</th>
+<th style="text-align: center;">Lectura</th>
+<th style="text-align: center;">Escritura</th>
+<th style="text-align: left;">Si falla otro disco al reconstruir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">n × C</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: center;">⬆⬆</td>
+<td style="text-align: center;">⬆⬆</td>
+<td style="text-align: left;">No hay reconstrucción: el primer fallo ya pierde todo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">n − 1</td>
+<td style="text-align: center;">⬆</td>
+<td style="text-align: center;">=</td>
+<td style="text-align: left;">Con 2 discos, se pierde todo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">(n − 1) × C</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: center;">⬆</td>
+<td style="text-align: center;">⬇</td>
+<td style="text-align: left;">Se pierde todo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">(n − 2) × C</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: center;">⬆</td>
+<td style="text-align: center;">⬇⬇</td>
+<td style="text-align: left;">Aguanta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10</td>
+<td style="text-align: center;">4 (par)</td>
+<td style="text-align: left;">n/2 × C</td>
+<td style="text-align: left;">1 seguro; uno por espejo</td>
+<td style="text-align: center;">⬆⬆</td>
+<td style="text-align: center;">⬆</td>
+<td style="text-align: left;">Solo es grave si es su compañero de espejo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0+1</td>
+<td style="text-align: center;">4 (par)</td>
+<td style="text-align: left;">n/2 × C</td>
+<td style="text-align: left;">1 seguro</td>
+<td style="text-align: center;">⬆⬆</td>
+<td style="text-align: center;">⬆</td>
+<td style="text-align: left;">Es grave si es de la otra mitad</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 50</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">(n − g) × C</td>
+<td style="text-align: left;">1 seguro; uno por grupo</td>
+<td style="text-align: center;">⬆⬆</td>
+<td style="text-align: center;">⬇</td>
+<td style="text-align: left;">Es grave si es del mismo grupo</td>
+</tr>
+</tbody>
+</table>
+<p>Para comparar con cifras concretas (TB, MB/s, IOPS, horas de reconstrucción), usa el <a href="#45-simulador-raid">simulador</a>.</p>
+<h3 id="recomendaciones-segun-la-necesidad">Recomendaciones según la necesidad<a class="headerlink" href="#recomendaciones-segun-la-necesidad" title="Permanent link">¶</a></h3>
 <table>
 <thead>
 <tr>
