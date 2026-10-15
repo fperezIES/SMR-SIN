@@ -719,37 +719,51 @@
 <ul>
 <li><strong>VirtualBox 7</strong>.</li>
 <li>La ISO de <strong>TrueNAS Community Edition 25.10</strong> o posterior, descargada de <a href="https://www.truenas.com/download-truenas-community-edition/">truenas.com/download-truenas-community-edition</a>.</li>
-<li>Un <strong>cliente</strong>: tu propio equipo (el anfitrión). No hace falta otra máquina virtual.</li>
+<li>Dos <strong>clientes</strong>:<ul>
+<li><strong>Tu propio equipo</strong> (el anfitrión) para la parte 1: accede a la carpeta compartida con el navegador de archivos, sin cambiar nada de su configuración.</li>
+<li>Una <strong>máquina virtual cliente</strong> para el reto B (disco <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>): <strong>AlmaLinux 10</strong> sin entorno gráfico (ISO <code>minimal</code>, instalación mínima). Te servirá también como servidor en las tareas 2.T4 y 2.T5.</li>
 </ul>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">En los ordenadores del aula, el disco <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr> va en la máquina virtual</p>
+<p>Conectar un disco <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr> y darle formato exige permisos de <strong>administrador</strong> en el cliente, y en los ordenadores del aula no los tienes. Por eso el reto B se hace desde la máquina virtual cliente. Si trabajas con tu propio ordenador, puedes usarlo como cliente <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>, pero la máquina virtual evita tocar la configuración de tu equipo.</p>
+</div>
 <p>Elige la memoria de TrueNAS según la RAM de tu equipo:</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: center;">RAM de tu equipo</th>
 <th style="text-align: center;">Memoria para TrueNAS</th>
-<th style="text-align: left;">Cliente</th>
+<th style="text-align: center;">Máquina virtual cliente</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: center;">8 GB</td>
 <td style="text-align: center;"><strong>4 GB</strong></td>
-<td style="text-align: left;">El propio equipo anfitrión</td>
+<td style="text-align: center;">2 GB para instalar; luego, 1 GB</td>
 </tr>
 <tr>
 <td style="text-align: center;">16 GB o más</td>
 <td style="text-align: center;">6-8 GB</td>
-<td style="text-align: left;">El anfitrión o una máquina virtual</td>
+<td style="text-align: center;">2 GB</td>
 </tr>
 </tbody>
 </table>
+<div class="admonition warning">
+<p class="admonition-title">AlmaLinux 10 en ordenadores antiguos: ISO x86-64-v2</p>
+<p>La ISO normal de AlmaLinux 10 (<code>x86_64</code>) necesita un procesador con las instrucciones <strong>x86-64-v3</strong> (entre ellas, <strong>AVX2</strong>), que tienen los procesadores Intel desde 2013 (Haswell) y AMD desde 2015. La máquina virtual usa el procesador de tu equipo, así que en un ordenador anterior la instalación falla nada más arrancar, con un error que menciona <code>x86-64-v3</code> o un reinicio sin llegar al instalador.</p>
+<p>En ese caso, descarga la ISO <strong>x86-64-v2</strong>: en la <a href="https://almalinux.org/get-almalinux/">página de descargas de AlmaLinux</a> elige la arquitectura <code>x86_64_v2</code>, o descárgala directamente del <a href="https://repo.almalinux.org/almalinux/10/isos/x86_64_v2/">repositorio de ISOs</a>. El fichero se llama, por ejemplo, <code>AlmaLinux-10.2-x86_64_v2-minimal.iso</code>. Todo lo que se usa en las prácticas funciona igual con ella.</p>
+<p>En Windows, si está activado Hyper-V (o la seguridad basada en virtualización), VirtualBox puede ocultar AVX2 a la máquina virtual aunque el procesador lo tenga. Si te pasa en un equipo moderno, usa también la ISO v2.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">¿TrueNAS funciona con 4 GB?</p>
 <p>La <a href="https://www.truenas.com/docs/scale/25.10/gettingstarted/scalehardwareguide/">documentación oficial</a> recomienda <strong>8 GB</strong> porque <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> usa la RAM como caché y eso acelera el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Para una práctica con pocos datos y un solo usuario, <strong>4 GB son suficientes</strong>: TrueNAS irá algo más lento y el Dashboard mostrará la memoria casi llena. Es normal. En una empresa nunca montes un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con menos de lo recomendado.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Si tu equipo va justo de memoria</p>
-<p>Cierra el navegador con muchas pestañas y otros programas mientras TrueNAS arranca. No uses una máquina virtual como cliente: tu propio equipo accede a TrueNAS igual de bien.</p>
+<p>Cierra el navegador con muchas pestañas y otros programas mientras TrueNAS arranca. Enciende la máquina virtual cliente solo cuando llegues al reto B.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">TrueNAS CORE, SCALE y Community Edition</p>
@@ -803,6 +817,18 @@
 </tr>
 </tbody>
 </table>
+<p>Estos elementos encajan unos dentro de otros. Los <strong>discos</strong> se agrupan en <strong>VDEV</strong>, cada uno con su propia redundancia. Los VDEV forman el <strong>pool</strong>, un único espacio de almacenamiento. Dentro del pool se crean los <strong>datasets</strong>, que se comparten como carpetas, y los <strong>zvols</strong>, que se ofrecen como discos.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/estructura_zfs.svg" data-desc-position="bottom"><img alt="Estructura de ZFS: discos, VDEV, pool, datasets y zvols" class="center" src="img/estructura_zfs.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Un pool con dos VDEV y un disco de reserva. En esta práctica el pool <code>datos</code> tiene un solo VDEV <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1 de tres discos</p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Ampliar el pool</p>
+<p>Cuando el pool se llena, TrueNAS permite <strong>añadir un VDEV nuevo</strong> (en <strong>Storage</strong>, gestionando los VDEV del pool). El espacio crece al momento, sin parar el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> ni mover los datos, y los datasets ven más espacio libre. Conviene que el VDEV nuevo tenga el <strong>mismo tipo de redundancia</strong> que los demás: un pool es tan frágil como su VDEV más débil.</p>
+<p>Desde la versión 24.10 también se puede <strong>ampliar un VDEV <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z</strong> existente añadiéndole un disco (<em><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z expansion</em>). Lo que no se puede es quitar un VDEV <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z del pool una vez añadido: hay que planificar bien antes de ampliar.</p>
+</div>
 <p>Los niveles <strong><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z</strong> de <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> equivalen a los <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> con paridad vistos en los <a href="../4.raid.html#42-niveles-raid-basicos">apuntes</a>:</p>
 <table>
 <thead>
@@ -848,7 +874,7 @@
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/esquema_truenas.svg" data-desc-position="bottom"><img alt="Esquema de la práctica de TrueNAS" class="center" src="img/esquema_truenas.svg" style="width: 100%;"></a></p>
 <figcaption>
-<p>El cliente accede a la carpeta del pool por <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr> y, en el reto, a un disco de 5 GB por <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></p>
+<p>Tu equipo accede a la carpeta del pool por <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr> y, en el reto, la máquina virtual cliente usa un disco de 5 GB por <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></p>
 </figcaption>
 </figure>
 <h3 id="24-como-se-evalua">2.4. Cómo se evalúa<a class="headerlink" href="#24-como-se-evalua" title="Permanent link">¶</a></h3>
@@ -930,7 +956,7 @@
 <li>Pulsa <strong>Save</strong> y, cuando lo pida, <strong>arranca el servicio <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr></strong>.</li>
 </ul>
 </li>
-<li><strong>Permisos de la carpeta</strong>: en la lista de recursos compartidos, pulsa <strong>Edit Filesystem ACL</strong> sobre <code>clinica</code>. Pon como <strong>Owner</strong> al usuario <code>recepcion</code>, pulsa <strong>Apply Owner</strong> y guarda con <strong>Save</strong>.</li>
+<li><strong>Permisos de la carpeta</strong>: en la lista de recursos compartidos, pulsa <strong>Edit Filesystem <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr></strong> sobre <code>clinica</code>. Pon como <strong>Owner</strong> al usuario <code>recepcion</code>, pulsa <strong>Apply Owner</strong> y guarda con <strong>Save</strong>.</li>
 <li>
 <p><strong>Accede desde tu equipo</strong>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">Linux</label><label for="__tabbed_1_3">macOS</label></div>
@@ -1149,9 +1175,10 @@
 <p><strong>Requisitos</strong>:</p>
 <ul>
 <li>Ofrece desde TrueNAS un disco de <strong>5 GiB</strong> por <strong><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong>, creado dentro del pool <code>datos</code>.</li>
-<li>Conecta tu equipo a ese disco, dale formato y copia algún fichero dentro.</li>
+<li>Conecta la <strong>máquina virtual cliente</strong> a ese disco, dale formato y móntalo en <code>/mnt/radiografias</code>. Copia algún fichero dentro.</li>
+<li>La máquina virtual cliente debe estar en la <strong>misma red</strong> que TrueNAS: el mismo tipo de adaptador (puente o solo-anfitrión).</li>
 </ul>
-<p><strong>Cómo comprobarlo</strong>: el disco aparece en tu equipo como un disco más, con una letra (Windows) o montado en una carpeta (Linux/macOS). <strong>Captura 2</strong>: la herramienta de gestión de discos de tu equipo mostrando el disco <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>.</p>
+<p><strong>Cómo comprobarlo</strong>: el disco aparece en la máquina cliente como un disco más (por ejemplo, <code>/dev/sdb</code>) y montado en <code>/mnt/radiografias</code>. <strong>Captura 2</strong>: la terminal de la máquina cliente con la salida de <code>lsblk</code> y <code>df -h /mnt/radiografias</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Un disco <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>, un solo cliente</p>
 <p>No conectes <strong>dos equipos a la vez</strong> al mismo disco <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>. Cada uno cree que el disco es solo suyo y el sistema de ficheros se corrompe.</p>
@@ -1173,8 +1200,9 @@
 <ul>
 <li>Vocabulario: el servidor es el <strong>target</strong>, el cliente es el <strong>initiator</strong>, el disco que se ofrece es un <strong>extent</strong> respaldado por un <strong>zvol</strong>, y el <strong>portal</strong> es la IP y el puerto (3260) donde escucha el target.</li>
 <li>TrueNAS tiene un asistente (<em>wizard</em>) en <strong>Shares</strong>. No olvides arrancar el servicio.</li>
-<li>En Windows, el cliente se llama <strong>Iniciador <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong>. El disco aparece sin inicializar en <strong>Administración de discos</strong>.</li>
-<li>En Linux, el paquete es <code>iscsi-initiator-utils</code> (AlmaLinux) u <code>open-iscsi</code> (Debian/Ubuntu) y el comando es <code>iscsiadm</code>.</li>
+<li>En AlmaLinux, el cliente <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr> está en el paquete <code>iscsi-initiator-utils</code> y el comando es <code>iscsiadm</code>. Primero se <strong>descubren</strong> los targets del portal y después se inicia sesión (<em>login</em>) en el target.</li>
+<li>El disco nuevo aparece en <code>lsblk</code>. Se le da formato y se monta igual que un disco local: <code>mkfs.xfs</code> y <code>mount</code>.</li>
+<li>Si usas tu propio ordenador con Windows, el cliente se llama <strong>Iniciador <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong> y el disco aparece sin inicializar en <strong>Administración de discos</strong>.</li>
 </ul>
 </details>
 <details class="tip">
@@ -1328,10 +1356,11 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition note">
-<p class="admonition-title">Para el profesor</p>
-<p>El fichero de evidencias se corrige en pocos minutos buscando los encabezados <code>==========</code>. Para detectar copias, compara el hostname, las fechas del historial y el identificador del pool (<code>zpool list -v</code> y <code>zpool status</code> muestran discos y GUID distintos en cada máquina). Si hay dudas, basta con pedir al alumno que enseñe su <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> en clase.</p>
-</div>
+<!--
+Para el profesor:
+El fichero de evidencias se corrige en pocos minutos buscando los encabezados `==========`. Para detectar copias, compara el hostname, las fechas del historial y el identificador del pool (`zpool list -v` y `zpool status` muestran discos y GUID distintos en cada máquina). Si hay dudas, basta con pedir al alumno que enseñe su NAS en clase.
+-->
+
 <h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://www.truenas.com/docs/scale/25.10/">Documentación de TrueNAS 25.10</a> (en inglés):<ul>
@@ -1343,7 +1372,7 @@
 <li><a href="https://www.truenas.com/docs/scale/25.10/scaletutorials/shares/iscsi/addingiscsishares/">Añadir un recurso <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></a>.</li>
 </ul>
 </li>
-<li><a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_storage_devices/configuring-an-iscsi-initiator_managing-storage-devices">Configurar un iniciador <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr> en RHEL 9</a> (válido para AlmaLinux 9).</li>
+<li><a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_storage_devices/configuring-an-iscsi-initiator">Configurar un iniciador <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr> en RHEL 10</a> (válido para AlmaLinux 10, en inglés).</li>
 <li><a href="https://www.virtualbox.org/manual/topics/vboxmanage.html#vboxmanage-storageattach">Manual de VirtualBox: VBoxManage storageattach</a>.</li>
 <li><a href="https://es.wikipedia.org/wiki/ZFS_(sistema_de_archivos)"><abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr></a> (Wikipedia).</li>
 </ul>

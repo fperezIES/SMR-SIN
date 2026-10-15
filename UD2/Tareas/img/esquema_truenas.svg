@@ -53,11 +53,12 @@
 <path d="M168,180 H476" fill="none" stroke="#0288d1" stroke-width="4" stroke-linejoin="round" marker-end="url(#aB)"/>
 <text x="300" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#0288d1">SMB (parte 1)</text>
 <text x="300" y="198" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">\\nas-tuapellido\clinica</text>
-<path d="M168,222 H230 V262 H704" fill="none" stroke="#ef6c00" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round" marker-end="url(#aO)"/>
+<path d="M188,380 H230 V262 H704" fill="none" stroke="#ef6c00" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round" marker-end="url(#aO)"/>
 <text x="305" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#ef6c00">iSCSI (reto)</text>
 <rect x="56" y="160" width="74" height="52" rx="4" fill="#263238"/><rect x="61" y="165" width="64" height="42" rx="2" fill="#0288d1" opacity="0.35"/><rect x="88" y="212" width="10" height="12" fill="#546e7a"/><rect x="74" y="223" width="38" height="5" rx="2" fill="#546e7a"/><rect x="136" y="154" width="32" height="74" rx="4" fill="#546e7a" stroke="#263238" stroke-width="2"/><line x1="142" y1="164" x2="162" y2="164" stroke="#cfd8dc" stroke-width="2"/><circle cx="152" cy="216" r="4" fill="#43a047"/>
 <text x="108" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#263238">Tu equipo</text>
 <text x="108" y="271" text-anchor="middle" font-size="13" font-weight="400" fill="#546e7a">(cliente)</text>
+<rect x="30" y="318" width="156" height="128" rx="10" fill="#f7f9fa" stroke="#546e7a" stroke-width="2" stroke-dasharray="8 5"/><rect x="62" y="334" width="92" height="64" rx="4" fill="#263238"/><text x="70" y="356" font-family="Roboto Mono, monospace" font-size="12" font-weight="700" fill="#43a047">$ lsblk</text><text x="70" y="374" font-family="Roboto Mono, monospace" font-size="12" fill="#cfd8dc">sdb 5G</text><text x="108" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">VM cliente</text><text x="108" y="436" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">AlmaLinux 9</text>
 <line x1="20" y1="536" x2="880" y2="536" stroke="#cfd8dc" stroke-width="1.5"/>
 <path d="M40,556 h40" stroke="#0288d1" stroke-width="4"/><text x="90" y="561" text-anchor="start" font-size="13" font-weight="400" fill="#263238">Parte 1: carpeta SMB</text>
 <path d="M270,556 h40" stroke="#ef6c00" stroke-width="4" stroke-dasharray="9 6"/><text x="320" y="561" text-anchor="start" font-size="13" font-weight="400" fill="#263238">Reto: disco iSCSI</text>

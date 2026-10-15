@@ -1377,6 +1377,21 @@
 <p class="admonition-title"><abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr></p>
 <p>Una <strong><abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr></strong> (<em>Logical Unit Number</em>) es un disco virtual que la cabina de una <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr> presenta a un servidor. El servidor la formatea y la usa como si fuera un disco interno.</p>
 </div>
+<h3 id="iscsi-un-disco-por-la-red-ethernet"><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>: un disco por la red Ethernet<a class="headerlink" href="#iscsi-un-disco-por-la-red-ethernet" title="Permanent link">¶</a></h3>
+<p><strong><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong> (<em>Internet <abbr title="Small Computer System Interface: estándar de órdenes para leer y escribir en discos">SCSI</abbr></em>) mete las órdenes de lectura y escritura de un disco (las órdenes <strong><abbr title="Small Computer System Interface: estándar de órdenes para leer y escribir en discos">SCSI</abbr></strong>, el estándar de los discos de servidor) dentro de paquetes TCP/IP. Así se monta una <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr> con switches Ethernet normales, mucho más baratos que los de Fibre Channel. Por eso es la opción habitual en pymes, y muchos <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> la ofrecen.</p>
+<ul>
+<li><strong>Target</strong> (destino): el equipo que ofrece los discos, sea una cabina o un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Escucha en el puerto TCP <strong>3260</strong>.</li>
+<li><strong>Initiator</strong> (iniciador): el cliente que se conecta a la <abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr>. Windows y Linux lo traen incluido.</li>
+</ul>
+<p>El cliente ve la <abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr> como un disco nuevo sin formatear: él crea las particiones y el sistema de ficheros. En un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> es al revés: el servidor gestiona el sistema de ficheros y el cliente solo ve carpetas.</p>
+<div class="admonition warning">
+<p class="admonition-title">Una <abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr> no es una carpeta compartida</p>
+<p>Si dos equipos conectan a la vez la misma <abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr> y la escriben, cada uno cree que el disco es solo suyo y el sistema de ficheros se corrompe. Solo se comparte entre servidores con un sistema de ficheros de clúster, como los de VMware o Hyper-V.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Seguridad en <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></p>
+<p>El tráfico <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr> viaja <strong>sin cifrar</strong>. Por eso va por una red separada de la de los usuarios (otro switch o una <strong><abbr title="Virtual LAN: red separada dentro de un mismo switch">VLAN</abbr></strong>, una red virtual dentro del mismo switch) y el target pide una contraseña al initiator con <strong><abbr title="Challenge-Handshake Authentication Protocol: autenticación por contraseña sin enviarla por la red">CHAP</abbr></strong> (<em>Challenge-Handshake Authentication Protocol</em>).</p>
+</div>
 <p>Hoy muchas cabinas son <strong>unificadas</strong>: ofrecen a la vez ficheros (como un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>) y bloques (como una <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr>) desde el mismo equipo.</p>
 <div class="admonition question">
 <p class="admonition-title">Ejercicio 5: ¿<abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> o <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr>?</p>
@@ -1457,6 +1472,7 @@
 <ul>
 <li><a href="https://es.wikipedia.org/wiki/RAID"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr></a> (Wikipedia).</li>
 <li><a href="https://es.wikipedia.org/wiki/Red_de_%C3%A1rea_de_almacenamiento">Red de área de almacenamiento (<abbr title="Storage Area Network: red de almacenamiento">SAN</abbr>)</a> (Wikipedia).</li>
+<li><a href="https://es.wikipedia.org/wiki/ISCSI"><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></a> (Wikipedia).</li>
 <li><a href="https://www.synology.com/es-es/support/RAID_calculator">Calculadora <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> de Synology</a>.</li>
 </ul>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página

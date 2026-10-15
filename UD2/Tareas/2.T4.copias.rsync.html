@@ -667,6 +667,7 @@
 
 
 <h1 id="tarea-2t4-copias-de-seguridad-con-rsync">Tarea 2.T4: Copias de seguridad con rsync<a class="headerlink" href="#tarea-2t4-copias-de-seguridad-con-rsync" title="Permanent link">¶</a></h1>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/rsync/synclogo.jpg" data-desc-position="bottom"><img alt="Logo de rsync" class="center" src="img/rsync/synclogo.jpg" style="width: 30%;"></a></p>
 <h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
 <p>La clínica dental ya tiene un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1 e instantáneas (tarea 2.T3). Pero el <strong>servidor de citas</strong>, un Linux con la base de datos y los informes, no tiene copia de seguridad: si se rompe o lo cifra un ransomware, se pierde todo. Te piden que el servidor haga <strong>copias automáticas cada noche</strong> en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, que se puedan recuperar los datos de <strong>días anteriores</strong> y que las copias <strong>no ocupen más de lo necesario</strong>.</p>
 <p>La práctica tiene dos partes:</p>
@@ -713,7 +714,7 @@
 <h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">¶</a></h3>
 <ul>
 <li>El <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> TrueNAS</strong> de la tarea 2.T3, con el pool <code>datos</code>.</li>
-<li>Una máquina virtual <strong>AlmaLinux 9</strong> sin entorno gráfico, con <strong>1 GB</strong> de RAM, en la <strong>misma red</strong> que TrueNAS (adaptador puente o solo-anfitrión, igual que TrueNAS). Será el servidor de citas.</li>
+<li>Una máquina virtual <strong>AlmaLinux 10</strong> sin entorno gráfico, con <strong>1 GB</strong> de RAM (2 GB durante la instalación), en la <strong>misma red</strong> que TrueNAS (adaptador puente o solo-anfitrión, igual que TrueNAS). Será el servidor de citas. Puede ser la máquina cliente de la tarea 2.T3.</li>
 <li>Haber leído el apartado <a href="../5.backup.html">5. Copias de seguridad</a> de los apuntes.</li>
 </ul>
 <div class="admonition tip">
@@ -752,21 +753,12 @@
 </tbody>
 </table>
 <h3 id="23-esquema-de-la-practica">2.3. Esquema de la práctica<a class="headerlink" href="#23-esquema-de-la-practica" title="Permanent link">¶</a></h3>
-<pre class="mermaid"><code>flowchart LR
-    subgraph SRV["Servidor de citas (srv-apellido)"]
-        O[("/srv/clinica&lt;br&gt;documentos y citas")]
-        C["cron + copia.sh"]
-    end
-    subgraph NAS["TrueNAS (nas-apellido)"]
-        subgraph D["Dataset datos/copias"]
-            V1["2025-11-03_2300"]
-            V2["2025-11-04_2300"]
-            V3["2025-11-05_2300"]
-            U["ultima →"]
-        end
-    end
-    C --&gt;|"rsync por SSH&lt;br&gt;con clave"| D
-    O --- C</code></pre>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/rsync/esquema_rsync.svg" data-desc-position="bottom"><img alt="Esquema de la práctica de copias con rsync" class="center" src="img/rsync/esquema_rsync.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Cada noche, <code>cron</code> lanza <code>copia.sh</code>, que copia <code>/srv/clinica</code> al <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con <code>rsync</code> por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></p>
+</figcaption>
+</figure>
 <p>Cada noche se crea en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> una carpeta con la fecha. Todas parecen copias completas, pero los ficheros que no han cambiado son <strong>enlaces duros</strong> a la copia anterior: no se vuelven a transferir ni ocupan espacio otra vez.</p>
 <h3 id="24-como-se-evalua">2.4. Cómo se evalúa<a class="headerlink" href="#24-como-se-evalua" title="Permanent link">¶</a></h3>
 <p>Como en la tarea 2.T3, las pruebas salen de los propios equipos:</p>
@@ -778,7 +770,15 @@
 <h2 id="3-parte-1-montaje-guiado">3. Parte 1: montaje guiado<a class="headerlink" href="#3-parte-1-montaje-guiado" title="Permanent link">¶</a></h2>
 <h3 id="31-preparar-el-servidor-de-citas">3.1. Preparar el servidor de citas<a class="headerlink" href="#31-preparar-el-servidor-de-citas" title="Permanent link">¶</a></h3>
 <ol>
-<li>Instala AlmaLinux 9 en la máquina virtual (instalación <strong>mínima</strong>, sin entorno gráfico) y crea tu usuario con permisos de administrador.</li>
+<li>
+<p>Si no la tienes de la tarea 2.T3, instala AlmaLinux 10 en la máquina virtual (ISO <code>minimal</code>, instalación <strong>mínima</strong>, sin entorno gráfico) y crea tu usuario con permisos de administrador.</p>
+<div class="admonition warning">
+<p class="admonition-title">AlmaLinux 10 en ordenadores antiguos: ISO x86-64-v2</p>
+<p>La ISO normal de AlmaLinux 10 (<code>x86_64</code>) necesita un procesador con las instrucciones <strong>x86-64-v3</strong> (entre ellas, <strong>AVX2</strong>), que tienen los procesadores Intel desde 2013 (Haswell) y AMD desde 2015. La máquina virtual usa el procesador de tu equipo, así que en un ordenador anterior la instalación falla nada más arrancar, con un error que menciona <code>x86-64-v3</code> o un reinicio sin llegar al instalador.</p>
+<p>En ese caso, descarga la ISO <strong>x86-64-v2</strong>: en la <a href="https://almalinux.org/get-almalinux/">página de descargas de AlmaLinux</a> elige la arquitectura <code>x86_64_v2</code>, o descárgala directamente del <a href="https://repo.almalinux.org/almalinux/10/isos/x86_64_v2/">repositorio de ISOs</a>. El fichero se llama, por ejemplo, <code>AlmaLinux-10.2-x86_64_v2-minimal.iso</code>. Todo lo que se usa en las prácticas funciona igual con ella.</p>
+<p>En Windows, si está activado Hyper-V (o la seguridad basada en virtualización), VirtualBox puede ocultar AVX2 a la máquina virtual aunque el procesador lo tenga. Si te pasa en un equipo moderno, usa también la ISO v2.</p>
+</div>
+</li>
 <li>
 <p>Cambia el nombre del equipo a <code>srv-tuapellido</code> (en minúsculas, sin tildes):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span class="w"> </span>srv-tuapellido
@@ -1229,7 +1229,7 @@
 <ul>
 <li><a href="https://man7.org/linux/man-pages/man1/rsync.1.html">Manual de rsync</a> (en inglés).</li>
 <li><a href="https://wiki.archlinux.org/title/Rsync">rsync en la wiki de Arch Linux</a>: incluye copias con enlaces duros (en inglés).</li>
-<li>Red Hat. <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/securing_networks/assembly_using-secure-communications-between-two-systems-with-openssh_securing-networks">Uso de claves <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> en RHEL 9</a> (válido para AlmaLinux 9, en inglés).</li>
+<li>Red Hat. <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/securing_networks/using-secure-communications-between-two-systems-with-openssh">Uso de claves <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> en RHEL 10</a> (válido para AlmaLinux 10, en inglés).</li>
 <li><a href="https://crontab.guru/">crontab.guru</a>: comprobar expresiones de <code>cron</code>.</li>
 <li>TrueNAS. <a href="https://www.truenas.com/docs/scale/25.10/scaletutorials/credentials/manageusers/">Gestión de usuarios</a> y <a href="https://www.truenas.com/docs/scale/25.10/scaletutorials/systemsettings/services/sshservicescale/">servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></a> (en inglés).</li>
 </ul>

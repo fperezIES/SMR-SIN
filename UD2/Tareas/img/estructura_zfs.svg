@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" width="900" height="680" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Estructura de ZFS: discos, VDEV, pool, datasets y zvols">
+<title>Estructura de ZFS: discos, VDEV, pool, datasets y zvols</title>
+<defs><marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker><marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker></defs>
+<rect x="1" y="1" width="898" height="678" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="450" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Estructura de ZFS: de los discos a los datos</text>
+<rect x="112" y="62" width="62" height="44" rx="4" fill="#263238"/><rect x="116" y="66" width="54" height="36" rx="2" fill="#0288d1" opacity="0.35"/><rect x="138" y="106" width="10" height="9" fill="#546e7a"/><rect x="126" y="114" width="34" height="5" rx="2" fill="#546e7a"/>
+<text x="186" y="84" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Equipos de la oficina</text>
+<text x="186" y="100" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">ven carpetas y ficheros</text>
+<rect x="508" y="62" width="64" height="16" rx="3" fill="#546e7a" stroke="#263238" stroke-width="1.5"/><rect x="508" y="82" width="64" height="16" rx="3" fill="#546e7a" stroke="#263238" stroke-width="1.5"/><circle cx="562" cy="70" r="3" fill="#43a047"/><circle cx="562" cy="90" r="3" fill="#43a047"/><line x1="516" y1="70" x2="540" y2="70" stroke="#cfd8dc" stroke-width="2"/><line x1="516" y1="90" x2="540" y2="90" stroke="#cfd8dc" stroke-width="2"/>
+<text x="540" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Servidor de aplicaciones</text>
+<text x="540" y="134" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">ve un disco más</text>
+<path d="M143,124 V218" stroke="#0288d1" stroke-width="4" marker-end="url(#aB)"/>
+<text x="152" y="160" text-anchor="start" font-size="13" font-weight="700" fill="#0288d1">SMB / NFS</text>
+<text x="152" y="176" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">ficheros (NAS)</text>
+<path d="M540,142 V218" stroke="#ef6c00" stroke-width="4" stroke-dasharray="9 6" marker-end="url(#aO)"/>
+<text x="549" y="170" text-anchor="start" font-size="13" font-weight="700" fill="#ef6c00">iSCSI</text>
+<text x="549" y="186" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">bloques (SAN)</text>
+<rect x="30" y="196" width="650" height="468" rx="14" fill="#e1f5fe" stroke="#0288d1" stroke-width="2.5"/>
+<text x="48" y="220" text-anchor="start" font-size="16" font-weight="700" fill="#0288d1">Pool «datos»</text>
+<text x="662" y="220" text-anchor="end" font-size="12" font-weight="400" fill="#546e7a">un único espacio de almacenamiento</text>
+<path d="M109,236 h22 l6,7 h40 v40 h-68 Z" fill="#b3e5fc" stroke="#0288d1" stroke-width="2"/><path d="M109,250 h68" stroke="#0288d1" stroke-width="1.5"/>
+<text x="143" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Dataset clinica</text>
+<text x="143" y="312" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">/mnt/datos/clinica</text>
+<rect x="232" y="238" width="46" height="32" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<rect x="226" y="244" width="46" height="32" rx="4" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>
+<rect x="220" y="250" width="46" height="32" rx="4" fill="#ffcc80" stroke="#ef6c00" stroke-width="2"/>
+<circle cx="243" cy="266" r="7" fill="none" stroke="#ef6c00" stroke-width="2"/>
+<text x="244" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Instantáneas</text>
+<text x="244" y="312" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">de clinica</text>
+<path d="M180,262 H212" stroke="#ef6c00" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M336,236 h22 l6,7 h40 v40 h-68 Z" fill="#b3e5fc" stroke="#0288d1" stroke-width="2"/><path d="M336,250 h68" stroke="#0288d1" stroke-width="1.5"/>
+<text x="370" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Dataset copias</text>
+<text x="370" y="312" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">/mnt/datos/copias</text>
+<ellipse cx="540" cy="240" rx="30" ry="8" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/><path d="M510,240 V272 A30,8 0 0 0 570,272 V240" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>
+<text x="540" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#ef6c00">5 GB</text>
+<text x="540" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Zvol radiografias</text>
+<text x="540" y="312" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">disco virtual</text>
+<line x1="48" y1="334" x2="662" y2="334" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="355" y="354" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">los datos de todos los datasets y zvols se reparten entre los VDEV</text>
+<rect x="48" y="368" width="282" height="172" rx="10" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<text x="64" y="390" text-anchor="start" font-size="13.5" font-weight="700" fill="#263238">VDEV 1 · RAID-Z1</text>
+<rect x="73" y="402" width="60" height="86" rx="6" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+<rect x="79" y="410" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="103" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Datos</text>
+<rect x="79" y="430" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="103" y="442" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Datos</text>
+<rect x="79" y="450" width="48" height="16" rx="2" fill="#43a047"/>
+<text x="103" y="462" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Paridad</text>
+<rect x="89" y="476" width="9" height="4" fill="#263238"/><rect x="101" y="476" width="15" height="4" fill="#263238"/>
+<rect x="159" y="402" width="60" height="86" rx="6" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+<rect x="165" y="410" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="189" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Datos</text>
+<rect x="165" y="430" width="48" height="16" rx="2" fill="#43a047"/>
+<text x="189" y="442" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Paridad</text>
+<rect x="165" y="450" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="189" y="462" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Datos</text>
+<rect x="175" y="476" width="9" height="4" fill="#263238"/><rect x="187" y="476" width="15" height="4" fill="#263238"/>
+<rect x="245" y="402" width="60" height="86" rx="6" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+<rect x="251" y="410" width="48" height="16" rx="2" fill="#43a047"/>
+<text x="275" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Paridad</text>
+<rect x="251" y="430" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="275" y="442" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Datos</text>
+<rect x="251" y="450" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="275" y="462" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Datos</text>
+<rect x="261" y="476" width="9" height="4" fill="#263238"/><rect x="273" y="476" width="15" height="4" fill="#263238"/>
+<text x="103" y="510" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">disco 1</text>
+<text x="103" y="526" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">10 GB</text>
+<text x="189" y="510" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">disco 2</text>
+<text x="189" y="526" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">10 GB</text>
+<text x="275" y="510" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">disco 3</text>
+<text x="275" y="526" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">10 GB</text>
+<rect x="346" y="368" width="196" height="172" rx="10" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<text x="362" y="390" text-anchor="start" font-size="13.5" font-weight="700" fill="#263238">VDEV 2 · espejo</text>
+<rect x="370" y="402" width="60" height="86" rx="6" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+<rect x="376" y="410" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="400" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Copia</text>
+<rect x="376" y="430" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="400" y="442" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Copia</text>
+<rect x="376" y="450" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="400" y="462" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Copia</text>
+<rect x="386" y="476" width="9" height="4" fill="#263238"/><rect x="398" y="476" width="15" height="4" fill="#263238"/>
+<rect x="458" y="402" width="60" height="86" rx="6" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+<rect x="464" y="410" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="488" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Copia</text>
+<rect x="464" y="430" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="488" y="442" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Copia</text>
+<rect x="464" y="450" width="48" height="16" rx="2" fill="#0288d1"/>
+<text x="488" y="462" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Copia</text>
+<rect x="474" y="476" width="9" height="4" fill="#263238"/><rect x="486" y="476" width="15" height="4" fill="#263238"/>
+<text x="400" y="510" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">disco 4</text>
+<text x="400" y="526" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">10 GB</text>
+<text x="488" y="510" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">disco 5</text>
+<text x="488" y="526" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">10 GB</text>
+<rect x="558" y="368" width="104" height="172" rx="10" fill="#ffffff" stroke="#90a4ae" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="610" y="390" text-anchor="middle" font-size="13.5" font-weight="700" fill="#546e7a">Spare</text>
+<rect x="580" y="402" width="60" height="86" rx="6" fill="#ffffff" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="596" y="476" width="9" height="4" fill="#263238"/><rect x="608" y="476" width="15" height="4" fill="#263238"/>
+<text x="610" y="510" text-anchor="middle" font-size="12" font-weight="700" fill="#546e7a">disco 6</text>
+<text x="610" y="526" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">de reserva</text>
+<path d="M62,596 L76,570 L90,596 Z" fill="#ef6c00"/><rect x="75" y="578" width="2.5" height="9" fill="#ffffff"/><rect x="75" y="590" width="2.5" height="2.5" fill="#ffffff"/>
+<text x="102" y="578" text-anchor="start" font-size="12.5" font-weight="400" fill="#263238">Cada VDEV aguanta sus propios fallos: un disco en el RAID-Z1 y uno en el espejo.</text>
+<text x="102" y="596" text-anchor="start" font-size="12.5" font-weight="400" fill="#263238">Si falla un VDEV entero, se pierde todo el pool. El spare sustituye a cualquier disco que falle.</text>
+<text x="102" y="626" text-anchor="start" font-size="12.5" font-weight="700" fill="#0288d1">Más VDEV = más capacidad y más rendimiento; la redundancia está dentro de cada VDEV.</text>
+<line x1="696" y1="62" x2="696" y2="664" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="712" y="74" text-anchor="start" font-size="14" font-weight="700" fill="#546e7a">Equivalente clásico</text>
+<text x="712" y="118" text-anchor="start" font-size="13" font-weight="700" fill="#263238">SMB / iSCSI</text>
+<text x="712" y="135" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">NAS / SAN</text>
+<text x="712" y="222" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Pool</text>
+<text x="712" y="239" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">volumen RAID completo</text>
+<text x="712" y="258" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Dataset</text>
+<text x="712" y="275" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">carpeta compartida o partición</text>
+<text x="712" y="300" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Instantánea</text>
+<text x="712" y="317" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">punto de restauración</text>
+<text x="712" y="342" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Zvol</text>
+<text x="712" y="359" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">LUN de una SAN</text>
+<text x="712" y="392" text-anchor="start" font-size="13" font-weight="700" fill="#263238">VDEV</text>
+<text x="712" y="409" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">conjunto RAID</text>
+<text x="712" y="448" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Disco</text>
+<text x="712" y="465" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">disco físico</text>
+<text x="712" y="504" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Spare</text>
+<text x="712" y="521" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">disco de reserva (hot spare)</text>
+</svg>
