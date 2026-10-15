@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="La regla 3-2-1 (y 3-2-1-1-0)">
+<title>La regla 3-2-1 (y 3-2-1-1-0)</title>
+<defs>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker>
+</defs>
+<rect x="1" y="1" width="898" height="498" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="450.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">La regla 3-2-1 (y 3-2-1-1-0)</text>
+<rect x="20" y="66" width="400" height="230" rx="12" fill="#f7f9fa" stroke="#546e7a" stroke-width="2" stroke-dasharray="10 6"/><text x="36" y="90" text-anchor="start" font-size="15" font-weight="700" fill="#546e7a">Oficina</text>
+<rect x="72" y="130" width="76" height="80" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="2"/><rect x="80" y="138" width="60" height="18" rx="2" fill="#263238"/><circle cx="132" cy="147" r="2.5" fill="#43a047"/><rect x="80" y="162" width="60" height="18" rx="2" fill="#263238"/><circle cx="132" cy="171" r="2.5" fill="#43a047"/><rect x="80" y="186" width="60" height="18" rx="2" fill="#263238"/><circle cx="132" cy="195" r="2.5" fill="#43a047"/>
+<text x="110" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Original</text>
+<text x="110" y="248" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">servidor</text>
+<rect x="284" y="134" width="72" height="72" rx="6" fill="#263238"/><rect x="292" y="142" width="11" height="48" rx="1" fill="#546e7a"/><circle cx="297.5" cy="198" r="2" fill="#43a047"/><rect x="307" y="142" width="11" height="48" rx="1" fill="#546e7a"/><circle cx="312.5" cy="198" r="2" fill="#43a047"/><rect x="322" y="142" width="11" height="48" rx="1" fill="#546e7a"/><circle cx="327.5" cy="198" r="2" fill="#43a047"/><rect x="337" y="142" width="11" height="48" rx="1" fill="#546e7a"/><circle cx="342.5" cy="198" r="2" fill="#43a047"/>
+<text x="320" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Copia 1</text>
+<text x="320" y="248" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">NAS (cada noche)</text>
+<path d="M152,170 H274" fill="none" stroke="#90a4ae" stroke-width="3.5" marker-end="url(#aG)"/>
+<path d="M580,166 a26,26 0 0 1 4,-50 a34,34 0 0 1 62,-12 a28,28 0 0 1 50,22 a22,22 0 0 1 4,40 Z" fill="#e1f5fe" stroke="#0288d1" stroke-width="2.5"/><rect x="626" y="134" width="28" height="22" rx="3" fill="#0288d1"/><path d="M631,134 v-7 a9,9 0 0 1 18,0 v7" fill="none" stroke="#0288d1" stroke-width="3.5"/>
+<text x="640" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Copia 2: nube</text>
+<text x="640" y="212" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">cifrada e inmutable</text>
+<path d="M360,140 H540" fill="none" stroke="#0288d1" stroke-width="3.5" marker-end="url(#aG)"/>
+<text x="450" y="130" text-anchor="middle" font-size="12" font-weight="600" fill="#0288d1">réplica cifrada</text>
+<rect x="500" y="236" width="380" height="100" rx="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><rect x="530" y="254" width="60" height="50" rx="9" fill="#263238"/><circle cx="578" cy="292" r="3" fill="#90a4ae"/><path d="M560,304 C560,320 590,310 596,324" fill="none" stroke="#546e7a" stroke-width="3"/><rect x="592" y="322" width="12" height="7" fill="#546e7a"/><path d="M616,328 h14" stroke="#546e7a" stroke-width="3"/><rect x="630" y="322" width="12" height="12" rx="2" fill="none" stroke="#546e7a" stroke-width="2"/><line x1="608" y1="316" x2="622" y2="340" stroke="#c62828" stroke-width="2.5"/>
+<text x="700" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Disco USB semanal</text>
+<text x="700" y="292" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">se desconecta y se guarda</text>
+<text x="700" y="308" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">en otra sede</text>
+<path d="M358,192 C440,192 440,290 520,290" fill="none" stroke="#90a4ae" stroke-width="3.5" stroke-dasharray="8 6" marker-end="url(#aG)"/>
+<circle cx="50" cy="372" r="15" fill="#43a047"/><text x="50" y="378" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">3</text><text x="76" y="377" text-anchor="start" font-size="13" font-weight="400" fill="#263238">copias de los datos: el original y dos copias</text>
+<circle cx="50" cy="410" r="15" fill="#43a047"/><text x="50" y="416" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2</text><text x="76" y="415" text-anchor="start" font-size="13" font-weight="400" fill="#263238">tipos de soporte distintos (NAS y nube)</text>
+<circle cx="50" cy="448" r="15" fill="#43a047"/><text x="50" y="454" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1</text><text x="76" y="453" text-anchor="start" font-size="13" font-weight="400" fill="#263238">copia fuera de la oficina (la nube)</text>
+<circle cx="480" cy="372" r="15" fill="#0288d1"/><text x="480" y="378" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1</text><text x="506" y="377" text-anchor="start" font-size="13" font-weight="400" fill="#263238">copia desconectada o inmutable (el USB o la nube inmutable)</text>
+<circle cx="480" cy="410" r="15" fill="#0288d1"/><text x="480" y="416" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">0</text><text x="506" y="415" text-anchor="start" font-size="13" font-weight="400" fill="#263238">errores: se comprueban las copias y se prueba a restaurar</text>
+<text x="480" y="348" text-anchor="middle" font-size="1" font-weight="400" fill="#263238"></text>
+</svg>

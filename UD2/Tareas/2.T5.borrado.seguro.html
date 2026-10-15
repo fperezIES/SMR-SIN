@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T6.borrado.seguro.html">
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T5.borrado.seguro.html">
       
       
       
@@ -15,7 +15,7 @@
     
     
       
-        <title>Tarea 2.T6: Recuperación de ficheros y borrado seguro - 2SMR Seguridad Informática</title>
+        <title>Tarea 2.T5: Recuperación de ficheros y borrado seguro - 2SMR Seguridad Informática</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tarea-2t6-recuperacion-de-ficheros-y-borrado-seguro" class="md-skip">
+        <a href="#tarea-2t5-recuperacion-de-ficheros-y-borrado-seguro" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tarea 2.T6: Recuperación de ficheros y borrado seguro
+              Tarea 2.T5: Recuperación de ficheros y borrado seguro
             
           </span>
         </div>
@@ -666,7 +666,7 @@
 
 
 
-<h1 id="tarea-2t6-recuperacion-de-ficheros-y-borrado-seguro">Tarea 2.T6: Recuperación de ficheros y borrado seguro<a class="headerlink" href="#tarea-2t6-recuperacion-de-ficheros-y-borrado-seguro" title="Permanent link">¶</a></h1>
+<h1 id="tarea-2t5-recuperacion-de-ficheros-y-borrado-seguro">Tarea 2.T5: Recuperación de ficheros y borrado seguro<a class="headerlink" href="#tarea-2t5-recuperacion-de-ficheros-y-borrado-seguro" title="Permanent link">¶</a></h1>
 <h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
 <p>La clínica dental va a donar tres ordenadores viejos a una ONG y a tirar varias memorias USB. Antes, el responsable quiere saber si basta con <strong>borrar los ficheros</strong> o <strong>formatear</strong>, porque en esos equipos hubo historias clínicas. Tu trabajo es <strong>demostrarle con pruebas</strong> qué deja rastro y qué no, y proponerle un procedimiento.</p>
 <p>Para que la demostración sea objetiva, cada fichero llevará una <strong>marca</strong> de texto única. Después de cada paso, un script buscará esa marca en el disco <strong>en bruto</strong>: byte a byte, sin pasar por el sistema de ficheros. Si la marca aparece, los datos se pueden recuperar.</p>
@@ -703,7 +703,7 @@
 <h2 id="2-punto-de-partida">2. Punto de partida<a class="headerlink" href="#2-punto-de-partida" title="Permanent link">¶</a></h2>
 <h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">¶</a></h3>
 <ul>
-<li>Una máquina virtual <strong>AlmaLinux 9</strong>. Puedes usar la del servidor de citas de la tarea 2.T5.</li>
+<li>Una máquina virtual <strong>AlmaLinux 9</strong>. Puedes usar la del servidor de citas de la tarea 2.T4.</li>
 <li>Haber leído el apartado <a href="../6.borradoyrecuperacion.html">6. Borrado seguro y recuperación de datos</a> de los apuntes.</li>
 </ul>
 <div class="admonition warning">
@@ -787,7 +787,7 @@
 <ol>
 <li>Con la máquina <strong>apagada</strong>, en VirtualBox ve a <strong>Configuración &gt; Almacenamiento</strong> y añade al controlador <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> un <strong>disco nuevo</strong> de <strong>1 GB</strong> llamado <code>practica_borrado.vdi</code>.</li>
 <li>
-<p>Arranca la máquina y ponle un nombre con tu apellido (si ya lo tiene de la tarea 2.T5, déjalo):</p>
+<p>Arranca la máquina y ponle un nombre con tu apellido (si ya lo tiene de la tarea 2.T4, déjalo):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span class="w"> </span>pc-tuapellido
 </span></code></pre></div>
 </li>
@@ -1086,7 +1086,9 @@
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

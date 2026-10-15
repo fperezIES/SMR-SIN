@@ -116,3 +116,42 @@ h1, h2, h3, h4, h5, h6 {
 .md-typeset__table {
     text-align: left;
 }
+/* Centrar imágenes y SVG. Glightbox envuelve cada imagen en un enlace
+   (p > a.glightbox > img), así que la regla de "imagen sola en un párrafo"
+   no basta. La clase .center se usa en las imágenes con pie (/// caption) */
+.md-typeset img.center,
+.md-typeset p > a.glightbox:only-child > img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Las figuras (imagen + pie) ocupan todo el ancho, para que los anchos en %
+   de las imágenes se calculen sobre la página, y el pie va centrado */
+.md-typeset figure {
+    width: 100%;
+}
+
+.md-typeset figcaption p {
+    text-align: center;
+}
+
+/* Pies de foto algo más anchos que el valor de Material (24rem) */
+.md-typeset figcaption {
+    max-width: 36rem;
+}
+
+/* Borde en los bloques con pestañas (=== "Linux" / === "Windows"), con el
+   color principal del tema (cambia solo en modo claro y oscuro) */
+.md-typeset .tabbed-set {
+    border: 0.05rem solid var(--md-primary-fg-color);
+    border-radius: 0.2rem;
+}
+
+.md-typeset .tabbed-labels {
+    padding: 0 0.6rem;
+}
+
+.md-typeset .tabbed-content {
+    padding: 0 0.8rem;
+}

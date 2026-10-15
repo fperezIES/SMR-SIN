@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/soluciones/2.T3-hpjfnfvgi08osn33.html">
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/soluciones/2.T2-hpjfnfvgi08osn33.html">
       
       
       
@@ -15,7 +15,7 @@
     
     
       
-        <title>Solución 2.T3: ¿Cuánto dura un disco duro? El estudio de Google - 2SMR Seguridad Informática</title>
+        <title>Solución 2.T2: ¿Cuánto dura un disco duro? El estudio de Google - 2SMR Seguridad Informática</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#solucion-2t3-cuanto-dura-un-disco-duro-el-estudio-de-google" class="md-skip">
+        <a href="#solucion-2t2-cuanto-dura-un-disco-duro-el-estudio-de-google" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Solución 2.T3: ¿Cuánto dura un disco duro? El estudio de Google
+              Solución 2.T2: ¿Cuánto dura un disco duro? El estudio de Google
             
           </span>
         </div>
@@ -666,130 +666,84 @@
 
 
 
-<h1 id="solucion-2t3-cuanto-dura-un-disco-duro-el-estudio-de-google">Solución 2.T3: ¿Cuánto dura un disco duro? El estudio de Google<a class="headerlink" href="#solucion-2t3-cuanto-dura-un-disco-duro-el-estudio-de-google" title="Permanent link">¶</a></h1>
+<h1 id="solucion-2t2-cuanto-dura-un-disco-duro-el-estudio-de-google">Solución 2.T2: ¿Cuánto dura un disco duro? El estudio de Google<a class="headerlink" href="#solucion-2t2-cuanto-dura-un-disco-duro-el-estudio-de-google" title="Permanent link">¶</a></h1>
 <div class="admonition note">
 <p class="admonition-title">Para el profesor</p>
-<p>Esta página se publica con una dirección aleatoria que no aparece en la navegación, el buscador ni el <code>sitemap.xml</code>. Solo llega a ella quien tenga el enlace: compártelo cuando quieras dar la solución. Las cifras están comprobadas con el artículo original (Pinheiro, Weber y Barroso, FAST '07) y con los artículos de Backblaze de 2025. Los valores marcados con "≈" se leen de las gráficas y son aproximados.</p>
+<p>Esta página se publica con una dirección aleatoria que no aparece en la navegación, el buscador ni el <code>sitemap.xml</code>. Solo llega a ella quien tenga el enlace: compártelo cuando quieras dar la solución. Las cifras están comprobadas con las figuras del artículo original (Pinheiro, Weber y Barroso, FAST '07) y con el artículo de Backblaze de 2025. Los valores marcados con "≈" se leen de las gráficas: acepta respuestas cercanas.</p>
 </div>
 <h2 id="1-nivel-1">1. Nivel 1<a class="headerlink" href="#1-nivel-1" title="Permanent link">¶</a></h2>
-<h3 id="pregunta-1-el-estudio">Pregunta 1: el estudio<a class="headerlink" href="#pregunta-1-el-estudio" title="Permanent link">¶</a></h3>
-<p>a) Más de <strong>100 000 discos domésticos</strong> (<em>consumer-grade</em>) <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> y PATA, de <strong>80 a 400 GB</strong> y de 5400 a 7200 rpm, de al menos nueve modelos de varios fabricantes, instalados desde 2001. Los datos se recogen entre <strong>diciembre de 2005 y agosto de 2006</strong>. Los discos están en servidores de los <abbr title="Centro de Procesamiento de Datos">CPD</abbr> de Google: <strong>encendidos y funcionando casi todo el tiempo</strong>, en un entorno profesional con temperatura controlada.</p>
-<p>b) Un disco ha fallado si <strong>se sustituyó en una reparación</strong> (no cuentan los cambios por ampliación). Los fabricantes suelen devolver como "sin fallo" muchos discos que los clientes reemplazan, porque sus pruebas no reproducen el problema. Para quien administra el <abbr title="Centro de Procesamiento de Datos">CPD</abbr>, un disco que da problemas y hay que cambiar es un fallo, lo diga o no el fabricante.</p>
-<h3 id="pregunta-2-la-edad">Pregunta 2: la edad<a class="headerlink" href="#pregunta-2-la-edad" title="Permanent link">¶</a></h3>
-<p>a) El <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> va del <strong>1,7 %</strong> en el primer año a <strong>más del 8,6 %</strong> a los 3 años (≈ 8 % a los 2 años). En los <strong>3 primeros meses</strong> el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> (≈ 3 %) es claramente mayor que en el primer año completo: es la <strong>mortalidad infantil</strong>, discos con defectos de fabricación que fallan pronto.</p>
-<p>b) El <strong>modelo de disco</strong>. Google compra cada modelo solo durante un tiempo, así que los discos de 3 o 4 años son casi todos de modelos antiguos y los de 1 año, de modelos nuevos. El <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> alto de los discos de 3 y 4 años se debe sobre todo a la fiabilidad de esos modelos concretos, no solo al envejecimiento. Solo los tres primeros puntos (3 meses, 6 meses y 1 año) tienen una mezcla de modelos estable.</p>
-<p>c) <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> de 1 000 000 h → <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> ≈ 8760 / 1 000 000 × 100 ≈ <strong>0,88 %</strong>. El estudio da entre el 1,7 % y más del 8,6 %: de <strong>2 a 10 veces más</strong> fallos. Las cifras de los fabricantes son optimistas: salen de pruebas de laboratorio con discos nuevos y condiciones ideales. Para planificar repuestos hay que usar datos reales.</p>
-<h3 id="pregunta-3-el-uso">Pregunta 3: el uso<a class="headerlink" href="#pregunta-3-el-uso" title="Permanent link">¶</a></h3>
-<p>a) Por la cantidad de datos leídos y escritos por semana (también probaron con número de operaciones y salía lo mismo). Clasifican los discos en uso <strong>bajo, medio y alto</strong>.</p>
-<p>b) Solo los discos <strong>muy jóvenes</strong> (3 meses) y <strong>muy viejos</strong> (5 años) fallan bastante más con uso alto. Después del primer año, los de uso alto fallan como mucho algo más que los de uso bajo. En los de <strong>3 años</strong> pasa lo contrario: los de uso bajo fallan algo más.</p>
-<p>c) Los discos con defectos que se agravan con el uso intensivo fallan pronto, en los primeros meses. Los que superan esa fase son los más resistentes, así que después el uso apenas les afecta. Conclusión: la relación entre uso y fallos es <strong>mucho más débil</strong> de lo que se pensaba.</p>
-<h3 id="pregunta-4-la-temperatura">Pregunta 4: la temperatura<a class="headerlink" href="#pregunta-4-la-temperatura" title="Permanent link">¶</a></h3>
-<p>a) Los fallos <strong>no aumentan</strong> al subir la temperatura media. Al contrario: los discos <strong>más fríos</strong> (por debajo de unos 30 °C) fallan <strong>más</strong>. Solo a temperaturas muy altas se invierte un poco la tendencia.</p>
-<p>b) En los discos de <strong>3 y 4 años</strong> a temperaturas altas (por encima de unos <strong>45 °C</strong>). En el resto, la tasa de fallos es casi plana en temperaturas medias.</p>
-<p>c) A temperaturas moderadas hay otros factores que influyen mucho más que la temperatura, así que los <abbr title="Centro de Procesamiento de Datos">CPD</abbr> tienen <strong>más margen</strong> del que se creía para fijar la temperatura (enfriar de más no mejora la fiabilidad y cuesta energía). Encaja con la recomendación ASHRAE de <strong>18-27 °C</strong> del aire de entrada. Hay que evitar el calor excesivo, sobre todo con discos veteranos, y también el frío excesivo.</p>
-<h3 id="pregunta-5-atributos-smart">Pregunta 5: atributos <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr><a class="headerlink" href="#pregunta-5-atributos-smart" title="Permanent link">¶</a></h3>
-<p>a) Las cuatro señales y el aumento del riesgo de fallo en los 60 días siguientes a la primera aparición:</p>
+<h3 id="pregunta-1-la-edad-figura-2">Pregunta 1: la edad (figura 2)<a class="headerlink" href="#pregunta-1-la-edad-figura-2" title="Permanent link">¶</a></h3>
+<p>a) 3 meses: <strong>≈ 2,8 %</strong>. 1 año: <strong>1,7 %</strong>. 3 años: <strong>≈ 8,6 %</strong>.</p>
+<p>b) Algunos discos salen de fábrica con defectos y fallan en las primeras semanas. Los que superan esa fase son más fiables, así que el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> baja hasta el año. Es la <strong>mortalidad infantil</strong>.</p>
+<p>c) 8,6 / 0,88 ≈ <strong>10 veces más</strong>. Las cifras de los fabricantes son optimistas: salen de pruebas de laboratorio con discos nuevos y condiciones ideales. Para planificar repuestos hay que usar datos reales. (Parte del salto se debe a que los discos de 3 años eran de modelos más antiguos.)</p>
+<h3 id="pregunta-2-el-uso-figura-3">Pregunta 2: el uso (figura 3)<a class="headerlink" href="#pregunta-2-el-uso-figura-3" title="Permanent link">¶</a></h3>
+<p>a) En los de <strong>3 meses</strong>: uso alto <strong>≈ 10,5 %</strong> y uso bajo <strong>≈ 4 %</strong>.</p>
+<p>b) Fallan algo <strong>más los de uso bajo</strong> (≈ 5,2 %) que los de uso alto (≈ 4,6 %).</p>
+<p>c) <strong>Poco</strong>. Solo se nota en los discos muy jóvenes y en los de 5 años. Los autores lo explican con la "supervivencia de los más aptos": los discos débiles fallan pronto con el uso intensivo, y los que quedan aguantan bien el trabajo.</p>
+<h3 id="pregunta-3-la-temperatura-figuras-4-y-5">Pregunta 3: la temperatura (figuras 4 y 5)<a class="headerlink" href="#pregunta-3-la-temperatura-figuras-4-y-5" title="Permanent link">¶</a></h3>
+<p>a) La mayoría está entre <strong>≈ 25 y 40 °C</strong>. El <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> más alto lo tienen los <strong>más fríos</strong> (por debajo de 25 °C). Entre 30 y 45 °C el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> es bajo y casi plano, y sube algo a partir de 45 °C.</p>
+<p>b) 3 años a menos de 30 °C: <strong>≈ 4,7 %</strong>. A 45 °C o más: <strong>≈ 14,5 %</strong>. Unas <strong>3 veces más</strong>.</p>
+<p>c) "El calor es peligroso sobre todo cuando el disco está por encima de <strong>45</strong> °C y tiene <strong>3</strong> años o más". También valen 40 °C (la barra de 40-45 °C de los discos de 3 años ya es ≈ 11 %). Enfriar de más tampoco ayuda: basta con mantener la sala en el rango recomendado (18-27 °C de aire de entrada).</p>
+<h3 id="pregunta-4-las-senales-smart-figuras-6-8-y-14">Pregunta 4: las señales <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> (figuras 6, 8 y 14)<a class="headerlink" href="#pregunta-4-las-senales-smart-figuras-6-8-y-14" title="Permanent link">¶</a></h3>
+<p>a) 1 año sin errores: <strong>≈ 1 %</strong>. Con errores: <strong>≈ 19 %</strong>. Unas <strong>19 veces más</strong> (el texto da una media de 10 veces para todas las edades).</p>
+<p>b) <strong>≈ 70 %</strong>: casi un tercio falla en 8 meses. Hay que comprobar las copias y <strong>sustituirlo cuanto antes</strong>.</p>
+<p>c) <strong>≈ 64 %</strong> mostraba alguna señal, así que <strong>≈ 36 %</strong> falló sin ningún aviso. <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> ayuda, pero <strong>no basta</strong>: hacen falta <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> y copias de seguridad.</p>
+<h3 id="pregunta-5-verdadero-o-falso">Pregunta 5: ¿verdadero o falso?<a class="headerlink" href="#pregunta-5-verdadero-o-falso" title="Permanent link">¶</a></h3>
+<ol>
+<li><strong>Falso</strong>. Figura 3: a los 3 años fallan más los de uso bajo; pasado el primer año, el uso influye poco.</li>
+<li><strong>Falso</strong>. Figura 4: los discos más fríos tienen el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> más alto.</li>
+<li><strong>Falso</strong>. Figura 14: ≈ 36 % de los discos averiados no mostraba ninguna señal <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>.</li>
+<li><strong>Verdadero</strong>. Figuras 6 y 8: con errores de escaneo el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> se multiplica y casi un tercio falla en 8 meses.</li>
+<li><strong>Verdadero</strong>. Figura 5: a los 3 años, ≈ 14,5 % a 45 °C o más frente a ≈ 4,7 % por debajo de 30 °C.</li>
+</ol>
+<h2 id="2-nivel-2">2. Nivel 2<a class="headerlink" href="#2-nivel-2" title="Permanent link">¶</a></h2>
+<h3 id="pregunta-6-la-curva-de-la-banera">Pregunta 6: la curva de la bañera<a class="headerlink" href="#pregunta-6-la-curva-de-la-banera" title="Permanent link">¶</a></h3>
+<p>a) Curva en forma de U con tres fases: <strong>mortalidad infantil</strong> (muchos fallos al principio que bajan rápido), <strong>vida útil</strong> (pocos fallos, casi constantes) y <strong>desgaste</strong> (los fallos suben al envejecer).</p>
+<p>b) Según Backblaze:</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Señal</th>
-<th style="text-align: left;">Atributo <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> habitual</th>
-<th style="text-align: center;">Riesgo en 60 días</th>
+<th style="text-align: center;">Año de los datos</th>
+<th style="text-align: center;">Edad del pico</th>
+<th style="text-align: center;"><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> del pico</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Errores de escaneo (<em>scan errors</em>)</td>
-<td style="text-align: left;">Errores en la revisión de superficie</td>
-<td style="text-align: center;"><strong>39 veces</strong></td>
+<td style="text-align: center;">2013</td>
+<td style="text-align: center;">≈ 3 años y 3 meses</td>
+<td style="text-align: center;"><strong>13,73 %</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;">Sectores reasignados (<em>reallocation count</em>)</td>
-<td style="text-align: left;"><code>Reallocated_Sector_Ct</code></td>
-<td style="text-align: center;"><strong>más de 14 veces</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Reasignaciones <em>offline</em></td>
-<td style="text-align: left;">Sectores reasignados en la revisión en segundo plano</td>
-<td style="text-align: center;"><strong>más de 21 veces</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Sectores en prueba (<em>probational count</em>)</td>
-<td style="text-align: left;"><code>Current_Pending_Sector</code></td>
-<td style="text-align: center;"><strong>16 veces</strong></td>
+<td style="text-align: center;">2025</td>
+<td style="text-align: center;">≈ 10 años y 3 meses</td>
+<td style="text-align: center;"><strong>4,25 %</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Además, a lo largo del año, los discos con errores de escaneo fallan unas <strong>10 veces más</strong> que los que no tienen, y los que tienen reasignaciones, <strong>de 3 a 6 veces más</strong>.</p>
-<p>b) Que basta <strong>un solo</strong> error de escaneo para que el riesgo se dispare. No hay que esperar a que se acumulen: el primero ya es una alarma.</p>
-<p>c) Porque el error se produce al <strong>transmitir</strong> los datos entre el disco y la placa, y suele deberse al <strong>cable o al conector</strong>. Su relación con los fallos del disco es débil.</p>
-<h3 id="pregunta-6-otros-factores">Pregunta 6: otros factores<a class="headerlink" href="#pregunta-6-otros-factores" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Ciclos de encendido</strong>: hasta los 2 años no influyen. En discos de 3 años o más, muchos ciclos aumentan el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> en algo más de un 2 % absoluto. Los autores creen que puede deberse a la mezcla de modelos, o a que es un <strong>efecto y no una causa</strong>: las máquinas con problemas se reinician muchas veces mientras se reparan.</li>
-<li><strong>Vibración</strong>: no es un atributo <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> y Google no tenía sensores para medirla. Intentaron deducirla comparando equipos con uno y con varios discos, pero el experimento no estaba controlado y no sacaron conclusiones.</li>
-</ul>
-<h3 id="pregunta-7-los-limites-de-smart">Pregunta 7: los límites de <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr><a class="headerlink" href="#pregunta-7-los-limites-de-smart" title="Permanent link">¶</a></h3>
-<p>a) Más del <strong>56 %</strong> de los discos que fallaron no tenía ninguna de las cuatro señales fuertes. Incluso añadiendo <strong>todos</strong> los atributos <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> (salvo la temperatura), más del <strong>36 %</strong> no tenía ninguna señal.</p>
-<p>b) <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> es útil para detectar discos que se degradan y cambiarlos antes de que fallen, pero <strong>no</strong> sirve para predecir todos los fallos: más de un tercio llegan sin aviso. Hay que combinarlo con <strong>redundancia</strong> (<abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>) y <strong>copias de seguridad</strong>.</p>
-<h3 id="pregunta-8-verdadero-o-falso">Pregunta 8: ¿verdadero o falso?<a class="headerlink" href="#pregunta-8-verdadero-o-falso" title="Permanent link">¶</a></h3>
-<ol>
-<li><strong>Falso</strong>. Solo se ve en discos muy jóvenes y muy viejos; en los de 3 años, incluso al revés.</li>
-<li><strong>Falso</strong>. Los discos más fríos (por debajo de unos 30 °C) tienen más fallos.</li>
-<li><strong>Falso</strong>. Más del 36 % de los discos que fallaron no mostraba ninguna señal <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>.</li>
-<li><strong>Verdadero</strong>. Tras la primera reasignación, el riesgo de fallar en 60 días es más de 14 veces mayor.</li>
-<li><strong>Falso</strong>. En los 3 primeros meses hay más fallos que en el resto del primer año (mortalidad infantil). Se acepta como correcto si explica que, tras esa fase, el primer año es el de menor <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr>.</li>
-<li><strong>Verdadero</strong>. En los discos de 3 y 4 años el efecto de las temperaturas altas es más claro y más fuerte.</li>
-</ol>
-<h2 id="2-nivel-2">2. Nivel 2<a class="headerlink" href="#2-nivel-2" title="Permanent link">¶</a></h2>
-<h3 id="pregunta-9-la-curva-de-la-banera">Pregunta 9: la curva de la bañera<a class="headerlink" href="#pregunta-9-la-curva-de-la-banera" title="Permanent link">¶</a></h3>
-<p>a) Modelo de fiabilidad con forma de U y tres fases:</p>
-<ol>
-<li><strong>Mortalidad infantil</strong>: muchos fallos al principio por defectos de fabricación, que disminuyen rápido.</li>
-<li><strong>Vida útil</strong>: tasa de fallos baja y casi constante, con fallos aleatorios.</li>
-<li><strong>Desgaste</strong>: los fallos aumentan porque los componentes envejecen.</li>
-</ol>
-<p>b) Solo en parte. Se ve la <strong>mortalidad infantil</strong> (3 meses con más fallos que el primer año). La subida a partir de los 2-3 años <strong>no</strong> se puede atribuir con seguridad al desgaste, porque los autores dicen que se debe sobre todo a la mezcla de modelos. Tampoco se ve una fase plana larga.</p>
-<p>c) Según Backblaze (octubre de 2025), con los discos actuales la curva parece más "<strong>un murete a la altura del tobillo</strong>" que una bañera: la mortalidad infantil casi ha desaparecido (<abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> por debajo de ≈ 1,3 % en el primer año), la tasa es baja y plana durante la mayor parte de la vida, y sube al final. El pico está en torno a los <strong>10 años y 3 meses</strong> con un <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> del <strong>4,25 %</strong>. En <strong>2013</strong> el pico estaba en unos <strong>3 años y 3 meses</strong> con un <strong>13,73 %</strong>; en 2021, en unos 7 años y 9 meses con un 14,24 %.</p>
-<h3 id="pregunta-10-comparar-2007-con-hoy">Pregunta 10: comparar 2007 con hoy<a class="headerlink" href="#pregunta-10-comparar-2007-con-hoy" title="Permanent link">¶</a></h3>
-<p>a) <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> de toda la flota en 2025: <strong>1,36 %</strong> (1,55 % en 2024; 1,30 % acumulado desde 2013). Es similar al mejor valor de Google (1,7 % el primer año) y muy inferior a los valores de 3-4 años (más del 8 %).</p>
-<p>b) Depende de la tabla del informe: el alumno debe dar el modelo, el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> y el número de discos de cada uno. Suele haber diferencias de <strong>varias veces</strong> entre modelos. Conclusión: la fiabilidad depende mucho del <strong>modelo</strong> concreto (como ya decía Google); conviene consultar datos reales antes de comprar y desconfiar de modelos con pocos discos en la muestra, porque cada fallo pesa mucho.</p>
-<p>c) Razones válidas (al menos tres):</p>
-<ul>
-<li><strong>Tecnología distinta</strong>: discos domésticos de 80-400 GB frente a discos actuales de muchos TB, con otra mecánica (por ejemplo, rellenos de helio).</li>
-<li><strong>Definición de fallo</strong> distinta en cada empresa.</li>
-<li><strong>Mezcla de modelos y edades</strong> distinta en cada flota.</li>
-<li><strong>Gestión distinta</strong>: Backblaze retira discos sanos antes de que fallen, lo que reduce los fallos de los discos viejos.</li>
-<li><strong>Época, entorno y carga de trabajo</strong> distintos.</li>
-<li><strong>Tamaño de la muestra</strong>: unos 35 000 discos en los datos de Backblaze de 2013 frente a más de 300 000 en 2025.</li>
-</ul>
+<p>(La gráfica también muestra 2021: pico a los 7 años y 9 meses con 14,24 %.)</p>
+<p>c) Sí: los discos actuales fallan menos y su desgaste llega mucho más tarde. La mortalidad infantil casi ha desaparecido (<abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> por debajo del 1,3 % el primer año). Pero la curva sigue <strong>subiendo al final</strong>: la vida sigue siendo limitada. Es razonable renovar los discos de un servidor al acabar la garantía, a los <strong>4-5 años</strong>, de forma escalonada y sin esperar a que fallen.</p>
 <h2 id="3-nivel-3">3. Nivel 3<a class="headerlink" href="#3-nivel-3" title="Permanent link">¶</a></h2>
-<h3 id="pregunta-11-diagnostico">Pregunta 11: diagnóstico<a class="headerlink" href="#pregunta-11-diagnostico" title="Permanent link">¶</a></h3>
+<h3 id="pregunta-7-diagnostico-y-plan">Pregunta 7: diagnóstico y plan<a class="headerlink" href="#pregunta-7-diagnostico-y-plan" title="Permanent link">¶</a></h3>
 <p>a) Orden de riesgo:</p>
 <ol>
-<li><strong>D2</strong>: tiene <strong>6 sectores reasignados y 2 pendientes</strong>. Según el estudio, tras el primer evento el riesgo de fallo en 60 días se multiplica por 14-16. Además tiene 4 años y está a 47 °C.</li>
-<li><strong>D1</strong> y <strong>D3</strong> (D1 algo peor por estar a 49 °C): sin errores <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>, pero tienen <strong>4 años</strong> y están <strong>por encima de 45 °C</strong>, la combinación en la que el estudio sí ve más fallos por calor. Y recuerda que más del 36 % de los fallos llegan sin aviso <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>.</li>
-<li><strong>D4</strong>: es joven, sin sectores reasignados. Los <strong>312 errores CRC</strong> apuntan al <strong>cable o al conector</strong>, no al disco.</li>
+<li><strong>D2</strong>: tiene sectores reasignados y pendientes (figuras 6 y 8: tras las primeras señales, el riesgo se dispara). Además tiene 4 años y está a 47 °C.</li>
+<li><strong>D1</strong> y <strong>D3</strong> (D1 algo peor, a 49 °C): sin errores <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>, pero tienen 4 años y están por encima de 45 °C (figura 5). Y ≈ 36 % de los fallos llegan sin aviso (figura 14).</li>
+<li><strong>D4</strong>: es joven y sin sectores reasignados. Los <strong>312 errores CRC</strong> apuntan al <strong>cable o al conector</strong>.</li>
 </ol>
-<p>b) Acciones:</p>
+<p>b) Primero, comprobar que hay una <strong>copia de seguridad</strong> reciente. <strong>D2</strong>: sustituirlo ya, mientras el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 está completo. <strong>D1 y D3</strong>: bajar su temperatura y planificar su cambio, escalonado. <strong>D4</strong>: cambiar el cable <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> o revisar la bahía, y comprobar que el contador CRC deja de crecer.</p>
+<p>c) Ejemplos de medidas válidas:</p>
 <ul>
-<li><strong>Antes de nada</strong>, comprobar que hay una <strong>copia de seguridad</strong> reciente y que se puede restaurar.</li>
-<li><strong>D2</strong>: sustituirlo <strong>ya</strong>. Con el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 todavía completo, es el momento más seguro.</li>
-<li><strong>D1 y D3</strong>: bajar su temperatura y planificar su sustitución pronto, escalonada (no los dos a la vez).</li>
-<li><strong>D4</strong>: revisar o cambiar el cable <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> o la bahía, y comprobar que el contador CRC deja de crecer.</li>
-</ul>
-<p>c) Los discos del mismo pedido suelen ser del mismo lote: han tenido el mismo desgaste y pueden tener el mismo defecto, así que es más probable que fallen <strong>a la vez</strong>. En un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5, la reconstrucción tras cambiar D2 lee intensamente todos los discos. Si D1 o D3 fallan durante la reconstrucción, <strong>se pierde todo el volumen</strong>. Por eso conviene mezclar lotes y, con discos grandes, valorar <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6.</p>
-<h3 id="pregunta-12-plan-para-la-gestoria">Pregunta 12: plan para la gestoría<a class="headerlink" href="#pregunta-12-plan-para-la-gestoria" title="Permanent link">¶</a></h3>
-<p>Debe incluir, como mínimo:</p>
-<ul>
-<li><strong>Ubicación y ambiente</strong>: sacar el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> del armario cerrado o ventilarlo, alejarlo de la ventana y del sol, mantener el aire entre 18 y 27 °C y la humedad entre el 40 y el 60 %, superficie estable sin vibraciones y un <strong><abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr></strong> para evitar apagones bruscos.</li>
-<li><strong>Monitorización</strong>: alertas por correo cuando aumenten <code>Reallocated_Sector_Ct</code>, <code>Current_Pending_Sector</code> u <code>Offline_Uncorrectable</code>, cuando la temperatura supere unos 45 °C y cuando el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> esté degradado. <em>Scrub</em> o comprobación del <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> periódica (por ejemplo, mensual).</li>
-<li><strong>Renovación</strong>: sustituir cualquier disco al primer error de escaneo o sector reasignado, y renovar de forma escalonada al acabar la garantía (4-5 años), sin esperar a que fallen.</li>
-<li><strong>Copias de seguridad</strong>: más del 36 % de los fallos llegan sin aviso, el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 puede perderse si fallan dos discos y, además, no protege frente a borrados, ransomware o un incendio. Hace falta una estrategia <strong>3-2-1</strong> con al menos una copia fuera de la oficina.</li>
+<li><strong>Ubicación</strong>: sacar el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> del armario cerrado o ventilarlo, lejos de la ventana y del sol, y con un <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr>.</li>
+<li><strong>Monitorización</strong>: alertas por correo cuando crezcan los sectores reasignados o pendientes, cuando la temperatura pase de 45 °C y cuando el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> esté degradado.</li>
+<li><strong>Copias</strong>: regla 3-2-1, con una copia fuera de la oficina. El <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> no protege si fallan dos discos, ni frente a borrados o ransomware.</li>
 </ul>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

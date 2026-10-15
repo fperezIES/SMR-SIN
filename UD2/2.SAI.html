@@ -906,14 +906,17 @@
 </ul>
 <h2 id="24-tipos-de-sai">2.4. Tipos de <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr><a class="headerlink" href="#24-tipos-de-sai" title="Permanent link">¶</a></h2>
 <p>Hay tres tipos principales. Se diferencian en cómo llega la energía a los equipos cuando la red funciona bien.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Offline (Standby)</label><label for="__tabbed_1_2">Line-interactive</label><label for="__tabbed_1_3">Online (doble conversión)</label></div>
+<p>En los diagramas, la línea azul es el camino de la energía con red; la naranja discontinua, el camino durante un corte; y la gris, la carga de las baterías.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Offline (standby)</label><label for="__tabbed_1_2">Interactivo (line-interactive)</label><label for="__tabbed_1_3">Online o en línea (doble conversión)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Los equipos se alimentan <strong>directamente de la red</strong>. Si la red falla, el conmutador pasa a batería.</p>
-<pre class="mermaid"><code>flowchart LR
-    R[Red eléctrica] --&gt; F[Filtro] --&gt; C{Conmutador}
-    C --&gt; E[Equipos]
-    R --&gt; RC[Cargador] --&gt; B[(Baterías)] --&gt; I[Inversor] -.-&gt;|solo si falla la red| C</code></pre>
+<p>Los equipos se alimentan <strong>directamente de la red</strong>, solo filtrada. Las baterías esperan en reserva (<em>standby</em>). Si la red falla, el conmutador pasa a batería.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/sai_offline.svg" data-desc-position="bottom"><img alt="Esquema de un SAI offline" class="center" src="img/02/sai_offline.svg" style="width: 90%;"></a></p>
+<figcaption>
+<p><abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> offline: con red, la corriente pasa directa a los equipos</p>
+</figcaption>
+</figure>
 <ul>
 <li><strong>Tiempo de transferencia</strong>: entre 2 y 10 ms (en algunos modelos más).</li>
 <li><strong>Protege de</strong>: cortes, picos y algo de ruido. No corrige subtensiones ni sobretensiones; si ocurren, pasa a batería.</li>
@@ -922,10 +925,12 @@
 </div>
 <div class="tabbed-block">
 <p>Como el offline, pero con un <strong>regulador automático de tensión</strong> (<strong><abbr title="Automatic Voltage Regulator: regulador automático de tensión">AVR</abbr></strong>, <em>Automatic Voltage Regulator</em>). El <abbr title="Automatic Voltage Regulator: regulador automático de tensión">AVR</abbr> sube o baja la tensión sin gastar batería.</p>
-<pre class="mermaid"><code>flowchart LR
-    R[Red eléctrica] --&gt; F[Filtro] --&gt; AVR[AVR&lt;br&gt;regulador] --&gt; C{Conmutador}
-    C --&gt; E[Equipos]
-    R --&gt; RC[Cargador] --&gt; B[(Baterías)] --&gt; I[Inversor] -.-&gt;|solo si falla la red| C</code></pre>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/sai_interactivo.svg" data-desc-position="bottom"><img alt="Esquema de un SAI interactivo" class="center" src="img/02/sai_interactivo.svg" style="width: 90%;"></a></p>
+<figcaption>
+<p><abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> interactivo: el <abbr title="Automatic Voltage Regulator: regulador automático de tensión">AVR</abbr> corrige la tensión antes de llegar a los equipos</p>
+</figcaption>
+</figure>
 <ul>
 <li><strong>Tiempo de transferencia</strong>: entre 2 y 4 ms.</li>
 <li><strong>Protege de</strong>: lo mismo que el offline y, además, subtensiones y sobretensiones moderadas.</li>
@@ -933,17 +938,59 @@
 </ul>
 </div>
 <div class="tabbed-block">
-<p>La energía <strong>siempre pasa por las baterías y el inversor</strong>: la red se convierte a continua y luego otra vez a alterna. Los equipos nunca reciben la corriente de la red directamente.</p>
-<pre class="mermaid"><code>flowchart LR
-    R[Red eléctrica] --&gt; RC[Rectificador] --&gt; B[(Baterías)] --&gt; I[Inversor] --&gt; E[Equipos]
-    R -. bypass si falla el SAI .-&gt; E</code></pre>
+<p>La energía <strong>siempre pasa por el rectificador y el inversor</strong>: la red se convierte a continua y luego otra vez a alterna. Las baterías están conectadas en medio, así que no hay que conmutar nada cuando falla la red. Los equipos nunca reciben la corriente de la red directamente.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/sai_online.svg" data-desc-position="bottom"><img alt="Esquema de un SAI online" class="center" src="img/02/sai_online.svg" style="width: 90%;"></a></p>
+<figcaption>
+<p><abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> online: la corriente siempre se convierte a continua y otra vez a alterna</p>
+</figcaption>
+</figure>
 <ul>
 <li><strong>Tiempo de transferencia</strong>: 0 ms. No hay conmutación.</li>
 <li><strong>Protege de</strong>: todas las anomalías, incluidas las variaciones de frecuencia. La salida es una onda limpia y estable.</li>
 <li><strong>Uso</strong>: <abbr title="Centro de Procesamiento de Datos">CPD</abbr>, servidores críticos, equipos médicos. Es el más caro, consume más y hace más ruido.</li>
+<li>El <strong>bypass</strong> es un camino directo de la red a los equipos. Solo se usa si el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> se avería o para hacer mantenimiento.</li>
 </ul>
 </div>
 </div>
+</div>
+<h3 id="como-se-llaman-en-las-fichas-tecnicas">Cómo se llaman en las fichas técnicas<a class="headerlink" href="#como-se-llaman-en-las-fichas-tecnicas" title="Permanent link">¶</a></h3>
+<p>Cada fabricante usa nombres distintos para el mismo tipo. En la ficha, busca el campo <em>Topology</em> (topología) o <em>Type</em>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Nombres en las fichas</th>
+<th style="text-align: left;">Pista para reconocerlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Offline</strong></td>
+<td style="text-align: left;"><em>Offline</em>, <em>Off-line</em>, <em>Standby</em></td>
+<td style="text-align: left;">No menciona <abbr title="Automatic Voltage Regulator: regulador automático de tensión">AVR</abbr>. Suele ser el más barato de la marca.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Interactivo</strong></td>
+<td style="text-align: left;"><em>Interactivo</em>, <em>Line Interactive</em>, <em>Line-interactive</em></td>
+<td style="text-align: left;">Menciona <strong><abbr title="Automatic Voltage Regulator: regulador automático de tensión">AVR</abbr></strong> o regulación de tensión.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Online</strong></td>
+<td style="text-align: left;"><em>En línea</em>, <em>Online</em>, <em>On-Line</em>, <em>Doble conversión</em>, <em>Double conversion</em></td>
+<td style="text-align: left;">Tiempo de transferencia <strong>0 ms</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>La norma <abbr title="International Electrotechnical Commission: Comisión Electrotécnica Internacional, organismo de normas eléctricas">IEC</abbr> 62040-3 (de la Comisión Electrotécnica Internacional) los clasifica según de qué dependa la salida: <strong><abbr title="Voltage and Frequency Dependent: SAI offline según la norma IEC 62040-3">VFD</abbr></strong> (<em>Voltage and Frequency Dependent</em>, offline: la salida depende de la tensión y la frecuencia de la red), <strong>VI</strong> (<em>Voltage Independent</em>, interactivo: corrige la tensión) y <strong><abbr title="Voltage and Frequency Independent: SAI online según la norma IEC 62040-3">VFI</abbr></strong> (<em>Voltage and Frequency Independent</em>, online: no depende de la red). Algunos fabricantes ponen esta sigla en la ficha.</p>
+<div class="admonition warning">
+<p class="admonition-title">Error típico: confundir «interactivo» con «en línea»</p>
+<p>Los dos nombres hacen pensar en algo conectado a la red, pero son tipos distintos:</p>
+<ul>
+<li><strong>Interactivo</strong> (<em>line-interactive</em>): la corriente va <strong>directa</strong> a los equipos, corregida por el <abbr title="Automatic Voltage Regulator: regulador automático de tensión">AVR</abbr>. Al fallar la red <strong>conmuta</strong> a batería (unos ms).</li>
+<li><strong>En línea</strong> (<em>online</em>): la corriente <strong>siempre</strong> pasa por el inversor. No conmuta nunca (0 ms).</li>
+</ul>
+<p>Si la ficha dice "Interactivo", es un line-interactive, no un online. Y "offline" no significa que el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> esté apagado: significa que, con red, el inversor no alimenta a los equipos.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">¿Por qué los ordenadores aguantan el tiempo de transferencia?</p>
@@ -951,14 +998,14 @@
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Onda senoidal pura o simulada</p>
-<p>La red eléctrica genera una onda <strong>senoidal</strong> (suave). Muchos <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> offline y line-interactive baratos generan, en batería, una onda <strong>simulada</strong> (escalonada). Algunas fuentes modernas con <strong>PFC activo</strong> (corrección del factor de potencia) pueden apagarse o hacer ruido con onda simulada. Para servidores, compra <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> de <strong>onda senoidal pura</strong>.</p>
+<p>La red eléctrica genera una onda <strong>senoidal</strong> (suave). Muchos <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> offline e interactivos baratos generan, en batería, una onda <strong>simulada</strong> (escalonada). Algunas fuentes modernas con <strong>PFC activo</strong> (corrección del factor de potencia) pueden apagarse o hacer ruido con onda simulada. Para servidores, compra <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> de <strong>onda senoidal pura</strong>.</p>
 </div>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;"></th>
 <th style="text-align: center;">Offline</th>
-<th style="text-align: center;">Line-interactive</th>
+<th style="text-align: center;">Interactivo</th>
 <th style="text-align: center;">Online</th>
 </tr>
 </thead>
@@ -997,7 +1044,7 @@
 </table>
 <div class="admonition question">
 <p class="admonition-title">Ejercicio 1: Elegir el tipo de <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr></p>
-<p>Indica qué tipo de <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> (offline, line-interactive u online) recomendarías en cada caso y por qué:</p>
+<p>Indica qué tipo de <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> (offline, interactivo u online) recomendarías en cada caso y por qué:</p>
 <ol>
 <li>El ordenador de casa de un estudiante.</li>
 <li>Una gestoría con 8 empleados, un servidor de ficheros y un router, en un polígono donde la tensión baja a menudo cuando arrancan las máquinas de las naves vecinas.</li>
@@ -1008,7 +1055,7 @@
 <summary>Solución: Ejercicio 1</summary>
 <ol>
 <li><strong>Offline</strong>. Es barato y suficiente para cortes puntuales en un equipo no crítico.</li>
-<li><strong>Line-interactive</strong>. Su <abbr title="Automatic Voltage Regulator: regulador automático de tensión">AVR</abbr> corrige las caídas de tensión frecuentes sin gastar batería. Un offline pasaría a batería continuamente y las desgastaría.</li>
+<li><strong>Interactivo</strong> (<em>line-interactive</em>). Su <abbr title="Automatic Voltage Regulator: regulador automático de tensión">AVR</abbr> corrige las caídas de tensión frecuentes sin gastar batería. Un offline pasaría a batería continuamente y las desgastaría.</li>
 <li><strong>Online (doble conversión)</strong>. Son sistemas críticos: no se admite ningún tiempo de transferencia y se necesita una alimentación limpia frente a cualquier anomalía. Además, deberían tener doble fuente conectada a dos <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> distintos y un generador.</li>
 </ol>
 </details>
@@ -1019,7 +1066,7 @@
 <li><strong>Potencia real o activa (W)</strong>: vatios. Es la energía que realmente consumen los equipos.</li>
 <li><strong>Factor de potencia (FP)</strong>: relación entre ambas: <strong>W = VA × FP</strong>. En <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> de sobremesa suele estar entre 0,6 y 0,7; en <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> profesionales, entre 0,9 y 1.</li>
 <li><strong>Autonomía</strong>: tiempo que aguanta con batería. Depende de la carga: a media carga dura bastante más que a plena carga. Los fabricantes dan una <strong>tabla o curva de autonomía</strong>.</li>
-<li><strong>Número y tipo de tomas</strong>: Schuko (enchufe doméstico) o IEC C13/C19 (las habituales en servidores y racks).</li>
+<li><strong>Número y tipo de tomas</strong>: Schuko (enchufe doméstico) o <abbr title="International Electrotechnical Commission: Comisión Electrotécnica Internacional, organismo de normas eléctricas">IEC</abbr> C13/C19 (las habituales en servidores y racks).</li>
 <li><strong>Formato</strong>: torre o rack (se mide en U, unidades de altura de un rack: 1U = 4,45 cm).</li>
 <li><strong>Comunicaciones</strong>: USB, RS-232 o tarjeta de red con <strong><abbr title="Simple Network Management Protocol: protocolo de gestión de red">SNMP</abbr></strong> (protocolo para gestionar equipos por red).</li>
 <li><strong>Baterías intercambiables en caliente (<em>hot-swap</em>)</strong>: se cambian sin apagar el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr>.</li>
@@ -1077,7 +1124,7 @@
 <ul>
 <li>Con margen del 25 %: 770 × 1,25 ≈ <strong>963 W</strong>.</li>
 <li>El <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> elegido tiene FP 0,9: 963 / 0,9 ≈ <strong>1070 VA</strong>.</li>
-<li>Elegimos un modelo comercial superior: <strong>1500 VA / 1350 W</strong>, line-interactive u online, formato rack.</li>
+<li>Elegimos un modelo comercial superior: <strong>1500 VA / 1350 W</strong>, interactivo (<em>line-interactive</em>) u online, formato rack.</li>
 </ul>
 <p>La carga real será 770 / 1350 ≈ 57 % de su capacidad. Según la tabla del fabricante, a esa carga la autonomía será de unos minutos: suficiente para un apagado ordenado, no para seguir trabajando.</p>
 </div>
@@ -1141,13 +1188,12 @@
 </tbody>
 </table>
 <p>En un <abbr title="Centro de Procesamiento de Datos">CPD</abbr>, el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> forma parte de una cadena con el generador:</p>
-<pre class="mermaid"><code>flowchart LR
-    R[Red eléctrica] --&gt; ATS{ATS&lt;br&gt;conmutador&lt;br&gt;automático}
-    G[Generador&lt;br&gt;diésel] --&gt; ATS
-    ATS --&gt; SA[SAI A] --&gt; PA[PDU A]
-    ATS --&gt; SB[SAI B] --&gt; PB[PDU B]
-    PA --&gt; S1[Servidor&lt;br&gt;fuente 1]
-    PB --&gt; S2[Servidor&lt;br&gt;fuente 2]</code></pre>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/cpd_alimentacion.svg" data-desc-position="bottom"><img alt="Cadena de alimentación de un CPD" class="center" src="img/02/cpd_alimentacion.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Cadena de alimentación de un <abbr title="Centro de Procesamiento de Datos">CPD</abbr> con doble línea (A y B)</p>
+</figcaption>
+</figure>
 <ul>
 <li>Si falla la red, el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> mantiene los equipos mientras arranca el generador (suele tardar entre 10 y 30 segundos).</li>
 <li>El <strong><abbr title="Automatic Transfer Switch: conmutador automático de transferencia">ATS</abbr></strong> (<em>Automatic Transfer Switch</em>) cambia la alimentación de la red al generador.</li>
@@ -1278,7 +1324,9 @@
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

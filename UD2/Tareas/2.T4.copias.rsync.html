@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T5.copias.rsync.html">
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T4.copias.rsync.html">
       
       
       
@@ -15,7 +15,7 @@
     
     
       
-        <title>Tarea 2.T5: Copias de seguridad con rsync - 2SMR Seguridad Informática</title>
+        <title>Tarea 2.T4: Copias de seguridad con rsync - 2SMR Seguridad Informática</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tarea-2t5-copias-de-seguridad-con-rsync" class="md-skip">
+        <a href="#tarea-2t4-copias-de-seguridad-con-rsync" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tarea 2.T5: Copias de seguridad con rsync
+              Tarea 2.T4: Copias de seguridad con rsync
             
           </span>
         </div>
@@ -666,9 +666,9 @@
 
 
 
-<h1 id="tarea-2t5-copias-de-seguridad-con-rsync">Tarea 2.T5: Copias de seguridad con rsync<a class="headerlink" href="#tarea-2t5-copias-de-seguridad-con-rsync" title="Permanent link">¶</a></h1>
+<h1 id="tarea-2t4-copias-de-seguridad-con-rsync">Tarea 2.T4: Copias de seguridad con rsync<a class="headerlink" href="#tarea-2t4-copias-de-seguridad-con-rsync" title="Permanent link">¶</a></h1>
 <h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
-<p>La clínica dental ya tiene un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1 e instantáneas (tarea 2.T4). Pero el <strong>servidor de citas</strong>, un Linux con la base de datos y los informes, no tiene copia de seguridad: si se rompe o lo cifra un ransomware, se pierde todo. Te piden que el servidor haga <strong>copias automáticas cada noche</strong> en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, que se puedan recuperar los datos de <strong>días anteriores</strong> y que las copias <strong>no ocupen más de lo necesario</strong>.</p>
+<p>La clínica dental ya tiene un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1 e instantáneas (tarea 2.T3). Pero el <strong>servidor de citas</strong>, un Linux con la base de datos y los informes, no tiene copia de seguridad: si se rompe o lo cifra un ransomware, se pierde todo. Te piden que el servidor haga <strong>copias automáticas cada noche</strong> en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, que se puedan recuperar los datos de <strong>días anteriores</strong> y que las copias <strong>no ocupen más de lo necesario</strong>.</p>
 <p>La práctica tiene dos partes:</p>
 <ul>
 <li><strong>Parte 1 (guiada)</strong>: preparas el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como destino, configuras el acceso por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> con claves, haces copias versionadas con <code>rsync</code>, las programas con <code>cron</code> y pruebas a restaurar.</li>
@@ -712,7 +712,7 @@
 <h2 id="2-punto-de-partida">2. Punto de partida<a class="headerlink" href="#2-punto-de-partida" title="Permanent link">¶</a></h2>
 <h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">¶</a></h3>
 <ul>
-<li>El <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> TrueNAS</strong> de la tarea 2.T4, con el pool <code>datos</code>.</li>
+<li>El <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> TrueNAS</strong> de la tarea 2.T3, con el pool <code>datos</code>.</li>
 <li>Una máquina virtual <strong>AlmaLinux 9</strong> sin entorno gráfico, con <strong>1 GB</strong> de RAM, en la <strong>misma red</strong> que TrueNAS (adaptador puente o solo-anfitrión, igual que TrueNAS). Será el servidor de citas.</li>
 <li>Haber leído el apartado <a href="../5.backup.html">5. Copias de seguridad</a> de los apuntes.</li>
 </ul>
@@ -769,10 +769,10 @@
     O --- C</code></pre>
 <p>Cada noche se crea en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> una carpeta con la fecha. Todas parecen copias completas, pero los ficheros que no han cambiado son <strong>enlaces duros</strong> a la copia anterior: no se vuelven a transferir ni ocupan espacio otra vez.</p>
 <h3 id="24-como-se-evalua">2.4. Cómo se evalúa<a class="headerlink" href="#24-como-se-evalua" title="Permanent link">¶</a></h3>
-<p>Como en la tarea 2.T4, las pruebas salen de los propios equipos:</p>
+<p>Como en la tarea 2.T3, las pruebas salen de los propios equipos:</p>
 <ol>
 <li>Al final ejecutas en el servidor el script <a href="assets/rsync/evidencias_copias.sh"><code>evidencias_copias.sh</code></a>, que guarda en un fichero tu <code>crontab</code>, tus scripts, el registro de copias y el estado de las copias en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>.</li>
-<li>Si haces el reto B, ejecutas también el <code>evidencias.sh</code> de la tarea 2.T4 en TrueNAS, que muestra las instantáneas.</li>
+<li>Si haces el reto B, ejecutas también el <code>evidencias.sh</code> de la tarea 2.T3 en TrueNAS, que muestra las instantáneas.</li>
 <li>Entregas una hoja de respuestas corta con las preguntas y las fichas del reto.</li>
 </ol>
 <h2 id="3-parte-1-montaje-guiado">3. Parte 1: montaje guiado<a class="headerlink" href="#3-parte-1-montaje-guiado" title="Permanent link">¶</a></h2>
@@ -916,7 +916,7 @@
 <p>Descarga <a href="assets/rsync/copias.conf"><code>copias.conf</code></a> y <a href="assets/rsync/copia.sh"><code>copia.sh</code></a> en tu carpeta personal del servidor (con <code>curl -O</code> y la dirección del enlace, o copiando el contenido con <code>nano</code>). Cambia la IP de <code>copias.conf</code> por la de tu <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>.</p>
 <details class="example">
 <summary>Contenido de los scripts</summary>
-<div class="language-bash highlight"><span class="filename">copias.conf</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Configuración de las copias de seguridad (tarea 2.T5).</span>
+<div class="language-bash highlight"><span class="filename">copias.conf</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Configuración de las copias de seguridad (tarea 2.T4).</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="c1"># Cambia la IP por la de tu TrueNAS.</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nv">NAS</span><span class="o">=</span><span class="s2">"copias@192.168.1.50"</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nv">ORIGEN</span><span class="o">=</span><span class="s2">"/srv/clinica/"</span>
@@ -1030,7 +1030,7 @@
 <details class="example">
 <summary>Contenido del script</summary>
 <div class="language-bash highlight"><span class="filename">evidencias_copias.sh</span><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="ch">#!/bin/bash</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># Recoge las evidencias de la tarea 2.T5 en un fichero de texto.</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># Recoge las evidencias de la tarea 2.T4 en un fichero de texto.</span>
 </span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="c1"># Uso (en el servidor, con tu usuario, no con sudo):  bash evidencias_copias.sh</span>
 </span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>
 </span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/copias.conf"</span>
@@ -1076,7 +1076,7 @@
 </span></code></pre></div>
 </details>
 <h2 id="4-parte-2-reto">4. Parte 2: reto<a class="headerlink" href="#4-parte-2-reto" title="Permanent link">¶</a></h2>
-<p>Como en la tarea 2.T4, aquí no hay pasos: tienes los requisitos y cómo comprobarlos.</p>
+<p>Como en la tarea 2.T3, aquí no hay pasos: tienes los requisitos y cómo comprobarlos.</p>
 <h3 id="41-reto-a-rotacion-de-copias">4.1. Reto A: rotación de copias<a class="headerlink" href="#41-reto-a-rotacion-de-copias" title="Permanent link">¶</a></h3>
 <p>Si se hace una copia cada noche y no se borra ninguna, el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> acabará lleno. La clínica quiere aplicar un esquema <strong>abuelo-padre-hijo</strong> simplificado (apartado 5.3 de los apuntes):</p>
 <p><strong>Requisitos</strong>:</p>
@@ -1100,7 +1100,7 @@
 </ul>
 <div class="language-bash highlight"><span class="filename">Simulación del ataque (solo en el laboratorio)</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"rm -rf /mnt/datos/copias/srv-tuapellido/*"</span>
 </span></code></pre></div>
-<p><strong>Cómo comprobarlo</strong>: tras la recuperación, la carpeta <code>srv-tuapellido</code> vuelve a tener sus copias y <code>ultima</code>. Ejecuta el <code>evidencias.sh</code> de la tarea 2.T4 en TrueNAS: debe mostrar la tarea de instantáneas de <code>datos/copias</code> y las instantáneas.</p>
+<p><strong>Cómo comprobarlo</strong>: tras la recuperación, la carpeta <code>srv-tuapellido</code> vuelve a tener sus copias y <code>ultima</code>. Ejecuta el <code>evidencias.sh</code> de la tarea 2.T3 en TrueNAS: debe mostrar la tarea de instantáneas de <code>datos/copias</code> y las instantáneas.</p>
 <h3 id="43-pistas">4.3. Pistas<a class="headerlink" href="#43-pistas" title="Permanent link">¶</a></h3>
 <details class="tip">
 <summary>Pistas del reto A</summary>
@@ -1116,7 +1116,7 @@
 <details class="tip">
 <summary>Pistas del reto B</summary>
 <ul>
-<li>Es lo mismo que hiciste en el apartado 3.8 de la tarea 2.T4, pero con otro dataset.</li>
+<li>Es lo mismo que hiciste en el apartado 3.8 de la tarea 2.T3, pero con otro dataset.</li>
 <li>El usuario <code>copias</code> puede borrar ficheros, pero <strong>no</strong> puede borrar instantáneas de <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>: eso solo lo hace un administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>.</li>
 <li>Para no deshacer todo con <strong>Rollback</strong>, puedes copiar desde la instantánea: <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> las muestra, de solo lectura, en la carpeta oculta <code>/mnt/datos/copias/.zfs/snapshot/</code>.</li>
 </ul>
@@ -1146,7 +1146,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>evidencias_nas-tuapellido.txt</code></td>
-<td style="text-align: left;">Solo si haces el reto B: generado por el script de la tarea 2.T4.</td>
+<td style="text-align: left;">Solo si haces el reto B: generado por el script de la tarea 2.T3.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>respuestas.pdf</code></td>
@@ -1236,7 +1236,9 @@
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

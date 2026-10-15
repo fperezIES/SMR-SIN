@@ -94,7 +94,7 @@
     "50": { name: "RAID 50",  need: "número par de discos, mínimo 6 (dos grupos RAID 5)", ok: n => n >= 6 && n % 2 === 0 },
   };
   const ORDER = ["0", "1", "5", "6", "10", "01", "50"];
-  const ROWS = "ABCD";
+  const ROWS = "ABCDEFGHIJKL";
 
   // Capacidad útil en número de discos y tipo de redundancia
   function usableDisks(l, n) {
@@ -145,10 +145,19 @@
     return { caption: "", list: [{ label: "", disks: idx(n) }] };
   }
 
-  // Bloques de cada disco en las 4 primeras bandas
+  // Bandas que se dibujan: 4, salvo en los niveles con paridad, donde hacen falta
+  // tantas como discos (o como discos por grupo en RAID 50) para que la paridad
+  // dé la vuelta completa y se vea repartida entre todos
+  function stripes(l, n) {
+    if (l === "5" || l === "6") return Math.max(4, n);
+    if (l === "50") return Math.max(4, n / 2);
+    return 4;
+  }
+
+  // Bloques de cada disco en las primeras bandas
   function layout(l, n) {
     const disks = Array.from({ length: n }, () => []);
-    for (let s = 0; s < ROWS.length; s++) {
+    for (let s = 0; s < stripes(l, n); s++) {
       const L = ROWS[s];
       if (l === "0") for (let d = 0; d < n; d++) disks[d].push([L + (d + 1), "data"]);
       if (l === "1") for (let d = 0; d < n; d++) disks[d].push(["A" + (s + 1), d ? "copy" : "data"]);

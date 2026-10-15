@@ -666,10 +666,10 @@
 <h3 id="informe-detallado-de-la-vulnerabilidad-heartbleed">Informe Detallado de la Vulnerabilidad <strong>Heartbleed</strong><a class="headerlink" href="#informe-detallado-de-la-vulnerabilidad-heartbleed" title="Permanent link">¶</a></h3>
 <hr>
 <h4 id="introduccion"><strong>Introducción</strong><a class="headerlink" href="#introduccion" title="Permanent link">¶</a></h4>
-<p>La vulnerabilidad <strong>Heartbleed</strong> (identificada como <strong>CVE-2014-0160</strong>) fue una de las vulnerabilidades más críticas y ampliamente explotadas de la última década. Descubierta en abril de 2014, afectó a una versión específica de la popular biblioteca de código abierto <strong>OpenSSL</strong>, que se utiliza para implementar el protocolo <strong>SSL/TLS</strong> en servidores web y otros sistemas. Esta vulnerabilidad permitió a los atacantes extraer información confidencial directamente de la memoria de los servidores afectados, comprometiendo claves privadas, contraseñas, nombres de usuario y otros datos sensibles.</p>
+<p>La vulnerabilidad <strong>Heartbleed</strong> (identificada como <strong>CVE-2014-0160</strong>) fue una de las vulnerabilidades más críticas y ampliamente explotadas de la última década. Descubierta en abril de 2014, afectó a una versión específica de la popular biblioteca de código abierto <strong>OpenSSL</strong>, que se utiliza para implementar el protocolo <strong><abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr></strong> en servidores web y otros sistemas. Esta vulnerabilidad permitió a los atacantes extraer información confidencial directamente de la memoria de los servidores afectados, comprometiendo claves privadas, contraseñas, nombres de usuario y otros datos sensibles.</p>
 <hr>
 <h4 id="descripcion-de-la-vulnerabilidad"><strong>Descripción de la Vulnerabilidad</strong><a class="headerlink" href="#descripcion-de-la-vulnerabilidad" title="Permanent link">¶</a></h4>
-<p>Heartbleed es un fallo de software en la implementación de la extensión <strong>heartbeat</strong> del protocolo <strong>TLS/DTLS</strong> en OpenSSL. Esta extensión permite que un cliente y un servidor mantengan una conexión abierta enviando mensajes de "heartbeat" ("latido") periódicos para asegurarse de que la conexión sigue viva, sin necesidad de volver a establecerla desde cero.</p>
+<p>Heartbleed es un fallo de software en la implementación de la extensión <strong>heartbeat</strong> del protocolo <strong><abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>/DTLS</strong> en OpenSSL. Esta extensión permite que un cliente y un servidor mantengan una conexión abierta enviando mensajes de "heartbeat" ("latido") periódicos para asegurarse de que la conexión sigue viva, sin necesidad de volver a establecerla desde cero.</p>
 <p>La vulnerabilidad reside en la forma en que se implementa el manejo de estos mensajes <strong>heartbeat</strong>. Un atacante podía enviar un mensaje malformado al servidor, solicitando una cantidad mayor de datos de los que originalmente enviaba en el mensaje, y el servidor, debido a una falta de validación adecuada, devolvía esos datos adicionales, que provenían directamente de su memoria.</p>
 <h5 id="detalles-tecnicos"><strong>Detalles Técnicos</strong><a class="headerlink" href="#detalles-tecnicos" title="Permanent link">¶</a></h5>
 <ul>
@@ -681,17 +681,17 @@
 1. El cliente envía una solicitud indicando que enviará, por ejemplo, 1 byte de datos y solicita 64 KB de respuesta.
 2. El servidor no valida correctamente el tamaño de los datos y responde enviando 64 KB de su memoria, que podrían contener cualquier tipo de información sensible.</p>
 <p>Este fallo permitió que los atacantes accedieran a datos almacenados en la memoria de los servidores afectados, que incluía:
-- <strong>Claves privadas</strong>: Utilizadas para asegurar las conexiones TLS.
+- <strong>Claves privadas</strong>: Utilizadas para asegurar las conexiones <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>.
 - <strong>Nombres de usuario y contraseñas</strong>.
 - <strong>Datos sensibles</strong> transmitidos en la sesión segura.
 - <strong>Cookies de sesión</strong>.</p>
 <hr>
 <h4 id="impacto-de-heartbleed"><strong>Impacto de Heartbleed</strong><a class="headerlink" href="#impacto-de-heartbleed" title="Permanent link">¶</a></h4>
-<p>El impacto de Heartbleed fue devastador debido a la amplia adopción de OpenSSL en servidores web y otros dispositivos. Dado que OpenSSL era la biblioteca más común para implementar SSL/TLS, muchas de las conexiones seguras en Internet estaban en riesgo.</p>
+<p>El impacto de Heartbleed fue devastador debido a la amplia adopción de OpenSSL en servidores web y otros dispositivos. Dado que OpenSSL era la biblioteca más común para implementar <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>, muchas de las conexiones seguras en Internet estaban en riesgo.</p>
 <h5 id="alcance-de-los-sistemas-afectados"><strong>Alcance de los sistemas afectados</strong><a class="headerlink" href="#alcance-de-los-sistemas-afectados" title="Permanent link">¶</a></h5>
 <ul>
 <li><strong>Servidores web</strong>: Un gran número de sitios web y servicios en línea que utilizaban versiones vulnerables de OpenSSL quedaron expuestos, permitiendo que los atacantes accedieran a datos sensibles.</li>
-<li><strong>Dispositivos de red</strong>: Muchos routers, firewalls y dispositivos IoT que implementaban SSL/TLS utilizando OpenSSL fueron vulnerables.</li>
+<li><strong>Dispositivos de red</strong>: Muchos routers, firewalls y dispositivos IoT que implementaban <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> utilizando OpenSSL fueron vulnerables.</li>
 <li><strong>Sistemas operativos</strong>: Distribuciones de Linux como Ubuntu, Debian, CentOS y otros que dependían de OpenSSL también se vieron afectadas.</li>
 </ul>
 <h5 id="gravedad-de-la-vulnerabilidad"><strong>Gravedad de la vulnerabilidad</strong><a class="headerlink" href="#gravedad-de-la-vulnerabilidad" title="Permanent link">¶</a></h5>
@@ -706,7 +706,7 @@
 <h5 id="casos-conocidos-de-explotacion"><strong>Casos conocidos de explotación</strong><a class="headerlink" href="#casos-conocidos-de-explotacion" title="Permanent link">¶</a></h5>
 <ul>
 <li><strong>Yahoo</strong>: Los servidores de Yahoo se vieron afectados, y durante un tiempo los atacantes pudieron capturar correos electrónicos y otra información sensible.</li>
-<li><strong>Content Delivery Networks (CDN)</strong>: Algunas redes de distribución de contenido que utilizan TLS para proteger el tráfico web también se vieron comprometidas.</li>
+<li><strong>Content Delivery Networks (CDN)</strong>: Algunas redes de distribución de contenido que utilizan <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> para proteger el tráfico web también se vieron comprometidas.</li>
 <li><strong>Explotación en routers y dispositivos de red</strong>: Los atacantes también explotaron Heartbleed para obtener acceso a dispositivos de red y comprometer el tráfico cifrado.</li>
 </ul>
 <hr>
@@ -714,7 +714,7 @@
 <h5 id="parche-de-openssl"><strong>Parche de OpenSSL</strong><a class="headerlink" href="#parche-de-openssl" title="Permanent link">¶</a></h5>
 <p>La solución inmediata para Heartbleed fue la publicación de una versión parcheada de OpenSSL (<strong>OpenSSL 1.0.1g</strong>), que corrigió el problema de validación de la extensión heartbeat. Además, se instó a los administradores de sistemas a:
 1. <strong>Actualizar OpenSSL</strong> a una versión segura.
-2. <strong>Revocar y regenerar certificados SSL/TLS</strong>: Dado que Heartbleed permitía la extracción de claves privadas, se recomendó la revocación de todos los certificados SSL/TLS comprometidos y la generación de nuevos.
+2. <strong>Revocar y regenerar certificados <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr></strong>: Dado que Heartbleed permitía la extracción de claves privadas, se recomendó la revocación de todos los certificados <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> comprometidos y la generación de nuevos.
 3. <strong>Restablecer contraseñas</strong>: A los usuarios de servicios afectados se les recomendó cambiar sus contraseñas, ya que podían haber sido comprometidas durante el periodo en el que los sistemas eran vulnerables.
 4. <strong>Monitorear vulnerabilidades similares</strong>: Se pidió a las organizaciones que revisaran sus sistemas para detectar posibles ataques y monitorearan el tráfico anómalo.</p>
 <h5 id="lecciones-aprendidas"><strong>Lecciones aprendidas</strong><a class="headerlink" href="#lecciones-aprendidas" title="Permanent link">¶</a></h5>
@@ -729,7 +729,9 @@
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

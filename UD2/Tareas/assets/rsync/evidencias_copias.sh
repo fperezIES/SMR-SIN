@@ -1,5 +1,5 @@
 #!/bin/bash
-# Recoge las evidencias de la tarea 2.T5 en un fichero de texto.
+# Recoge las evidencias de la tarea 2.T4 en un fichero de texto.
 # Uso (en el servidor, con tu usuario, no con sudo):  bash evidencias_copias.sh
 
 source "$HOME/copias.conf"

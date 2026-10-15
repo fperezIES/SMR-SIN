@@ -632,27 +632,63 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#33-capacidad-multiplos-decimales-y-binarios" class="md-nav__link">
+  <a href="#33-formatos-e-interfaces" class="md-nav__link">
     <span class="md-ellipsis">
-      3.3. Capacidad: múltiplos decimales y binarios
+      3.3. Formatos e interfaces
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#34-fiabilidad-y-durabilidad" class="md-nav__link">
+  <a href="#34-capacidad-multiplos-decimales-y-binarios" class="md-nav__link">
     <span class="md-ellipsis">
-      3.4. Fiabilidad y durabilidad
+      3.4. Capacidad: múltiplos decimales y binarios
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#35-monitorizacion-smart" class="md-nav__link">
+  <a href="#35-rendimiento" class="md-nav__link">
     <span class="md-ellipsis">
-      3.5. Monitorización SMART
+      3.5. Rendimiento
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-fiabilidad-y-durabilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6. Fiabilidad y durabilidad
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-gamas-de-discos" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7. Gamas de discos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#38-como-elegir-un-disco" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.8. Cómo elegir un disco
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#39-monitorizacion-smart" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.9. Monitorización SMART
     </span>
   </a>
   
@@ -803,7 +839,7 @@
 </tr>
 </tbody>
 </table>
-<p>Mejorar un factor suele empeorar otro o subir el precio. Por eso no existe un almacenamiento "mejor", sino el adecuado para cada uso.</p>
+<p>Mejorar un factor suele empeorar otro o subir el precio. Por eso no existe un almacenamiento "mejor", sino el adecuado para cada uso. En este apartado aprenderás a leer las características de un disco para elegir el adecuado (<a href="#38-como-elegir-un-disco">3.8</a>).</p>
 <h2 id="32-medios-de-almacenamiento">3.2. Medios de almacenamiento<a class="headerlink" href="#32-medios-de-almacenamiento" title="Permanent link">¶</a></h2>
 <h3 id="discos-duros-hdd">Discos duros (<abbr title="Hard Disk Drive: disco duro">HDD</abbr>)<a class="headerlink" href="#discos-duros-hdd" title="Permanent link">¶</a></h3>
 <p>Un <strong><abbr title="Hard Disk Drive: disco duro">HDD</abbr></strong> (<em>Hard Disk Drive</em>) guarda los datos en <strong>platos</strong> magnéticos que giran a alta velocidad. Un <strong>cabezal</strong> montado en un brazo móvil lee y escribe sobre ellos.</p>
@@ -816,9 +852,20 @@
 <ul>
 <li><strong>Ventajas</strong>: gran capacidad (más de 20 TB) y el menor precio por TB entre los discos.</li>
 <li><strong>Inconvenientes</strong>: tiene piezas móviles, así que es sensible a golpes y vibraciones. El acceso aleatorio es lento porque el cabezal tiene que moverse.</li>
-<li><strong>Velocidad de giro</strong> (RPM, revoluciones por minuto): 5400 (bajo consumo), 7200 (uso general), 10 000 y 15 000 (servidores, hoy casi sustituidos por <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>).</li>
+<li><strong>Velocidad de giro</strong> (<abbr title="Revoluciones por minuto">RPM</abbr>, revoluciones por minuto): 5400 (bajo consumo), 7200 (uso general), 10 000 y 15 000 (servidores, hoy casi sustituidos por <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>).</li>
 <li><strong>Uso típico</strong>: almacenamiento masivo, <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, copias de seguridad.</li>
 </ul>
+<p>Los <abbr title="Hard Disk Drive: disco duro">HDD</abbr> graban las pistas de dos formas. Es un dato clave al elegir un disco para un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> (<a href="#37-gamas-de-discos">3.7</a>):</p>
+<ul>
+<li><strong><abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr></strong> (<em>Conventional Magnetic Recording</em>, grabación convencional): cada pista se escribe por separado. Rendimiento estable.</li>
+<li><strong>SMR</strong> (<em>Shingled Magnetic Recording</em>, grabación en tejas): las pistas se solapan como las tejas de un tejado para meter más datos. Para reescribir una pista hay que reescribir también las vecinas, así que las escrituras aleatorias son <strong>muy lentas</strong>.</li>
+</ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/cmr_smr.svg" data-desc-position="bottom"><img alt="Grabación CMR frente a SMR" class="center" src="img/02/cmr_smr.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Al reescribir una pista, un disco <abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr> escribe solo esa pista; un disco SMR tiene que reescribir todas las que vienen detrás hasta el final de la banda</p>
+</figcaption>
+</figure>
 <h3 id="unidades-de-estado-solido-ssd">Unidades de estado sólido (<abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>)<a class="headerlink" href="#unidades-de-estado-solido-ssd" title="Permanent link">¶</a></h3>
 <p>Un <strong><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr></strong> (<em>Solid State Drive</em>) guarda los datos en chips de <strong>memoria flash NAND</strong>, sin piezas móviles.</p>
 <figure>
@@ -829,7 +876,7 @@
 </figure>
 <ul>
 <li><strong>Ventajas</strong>: mucho más rápido, sobre todo en acceso aleatorio. Resiste golpes, consume menos y no hace ruido.</li>
-<li><strong>Inconvenientes</strong>: más caro por TB y las celdas se desgastan con cada escritura (ver <a href="#34-fiabilidad-y-durabilidad">3.4</a>).</li>
+<li><strong>Inconvenientes</strong>: más caro por TB y las celdas se desgastan con cada escritura (ver <a href="#36-fiabilidad-y-durabilidad">3.6</a>).</li>
 <li><strong>Uso típico</strong>: sistema operativo, bases de datos, máquinas virtuales, portátiles.</li>
 </ul>
 <p>Cada celda de memoria puede guardar uno o varios bits. Cuantos más bits por celda, más capacidad y menos precio, pero menos velocidad y durabilidad:</p>
@@ -844,25 +891,25 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">SLC</td>
+<td style="text-align: left;"><abbr title="Single-Level Cell: 1 bit por celda flash">SLC</abbr></td>
 <td style="text-align: center;">1</td>
 <td style="text-align: left;">Muy alta</td>
 <td style="text-align: left;">Industrial, cachés</td>
 </tr>
 <tr>
-<td style="text-align: left;">MLC</td>
+<td style="text-align: left;"><abbr title="Multi-Level Cell: 2 bits por celda flash">MLC</abbr></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: left;">Alta</td>
 <td style="text-align: left;"><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> empresariales antiguos</td>
 </tr>
 <tr>
-<td style="text-align: left;">TLC</td>
+<td style="text-align: left;"><abbr title="Triple-Level Cell: 3 bits por celda flash">TLC</abbr></td>
 <td style="text-align: center;">3</td>
 <td style="text-align: left;">Media</td>
 <td style="text-align: left;">La mayoría de <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> actuales</td>
 </tr>
 <tr>
-<td style="text-align: left;">QLC</td>
+<td style="text-align: left;"><abbr title="Quad-Level Cell: 4 bits por celda flash">QLC</abbr></td>
 <td style="text-align: center;">4</td>
 <td style="text-align: left;">Baja</td>
 <td style="text-align: left;">Gran capacidad, datos que se leen mucho y se escriben poco</td>
@@ -919,6 +966,47 @@
 </tr>
 </tbody>
 </table>
+<h2 id="33-formatos-e-interfaces">3.3. Formatos e interfaces<a class="headerlink" href="#33-formatos-e-interfaces" title="Permanent link">¶</a></h2>
+<p>Antes de comprar un disco hay que comprobar que <strong>cabe</strong> en el equipo (formato) y que se puede <strong>conectar</strong> (interfaz).</p>
+<h3 id="formatos-fisicos">Formatos físicos<a class="headerlink" href="#formatos-fisicos" title="Permanent link">¶</a></h3>
+<p>El <strong>formato</strong> (<em>form factor</em>) es el tamaño y la forma del disco:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/formatos_disco.svg" data-desc-position="bottom"><img alt="Formatos de disco a escala" class="center" src="img/02/formatos_disco.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Formatos de disco más habituales, a escala, y muescas del conector M.2</p>
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Formato</th>
+<th style="text-align: left;">Qué es</th>
+<th style="text-align: left;">Dónde se usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>3,5"</strong></td>
+<td style="text-align: left;">El tamaño clásico de los <abbr title="Hard Disk Drive: disco duro">HDD</abbr>.</td>
+<td style="text-align: left;">PC de sobremesa, <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, servidores de almacenamiento.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2,5"</strong></td>
+<td style="text-align: left;">Más pequeño. <abbr title="Hard Disk Drive: disco duro">HDD</abbr> y <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> o <abbr title="Serial Attached SCSI: interfaz de discos de servidor">SAS</abbr>.</td>
+<td style="text-align: left;">Portátiles, servidores, ampliar un PC sin M.2.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>M.2</strong></td>
+<td style="text-align: left;">Una tarjeta que se atornilla a la placa base. El número indica el tamaño: 2280 = 22 mm de ancho y 80 mm de largo.</td>
+<td style="text-align: left;">Portátiles y PC actuales.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>U.2</strong></td>
+<td style="text-align: left;">Igual que un 2,5" (15 mm de grosor), pero con conector <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>.</td>
+<td style="text-align: left;">Bahías de servidores. Se cambia en caliente.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">¶</a></h3>
 <p>La <strong>interfaz</strong> es la conexión entre el disco y el equipo. Limita la velocidad máxima:</p>
 <table>
@@ -952,7 +1040,7 @@
 <p>Las interfaces se miden en <strong>gigabits</strong> por segundo (Gb/s) y los discos en <strong>megabytes</strong> por segundo (MB/s). Un byte son 8 bits, así que 6 Gb/s equivalen a unos 600 MB/s útiles.</p>
 </div>
 <h3 id="interfaz-sata">Interfaz <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr><a class="headerlink" href="#interfaz-sata" title="Permanent link">¶</a></h3>
-<p>Un disco <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> tiene dos conectores: uno pequeño de <strong>datos</strong> (7 contactos), que va a la placa base con un cable <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>, y otro más ancho de <strong>alimentación</strong> (15 contactos), que va a la fuente. Los discos de 2,5" (portátiles y <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>) y de 3,5" (PC y <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>) usan los mismos conectores.</p>
+<p>Un disco <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> tiene dos conectores: uno pequeño de <strong>datos</strong> (7 contactos), que va a la placa base con un cable <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>, y otro más ancho de <strong>alimentación</strong> (15 contactos), que va a la fuente. Los discos de 2,5" y de 3,5" usan los mismos conectores.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/foto_conectores_sata.jpg" data-desc-position="bottom"><img alt="Conectores SATA de un disco de 2,5&quot; y otro de 3,5&quot;" class="center" src="img/02/foto_conectores_sata.jpg" style="width: 65%;"></a></p>
 <figcaption>
@@ -972,11 +1060,7 @@
 <p>Una controladora o una bahía <strong><abbr title="Serial Attached SCSI: interfaz de discos de servidor">SAS</abbr></strong> acepta discos <strong><abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr></strong>: por eso muchos servidores mezclan los dos. Una placa o una bahía <strong><abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr></strong> <strong>no</strong> acepta discos <abbr title="Serial Attached SCSI: interfaz de discos de servidor">SAS</abbr>: el puente del conector impide enchufarlos. Compruébalo antes de comprar discos para un servidor.</p>
 </div>
 <h3 id="interfaz-nvme">Interfaz <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr><a class="headerlink" href="#interfaz-nvme" title="Permanent link">¶</a></h3>
-<p><strong><abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr></strong> no es un conector, sino el <strong>protocolo</strong> con el que el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> se comunica directamente por el bus <strong><abbr title="PCI Express: bus de alta velocidad de la placa base">PCIe</abbr></strong>, el mismo de las tarjetas gráficas. Se usa con dos formatos físicos:</p>
-<ul>
-<li><strong>M.2</strong>: una tarjeta pequeña que se atornilla a la placa base. Es lo habitual en portátiles y PC.</li>
-<li><strong>U.2</strong>: un disco de 2,5" con un conector propio que va en las bahías de los servidores y se puede cambiar en caliente.</li>
-</ul>
+<p><strong><abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr></strong> (<em>Non-Volatile Memory Express</em>) no es un conector, sino el <strong>protocolo</strong> con el que el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> se comunica directamente por el bus <strong><abbr title="PCI Express: bus de alta velocidad de la placa base">PCIe</abbr></strong>, el mismo de las tarjetas gráficas. Se usa con dos formatos físicos: <strong>M.2</strong> en portátiles y PC, y <strong>U.2</strong> en servidores.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/foto_m2_ranura.jpg" data-desc-position="bottom"><img alt="SSD NVMe en una ranura M.2" class="center" src="img/02/foto_m2_ranura.jpg" style="width: 65%;"></a></p>
 <figcaption>
@@ -991,16 +1075,21 @@
 </figure>
 <div class="admonition warning">
 <p class="admonition-title">M.2 no siempre es <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr></p>
-<p><strong>M.2</strong> es solo el formato de la tarjeta. Hay <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> M.2 que funcionan por <strong><abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr></strong> y van a la velocidad de un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> (unos 550 MB/s). Además, algunas ranuras M.2 solo admiten <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> y otras solo <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>. Antes de comprar, comprueba en la ficha del <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> y en el manual de la placa que los dos son <strong><abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr></strong>.</p>
+<p><strong>M.2</strong> es solo el formato de la tarjeta. Hay <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> M.2 que funcionan por <strong><abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr></strong> y van a la velocidad de un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> (unos 550 MB/s). Las <strong>muescas</strong> del conector dan una pista (ver el esquema de formatos):</p>
+<ul>
+<li><strong>Una muesca</strong> (<em>M key</em>): <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>.</li>
+<li><strong>Dos muescas</strong> (<em>B+M key</em>): casi siempre <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>.</li>
+</ul>
+<p>Además, algunas ranuras M.2 solo admiten <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> y otras solo <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>. Antes de comprar, comprueba en la ficha del <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> y en el manual de la placa que los dos son <strong><abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr></strong>.</p>
 </div>
-<h2 id="33-capacidad-multiplos-decimales-y-binarios">3.3. Capacidad: múltiplos decimales y binarios<a class="headerlink" href="#33-capacidad-multiplos-decimales-y-binarios" title="Permanent link">¶</a></h2>
+<h2 id="34-capacidad-multiplos-decimales-y-binarios">3.4. Capacidad: múltiplos decimales y binarios<a class="headerlink" href="#34-capacidad-multiplos-decimales-y-binarios" title="Permanent link">¶</a></h2>
 <p>Los fabricantes miden la capacidad con <strong>prefijos decimales</strong> (base 10). Los sistemas operativos, como Windows, la calculan en <strong>base 2</strong>. Por eso un disco "pierde" capacidad al conectarlo.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Decimal (SI)</th>
 <th style="text-align: left;">Valor</th>
-<th style="text-align: left;">Binario (IEC)</th>
+<th style="text-align: left;">Binario (<abbr title="International Electrotechnical Commission: Comisión Electrotécnica Internacional, organismo de normas eléctricas">IEC</abbr>)</th>
 <th style="text-align: left;">Valor</th>
 </tr>
 </thead>
@@ -1050,7 +1139,65 @@
 <p>4 × 10¹² / 2⁴⁰ ≈ <strong>3,64 TiB</strong>, que Windows muestra como "3,63 TB".</p>
 <p>En <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0 se suma la capacidad de los 4 discos: 16 TB = 16 × 10¹² / 2⁴⁰ ≈ <strong>14,55 TiB</strong>.</p>
 </details>
-<h2 id="34-fiabilidad-y-durabilidad">3.4. Fiabilidad y durabilidad<a class="headerlink" href="#34-fiabilidad-y-durabilidad" title="Permanent link">¶</a></h2>
+<h2 id="35-rendimiento">3.5. Rendimiento<a class="headerlink" href="#35-rendimiento" title="Permanent link">¶</a></h2>
+<p>Las fichas dan dos tipos de velocidad. Sirven para cosas distintas:</p>
+<ul>
+<li><strong>Velocidad secuencial</strong> (MB/s): leer o escribir datos <strong>seguidos</strong>, como al copiar un vídeo o una imagen de disco. Es la cifra grande de la caja.</li>
+<li><strong>Velocidad aleatoria</strong> (<abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr>, <em>Input/Output Operations Per Second</em>, operaciones de entrada/salida por segundo): cuántos bloques <strong>pequeños y dispersos</strong> (normalmente de 4 KiB) puede leer o escribir por segundo. Es lo que pide el sistema operativo al arrancar, una base de datos o un servidor con máquinas virtuales.</li>
+<li><strong>Latencia</strong>: lo que tarda en responder a una petición. En un <abbr title="Hard Disk Drive: disco duro">HDD</abbr> es el tiempo que tarda el cabezal en llegar al dato.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><abbr title="Hard Disk Drive: disco duro">HDD</abbr> 7200 <abbr title="Revoluciones por minuto">RPM</abbr></th>
+<th style="text-align: center;"><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr></th>
+<th style="text-align: center;"><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr> (<abbr title="PCI Express: bus de alta velocidad de la placa base">PCIe</abbr> 4.0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Secuencial</td>
+<td style="text-align: center;">150-280 MB/s</td>
+<td style="text-align: center;">≈ 550 MB/s</td>
+<td style="text-align: center;">5000-7000 MB/s</td>
+</tr>
+<tr>
+<td style="text-align: left;">Aleatoria (4 KiB)</td>
+<td style="text-align: center;">80-200 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></td>
+<td style="text-align: center;">80 000-100 000 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></td>
+<td style="text-align: center;">500 000-1 000 000 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;">Latencia</td>
+<td style="text-align: center;">5-10 ms</td>
+<td style="text-align: center;">≈ 0,1 ms</td>
+<td style="text-align: center;">≈ 0,02-0,05 ms</td>
+</tr>
+</tbody>
+</table>
+<p>En secuencial, un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> es "solo" 2 o 3 veces más rápido que un <abbr title="Hard Disk Drive: disco duro">HDD</abbr>. En aleatorio es <strong>unas 500 veces</strong> más rápido. Por eso cambiar el <abbr title="Hard Disk Drive: disco duro">HDD</abbr> de un PC antiguo por un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> lo transforma, aunque el <abbr title="Hard Disk Drive: disco duro">HDD</abbr> copie ficheros grandes a buena velocidad.</p>
+<div class="admonition warning">
+<p class="admonition-title">Las cifras de la ficha son «hasta»</p>
+<p>Los fabricantes publican el <strong>máximo</strong> en condiciones ideales. Muchos <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> domésticos usan una <strong>caché</strong> (una parte rápida de la memoria): cuando se llena en una copia larga, la escritura baja mucho. Los <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de centro de datos publican un rendimiento <strong>sostenido</strong>, más estable.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: Secuencial o aleatorio</p>
+<ol>
+<li>¿Cuánto se tarda en copiar un vídeo de <strong>50 GB</strong> con un <abbr title="Hard Disk Drive: disco duro">HDD</abbr> (200 MB/s), un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> (550 MB/s) y un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr> (5000 MB/s)? Supón que el destino no limita.</li>
+<li>Al arrancar, un sistema operativo lee unos <strong>30 000 bloques pequeños</strong> dispersos. ¿Cuánto tarda en leerlos un <abbr title="Hard Disk Drive: disco duro">HDD</abbr> (150 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr>) y un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> (90 000 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr>)?</li>
+<li>Un técnico dice: "No merece la pena cambiar el <abbr title="Hard Disk Drive: disco duro">HDD</abbr> del PC de recepción por un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>; el <abbr title="Hard Disk Drive: disco duro">HDD</abbr> ya copia a 200 MB/s". ¿Qué le responderías?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2</summary>
+<ol>
+<li>50 GB = 50 000 MB. <abbr title="Hard Disk Drive: disco duro">HDD</abbr>: 50 000 / 200 = <strong>250 s</strong> (algo más de 4 min). <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>: 50 000 / 550 ≈ <strong>91 s</strong>. <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>: 50 000 / 5000 = <strong>10 s</strong>.</li>
+<li><abbr title="Hard Disk Drive: disco duro">HDD</abbr>: 30 000 / 150 = <strong>200 s</strong> (más de 3 minutos). <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>: 30 000 / 90 000 ≈ <strong>0,3 s</strong>.</li>
+<li>Que los 200 MB/s son velocidad <strong>secuencial</strong>. El trabajo diario de un PC (arrancar, abrir programas, el navegador) es acceso <strong>aleatorio</strong>, y ahí el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> es cientos de veces más rápido. El cambio es una de las mejoras más baratas y eficaces.</li>
+</ol>
+</details>
+<h2 id="36-fiabilidad-y-durabilidad">3.6. Fiabilidad y durabilidad<a class="headerlink" href="#36-fiabilidad-y-durabilidad" title="Permanent link">¶</a></h2>
 <p>Todos los discos acaban fallando. La pregunta es cuándo y con qué probabilidad.</p>
 <h3 id="mtbf-y-afr"><abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> y <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr><a class="headerlink" href="#mtbf-y-afr" title="Permanent link">¶</a></h3>
 <ul>
@@ -1065,73 +1212,365 @@
 <p class="admonition-title">Error típico: el <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> no es la vida del disco</p>
 <p>Un <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> de 1 000 000 h no significa que un disco dure 114 años. Significa que, en un <abbr title="Centro de Procesamiento de Datos">CPD</abbr> con 1000 discos, se esperan unos 9 fallos al año (<abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> ≈ 0,88 %). Además, los datos reales suelen ser peores: los discos que vigila la empresa Backblaze tienen un <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> medio en torno al 1,7 %.</p>
 </div>
+<h3 id="condiciones-de-uso-horas-al-ano-y-carga-de-trabajo">Condiciones de uso: horas al año y carga de trabajo<a class="headerlink" href="#condiciones-de-uso-horas-al-ano-y-carga-de-trabajo" title="Permanent link">¶</a></h3>
+<p>El <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> solo vale si el disco se usa <strong>como dice la ficha</strong>. Dos datos marcan ese límite:</p>
+<ul>
+<li><strong>Horas de encendido al año</strong> (<em>Power-On Hours per Year</em>): un disco de PC está pensado para unas <strong>2400 h</strong> (unas 8 horas al día, días laborables). Un disco de <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> o de servidor, para <strong>8760 h</strong> (24×7, todo el año).</li>
+<li><strong>Carga de trabajo</strong> (<em>Workload Rate Limit</em>): TB que el disco puede <strong>leer y escribir</strong> al año. Se calcula con lo que mueve al día × 365.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Calcular la carga de trabajo</p>
+<p>Un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> lee y escribe unos <strong>200 GB al día</strong>: 200 × 365 = 73 000 GB ≈ <strong>73 TB/año</strong>. Un disco de PC con 55 TB/año se queda corto; uno de <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con 180 TB/año va sobrado.</p>
+</div>
+<h3 id="errores-de-lectura-ure">Errores de lectura (<abbr title="Unrecoverable Read Error: error de lectura irrecuperable">URE</abbr>)<a class="headerlink" href="#errores-de-lectura-ure" title="Permanent link">¶</a></h3>
+<p>El <strong><abbr title="Unrecoverable Read Error: error de lectura irrecuperable">URE</abbr></strong> (<em>Unrecoverable Read Error</em>, error de lectura irrecuperable) indica cada cuántos bits leídos, como máximo, puede aparecer un sector que el disco no consigue leer. La ficha lo da como "1 por cada 10<sup>14</sup> bits" (discos domésticos y de <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>) o "1 por cada 10<sup>15</sup> bits" (discos de empresa, diez veces mejor). Es muy importante al reconstruir un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>, porque hay que leer los discos enteros (apartado <a href="4.raid.html#44-reconstruccion-la-ventana-de-riesgo">4.4</a>).</p>
 <h3 id="durabilidad-de-los-ssd">Durabilidad de los <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr><a class="headerlink" href="#durabilidad-de-los-ssd" title="Permanent link">¶</a></h3>
 <p>Las celdas flash soportan un número limitado de escrituras. Los fabricantes lo indican con:</p>
 <ul>
 <li><strong><abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr></strong> (<em>Terabytes Written</em>): total de datos que se pueden escribir durante la garantía. Por ejemplo, 600 <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> en un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de 1 TB.</li>
 <li><strong><abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr></strong> (<em>Drive Writes Per Day</em>): cuántas veces al día se puede escribir el disco completo durante la garantía. Los <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de lectura intensiva tienen <abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr> bajo (menos de 1); los de escritura intensiva, alto (3 o más).</li>
 </ul>
-<h3 id="leer-una-ficha-tecnica">Leer una ficha técnica<a class="headerlink" href="#leer-una-ficha-tecnica" title="Permanent link">¶</a></h3>
-<p>En el trabajo tendrás que elegir discos a partir de su ficha técnica (<em>datasheet</em>).</p>
-<div class="admonition example">
-<p class="admonition-title">Ficha de un disco empresarial de 12 TB</p>
+<p>Son dos formas de dar el mismo dato:</p>
+<blockquote>
+<p><strong><abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> = <abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr> × capacidad (TB) × 365 × años de garantía</strong></p>
+</blockquote>
+<div class="admonition note">
+<p class="admonition-title">Lo que ocurra antes</p>
+<p>La garantía de un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> acaba al cumplir los años <strong>o</strong> al llegar al <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr>, lo que ocurra antes (<em>whichever comes first</em>). En un PC casi siempre acaban antes los años; en un servidor con muchas escrituras, el <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr>.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: Fallos esperados</p>
+<p>Un <abbr title="Centro de Procesamiento de Datos">CPD</abbr> tiene <strong>400 discos</strong> con un <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> de <strong>2 000 000 h</strong>. ¿Cuál es el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr>? ¿Cuántos discos se espera que fallen al año? ¿Qué conclusión sacas para el almacén de repuestos?</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 3</summary>
+<p><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> ≈ 8760 / 2 000 000 × 100 ≈ <strong>0,44 %</strong>. Fallos esperados: 400 × 0,0044 ≈ <strong>1,75</strong>, unos 2 discos al año.</p>
+<p>Conviene tener siempre <strong>discos de repuesto</strong> (o <em>hot spare</em>, ver el <a href="4.raid.html#41-raid-conceptos-basicos">apartado 4</a>). Además, los datos reales suelen superar la cifra del fabricante, así que es prudente contar con algún fallo más.</p>
+</details>
+<h2 id="37-gamas-de-discos">3.7. Gamas de discos<a class="headerlink" href="#37-gamas-de-discos" title="Permanent link">¶</a></h2>
+<p>Los fabricantes venden cada tecnología en varias <strong>gamas</strong>, según el uso. Por fuera son iguales, pero cambian el firmware, la mecánica y la garantía. Elegir la gama es tan importante como elegir <abbr title="Hard Disk Drive: disco duro">HDD</abbr> o <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>.</p>
+<h3 id="gamas-de-hdd">Gamas de <abbr title="Hard Disk Drive: disco duro">HDD</abbr><a class="headerlink" href="#gamas-de-hdd" title="Permanent link">¶</a></h3>
+<p>Valores habituales en las fichas de Seagate y Western Digital:</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Dato</th>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">PC (escritorio)</th>
+<th style="text-align: center;"><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></th>
+<th style="text-align: center;"><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> profesional</th>
+<th style="text-align: center;">Videovigilancia</th>
+<th style="text-align: center;">Empresa (<abbr title="Centro de Procesamiento de Datos">CPD</abbr>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Ejemplos</strong></td>
+<td style="text-align: center;">Seagate BarraCuda, WD Blue</td>
+<td style="text-align: center;">Seagate IronWolf, WD Red Plus</td>
+<td style="text-align: center;">IronWolf Pro, WD Red Pro</td>
+<td style="text-align: center;">Seagate SkyHawk, WD Purple</td>
+<td style="text-align: center;">Seagate Exos, WD Ultrastar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Horas al año</strong></td>
+<td style="text-align: center;">≈ 2400</td>
+<td style="text-align: center;">8760 (24×7)</td>
+<td style="text-align: center;">8760</td>
+<td style="text-align: center;">8760</td>
+<td style="text-align: center;">8760</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Carga de trabajo</strong></td>
+<td style="text-align: center;">≈ 55 TB/año</td>
+<td style="text-align: center;">≈ 180 TB/año</td>
+<td style="text-align: center;">≈ 300 TB/año</td>
+<td style="text-align: center;">≈ 180 TB/año</td>
+<td style="text-align: center;">≈ 550 TB/año</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr></strong></td>
+<td style="text-align: center;">No suele publicarse</td>
+<td style="text-align: center;">≈ 1 000 000 h</td>
+<td style="text-align: center;">1 000 000-1 200 000 h</td>
+<td style="text-align: center;">≈ 1 000 000 h</td>
+<td style="text-align: center;">2 000 000-2 500 000 h</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Grabación</strong></td>
+<td style="text-align: center;">A menudo SMR</td>
+<td style="text-align: center;"><abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr></td>
+<td style="text-align: center;"><abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr></td>
+<td style="text-align: center;">Según modelo</td>
+<td style="text-align: center;"><abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Error Recovery Control: límite de tiempo para recuperar un sector dañado (Seagate)">ERC</abbr> / <abbr title="Time-Limited Error Recovery: límite de tiempo para recuperar un sector dañado (WD)">TLER</abbr></strong></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: center;">Según modelo</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sensores de vibración</strong></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">En algunos</td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: center;">En algunos</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bahías</strong></td>
+<td style="text-align: center;">PC (1-2 discos)</td>
+<td style="text-align: center;">Hasta 8</td>
+<td style="text-align: center;">Hasta 24</td>
+<td style="text-align: center;">Grabadores de vídeo</td>
+<td style="text-align: center;">Sin límite</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Garantía</strong></td>
+<td style="text-align: center;">2 años</td>
+<td style="text-align: center;">3 años</td>
+<td style="text-align: center;">5 años</td>
+<td style="text-align: center;">3 años</td>
+<td style="text-align: center;">5 años</td>
+</tr>
+</tbody>
+</table>
+<p>Qué significa cada característica:</p>
+<ul>
+<li><strong><abbr title="Error Recovery Control: límite de tiempo para recuperar un sector dañado (Seagate)">ERC</abbr> / <abbr title="Time-Limited Error Recovery: límite de tiempo para recuperar un sector dañado (WD)">TLER</abbr></strong> (<em>Error Recovery Control</em> en Seagate, <em>Time-Limited Error Recovery</em> en WD): cuando el disco no puede leer un sector, <strong>deja de insistir</strong> a los pocos segundos y avisa al <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>, que reconstruye el dato con los otros discos. Un disco de PC puede insistir durante minutos: el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> cree que el disco ha muerto y lo expulsa.</li>
+<li><strong>Sensores de vibración</strong> (<em>RV sensors</em>, <em>Rotational Vibration</em>): compensan las vibraciones de los discos vecinos. En un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con muchos discos, sin ellos baja el rendimiento.</li>
+<li><strong>Firmware de vigilancia</strong>: está pensado para <strong>escribir sin parar</strong> varios flujos de vídeo. Si un dato falla, prefiere seguir grabando a reintentar. Es bueno para cámaras, pero no para guardar datos de la empresa.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Error típico: un disco SMR en un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></p>
+<p>Los discos SMR van bien para escribir datos seguidos (copias, archivo), pero son <strong>muy lentos</strong> en escrituras aleatorias. Al reconstruir un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> pueden tardar días o ser expulsados del conjunto. En 2020 se supo que Western Digital había puesto discos SMR en su gama <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> <strong>WD Red</strong> sin indicarlo en la ficha: ver el <a href="../incidentes/2020.wd.red.smr.html">caso WD Red SMR</a>. Desde entonces, la gama <abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr> se llama <strong>WD Red Plus</strong>.</p>
+<p>Para un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> o un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>, compra siempre <strong><abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr></strong> y comprueba la tecnología en la ficha.</p>
+</div>
+<h3 id="gamas-de-ssd">Gamas de <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr><a class="headerlink" href="#gamas-de-ssd" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Cliente (PC y portátil)</th>
+<th style="text-align: left;">Centro de datos (servidor)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Resistencia</strong></td>
+<td style="text-align: left;"><abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr> bajo (≈ 0,3)</td>
+<td style="text-align: left;"><abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr> de 1 a 3 o más</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rendimiento</strong></td>
+<td style="text-align: left;">Picos altos gracias a la caché; baja en escrituras largas</td>
+<td style="text-align: left;"><strong>Sostenido</strong> y constante</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Protección ante cortes</strong> (<abbr title="Power Loss Protection: protección del SSD ante cortes de alimentación">PLP</abbr>)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Formatos</strong></td>
+<td style="text-align: left;">M.2, 2,5" <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr></td>
+<td style="text-align: left;">U.2, 2,5" <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> o <abbr title="Serial Attached SCSI: interfaz de discos de servidor">SAS</abbr>, M.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Garantía</strong></td>
+<td style="text-align: left;">3-5 años o <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr></td>
+<td style="text-align: left;">5 años o <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr></td>
+</tr>
+</tbody>
+</table>
+<p>La <strong><abbr title="Power Loss Protection: protección del SSD ante cortes de alimentación">PLP</abbr></strong> (<em>Power Loss Protection</em>, protección ante pérdida de alimentación) usa <strong>condensadores</strong> que guardan energía para terminar de escribir en la memoria flash los datos pendientes si se va la luz. Un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> sin <abbr title="Power Loss Protection: protección del SSD ante cortes de alimentación">PLP</abbr> puede perder o corromper esos datos en un corte. Es la misma idea que el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr>, pero dentro del disco.</p>
+<h2 id="38-como-elegir-un-disco">3.8. Cómo elegir un disco<a class="headerlink" href="#38-como-elegir-un-disco" title="Permanent link">¶</a></h2>
+<h3 id="primero-el-uso">Primero, el uso<a class="headerlink" href="#primero-el-uso" title="Permanent link">¶</a></h3>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/elegir_disco.svg" data-desc-position="bottom"><img alt="Qué disco elegir según el uso" class="center" src="img/02/elegir_disco.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Tipo y gama de disco recomendados según el uso</p>
+</figcaption>
+</figure>
+<h3 id="despues-la-ficha-tecnica">Después, la ficha técnica<a class="headerlink" href="#despues-la-ficha-tecnica" title="Permanent link">¶</a></h3>
+<p>En el trabajo tendrás que elegir discos a partir de su ficha técnica (<em>datasheet</em>). Están en inglés: aprende a reconocer los términos.</p>
+<div class="admonition example">
+<p class="admonition-title">Ficha de un <abbr title="Hard Disk Drive: disco duro">HDD</abbr> de empresa: Seagate Exos X16 de 16 TB (<code>ST16000NM001G</code>)</p>
+<p>Documentos del fabricante: <a href="https://www.seagate.com/files/www-content/datasheets/pdfs/exos-x16-DS2011-1-1904US-en_US.pdf">ficha técnica</a> y <a href="https://www.seagate.com/www-content/product-content/enterprise-hdd-fam/exos-x-16/en-us/docs/100845789f.pdf">manual de producto</a> (PDF, en inglés).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Término en la ficha</th>
 <th style="text-align: left;">Valor</th>
 <th style="text-align: left;">Qué nos dice</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Interfaz</td>
+<td style="text-align: left;"><em>Interface Access Speed</em></td>
 <td style="text-align: left;"><abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> 6 Gb/s</td>
 <td style="text-align: left;">Compatible con cualquier <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> o servidor.</td>
 </tr>
 <tr>
-<td style="text-align: left;">Velocidad</td>
-<td style="text-align: left;">7200 RPM</td>
+<td style="text-align: left;"><em>Spindle Speed</em></td>
+<td style="text-align: left;">7200 <abbr title="Revoluciones por minuto">RPM</abbr></td>
 <td style="text-align: left;">Rendimiento medio-alto para un <abbr title="Hard Disk Drive: disco duro">HDD</abbr>.</td>
 </tr>
 <tr>
-<td style="text-align: left;">Caché</td>
+<td style="text-align: left;"><em>Cache</em></td>
 <td style="text-align: left;">256 MB</td>
 <td style="text-align: left;">Memoria intermedia que acelera escrituras pequeñas.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr></td>
+<td style="text-align: left;"><em>Max. Sustained Transfer Rate</em></td>
+<td style="text-align: left;">261 MB/s</td>
+<td style="text-align: left;">Velocidad secuencial máxima.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Random Read/Write 4K</em></td>
+<td style="text-align: left;">170 / 440 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></td>
+<td style="text-align: left;">Aleatoria: cientos de <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr>, frente a cientos de miles de un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Power-On Hours per Year</em></td>
+<td style="text-align: left;">8760</td>
+<td style="text-align: left;">Preparado para estar siempre encendido (24×7).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em><abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr></em></td>
 <td style="text-align: left;">2 500 000 h</td>
-<td style="text-align: left;"><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> ≈ 0,35 %: gama empresarial.</td>
+<td style="text-align: left;"><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> ≈ 0,35 %: gama empresarial. La ficha lo confirma (<em><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> 0.35%</em>).</td>
 </tr>
 <tr>
-<td style="text-align: left;">Carga de trabajo</td>
-<td style="text-align: left;">550 TB/año</td>
-<td style="text-align: left;">Datos que puede leer y escribir al año sin perder garantía.</td>
+<td style="text-align: left;"><em>Nonrecoverable Read Errors per Bits Read</em></td>
+<td style="text-align: left;">1 sector per 10E15</td>
+<td style="text-align: left;"><abbr title="Unrecoverable Read Error: error de lectura irrecuperable">URE</abbr> de empresa: diez veces mejor que uno doméstico.</td>
 </tr>
 <tr>
-<td style="text-align: left;">Funcionamiento</td>
-<td style="text-align: left;">24×7</td>
-<td style="text-align: left;">Preparado para estar siempre encendido (un disco doméstico no).</td>
-</tr>
-<tr>
-<td style="text-align: left;">Garantía</td>
+<td style="text-align: left;"><em>Limited Warranty</em></td>
 <td style="text-align: left;">5 años</td>
 <td style="text-align: left;">El fabricante confía en su duración.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Maximum Rated Workload</em> (solo en el manual)</td>
+<td style="text-align: left;">&lt; 550 TB/año</td>
+<td style="text-align: left;">Datos que puede leer y escribir al año sin empeorar el <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Recording method</em> (solo en el manual)</td>
+<td style="text-align: left;"><em>Perpendicular</em> (<abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr>)</td>
+<td style="text-align: left;">Grabación convencional: válido para <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>.</td>
 </tr>
 </tbody>
 </table>
 </div>
+<div class="admonition example">
+<p class="admonition-title">Ficha de un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de centro de datos: Samsung PM9A3 de 3,84 TB (<code>MZ-QL23T800</code>)</p>
+<p>Documentos del fabricante: <a href="https://image.semiconductor.samsung.com/resources/data-sheet/samsung_ssd_pm9a3_data_sheet_rev1_0.pdf">ficha técnica</a> y <a href="https://download.semiconductor.samsung.com/resources/brochure/Samsung%20PM9A3%20NVMe%20PCIe%20SSD.pdf">folleto del producto</a> (PDF, en inglés).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Término en la ficha</th>
+<th style="text-align: left;">Valor</th>
+<th style="text-align: left;">Qué nos dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>Interface</em> / <em>Form Factor</em></td>
+<td style="text-align: left;"><abbr title="PCI Express: bus de alta velocidad de la placa base">PCIe</abbr> Gen4 ×4, <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>; 2,5" U.2</td>
+<td style="text-align: left;">Va en una bahía U.2 de servidor.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>NAND Flash Memory</em></td>
+<td style="text-align: left;">V-NAND <abbr title="Triple-Level Cell: 3 bits por celda flash">TLC</abbr></td>
+<td style="text-align: left;">Buen equilibrio de precio y durabilidad.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Sequential Read / Write</em></td>
+<td style="text-align: left;">6900 / 4100 MB/s</td>
+<td style="text-align: left;">Velocidad para ficheros grandes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>4KB Ran. Read / Write</em></td>
+<td style="text-align: left;">1 000 000 / 180 000 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></td>
+<td style="text-align: left;">Lo que importa para bases de datos y máquinas virtuales.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em><abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr></em></td>
+<td style="text-align: left;">7008 TB</td>
+<td style="text-align: left;">7008 / (3,84 × 365 × 5) ≈ <strong>1 <abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr></strong>, como indica el folleto.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Power loss protection</em> (en el folleto)</td>
+<td style="text-align: left;">Sí</td>
+<td style="text-align: left;">No pierde datos en un corte de luz.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em><abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr></em></td>
+<td style="text-align: left;">2 000 000 h</td>
+<td style="text-align: left;"><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> ≈ 0,44 %.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Warranty</em></td>
+<td style="text-align: left;">5 años o <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr></td>
+<td style="text-align: left;">Lo que ocurra antes (<em>whichever comes first</em>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Lo que la ficha no dice también es información</p>
+<p>Si una ficha <strong>no publica</strong> el <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr>, la tecnología de grabación o las horas al año, desconfía: suele ser un disco de gama baja. Busca el dato en el manual de producto (<em>product manual</em>) del fabricante, que es más completo que la ficha. Incluso la ficha de la Exos deja la carga de trabajo y la tecnología de grabación para el manual.</p>
+</div>
+<h3 id="lista-de-comprobacion">Lista de comprobación<a class="headerlink" href="#lista-de-comprobacion" title="Permanent link">¶</a></h3>
+<p>Antes de comprar, repasa:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <strong>Formato</strong>: ¿cabe en el equipo? (3,5", 2,5", M.2 2280, U.2).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <strong>Interfaz</strong>: ¿la admite la placa o la bahía? (<abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>, <abbr title="Serial Attached SCSI: interfaz de discos de servidor">SAS</abbr>, <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>; M.2 <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> o <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <strong>Gama</strong>: ¿corresponde al uso? (PC, <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, vigilancia, empresa).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <strong>Horas al año y carga de trabajo</strong>: ¿aguanta las horas encendido y los TB al año que va a mover?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <strong><abbr title="Hard Disk Drive: disco duro">HDD</abbr> en <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr></strong>: ¿es <strong><abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr></strong> y tiene <strong><abbr title="Error Recovery Control: límite de tiempo para recuperar un sector dañado (Seagate)">ERC</abbr>/<abbr title="Time-Limited Error Recovery: límite de tiempo para recuperar un sector dañado (WD)">TLER</abbr></strong>?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <strong><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr></strong>: ¿el <strong><abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr>/<abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr></strong> cubre las escrituras previstas? ¿Tiene <strong><abbr title="Power Loss Protection: protección del SSD ante cortes de alimentación">PLP</abbr></strong> si es para un servidor?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <strong>Rendimiento</strong>: ¿importa más el secuencial (MB/s) o el aleatorio (<abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr>)?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <strong>Capacidad</strong>: ¿cubre el crecimiento previsto durante la vida del equipo?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> <strong>Garantía y precio por TB</strong>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Errores típicos al comprar discos</p>
+<ul>
+<li>Un <strong><abbr title="Hard Disk Drive: disco duro">HDD</abbr> de PC</strong> en un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> encendido 24×7: no está pensado para esas horas ni tiene <abbr title="Error Recovery Control: límite de tiempo para recuperar un sector dañado (Seagate)">ERC</abbr>.</li>
+<li>Un <strong><abbr title="Hard Disk Drive: disco duro">HDD</abbr> SMR</strong> en un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>: reconstrucciones lentísimas.</li>
+<li>Un <strong><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Quad-Level Cell: 4 bits por celda flash">QLC</abbr> o de cliente</strong> en un servidor con muchas escrituras: agota el <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> en poco tiempo.</li>
+<li>Un <strong><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> M.2 <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr></strong> cuando se quería <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>, o un M.2 <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr> en una ranura que solo admite <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>.</li>
+<li>Un <strong>disco <abbr title="Serial Attached SCSI: interfaz de discos de servidor">SAS</abbr></strong> para una bahía <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>: no encaja.</li>
+<li>Fijarse solo en los <strong>MB/s</strong> de la caja para un uso con mucho acceso aleatorio.</li>
+</ul>
+</div>
 <div class="admonition question">
-<p class="admonition-title">Ejercicio 2: Fallos esperados</p>
-<p>Un <abbr title="Centro de Procesamiento de Datos">CPD</abbr> tiene <strong>400 discos</strong> con un <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> de <strong>2 000 000 h</strong>. ¿Cuál es el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr>? ¿Cuántos discos se espera que fallen al año? ¿Qué conclusión sacas para el almacén de repuestos?</p>
+<p class="admonition-title">Ejercicio 4: Elegir el disco adecuado</p>
+<p>Indica para cada caso el <strong>tipo</strong> (<abbr title="Hard Disk Drive: disco duro">HDD</abbr> o <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>), el <strong>formato</strong>, la <strong>interfaz</strong> y la <strong>gama</strong>. Justifica la elección con las características de este apartado.</p>
+<ol>
+<li>El portátil de un comercial. Según el manual, tiene una ranura "M.2 2280 <abbr title="PCI Express: bus de alta velocidad de la placa base">PCIe</abbr> 4.0 <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>".</li>
+<li>Un grabador de vídeo (NVR) para 8 cámaras que graban 24 horas al día.</li>
+<li>Un servidor con 12 máquinas virtuales, con mucho acceso aleatorio y unos 2 TB de escrituras al día.</li>
+<li>Un disco externo para guardar una copia semanal del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> de la oficina, que se desconecta después de cada copia.</li>
+<li>Un PC de sobremesa de 2014 sin ranura M.2, que tarda 3 minutos en arrancar.</li>
+</ol>
 </div>
 <details class="success">
-<summary>Solución: Ejercicio 2</summary>
-<p><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> ≈ 8760 / 2 000 000 × 100 ≈ <strong>0,44 %</strong>. Fallos esperados: 400 × 0,0044 ≈ <strong>1,75</strong>, unos 2 discos al año.</p>
-<p>Conviene tener siempre <strong>discos de repuesto</strong> (o <em>hot spare</em>, ver el <a href="4.raid.html#41-raid-conceptos-basicos">apartado 4</a>). Además, los datos reales suelen superar la cifra del fabricante, así que es prudente contar con algún fallo más.</p>
+<summary>Solución: Ejercicio 4</summary>
+<ol>
+<li><strong><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr> M.2 2280</strong> de gama cliente, con una sola muesca (<em>M key</em>). Aprovecha la velocidad de la ranura <abbr title="PCI Express: bus de alta velocidad de la placa base">PCIe</abbr> 4.0 y resiste golpes. Un M.2 <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> funcionaría peor o ni siquiera funcionaría si la ranura solo admite <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>.</li>
+<li><strong><abbr title="Hard Disk Drive: disco duro">HDD</abbr> de 3,5" <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> de videovigilancia</strong> (SkyHawk, WD Purple). Está pensado para 24×7 y para escribir varios flujos de vídeo sin parar. Un disco de PC no aguanta esas horas.</li>
+<li><strong><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de centro de datos</strong>, <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr> U.2 (o <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>/<abbr title="Serial Attached SCSI: interfaz de discos de servidor">SAS</abbr> de 2,5", según las bahías). Necesita muchas <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr>, <abbr title="Power Loss Protection: protección del SSD ante cortes de alimentación">PLP</abbr> y un <abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr> alto: con 2 TB al día en un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de 3,84 TB hacen falta al menos 2 / 3,84 ≈ 0,5 <abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr>, así que conviene <strong>1 <abbr title="Drive Writes Per Day: escrituras completas del disco al día">DWPD</abbr> o más</strong> para tener margen. Se montarían al menos dos en <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 1 o <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10.</li>
+<li><strong><abbr title="Hard Disk Drive: disco duro">HDD</abbr> de 3,5" de gran capacidad</strong> en una caja USB. Basta con un disco de PC, porque solo trabaja unas horas a la semana. Un SMR es aceptable: la copia escribe datos seguidos y no está en un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>.</li>
+<li><strong><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> de 2,5"</strong> de gama cliente (con un adaptador a la bahía de 3,5" si hace falta). El PC no tiene M.2, y el arranque lento se debe al acceso aleatorio del <abbr title="Hard Disk Drive: disco duro">HDD</abbr>: el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> lo reduce a unos segundos.</li>
+</ol>
 </details>
-<h2 id="35-monitorizacion-smart">3.5. Monitorización <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr><a class="headerlink" href="#35-monitorizacion-smart" title="Permanent link">¶</a></h2>
+<h2 id="39-monitorizacion-smart">3.9. Monitorización <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr><a class="headerlink" href="#39-monitorizacion-smart" title="Permanent link">¶</a></h2>
 <p><strong><abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></strong> (<em>Self-Monitoring, Analysis and Reporting Technology</em>) es un sistema integrado en los discos que registra indicadores de su estado. Sirve para detectar un disco que se está degradando y cambiarlo <strong>antes</strong> de que falle.</p>
 <table>
 <thead>
@@ -1213,21 +1652,21 @@
 </div>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Ejercicio 3: Interpretar <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></p>
+<p class="admonition-title">Ejercicio 5: Interpretar <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></p>
 <p>Un servidor muestra estos valores en dos de sus discos. ¿Qué harías con cada uno?</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Disco A:  Reallocated_Sector_Ct 0    Current_Pending_Sector 0   Power_On_Hours 31200
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Disco B:  Reallocated_Sector_Ct 148  Current_Pending_Sector 8   Power_On_Hours 29800
 </span></code></pre></div>
 </div>
 <details class="success">
-<summary>Solución: Ejercicio 3</summary>
+<summary>Solución: Ejercicio 5</summary>
 <ul>
 <li><strong>Disco A</strong>: sano. Lleva unos 3,5 años encendido (31 200 h); conviene vigilarlo y planificar su renovación, pero no hay urgencia.</li>
 <li><strong>Disco B</strong>: se está degradando. Tiene 148 sectores reasignados y 8 pendientes. Hay que <strong>comprobar que la copia de seguridad está al día y sustituirlo cuanto antes</strong>. Si está en un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>, cambiarlo antes de que falle otro disco.</li>
 </ul>
 </details>
 <div class="admonition question">
-<p class="admonition-title">Ejercicio 4: Prueba en tu equipo</p>
+<p class="admonition-title">Ejercicio 6: Prueba en tu equipo</p>
 <p>Consulta el estado <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> del disco de <strong>tu propio ordenador</strong>. Hazlo en un equipo físico: los discos de una máquina virtual no tienen <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>.</p>
 <ul>
 <li>En Windows, con <strong>CrystalDiskInfo</strong>.</li>
@@ -1237,13 +1676,14 @@
 <li>
 <p>Anota el modelo, el tipo de disco (<abbr title="Hard Disk Drive: disco duro">HDD</abbr>, <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> o <abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>), el estado general, las <strong>horas encendido</strong>, la <strong>temperatura</strong> y los <strong>sectores reasignados</strong>. ¿Hay algún valor de alarma según la tabla anterior?</p>
 </li>
-<li>Si es un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>, anota los <strong>datos escritos</strong> en TB. CrystalDiskInfo los muestra como <em>Total Host Writes</em> y <code>smartctl</code> como <em>Data Units Written</em> (<abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>), con los TB entre corchetes. Busca el <strong><abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr></strong> de tu modelo en la ficha del fabricante y calcula qué <strong>porcentaje</strong> has gastado.</li>
+<li>Busca la ficha del modelo. ¿A qué <strong>gama</strong> pertenece (apartado 3.7)? ¿Es adecuada para el uso que le das?</li>
+<li>Si es un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>, anota los <strong>datos escritos</strong> en TB. CrystalDiskInfo los muestra como <em>Total Host Writes</em> y <code>smartctl</code> como <em>Data Units Written</em> (<abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>), con los TB entre corchetes. Busca el <strong><abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr></strong> de tu modelo en la ficha y calcula qué <strong>porcentaje</strong> has gastado.</li>
 <li>Averigua cuántos años tiene el equipo. Calcula cuántos TB escribes al año y en cuántos años llegarías al <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr>. ¿Qué acabará antes, el <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> o la garantía?</li>
 </ul>
 </div>
 <details class="success">
-<summary>Solución: Ejercicio 4</summary>
-<p>Las respuestas dependen de cada equipo. Ejemplo con un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> de 1 TB con 600 <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> y 5 años de garantía, que lleva <strong>2 años</strong> en un portátil:</p>
+<summary>Solución: Ejercicio 6</summary>
+<p>Las respuestas dependen de cada equipo. Ejemplo con un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> de 1 TB de gama cliente, con 600 <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> y 5 años de garantía, que lleva <strong>2 años</strong> en un portátil:</p>
 <table>
 <thead>
 <tr>
@@ -1280,21 +1720,25 @@
 </tr>
 </tbody>
 </table>
-<p>Escribe 14 / 2 = <strong>7 TB al año</strong>. Llegaría al <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> en 600 / 7 ≈ <strong>86 años</strong>: la garantía de 5 años acaba mucho antes. En un PC normal el <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> casi nunca es el límite; sí lo es en servidores con muchas escrituras, como viste en la tarea 2.T2.</p>
+<p>Un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de gama cliente es adecuado para un portátil. Escribe 14 / 2 = <strong>7 TB al año</strong>. Llegaría al <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> en 600 / 7 ≈ <strong>86 años</strong>: la garantía de 5 años acaba mucho antes. En un PC normal el <abbr title="Terabytes Written: total de datos que se pueden escribir en un SSD">TBW</abbr> casi nunca es el límite; sí lo es en servidores con muchas escrituras.</p>
 <p>Si un disco muestra sectores reasignados que <strong>crecen</strong>, sectores pendientes o un estado "Precaución", hay que hacer una copia de seguridad cuanto antes y planificar el cambio.</p>
 </details>
 <h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://es.wikipedia.org/wiki/S.M.A.R.T.">S.M.A.R.T.</a> (Wikipedia).</li>
+<li><a href="https://es.wikipedia.org/wiki/M.2">M.2</a> (Wikipedia): formatos y muescas.</li>
 <li><a href="https://research.google/pubs/pub32774/">Failure Trends in a Large Disk Drive Population</a> (Google, 2007).</li>
 <li><a href="https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data">Backblaze Drive Stats</a>: estadísticas reales de fallos de discos, actualizadas cada trimestre.</li>
 <li><a href="https://www.seagate.com/es/es/support/kb/hard-disk-drive-reliability-and-mtbf-afr-174791en/">Fiabilidad de discos duros: <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> y <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr></a> (Seagate).</li>
+<li><a href="https://www.servethehome.com/wd-red-smr-vs-cmr-tested-avoid-red-smr/">WD Red SMR vs <abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr> Tested: Avoid Red SMR</a> (ServeTheHome, 2020): prueba de reconstrucción de un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> con discos SMR y <abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr>.</li>
 <li><a href="https://www.smartmontools.org/">smartmontools</a>.</li>
 </ul>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

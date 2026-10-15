@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T3.estudio.google.html">
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T2.estudio.google.html">
       
       
       
@@ -15,7 +15,7 @@
     
     
       
-        <title>Tarea 2.T3: ¿Cuánto dura un disco duro? El estudio de Google - 2SMR Seguridad Informática</title>
+        <title>Tarea 2.T2: ¿Cuánto dura un disco duro? El estudio de Google - 2SMR Seguridad Informática</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tarea-2t3-cuanto-dura-un-disco-duro-el-estudio-de-google" class="md-skip">
+        <a href="#tarea-2t2-cuanto-dura-un-disco-duro-el-estudio-de-google" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tarea 2.T3: ¿Cuánto dura un disco duro? El estudio de Google
+              Tarea 2.T2: ¿Cuánto dura un disco duro? El estudio de Google
             
           </span>
         </div>
@@ -666,15 +666,14 @@
 
 
 
-<h1 id="tarea-2t3-cuanto-dura-un-disco-duro-el-estudio-de-google">Tarea 2.T3: ¿Cuánto dura un disco duro? El estudio de Google<a class="headerlink" href="#tarea-2t3-cuanto-dura-un-disco-duro-el-estudio-de-google" title="Permanent link">¶</a></h1>
+<h1 id="tarea-2t2-cuanto-dura-un-disco-duro-el-estudio-de-google">Tarea 2.T2: ¿Cuánto dura un disco duro? El estudio de Google<a class="headerlink" href="#tarea-2t2-cuanto-dura-un-disco-duro-el-estudio-de-google" title="Permanent link">¶</a></h1>
 <h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
-<p>Los fabricantes dan cifras de fiabilidad (<abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr>, <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr>) medidas en laboratorio. Pero, ¿cuánto dura un disco de verdad? ¿Le afecta el calor? ¿Y trabajar mucho? En 2007, Google publicó uno de los primeros estudios con datos reales de <strong>más de 100 000 discos</strong> de sus centros de datos. Algunos resultados sorprendieron incluso a los expertos.</p>
-<p>Al terminar esta práctica serás capaz de:</p>
+<p>Todos los discos acaban fallando. La pregunta es <strong>cuándo</strong> y <strong>qué lo acelera</strong>. En 2007, Google publicó uno de los primeros estudios con datos reales de <strong>más de 100 000 discos</strong> de sus centros de datos. En esta tarea no tienes que leer el artículo: trabajarás con sus <strong>gráficas</strong>.</p>
+<p>Al terminar esta tarea serás capaz de:</p>
 <ul>
-<li>Describir cómo cambia la <strong>tasa de fallos</strong> de un disco duro a lo largo de su vida.</li>
-<li>Explicar qué influencia tienen la <strong>temperatura</strong>, el <strong>uso</strong> y otras condiciones en los fallos, y qué ideas habituales <strong>no</strong> confirman los datos.</li>
-<li>Identificar los <strong>atributos <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></strong> que avisan de que un disco va a fallar, y saber por qué <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> no basta.</li>
-<li>Comparar el estudio de 2007 con datos actuales y aplicar todo lo anterior a un <strong>caso real</strong>.</li>
+<li>Explicar que la vida de un disco es <strong>limitada</strong> y cómo cambian los fallos con la <strong>edad</strong>.</li>
+<li>Distinguir los factores que <strong>más</strong> influyen en los fallos (edad, calor excesivo en discos veteranos, señales <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>) de los que influyen <strong>menos</strong> de lo que se cree (el uso).</li>
+<li>Explicar por qué <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> no basta y siguen haciendo falta <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> y copias de seguridad.</li>
 </ul>
 <table>
 <thead>
@@ -686,93 +685,100 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1c. Ubicación física y condiciones ambientales de los equipos</td>
-<td style="text-align: left;">Temperatura, uso y ciclos de encendido (nivel 1); caso práctico (nivel 3)</td>
+<td style="text-align: left;">Temperatura (pregunta 3) y caso práctico</td>
 </tr>
 <tr>
 <td style="text-align: left;">2a. Interpretar documentación técnica sobre almacenamiento</td>
-<td style="text-align: left;">Lectura del estudio de Google y de los informes de Backblaze</td>
+<td style="text-align: left;">Lectura de las gráficas del estudio y de Backblaze</td>
 </tr>
 <tr>
 <td style="text-align: left;">2b. Factores del almacenamiento (disponibilidad...)</td>
-<td style="text-align: left;">Tasas de fallo y vida típica de un disco</td>
+<td style="text-align: left;">Tasas de fallo según la edad y el uso</td>
 </tr>
 <tr>
 <td style="text-align: left;">2d. Tecnologías de almacenamiento redundante</td>
-<td style="text-align: left;">Por qué <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> no sustituye a la redundancia (niveles 1 y 3)</td>
+<td style="text-align: left;">Por qué <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> no sustituye a la redundancia</td>
 </tr>
 </tbody>
 </table>
 <h2 id="2-punto-de-partida">2. Punto de partida<a class="headerlink" href="#2-punto-de-partida" title="Permanent link">¶</a></h2>
 <h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">¶</a></h3>
 <ul>
-<li>Haber leído los apartados <a href="../3.almacenamiento.html#34-fiabilidad-y-durabilidad">3.4 Fiabilidad y durabilidad</a> y <a href="../3.almacenamiento.html#35-monitorizacion-smart">3.5 Monitorización <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></a> de los apuntes.</li>
-<li>El artículo <strong>"Failure Trends in a Large Disk Drive Population"</strong> (Pinheiro, Weber y Barroso, Google, 2007). Está en inglés y tiene 13 páginas:<ul>
-<li><a href="https://research.google/pubs/failure-trends-in-a-large-disk-drive-population/">Ficha del artículo en Google Research</a>.</li>
-<li><a href="https://www.usenix.org/legacy/events/fast07/tech/full_papers/pinheiro/pinheiro.pdf">PDF en USENIX</a>.</li>
+<li>Haber leído los apartados <a href="../3.almacenamiento.html#36-fiabilidad-y-durabilidad">3.6 Fiabilidad y durabilidad</a> y <a href="../3.almacenamiento.html#39-monitorizacion-smart">3.9 Monitorización <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></a> de los apuntes.</li>
+<li>El artículo <strong>"Failure Trends in a Large Disk Drive Population"</strong> (Google, 2007), en <a href="https://www.usenix.org/legacy/events/fast07/tech/full_papers/pinheiro/pinheiro.pdf">PDF</a>. Solo necesitas estas figuras:</li>
 </ul>
-</li>
-</ul>
-<p>No hace falta leerlo entero. Céntrate en estos apartados:</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Apartado del artículo</th>
-<th style="text-align: left;">De qué trata</th>
-<th style="text-align: center;">Preguntas</th>
+<th style="text-align: center;">Figura</th>
+<th style="text-align: center;">Página del PDF</th>
+<th style="text-align: left;">Qué muestra</th>
+<th style="text-align: center;">Pregunta</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><em>Abstract</em> y 1 <em>Introduction</em></td>
-<td style="text-align: left;">Resumen y motivación</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Tasa de fallos (<abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr>) según la edad del disco</td>
 <td style="text-align: center;">1</td>
 </tr>
 <tr>
-<td style="text-align: left;">2.2 y 2.3</td>
-<td style="text-align: left;">Qué discos se estudian y qué cuenta como fallo</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr>
-<td style="text-align: left;">3.1 <em>Baseline Failure Rates</em> (figura 2)</td>
-<td style="text-align: left;">Tasa de fallos según la edad</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> según el uso (bajo, medio, alto) en cada edad</td>
 <td style="text-align: center;">2</td>
 </tr>
 <tr>
-<td style="text-align: left;">3.3 <em>Utilization</em> (figura 3)</td>
-<td style="text-align: left;">Influencia del uso</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Cuántos discos hay a cada temperatura (barras) y su <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> (puntos)</td>
 <td style="text-align: center;">3</td>
 </tr>
 <tr>
-<td style="text-align: left;">3.4 <em>Temperature</em> (figuras 4 y 5)</td>
-<td style="text-align: left;">Influencia de la temperatura</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> según la temperatura en cada edad</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> de los discos con y sin errores de escaneo</td>
 <td style="text-align: center;">4</td>
 </tr>
 <tr>
-<td style="text-align: left;">3.5.1 a 3.5.5</td>
-<td style="text-align: left;">Atributos <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> y otros factores</td>
-<td style="text-align: center;">5, 6</td>
-</tr>
-<tr>
-<td style="text-align: left;">4 <em>Predictive Models</em></td>
-<td style="text-align: left;">Hasta dónde se pueden predecir los fallos</td>
+<td style="text-align: center;">8 (izquierda)</td>
 <td style="text-align: center;">7</td>
+<td style="text-align: left;">Discos que siguen funcionando después del primer error de escaneo</td>
+<td style="text-align: center;">4</td>
 </tr>
 <tr>
-<td style="text-align: left;">5 <em>Conclusions</em></td>
-<td style="text-align: left;">Conclusiones</td>
-<td style="text-align: center;">Todas</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">Porcentaje de discos averiados que mostraban cada señal <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></td>
+<td style="text-align: center;">4</td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li>La gráfica de la curva de fallos del artículo de Backblaze <a href="https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/">Are Hard Drives Getting Better? Let's Revisit the Bathtub Curve</a> (2025), para la pregunta 6.</li>
+</ul>
 <div class="admonition tip">
-<p class="admonition-title">Leer un artículo técnico en inglés</p>
-<p>Puedes usar un traductor, pero las figuras te ahorran mucho texto: lee primero el título de cada figura y mira qué representa cada eje. Las tablas de términos de abajo traducen el vocabulario clave.</p>
+<p class="admonition-title">Cómo leer una gráfica</p>
+<ol>
+<li>Lee el <strong>título</strong> (debajo de la figura).</li>
+<li>Mira qué representa cada <strong>eje</strong>: en casi todas, el eje vertical es el <strong><abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> (%)</strong> y el horizontal, la <strong>edad</strong> del disco.</li>
+<li>Mira la <strong>leyenda</strong>: qué significa cada color o tipo de barra.</li>
+<li>La rayita vertical sobre cada barra es el <strong>margen de error</strong>: el valor real está, casi seguro, dentro de ella.</li>
+</ol>
+<p>Los valores que leas en una gráfica son <strong>aproximados</strong>. Basta con dar el número redondeado (por ejemplo, "unos 8 %").</p>
 </div>
-<h3 id="22-vocabulario-del-articulo">2.2. Vocabulario del artículo<a class="headerlink" href="#22-vocabulario-del-articulo" title="Permanent link">¶</a></h3>
+<h3 id="22-vocabulario-de-las-graficas">2.2. Vocabulario de las gráficas<a class="headerlink" href="#22-vocabulario-de-las-graficas" title="Permanent link">¶</a></h3>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Término en el artículo</th>
+<th style="text-align: left;">Término</th>
 <th style="text-align: left;">Significado</th>
 </tr>
 </thead>
@@ -782,133 +788,93 @@
 <td style="text-align: left;">Tasa anual de fallos: porcentaje de discos que fallan en un año. Un <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> del 2 % significa que fallan 2 de cada 100 discos al año.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>Consumer-grade drive</em></td>
-<td style="text-align: left;">Disco de gama doméstica, el que se monta en un PC de sobremesa.</td>
+<td style="text-align: left;"><em>3-Month</em>, <em>1 Year</em>...</td>
+<td style="text-align: left;">Edad de los discos: 3 meses, 1 año...</td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>Vintage</em></td>
-<td style="text-align: left;">Lote o generación de discos de un mismo modelo, comprados en la misma época.</td>
+<td style="text-align: left;"><em>Utilization</em>: <em>Low</em>, <em>Medium</em>, <em>High</em></td>
+<td style="text-align: left;">Uso del disco (datos leídos y escritos por semana): bajo, medio y alto.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>Infant mortality</em></td>
-<td style="text-align: left;"><strong>Mortalidad infantil</strong>: fallos de discos muy nuevos, normalmente por defectos de fabricación.</td>
+<td style="text-align: left;"><em>Avg. Temperature (C)</em></td>
+<td style="text-align: left;">Temperatura media del disco, en °C.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>Utilization</em></td>
-<td style="text-align: left;">Uso del disco: cuántos datos lee y escribe por semana. Google lo clasifica en bajo, medio y alto.</td>
+<td style="text-align: left;"><em>Scan Errors</em></td>
+<td style="text-align: left;"><strong>Errores de escaneo</strong>: el disco revisa su superficie en segundo plano y encuentra una zona que no puede leer bien.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>Scan error</em></td>
-<td style="text-align: left;"><strong>Error de escaneo</strong>: el disco revisa su superficie en segundo plano y encuentra una zona que no puede leer bien.</td>
+<td style="text-align: left;"><em>Realloc Count</em></td>
+<td style="text-align: left;"><strong>Sectores reasignados</strong>: sectores dañados que el disco ha sustituido por otros de reserva (<code>Reallocated_Sector_Ct</code>).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>Reallocation count</em></td>
-<td style="text-align: left;"><strong>Sectores reasignados</strong>: sectores dañados que el disco ha sustituido por sectores de reserva. En <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>, <code>Reallocated_Sector_Ct</code>.</td>
+<td style="text-align: left;"><em>Survival Probability</em></td>
+<td style="text-align: left;">Probabilidad de supervivencia: proporción de discos que <strong>siguen funcionando</strong> (1,0 = el 100 %).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>Offline reallocation</em></td>
-<td style="text-align: left;">Sectores reasignados que se han descubierto durante esa revisión en segundo plano, no durante una lectura normal.</td>
+<td style="text-align: left;"><em>CRC Errors</em></td>
+<td style="text-align: left;">Errores al transmitir los datos entre el disco y la placa. Suelen deberse al <strong>cable o al conector</strong>, no al disco.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><em>Probational count</em></td>
-<td style="text-align: left;">Sectores sospechosos "en periodo de prueba", pendientes de reasignar. En <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>, <code>Current_Pending_Sector</code>.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>CRC error</em></td>
-<td style="text-align: left;">Error al transmitir los datos entre el disco y la placa. Suele indicar un problema de cable o conector, no del disco.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><em>Power cycles</em></td>
-<td style="text-align: left;">Ciclos de encendido: cuántas veces se ha encendido y apagado el disco.</td>
+<td style="text-align: left;"><em>Any Error</em></td>
+<td style="text-align: left;">Cualquier señal <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="23-contexto-del-estudio">2.3. Contexto del estudio<a class="headerlink" href="#23-contexto-del-estudio" title="Permanent link">¶</a></h3>
-<p>Antes de sacar conclusiones, ten en cuenta <strong>qué</strong> se estudió:</p>
 <ul>
-<li>Discos <strong>domésticos</strong> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> y PATA de <strong>80 a 400 GB</strong>, de 5400 y 7200 rpm, instalados a partir de 2001.</li>
-<li>Datos recogidos entre <strong>diciembre de 2005 y agosto de 2006</strong>.</li>
-<li>Discos en <strong>servidores</strong> de un <abbr title="Centro de Procesamiento de Datos">CPD</abbr> profesional: encendidos casi siempre y con temperatura controlada.</li>
-<li>Para Google, un disco ha <strong>fallado</strong> cuando se <strong>sustituye</strong> por una reparación.</li>
+<li>Discos <strong>domésticos</strong> <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> y PATA de 80 a 400 GB, en <strong>servidores</strong> de Google: encendidos casi siempre y con temperatura controlada.</li>
+<li>Datos de <strong>2005-2006</strong>. Un disco "falla" cuando hay que <strong>sustituirlo</strong>.</li>
+<li>Los discos de 2, 3 y 4 años eran, sobre todo, de <strong>modelos más antiguos</strong> que los de 1 año. Parte de la diferencia por edad se debe al <strong>modelo</strong>, no solo al envejecimiento.</li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">Error típico: generalizar sin mirar el contexto</p>
-<p>Un resultado obtenido en un <abbr title="Centro de Procesamiento de Datos">CPD</abbr> con clima controlado no tiene por qué cumplirse en un PC metido en un armario sin ventilación. Los datos sirven para el rango de condiciones que se midieron.</p>
-</div>
-<h2 id="3-nivel-1-comprension-del-estudio">3. Nivel 1: comprensión del estudio<a class="headerlink" href="#3-nivel-1-comprension-del-estudio" title="Permanent link">¶</a></h2>
-<p>Este nivel es <strong>obligatorio</strong>. Responde con tus palabras y, cuando la pregunta lo pida, da las <strong>cifras</strong> del artículo.</p>
+<h2 id="3-nivel-1-las-graficas-del-estudio">3. Nivel 1: las gráficas del estudio<a class="headerlink" href="#3-nivel-1-las-graficas-del-estudio" title="Permanent link">¶</a></h2>
+<p>Este nivel es <strong>obligatorio</strong>. Responde en pocas líneas y di de qué figura sacas cada dato.</p>
 <div class="admonition question">
-<p class="admonition-title">Pregunta 1: el estudio</p>
-<p>a) ¿Cuántos discos se estudiaron, de qué tipo y en qué condiciones de funcionamiento?</p>
-<p>b) ¿Qué considera Google que es un "fallo"? ¿Por qué un disco que el fabricante da por bueno puede contar como fallo en este estudio?</p>
+<p class="admonition-title">Pregunta 1: la edad (figura 2)</p>
+<p>a) ¿Qué <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> tienen los discos de <strong>3 meses</strong>, de <strong>1 año</strong> y de <strong>3 años</strong>?</p>
+<p>b) Los discos de 3 meses fallan más que los de 1 año. ¿Por qué crees que pasa? Este fenómeno se llama <strong>mortalidad infantil</strong>.</p>
+<p>c) Según el apartado 3.6 de los apuntes, un <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> de 1 000 000 h equivale a un <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> del 0,88 %. ¿Cuántas veces más fallaban los discos de 3 años del estudio? ¿Qué conclusión sacas sobre las cifras de los fabricantes?</p>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Pregunta 2: la edad</p>
-<p>a) Según la figura 2, ¿cuál es el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> en el primer año? ¿Y a los 3 años? ¿Qué ocurre en los primeros 3 meses comparado con el primer año completo? ¿Cómo se llama ese fenómeno?</p>
-<p>b) Los autores avisan de que la figura 2 <strong>no</strong> mide solo el efecto de la edad. ¿Qué otro factor está mezclado en esos datos? ¿Por qué?</p>
-<p>c) Compara el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> del estudio con el que se deduce de un <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr> típico de 1 000 000 h (apartado 3.4 de los apuntes). ¿Qué conclusión sacas sobre las cifras de los fabricantes?</p>
+<p class="admonition-title">Pregunta 2: el uso (figura 3)</p>
+<p>a) ¿En qué edad hay <strong>más diferencia</strong> entre los discos de uso alto (<em>High</em>) y los de uso bajo (<em>Low</em>)? Da los dos valores.</p>
+<p>b) ¿Qué pasa con los discos de <strong>3 años</strong>? ¿Fallan más los de uso alto o los de uso bajo?</p>
+<p>c) Pasado el primer año, ¿el uso influye <strong>mucho</strong> o <strong>poco</strong> en los fallos?</p>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Pregunta 3: el uso</p>
-<p>a) ¿Cómo mide Google el uso (<em>utilization</em>) de un disco?</p>
-<p>b) ¿En qué edades un uso alto sí se asocia a más fallos? ¿Y qué pasa con los discos de 3 años?</p>
-<p>c) Explica con tus palabras la teoría de la "supervivencia de los más aptos" (<em>survival of the fittest</em>) que proponen los autores.</p>
+<p class="admonition-title">Pregunta 3: la temperatura (figuras 4 y 5)</p>
+<p>a) En la figura 4, ¿entre qué temperaturas están <strong>la mayoría</strong> de los discos (barras)? ¿Qué discos tienen el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> más alto (puntos): los <strong>más fríos</strong> o los más calientes?</p>
+<p>b) En la figura 5, compara el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> de los discos de <strong>3 años</strong> a menos de 30 °C (<em>[15,30)</em>) y a 45 °C o más (<em>&gt;= 45</em>). ¿Cuántas veces más fallan los calientes?</p>
+<p>c) Completa la conclusión: "El calor es peligroso sobre todo cuando el disco está por encima de ___ °C y tiene ___ años o más".</p>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Pregunta 4: la temperatura</p>
-<p>a) ¿Qué muestra la figura 4 sobre la relación entre temperatura media y fallos? ¿Qué ocurre con los discos <strong>más fríos</strong>?</p>
-<p>b) Según la figura 5, ¿en qué discos y a partir de qué temperaturas sí aumentan los fallos con el calor?</p>
-<p>c) ¿Qué conclusión sacan los autores para quienes diseñan un <abbr title="Centro de Procesamiento de Datos">CPD</abbr>? Relaciónala con la temperatura recomendada en el <a href="../1.fisica_CPD.html#14-ventilacion-y-climatizacion">apartado 1.4 de los apuntes</a>.</p>
+<p class="admonition-title">Pregunta 4: las señales <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> (figuras 6, 8 y 14)</p>
+<p>a) Figura 6: ¿qué <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> tienen los discos de <strong>1 año</strong> sin errores de escaneo (<em>No Error</em>) y con errores (<em>Error</em>)? ¿Cuántas veces más fallan?</p>
+<p>b) Figura 8, gráfica de la izquierda: ¿qué porcentaje de discos <strong>sigue funcionando</strong> 8 meses después del primer error de escaneo? ¿Qué harías con un disco que muestra su primer error?</p>
+<p>c) Figura 14: ¿qué porcentaje de los discos que fallaron mostraba <strong>alguna</strong> señal <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> (<em>Any Error</em>)? ¿Qué porcentaje falló <strong>sin ningún aviso</strong>? ¿Basta con vigilar <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr>?</p>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Pregunta 5: atributos <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></p>
-<p>a) ¿Cuáles son las <strong>cuatro señales <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></strong> que más se relacionan con los fallos? Para cada una, indica cuántas veces más probable es que el disco falle en los <strong>60 días</strong> siguientes a la primera aparición.</p>
-<p>b) ¿Qué significa que el "umbral crítico" de los errores de escaneo sea <strong>uno</strong>?</p>
-<p>c) ¿Por qué los errores CRC no son una buena señal de que el <strong>disco</strong> va a fallar?</p>
-</div>
-<div class="admonition question">
-<p class="admonition-title">Pregunta 6: otros factores</p>
-<p>¿Qué encontró el estudio sobre los <strong>ciclos de encendido</strong> y sobre la <strong>vibración</strong>? ¿Por qué los autores no sacan conclusiones firmes de ninguno de los dos?</p>
-</div>
-<div class="admonition question">
-<p class="admonition-title">Pregunta 7: los límites de <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></p>
-<p>a) ¿Qué porcentaje de los discos que fallaron no tenía <strong>ninguna</strong> de las cuatro señales fuertes? ¿Y ninguna señal <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> en absoluto?</p>
-<p>b) ¿Qué conclusión sacas para un administrador de sistemas? ¿Puede confiar solo en <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> para proteger sus datos?</p>
-</div>
-<div class="admonition question">
-<p class="admonition-title">Pregunta 8: ¿verdadero o falso?</p>
-<p>Di si cada afirmación es verdadera o falsa <strong>según el estudio</strong> y justifícalo en una o dos líneas:</p>
+<p class="admonition-title">Pregunta 5: ¿verdadero o falso?</p>
+<p>Di si cada afirmación es verdadera o falsa <strong>según las gráficas</strong> e indica la figura que lo demuestra:</p>
 <ol>
-<li>Un disco que trabaja a plena carga siempre falla antes que uno que apenas se usa.</li>
+<li>Un disco que trabaja mucho siempre falla antes que uno que apenas se usa.</li>
 <li>Cuanto más frío esté un disco, más dura.</li>
 <li>Si <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> no muestra errores, el disco no va a fallar.</li>
-<li>Un disco con su primer sector reasignado tiene bastantes más probabilidades de fallar pronto.</li>
-<li>Los discos nuevos son los más fiables de todos.</li>
-<li>Un disco de 4 años a más de 45 °C tiene más riesgo que uno de la misma edad a 35 °C.</li>
+<li>Tras el primer error de escaneo, conviene sustituir el disco.</li>
+<li>Un disco de 3 años a más de 45 °C tiene más riesgo que uno de la misma edad a 30 °C.</li>
 </ol>
 </div>
-<h2 id="4-nivel-2-siguen-siendo-validos-los-datos">4. Nivel 2: ¿siguen siendo válidos los datos?<a class="headerlink" href="#4-nivel-2-siguen-siendo-validos-los-datos" title="Permanent link">¶</a></h2>
-<p>El estudio de Google es de 2007. La empresa de copias de seguridad en la nube <strong>Backblaze</strong> publica cada trimestre las estadísticas de fallos de sus más de 300 000 discos, y sus datos son públicos.</p>
-<p>Lee estos dos artículos (en inglés):</p>
-<ul>
-<li><a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/">Backblaze Drive Stats for 2025</a>: tasas de fallo del año 2025 por modelo de disco.</li>
-<li><a href="https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/">Are Hard Drives Getting Better? Let's Revisit the Bathtub Curve</a> (octubre de 2025): cómo ha cambiado la forma de la tasa de fallos con la edad.</li>
-</ul>
+<h2 id="4-nivel-2-y-los-discos-de-hoy">4. Nivel 2: ¿y los discos de hoy?<a class="headerlink" href="#4-nivel-2-y-los-discos-de-hoy" title="Permanent link">¶</a></h2>
+<p>El estudio es de 2007. La empresa de copias en la nube <strong>Backblaze</strong> publica cada trimestre los fallos de sus más de 300 000 discos. Abre el artículo de la curva de la bañera y busca la gráfica que compara la tasa de fallos según la edad en distintos años.</p>
 <div class="admonition question">
-<p class="admonition-title">Pregunta 9: la curva de la bañera</p>
-<p>a) Explica qué es la <strong>curva de la bañera</strong> (<em>bathtub curve</em>) y dibújala a mano o con cualquier programa, señalando sus tres fases.</p>
-<p>b) ¿Encaja el estudio de Google con esa curva? Fíjate en qué fases se ven en la figura 2 y en qué fases no se pueden confirmar.</p>
-<p>c) Según Backblaze, ¿qué forma tiene la curva con los discos actuales? ¿A qué edad está ahora el pico de fallos y cuánto vale? ¿Y en 2013?</p>
-</div>
-<div class="admonition question">
-<p class="admonition-title">Pregunta 10: comparar 2007 con hoy</p>
-<p>a) ¿Cuál fue el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> de toda la flota de Backblaze en 2025? Compáralo con los valores de Google.</p>
-<p>b) Busca en las tablas del informe de 2025 el modelo con el <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> <strong>más alto</strong> y el <strong>más bajo</strong>. ¿Cuántas veces más falla uno que otro? ¿Qué conclusión sacas para cuando tengas que comprar discos?</p>
-<p>c) Da al menos <strong>tres razones</strong> por las que los datos de Google y de Backblaze no se pueden comparar directamente.</p>
+<p class="admonition-title">Pregunta 6: la curva de la bañera</p>
+<p>a) La <strong>curva de la bañera</strong> describe los fallos a lo largo de la vida de un aparato: muchos al principio (mortalidad infantil), pocos durante la vida útil y muchos al final (desgaste). Dibújala a mano y señala las tres fases.</p>
+<p>b) En la gráfica de Backblaze, ¿a qué edad está el <strong>pico de fallos</strong> de los discos de 2013 y de los de 2025? ¿Qué <abbr title="Annualized Failure Rate: tasa anual de fallos">AFR</abbr> tiene cada pico?</p>
+<p>c) ¿Duran más los discos de hoy? ¿Siguen teniendo una vida limitada? ¿Cada cuántos años renovarías los discos de un servidor?</p>
 </div>
 <h2 id="5-nivel-3-caso-practico">5. Nivel 3: caso práctico<a class="headerlink" href="#5-nivel-3-caso-practico" title="Permanent link">¶</a></h2>
 <p>Este nivel es para quien quiera subir nota.</p>
-<p>Una gestoría tiene un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con <strong>cuatro discos en <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5</strong> dentro de un armario de oficina cerrado, sin ventilación y junto a una ventana orientada al sur. No tiene <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr>. Revisas el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> y obtienes estos datos:</p>
+<p>Una gestoría tiene un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con <strong>cuatro discos en <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5</strong> en un armario cerrado, sin ventilación y junto a una ventana orientada al sur. Revisas el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>:</p>
 <table>
 <thead>
 <tr>
@@ -918,7 +884,6 @@
 <th style="text-align: center;"><code>Reallocated_Sector_Ct</code></th>
 <th style="text-align: center;"><code>Current_Pending_Sector</code></th>
 <th style="text-align: center;"><code>UDMA_CRC_Error_Count</code></th>
-<th style="text-align: center;">Ciclos de encendido</th>
 </tr>
 </thead>
 <tbody>
@@ -929,7 +894,6 @@
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">0</td>
-<td style="text-align: center;">61</td>
 </tr>
 <tr>
 <td style="text-align: center;">D2</td>
@@ -938,7 +902,6 @@
 <td style="text-align: center;">6</td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">0</td>
-<td style="text-align: center;">58</td>
 </tr>
 <tr>
 <td style="text-align: center;">D3</td>
@@ -947,7 +910,6 @@
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">0</td>
-<td style="text-align: center;">60</td>
 </tr>
 <tr>
 <td style="text-align: center;">D4</td>
@@ -956,35 +918,21 @@
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">312</td>
-<td style="text-align: center;">4</td>
 </tr>
 </tbody>
 </table>
-<p>D1, D2 y D3 se compraron juntos, en el mismo pedido. D4 sustituyó hace 3 meses a un disco averiado.</p>
 <div class="admonition question">
-<p class="admonition-title">Pregunta 11: diagnóstico</p>
-<p>a) Ordena los discos de <strong>mayor a menor riesgo</strong> y justifica el orden con los resultados del estudio de Google.</p>
+<p class="admonition-title">Pregunta 7: diagnóstico y plan</p>
+<p>a) Ordena los discos de <strong>mayor a menor riesgo</strong>. Justifica cada uno con una figura del estudio.</p>
 <p>b) ¿Qué harías <strong>hoy mismo</strong> con cada disco? ¿Qué le pasa probablemente a D4?</p>
-<p>c) ¿Qué riesgo añade que D1, D2 y D3 sean del mismo pedido? Pista: piensa en qué pasa en un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 si falla un segundo disco durante la reconstrucción.</p>
-</div>
-<div class="admonition question">
-<p class="admonition-title">Pregunta 12: plan para la gestoría</p>
-<p>Redacta un plan breve (media página) para la gestoría con:</p>
-<ul>
-<li>Cambios en la <strong>ubicación y las condiciones ambientales</strong> del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>.</li>
-<li>Qué <strong>monitorización</strong> pondrías y qué alertas configurarías.</li>
-<li>Cuándo <strong>renovarías</strong> los discos.</li>
-<li>Por qué, aunque hagas todo lo anterior, siguen siendo imprescindibles las <strong>copias de seguridad</strong>.</li>
-</ul>
+<p>c) Propón <strong>tres medidas</strong> para la gestoría: una sobre la ubicación del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, una sobre la monitorización y una sobre las copias de seguridad.</p>
 </div>
 <h2 id="6-entrega-y-rubrica">6. Entrega y rúbrica<a class="headerlink" href="#6-entrega-y-rubrica" title="Permanent link">¶</a></h2>
 <p>Entrega un <strong>PDF</strong> con el nombre <code>Apellido_Nombre_FiabilidadDiscos.pdf</code> que contenga:</p>
 <ol>
-<li>Las respuestas, numeradas como en el enunciado.</li>
-<li>En cada respuesta con cifras, indica de dónde las sacas (apartado o figura del artículo).</li>
-<li>El dibujo de la curva de la bañera (nivel 2).</li>
+<li>Las respuestas, numeradas como en el enunciado, indicando la <strong>figura</strong> de la que sacas cada dato.</li>
+<li>El dibujo de la curva de la bañera (pregunta 6).</li>
 </ol>
-<p>No copies frases del artículo traducidas tal cual: se valora que lo expliques <strong>con tus palabras</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -997,45 +945,52 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Contexto y edad (P1-P2)</td>
+<td style="text-align: left;">La edad (P1)</td>
 <td style="text-align: center;">1,5</td>
-<td style="text-align: left;">Cifras correctas, mortalidad infantil y mezcla de modelos explicadas, comparación con el <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr></td>
-<td style="text-align: left;">Cifras correctas sin explicar las limitaciones</td>
-<td style="text-align: left;">Cifras erróneas o ausentes</td>
+<td style="text-align: left;">Valores bien leídos, mortalidad infantil explicada y comparación con el <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr></td>
+<td style="text-align: left;">Valores correctos sin conclusión</td>
+<td style="text-align: left;">Valores erróneos</td>
 </tr>
 <tr>
-<td style="text-align: left;">Uso y temperatura (P3-P4)</td>
+<td style="text-align: left;">El uso (P2)</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Valores bien leídos y conclusión correcta</td>
+<td style="text-align: left;">Valores correctos sin conclusión</td>
+<td style="text-align: left;">Valores erróneos</td>
+</tr>
+<tr>
+<td style="text-align: left;">La temperatura (P3)</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Lee las dos figuras y completa bien la conclusión</td>
+<td style="text-align: left;">Alguna lectura incorrecta</td>
+<td style="text-align: left;">Repite ideas que las gráficas no confirman</td>
+</tr>
+<tr>
+<td style="text-align: left;">Señales <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> (P4)</td>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;">Explica los resultados contraintuitivos, cuándo sí influyen y la relación con el <abbr title="Centro de Procesamiento de Datos">CPD</abbr></td>
-<td style="text-align: left;">Describe los resultados sin matices</td>
-<td style="text-align: left;">Repite ideas que el estudio no confirma</td>
+<td style="text-align: left;">Valores bien leídos y conclusión sobre los límites de <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr></td>
+<td style="text-align: left;">Valores correctos sin conclusión</td>
+<td style="text-align: left;">Valores erróneos</td>
 </tr>
 <tr>
-<td style="text-align: left;"><abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> y otros factores (P5-P7)</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: left;">Las cuatro señales con sus cifras y límites de <abbr title="Self-Monitoring, Analysis and Reporting Technology: autodiagnóstico de los discos">SMART</abbr> bien razonados</td>
-<td style="text-align: left;">Señales correctas con algún error en cifras</td>
-<td style="text-align: left;">Señales incorrectas</td>
-</tr>
-<tr>
-<td style="text-align: left;">Verdadero o falso (P8)</td>
+<td style="text-align: left;">Verdadero o falso (P5)</td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;">Las seis correctas y bien justificadas</td>
-<td style="text-align: left;">Cuatro o cinco correctas</td>
-<td style="text-align: left;">Menos de cuatro</td>
+<td style="text-align: left;">Las cinco correctas con su figura</td>
+<td style="text-align: left;">Tres o cuatro correctas</td>
+<td style="text-align: left;">Menos de tres</td>
 </tr>
 <tr>
-<td style="text-align: left;">Datos actuales (P9-P10)</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: left;">Curva bien dibujada, comparación con datos y tres razones válidas</td>
-<td style="text-align: left;">Comparación incompleta</td>
+<td style="text-align: left;">Curva de la bañera (P6)</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Curva bien dibujada, picos bien leídos y conclusión razonada</td>
+<td style="text-align: left;">Curva o picos incompletos</td>
 <td style="text-align: left;">No realizado</td>
 </tr>
 <tr>
-<td style="text-align: left;">Caso práctico (P11-P12)</td>
-<td style="text-align: center;">1,5</td>
-<td style="text-align: left;">Diagnóstico correcto de los cuatro discos y plan completo y justificado</td>
-<td style="text-align: left;">Diagnóstico correcto pero plan incompleto</td>
+<td style="text-align: left;">Caso práctico (P7)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Diagnóstico correcto de los cuatro discos y tres medidas adecuadas</td>
+<td style="text-align: left;">Diagnóstico correcto con medidas incompletas</td>
 <td style="text-align: left;">No realizado o diagnóstico erróneo</td>
 </tr>
 <tr>
@@ -1050,14 +1005,15 @@
 <h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
 <ul>
 <li>Pinheiro, E., Weber, W.-D. y Barroso, L. A. (2007). <a href="https://www.usenix.org/legacy/events/fast07/tech/full_papers/pinheiro/pinheiro.pdf">Failure Trends in a Large Disk Drive Population</a>. <em>FAST '07</em>, USENIX.</li>
-<li>Schroeder, B. y Gibson, G. (2007). <a href="https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you">Disk Failures in the Real World: What Does an MTTF of 1,000,000 Hours Mean to You?</a>. <em>FAST '07</em>, USENIX. Estudio de la misma época con conclusiones parecidas sobre el <abbr title="Mean Time Between Failures: tiempo medio entre fallos">MTBF</abbr>.</li>
-<li><a href="https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data">Backblaze Drive Stats</a>: datos e informes trimestrales de fallos de discos (en inglés).</li>
 <li>Backblaze (2025). <a href="https://www.backblaze.com/blog/are-hard-drives-getting-better-lets-revisit-the-bathtub-curve/">Are Hard Drives Getting Better? Let's Revisit the Bathtub Curve</a>.</li>
+<li><a href="https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data">Backblaze Drive Stats</a>: datos e informes trimestrales de fallos de discos (en inglés).</li>
 </ul>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

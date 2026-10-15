@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Qué pasa al borrar un fichero">
+<title>Qué pasa al borrar un fichero</title>
+<defs>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker>
+</defs>
+<rect x="1" y="1" width="898" height="468" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="450.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Qué pasa al borrar un fichero</text>
+<rect x="20" y="62" width="276" height="352" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="158" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">1. Fichero guardado</text>
+<text x="40" y="120" text-anchor="start" font-size="12" font-weight="700" fill="#546e7a">Tabla de ficheros (el índice)</text>
+<rect x="36" y="128" width="244" height="54" rx="6" fill="#ffffff" stroke="#546e7a" stroke-width="1.5"/>
+<rect x="46" y="135" width="12" height="12" rx="2" fill="#b3e5fc"/><text x="66" y="146" text-anchor="start" font-size="12.5" font-weight="600" fill="#263238">facturas.xlsx</text>
+<text x="270" y="146" text-anchor="end" font-size="12" font-weight="400" fill="#546e7a">bloques 3-6, 9</text>
+<rect x="46" y="159" width="12" height="12" rx="2" fill="#c8e6c9"/><text x="66" y="170" text-anchor="start" font-size="12.5" font-weight="600" fill="#263238">otro.docx</text>
+<text x="270" y="170" text-anchor="end" font-size="12" font-weight="400" fill="#546e7a">bloques 14-16</text>
+<text x="40" y="222" text-anchor="start" font-size="12" font-weight="700" fill="#546e7a">Bloques del disco</text>
+<rect x="40" y="232" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="57" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="80" y="232" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="97" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="120" y="232" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#546e7a" stroke-width="1"/><text x="137" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="137" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="160" y="232" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#546e7a" stroke-width="1"/><text x="177" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="177" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="200" y="232" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#546e7a" stroke-width="1"/><text x="217" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="217" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="240" y="232" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#546e7a" stroke-width="1"/><text x="257" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="257" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="40" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="57" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="80" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="97" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="120" y="266" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#546e7a" stroke-width="1"/><text x="137" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="137" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="160" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="177" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="200" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="217" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="240" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="257" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="40" y="300" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="57" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="80" y="300" width="34" height="28" rx="4" fill="#c8e6c9" stroke="#546e7a" stroke-width="1"/><text x="97" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">O</text><text x="97" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="120" y="300" width="34" height="28" rx="4" fill="#c8e6c9" stroke="#546e7a" stroke-width="1"/><text x="137" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">O</text><text x="137" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="160" y="300" width="34" height="28" rx="4" fill="#c8e6c9" stroke="#546e7a" stroke-width="1"/><text x="177" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">O</text><text x="177" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="200" y="300" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="217" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="240" y="300" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="257" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="40" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="57" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="80" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="97" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="120" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="137" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="160" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="177" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="200" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="217" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="240" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="257" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="123.2" y="378" width="69.6" height="26" rx="13" fill="#546e7a"/><text x="158" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Normal</text>
+<rect x="312" y="62" width="276" height="352" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="450" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">2. Fichero borrado</text>
+<text x="332" y="120" text-anchor="start" font-size="12" font-weight="700" fill="#546e7a">Tabla de ficheros (el índice)</text>
+<rect x="328" y="128" width="244" height="54" rx="6" fill="#ffffff" stroke="#546e7a" stroke-width="1.5"/>
+<rect x="338" y="135" width="12" height="12" rx="2" fill="#b3e5fc"/><text x="358" y="146" text-anchor="start" font-size="12.5" font-weight="600" fill="#263238">facturas.xlsx</text>
+<text x="562" y="146" text-anchor="end" font-size="12" font-weight="400" fill="#546e7a">bloques 3-6, 9</text>
+<line x1="334" y1="142" x2="566" y2="142" stroke="#c62828" stroke-width="2.5"/>
+<rect x="338" y="159" width="12" height="12" rx="2" fill="#c8e6c9"/><text x="358" y="170" text-anchor="start" font-size="12.5" font-weight="600" fill="#263238">otro.docx</text>
+<text x="562" y="170" text-anchor="end" font-size="12" font-weight="400" fill="#546e7a">bloques 14-16</text>
+<text x="332" y="222" text-anchor="start" font-size="12" font-weight="700" fill="#546e7a">Bloques del disco</text>
+<rect x="332" y="232" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="349" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="372" y="232" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="389" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="412" y="232" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/><text x="429" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="429" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="452" y="232" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/><text x="469" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="469" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="492" y="232" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/><text x="509" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="509" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="532" y="232" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/><text x="549" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="549" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="332" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="349" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="372" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="389" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="412" y="266" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/><text x="429" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="429" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="452" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="469" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="492" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="509" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="532" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="549" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="332" y="300" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="349" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="372" y="300" width="34" height="28" rx="4" fill="#c8e6c9" stroke="#546e7a" stroke-width="1"/><text x="389" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">O</text><text x="389" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="412" y="300" width="34" height="28" rx="4" fill="#c8e6c9" stroke="#546e7a" stroke-width="1"/><text x="429" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">O</text><text x="429" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="452" y="300" width="34" height="28" rx="4" fill="#c8e6c9" stroke="#546e7a" stroke-width="1"/><text x="469" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">O</text><text x="469" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="492" y="300" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="509" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="532" y="300" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="549" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="332" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="349" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="372" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="389" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="412" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="429" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="452" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="469" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="492" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="509" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="532" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="549" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="369.6" y="378" width="160.79999999999998" height="26" rx="13" fill="#43a047"/><text x="450" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Se puede recuperar</text>
+<rect x="604" y="62" width="276" height="352" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="742" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">3. Espacio reutilizado</text>
+<text x="624" y="120" text-anchor="start" font-size="12" font-weight="700" fill="#546e7a">Tabla de ficheros (el índice)</text>
+<rect x="620" y="128" width="244" height="54" rx="6" fill="#ffffff" stroke="#546e7a" stroke-width="1.5"/>
+<rect x="630" y="135" width="12" height="12" rx="2" fill="#ffe0b2"/><text x="650" y="146" text-anchor="start" font-size="12.5" font-weight="600" fill="#263238">nuevo.pdf</text>
+<text x="854" y="146" text-anchor="end" font-size="12" font-weight="400" fill="#546e7a">bloques 3-5</text>
+<rect x="630" y="159" width="12" height="12" rx="2" fill="#c8e6c9"/><text x="650" y="170" text-anchor="start" font-size="12.5" font-weight="600" fill="#263238">otro.docx</text>
+<text x="854" y="170" text-anchor="end" font-size="12" font-weight="400" fill="#546e7a">bloques 14-16</text>
+<text x="624" y="222" text-anchor="start" font-size="12" font-weight="700" fill="#546e7a">Bloques del disco</text>
+<rect x="624" y="232" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="641" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="664" y="232" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="681" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="704" y="232" width="34" height="28" rx="4" fill="#ffe0b2" stroke="#546e7a" stroke-width="1"/><text x="721" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">N</text><text x="721" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="744" y="232" width="34" height="28" rx="4" fill="#ffe0b2" stroke="#546e7a" stroke-width="1"/><text x="761" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">N</text><text x="761" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="784" y="232" width="34" height="28" rx="4" fill="#ffe0b2" stroke="#546e7a" stroke-width="1"/><text x="801" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">N</text><text x="801" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="824" y="232" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/><text x="841" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="841" y="230" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="624" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="641" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="664" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="681" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="704" y="266" width="34" height="28" rx="4" fill="#b3e5fc" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/><text x="721" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">F</text><text x="721" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="744" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="761" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="784" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="801" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="824" y="266" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="841" y="264" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="624" y="300" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="641" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="664" y="300" width="34" height="28" rx="4" fill="#c8e6c9" stroke="#546e7a" stroke-width="1"/><text x="681" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">O</text><text x="681" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="704" y="300" width="34" height="28" rx="4" fill="#c8e6c9" stroke="#546e7a" stroke-width="1"/><text x="721" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">O</text><text x="721" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="744" y="300" width="34" height="28" rx="4" fill="#c8e6c9" stroke="#546e7a" stroke-width="1"/><text x="761" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#263238">O</text><text x="761" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="784" y="300" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="801" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="824" y="300" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="841" y="298" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="624" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="641" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="664" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="681" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="704" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="721" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="744" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="761" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="784" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="801" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="824" y="334" width="34" height="28" rx="4" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="841" y="332" text-anchor="middle" font-size="8" fill="#90a4ae"></text>
+<rect x="635.0" y="378" width="214.0" height="26" rx="13" fill="#ef6c00"/><text x="742" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Solo se recupera en parte</text>
+<path d="M296,238 h12" stroke="#90a4ae" stroke-width="3" marker-end="url(#aG)"/>
+<path d="M588,238 h12" stroke="#90a4ae" stroke-width="3" marker-end="url(#aG)"/>
+<rect x="40" y="433" width="22" height="16" rx="3" fill="#ffffff" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/><text x="70" y="446" text-anchor="start" font-size="13" font-weight="400" fill="#263238">Bloque libre que aún conserva los datos borrados</text>
+<rect x="470" y="433" width="22" height="16" rx="3" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/><text x="500" y="446" text-anchor="start" font-size="13" font-weight="400" fill="#263238">Bloque libre y vacío</text>
+</svg>

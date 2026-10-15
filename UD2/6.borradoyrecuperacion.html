@@ -769,6 +769,12 @@
 <h1 id="6-borrado-seguro-y-recuperacion-de-datos">6. Borrado seguro y recuperación de datos<a class="headerlink" href="#6-borrado-seguro-y-recuperacion-de-datos" title="Permanent link">¶</a></h1>
 <h2 id="61-que-pasa-al-borrar-un-fichero">6.1. Qué pasa al borrar un fichero<a class="headerlink" href="#61-que-pasa-al-borrar-un-fichero" title="Permanent link">¶</a></h2>
 <p>Cuando borras un fichero, el sistema operativo <strong>no borra su contenido</strong>. Solo lo quita de la <strong>tabla de ficheros</strong> (el índice que dice qué ficheros hay y en qué zona del disco está cada uno) y marca esa zona como libre. Los datos siguen ahí hasta que otro fichero ocupa ese espacio.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/borrado_fichero.svg" data-desc-position="bottom"><img alt="Qué pasa al borrar un fichero" class="center" src="img/02/borrado_fichero.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Al borrar, solo desaparece la entrada del índice. Los bloques conservan los datos hasta que otro fichero los ocupa</p>
+</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -864,7 +870,7 @@
 <li>Que <strong>deje de usar el equipo</strong> y no guarde ni instale nada: cualquier escritura puede sobrescribir el fichero.</li>
 <li>Lo ideal es no tocar el disco: apagar, sacar el disco y conectarlo a otro equipo (o arrancar desde un USB), y usar <strong>Recuva</strong> o <strong>PhotoRec</strong>, guardando lo recuperado en <strong>otra unidad</strong>. Si no se puede, instalar la versión portátil de Recuva desde un USB, nunca en ese disco.</li>
 <li>En un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> con TRIM activado, lo más probable es que el fichero ya <strong>no se pueda recuperar</strong>: el disco vacía los bloques borrados al poco tiempo.</li>
-<li>Guardar los documentos en el <strong>servidor o <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong> de la empresa, que tiene copia de seguridad, o activar el <strong>Historial de archivos</strong> de Windows hacia un disco o carpeta de red. También sirven las instantáneas del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> (tarea 2.T4).</li>
+<li>Guardar los documentos en el <strong>servidor o <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong> de la empresa, que tiene copia de seguridad, o activar el <strong>Historial de archivos</strong> de Windows hacia un disco o carpeta de red. También sirven las instantáneas del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> (apartado 5.1).</li>
 </ol>
 </details>
 <h2 id="63-borrado-seguro-cuando-y-como">6.3. Borrado seguro: cuándo y cómo<a class="headerlink" href="#63-borrado-seguro-cuando-y-como" title="Permanent link">¶</a></h2>
@@ -876,6 +882,12 @@
 <li>Cuando la ley obliga a <strong>eliminar</strong> unos datos (fin del plazo de conservación, derecho de supresión del <abbr title="Reglamento General de Protección de Datos">RGPD</abbr>).</li>
 </ul>
 <p>La guía de referencia es la <strong><abbr title="National Institute of Standards and Technology (EE. UU.)">NIST</abbr> SP 800-88</strong> (<em>Guidelines for Media Sanitization</em>), del organismo de estándares de EE. UU., cuya revisión 2 se publicó en 2025. Clasifica los métodos en tres niveles:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/niveles_borrado.svg" data-desc-position="bottom"><img alt="Niveles de borrado seguro según NIST SP 800-88" class="center" src="img/02/niveles_borrado.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Los tres niveles de <abbr title="National Institute of Standards and Technology (EE. UU.)">NIST</abbr>: cuanto más seguro, menos se puede reutilizar el soporte</p>
+</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -914,12 +926,30 @@
 <h3 id="discos-duros-hdd">Discos duros (<abbr title="Hard Disk Drive: disco duro">HDD</abbr>)<a class="headerlink" href="#discos-duros-hdd" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Sobrescribir</strong> todo el disco una vez con ceros o datos aleatorios (nivel <em>limpiar</em>). Con el disco arrancado desde un USB, por ejemplo con <code>nwipe</code> o <code>shred</code>.</li>
-<li><strong>Secure Erase</strong> del propio disco (nivel <em>purgar</em>): el firmware borra también los sectores reasignados (apartado 3.5), a los que el sistema operativo no puede llegar.</li>
+<li><strong>Secure Erase</strong> del propio disco (nivel <em>purgar</em>): el firmware borra también los sectores reasignados (apartado 3.9), a los que el sistema operativo no puede llegar.</li>
 <li><strong>Desmagnetizar</strong> (<em>degausser</em>): un campo magnético muy fuerte borra los platos. Solo sirve para soportes <strong>magnéticos</strong> (<abbr title="Hard Disk Drive: disco duro">HDD</abbr> y cintas) y el disco queda inservible.</li>
 <li><strong>Destrucción física</strong>: trituradora de discos o perforación de los <strong>platos</strong>. Romper solo la carcasa no basta.</li>
 </ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/foto_trituradora_discos.jpg" data-desc-position="bottom"><img alt="Trituradora industrial de discos duros" class="center" src="img/02/foto_trituradora_discos.jpg" style="width: 50%;"></a></p>
+<figcaption>
+<p>En febrero de 2011, el ministro británico Damian Green tritura los discos del Registro Nacional de Identidad, que se eliminó al cancelar el DNI británico. Foto: UK Home Office (<a href="https://commons.wikimedia.org/wiki/File:ID_card_database_destroyed_-_Damian_Green_shreds_hard_disks.jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+</figcaption>
+</figure>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/foto_disco_triturado.jpg" data-desc-position="bottom"><img alt="Restos de un disco duro triturado" class="center" src="img/02/foto_disco_triturado.jpg" style="width: 55%;"></a></p>
+<figcaption>
+<p>Lo que queda de un disco duro después de triturarlo: los platos están rotos en trozos y los datos ya no se pueden leer. Foto: IT Liquidators (<a href="https://commons.wikimedia.org/wiki/File:Destroyed_Hard_Drive.jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</figcaption>
+</figure>
 <h3 id="ssd-y-memorias-flash"><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> y memorias flash<a class="headerlink" href="#ssd-y-memorias-flash" title="Permanent link">¶</a></h3>
 <p>Sobrescribir un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <strong>no es fiable</strong>. El disco reparte las escrituras entre sus celdas para que se desgasten por igual y tiene celdas de reserva ocultas: al "sobrescribir" un fichero, el disco escribe en otras celdas y las antiguas pueden conservar los datos.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/ssd_sobrescribir.svg" data-desc-position="bottom"><img alt="Por qué sobrescribir no es fiable en un SSD" class="center" src="img/02/ssd_sobrescribir.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>El <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> nunca escribe encima: usa celdas libres y deja las antiguas con los datos hasta que las vacía por su cuenta</p>
+</figcaption>
+</figure>
 <ul>
 <li><strong>Secure Erase / Sanitize</strong> (nivel <em>purgar</em>): orden al firmware del <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> para que borre <strong>todas</strong> sus celdas, incluidas las de reserva. Se lanza con la herramienta del fabricante (por ejemplo, Samsung Magician), desde la BIOS de algunos equipos o en Linux con <code>hdparm</code> (<abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>) o <code>nvme sanitize</code> (<abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>).</li>
 <li><strong>Borrado criptográfico</strong> (<em>crypto erase</em>): si el disco estaba <strong>cifrado</strong> (BitLocker, <abbr title="Linux Unified Key Setup: cifrado de discos en Linux">LUKS</abbr> o el cifrado propio del disco), basta con destruir la <strong>clave</strong>. Sin ella, los datos son ruido. Es el método más rápido y el que usan los móviles al restablecerlos de fábrica.</li>
@@ -957,6 +987,43 @@
 <tr>
 <td style="text-align: left;"><strong>Nube</strong></td>
 <td style="text-align: left;">El cliente no tiene acceso al disco: cifrar los datos con claves propias y destruir las claves, y exigir por <strong>contrato</strong> que el proveedor borre los datos al terminar el servicio.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="resumen-que-metodo-usar">Resumen: qué método usar<a class="headerlink" href="#resumen-que-metodo-usar" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Soporte</th>
+<th style="text-align: left;">Se queda en la empresa</th>
+<th style="text-align: left;">Sale de la empresa</th>
+<th style="text-align: left;">Está averiado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Hard Disk Drive: disco duro">HDD</abbr></strong></td>
+<td style="text-align: left;">Sobrescribir todo una vez (limpiar)</td>
+<td style="text-align: left;"><em>Secure Erase</em> (purgar) o destruir</td>
+<td style="text-align: left;">Destruir los platos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr></strong></td>
+<td style="text-align: left;"><em>Secure Erase / Sanitize</em> o borrado criptográfico</td>
+<td style="text-align: left;"><em>Secure Erase / Sanitize</em> o borrado criptográfico</td>
+<td style="text-align: left;">Triturar en trozos pequeños</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Móvil o tableta</strong></td>
+<td style="text-align: left;">Restablecer de fábrica</td>
+<td style="text-align: left;">Cerrar las cuentas y restablecer de fábrica</td>
+<td style="text-align: left;">Destruir</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>USB y tarjetas</strong></td>
+<td style="text-align: left;">Sobrescribir entera</td>
+<td style="text-align: left;">Destruir</td>
+<td style="text-align: left;">Destruir</td>
 </tr>
 </tbody>
 </table>
@@ -1038,6 +1105,16 @@
 <li>Son datos de salud: categoría especial del <abbr title="Reglamento General de Protección de Datos">RGPD</abbr>. <strong>Secure Erase / Sanitize</strong> con la herramienta del fabricante y verificación. Si no se puede garantizar, <strong>no se dona</strong>: se destruye y se dona otro equipo.</li>
 </ol>
 </details>
+<div class="admonition note">
+<p class="admonition-title">Ideas clave</p>
+<ul>
+<li>Borrar un fichero o formatear <strong>no elimina los datos</strong>: solo los oculta. Se pueden recuperar mientras no se sobrescriban.</li>
+<li>Si borras algo por error, <strong>deja de usar el disco</strong> y recupera desde otro equipo.</li>
+<li>Antes de que un disco salga de la empresa, hay que <strong>purgarlo</strong> o <strong>destruirlo</strong>, y registrarlo.</li>
+<li>En un <abbr title="Hard Disk Drive: disco duro">HDD</abbr> basta <strong>una pasada</strong> de sobrescritura. En un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>, sobrescribir no sirve: <em>Secure Erase</em> o borrado criptográfico.</li>
+<li>Lo más sencillo es <strong>cifrar</strong> los discos desde el primer día: al final, basta con destruir la clave.</li>
+</ul>
+</div>
 <h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
 <ul>
 <li>INCIBE. <a href="https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_ciberseguridad_borrado_seguro_metad_0.pdf">Guía sobre borrado seguro de la información: una aproximación para el empresario</a> (PDF, 2016).</li>
@@ -1048,7 +1125,9 @@
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/soluciones/2.T5-s3i2v3boh1da1ng8.html">
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/soluciones/2.T5-7huwcr182ufku1ug.html">
       
       
       
@@ -15,7 +15,7 @@
     
     
       
-        <title>Solución 2.T5: Copias de seguridad con rsync - 2SMR Seguridad Informática</title>
+        <title>Solución 2.T5: Recuperación de ficheros y borrado seguro - 2SMR Seguridad Informática</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#solucion-2t5-copias-de-seguridad-con-rsync" class="md-skip">
+        <a href="#solucion-2t5-recuperacion-de-ficheros-y-borrado-seguro" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Solución 2.T5: Copias de seguridad con rsync
+              Solución 2.T5: Recuperación de ficheros y borrado seguro
             
           </span>
         </div>
@@ -666,122 +666,181 @@
 
 
 
-<h1 id="solucion-2t5-copias-de-seguridad-con-rsync">Solución 2.T5: Copias de seguridad con rsync<a class="headerlink" href="#solucion-2t5-copias-de-seguridad-con-rsync" title="Permanent link">¶</a></h1>
+<h1 id="solucion-2t5-recuperacion-de-ficheros-y-borrado-seguro">Solución 2.T5: Recuperación de ficheros y borrado seguro<a class="headerlink" href="#solucion-2t5-recuperacion-de-ficheros-y-borrado-seguro" title="Permanent link">¶</a></h1>
 <div class="admonition note">
 <p class="admonition-title">Para el profesor</p>
 <p>Esta página se publica con una dirección aleatoria que no aparece en la navegación, el buscador ni el <code>sitemap.xml</code>. Solo llega a ella quien tenga el enlace: compártelo cuando quieras dar la solución.</p>
-<p><code>copia.sh</code> está probado con un <code>ssh</code> simulado: la segunda copia comparte <code>citas.db</code> por enlace duro (mismo inodo) y <code>du</code> cuenta 50 MB para la primera copia y unos pocos KB para las siguientes. <code>limpieza.sh</code> está probado en Ubuntu 24.04 (GNU <code>date</code>) con 40 carpetas falsas.</p>
-<p>Qué mirar en las evidencias:</p>
-<ul>
-<li><code>REGISTRO</code>: varias líneas <code>OK copia</code> con minutos múltiplos de 5 (pruebas con cron) y, si se ha dejado funcionando, a las 23:00.</li>
-<li><code>ESPACIO</code>: la primera copia con unos 50 MB y las demás con pocos KB. Si todas ocupan 50 MB, no funciona <code>--link-dest</code> (suele ser un error en la ruta de <code>ultima</code>).</li>
-<li><code>INODOS</code>: el mismo número en todas las líneas.</li>
-<li>El hostname <code>srv-apellido</code> y las fechas permiten detectar copias entre alumnos.</li>
-</ul>
+<p>Los resultados de <code>comprobar.sh</code> están verificados en un disco de pruebas con FAT32, <code>dd</code>, LUKS2 y <code>luksErase</code> (Ubuntu 24.04, misma versión mayor de <code>cryptsetup</code> que AlmaLinux 9). PhotoRec no se ha probado en ese entorno; el número de ficheros recuperados puede variar un poco.</p>
+<p>Valores esperados en <code>evidencias_borrado_pc-apellido.txt</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paso</th>
+<th style="text-align: center;">Marcas en bruto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1. Ficheros creados</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">2. Ficheros borrados</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">PhotoRec tras el borrado</td>
+<td style="text-align: center;">unos 20 ficheros</td>
+</tr>
+<tr>
+<td style="text-align: left;">3. Formateo rápido</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">4. Disco sobrescrito con ceros</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">PhotoRec tras sobrescribir</td>
+<td style="text-align: center;">0 ficheros</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dentro del volumen cifrado abierto</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">5. Disco cifrado con <abbr title="Linux Unified Key Setup: cifrado de discos en Linux">LUKS</abbr> y abierto</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Error al abrir tras <code>luksErase</code></td>
+<td style="text-align: center;"><code>No usable keyslot is available.</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">6. Tras destruir las claves</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reto A</td>
+<td style="text-align: center;">10</td>
+</tr>
+</tbody>
+</table>
+<p>La marca incluye el hostname y cada entrada tiene fecha y UUID del sistema de ficheros: un fichero copiado de otro alumno se detecta enseguida.</p>
 </div>
-<h2 id="parte-guiada">Parte guiada<a class="headerlink" href="#parte-guiada" title="Permanent link">¶</a></h2>
+<h2 id="preguntas-de-la-parte-guiada">Preguntas de la parte guiada<a class="headerlink" href="#preguntas-de-la-parte-guiada" title="Permanent link">¶</a></h2>
 <h3 id="pregunta-1">Pregunta 1<a class="headerlink" href="#pregunta-1" title="Permanent link">¶</a></h3>
-<ul>
-<li><code>rsync -av /srv/clinica /tmp/prueba1</code> copia <strong>la carpeta</strong>: crea <code>/tmp/prueba1/clinica/...</code>.</li>
-<li><code>rsync -av /srv/clinica/ /tmp/prueba2</code> copia <strong>su contenido</strong>: <code>documentos</code> y <code>citas</code> quedan directamente en <code>/tmp/prueba2</code>.</li>
-</ul>
-<p>En la segunda copia al <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> se transfieren <strong>0 ficheros</strong> (<code>Number of regular files transferred: 0</code>). <code>rsync</code> compara tamaño y fecha de modificación y solo envía lo que ha cambiado. Por eso las copias diarias son rápidas aunque haya muchos datos.</p>
+<p>Aparecen las <strong>20</strong> marcas. Al borrar, FAT32 solo marca la entrada del directorio como borrada (cambia su primer carácter) y deja libres sus clústeres en la tabla FAT. El <strong>contenido</strong> de los ficheros no se toca: sigue en el disco hasta que otro fichero ocupe ese espacio.</p>
 <h3 id="pregunta-2">Pregunta 2<a class="headerlink" href="#pregunta-2" title="Permanent link">¶</a></h3>
-<p>A las 23:05 el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> tiene los ficheros <strong>cifrados</strong>: la copia espejo sustituye cada fichero por la versión del origen, y con <code>--delete</code> además elimina lo que ya no está. Una copia espejo <strong>replica el daño</strong>: borrados, ficheros corruptos o cifrados. Solo sirve frente a la avería del servidor. Hacen falta <strong>versiones</strong> anteriores.</p>
+<p>Se recuperan los 20 ficheros (o casi todos), pero <strong>sin su nombre original</strong>: PhotoRec los llama <code>f0001234.txt</code> o similar. PhotoRec no lee la tabla de ficheros: recorre el disco buscando el <strong>principio</strong> de tipos de fichero conocidos (su firma, o texto legible en el caso de un <code>.txt</code>) y lo recupera. Por eso funciona aunque el disco esté formateado o la tabla dañada, pero pierde los nombres y las carpetas. Herramientas como Recuva o TestDisk, que sí leen las entradas borradas del directorio, pueden recuperar también los nombres.</p>
 <h3 id="pregunta-3">Pregunta 3<a class="headerlink" href="#pregunta-3" title="Permanent link">¶</a></h3>
-<ul>
-<li><code>du</code> muestra unos <strong>50 MB</strong> para la primera copia y unos pocos <strong>KB</strong> para la segunda: solo ocupan espacio nuevo <code>informe_31.txt</code> y las carpetas.</li>
-<li>El mismo inodo indica que <code>citas.db</code> es <strong>un solo fichero</strong> con dos nombres (enlace duro), uno en cada carpeta. <code>ls -l</code> muestra un <code>2</code> en el contador de enlaces.</li>
-<li>Si se borra la primera carpeta, <code>citas.db</code> <strong>no se pierde</strong>: el contador baja a 1 y el fichero sigue existiendo con el nombre de la segunda copia. Un fichero solo se libera cuando se borra su último nombre. Por eso se pueden borrar copias antiguas sin afectar a las nuevas.</li>
-</ul>
+<p>Siguen las <strong>20</strong> marcas. Un formateo rápido solo escribe las estructuras del sistema de ficheros: el sector de arranque, las tablas FAT vacías y un directorio raíz vacío. La zona de datos no se toca. Quien reciba la memoria puede recuperar los ficheros con PhotoRec en unos minutos.</p>
 <h3 id="pregunta-4">Pregunta 4<a class="headerlink" href="#pregunta-4" title="Permanent link">¶</a></h3>
-<p>Es una mezcla, a veces llamada <strong>incremental perpetua</strong> o copia <strong>completa sintética</strong>:</p>
-<ul>
-<li><strong>Transfiere</strong> como una incremental: solo lo que ha cambiado desde la copia anterior.</li>
-<li><strong>Ocupa</strong> como una incremental: los ficheros sin cambios no se duplican.</li>
-<li><strong>Se restaura</strong> como una completa: cada carpeta tiene todos los ficheros y basta con una.</li>
-</ul>
-<p>Matiz: como las versiones comparten el mismo fichero, si ese fichero se corrompiera en el disco del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, estaría mal en todas las copias. Por eso sigue haciendo falta otra copia en otro soporte.</p>
-<h3 id="pregunta-5">Pregunta 5<a class="headerlink" href="#pregunta-5" title="Permanent link">¶</a></h3>
-<div class="language-text highlight"><span class="filename">crontab</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>0 23 * * 1-5 /home/usuario/copia.sh
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>30 2 1 * *  /home/usuario/copia.sh
-</span></code></pre></div>
-<p>Con una copia diaria a las 23:00, el <strong><abbr title="Recovery Point Objective: datos que se pueden perder, medidos en tiempo">RPO</abbr></strong> es de hasta <strong>24 horas</strong>: si el servidor falla a las 22:59, se pierde todo lo hecho desde la copia del día anterior.</p>
-<h3 id="pregunta-6">Pregunta 6<a class="headerlink" href="#pregunta-6" title="Permanent link">¶</a></h3>
-<p>No cumple la 3-2-1:</p>
-<ul>
-<li>Hay <strong>2 copias</strong>: el original en el servidor y las copias del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Las versiones dentro del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, y las instantáneas del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, cuentan como <strong>una sola copia</strong>: están en el mismo equipo.</li>
-<li>Hay <strong>2 soportes</strong> (disco del servidor y <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>), pero los dos están <strong>en la clínica</strong>: falta la copia <strong>fuera</strong>.</li>
-</ul>
-<p>Para la <strong>3-2-1-1-0</strong>:</p>
-<ul>
-<li>Una copia <strong>fuera</strong> e <strong>inmutable</strong>: replicar el dataset <code>copias</code> a la nube con bloqueo de borrado (por ejemplo, <em>Cloud Sync</em> de TrueNAS a un almacenamiento con <em>object lock</em>), o un disco USB que se rota cada semana y se guarda fuera.</li>
-<li><strong>0 errores</strong>: repetir periódicamente la prueba de restauración del apartado 3.7 y anotarla.</li>
-</ul>
-<h3 id="pregunta-7">Pregunta 7<a class="headerlink" href="#pregunta-7" title="Permanent link">¶</a></h3>
-<p><code>informe_1.txt</code> se borró en el apartado 3.4, antes de la primera copia versionada, y la copia <code>espejo</code> con <code>--delete</code> también lo borró. Solo se puede recuperar de las copias locales de prueba <code>/tmp/prueba1</code> o <code>/tmp/prueba2</code>, si siguen existiendo (en muchos sistemas <code>/tmp</code> se vacía al reiniciar). Conclusión: una copia espejo no protege frente a borrados; sin versiones, lo que se borra antes de la copia se pierde en la copia.</p>
-<h2 id="reto-a-rotacion">Reto A: rotación<a class="headerlink" href="#reto-a-rotacion" title="Permanent link">¶</a></h2>
+<p>a) En el disco solo hay datos <strong>cifrados</strong>: la marca no aparece tal cual en ningún byte. Solo existe descifrada dentro del volumen abierto (<code>/dev/mapper/cifrado</code>), porque <code>cryptsetup</code> descifra al vuelo con la clave.</p>
+<p>b) <code>cryptsetup</code> responde <code>No usable keyslot is available.</code>: ya no hay ninguna ranura con la que abrir el disco, ni siquiera con la contraseña correcta. La contraseña solo servía para descifrar la <strong>clave maestra</strong> guardada en una ranura, y esa ranura ya no existe. PhotoRec solo encontraría bytes sin sentido. Sin la clave maestra los datos son irrecuperables.</p>
+<p>c) <code>luksErase</code> tarda <strong>un instante</strong>; <code>dd</code> tarda segundos con 1 GB y, a unos 200 MB/s, más de <strong>5 horas</strong> con un disco de 4 TB. Por eso el borrado criptográfico es el método preferido en discos grandes y en <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>, siempre que el disco se haya cifrado desde el principio.</p>
+<h2 id="reto-a">Reto A<a class="headerlink" href="#reto-a" title="Permanent link">¶</a></h2>
 <p>Una solución:</p>
-<div class="language-bash highlight"><span class="filename">limpieza.sh</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/bin/bash</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Rotación de copias (reto A de la tarea 2.T5).</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Conserva las copias de los últimos 7 días y, de las anteriores,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># solo las de los domingos de las últimas 4 semanas.</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/copias.conf"</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">HOY</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">ULTIMA</span><span class="o">=</span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"readlink '</span><span class="nv">$DESTINO</span><span class="s2">/ultima'"</span><span class="k">)</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">for</span><span class="w"> </span>carpeta<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"ls '</span><span class="nv">$DESTINO</span><span class="s2">'"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^[0-9]{4}-[0-9]{2}-[0-9]{2}_'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="nv">dia</span><span class="o">=</span><span class="si">${</span><span class="nv">carpeta</span><span class="p">%%_*</span><span class="si">}</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="nv">edad</span><span class="o">=</span><span class="k">$((</span><span class="w"> </span><span class="o">(</span><span class="nv">HOY</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$dia</span><span class="s2">"</span><span class="w"> </span>+%s<span class="k">)</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">86400</span><span class="w"> </span><span class="k">))</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="nv">semana</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$dia</span><span class="s2">"</span><span class="w"> </span>+%u<span class="k">)</span><span class="w">    </span><span class="c1"># 1 = lunes ... 7 = domingo</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$carpeta</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ULTIMA</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">        </span><span class="k">continue</span><span class="w">                    </span><span class="c1"># nunca se borra la última copia</span>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$edad</span><span class="s2">"</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">        </span><span class="k">continue</span><span class="w">                    </span><span class="c1"># hijo: copias diarias de la última semana</span>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$edad</span><span class="s2">"</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$semana</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">        </span><span class="k">continue</span><span class="w">                    </span><span class="c1"># padre: domingos de las últimas 4 semanas</span>
-</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">    </span><span class="k">fi</span>
-</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
-</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%F %T'</span><span class="k">)</span><span class="s2"> Rotación: borro </span><span class="nv">$carpeta</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span>
-</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">    </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"rm -rf '</span><span class="nv">$DESTINO</span><span class="s2">/</span><span class="nv">$carpeta</span><span class="s2">'"</span>
-</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="k">done</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>wipefs<span class="w"> </span>-a<span class="w"> </span>/dev/sdb
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>mkfs.vfat<span class="w"> </span>-F<span class="w"> </span><span class="m">32</span><span class="w"> </span>-n<span class="w"> </span>PRUEBA<span class="w"> </span>/dev/sdb
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo<span class="w"> </span>mount<span class="w"> </span>-o<span class="w"> </span><span class="nv">uid</span><span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>,gid<span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="w"> </span>/dev/sdb<span class="w"> </span>/mnt/prueba
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">20</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Historia clínica %d. MARCA-%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>/mnt/prueba/paciente_<span class="nv">$i</span>.txt
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">done</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Borrar los 10 ficheros y sobrescribir todo el espacio libre</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>rm<span class="w"> </span>/mnt/prueba/paciente_<span class="o">{</span><span class="m">1</span>..10<span class="o">}</span>.txt
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/zero<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/mnt/prueba/relleno<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>1M<span class="w"> </span><span class="nv">status</span><span class="o">=</span>progress<span class="w">   </span><span class="c1"># termina con "No space left on device"</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>sync
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>rm<span class="w"> </span>/mnt/prueba/relleno
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>sudo<span class="w"> </span>umount<span class="w"> </span>/mnt/prueba
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar.sh<span class="w"> </span><span class="s2">"Reto A"</span><span class="w">    </span><span class="c1"># 10 marcas</span>
 </span></code></pre></div>
-<p>Y en el <code>crontab</code>, que solo limpie si la copia ha ido bien:</p>
-<div class="language-text highlight"><span class="filename">crontab</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>0 23 * * * /home/usuario/copia.sh &amp;&amp; /home/usuario/limpieza.sh
-</span></code></pre></div>
-<p>Con las carpetas falsas, si hoy es martes 13 de octubre de 2026, quedan las del 7 al 13 de octubre y los domingos 20 y 27 de septiembre y 4 de octubre, además de las copias reales de hoy.</p>
-<p>Errores habituales:</p>
-<ul>
-<li>Borrar <code>ultima</code> o la carpeta a la que apunta: la siguiente copia no encuentra la referencia y vuelve a transferir todo.</li>
-<li>No filtrar con <code>grep</code> y borrar otras carpetas como <code>espejo</code>.</li>
-<li>Calcular la edad con la fecha de modificación de la carpeta (<code>stat</code>) en lugar del nombre: las carpetas falsas se crean todas hoy.</li>
-</ul>
-<h2 id="reto-b-proteccion-frente-a-un-atacante">Reto B: protección frente a un atacante<a class="headerlink" href="#reto-b-proteccion-frente-a-un-atacante" title="Permanent link">¶</a></h2>
-<ol>
-<li>En TrueNAS, <strong>Data Protection &gt; Periodic Snapshot Tasks &gt; Add</strong>: dataset <code>datos/copias</code>, <strong>Snapshot Lifetime</strong> 30 días, <strong>Schedule</strong> diario.</li>
-<li>Hacer una instantánea manual antes del ataque para no esperar a la programada.</li>
-<li>Simular el ataque desde el servidor: <code>ssh copias@IP "rm -rf /mnt/datos/copias/srv-apellido/*"</code>.</li>
-<li>Recuperar, como administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, de una de estas formas:<ul>
-<li><strong>Rollback</strong> del dataset <code>copias</code> a la instantánea (deshace todo lo posterior).</li>
-<li>
-<p>Copiar desde la instantánea, conservando los enlaces duros:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span>/mnt/datos/copias/.zfs/snapshot/NOMBRE/srv-apellido/.<span class="w"> </span>/mnt/datos/copias/srv-apellido/
-</span></code></pre></div>
-</li>
-</ul>
-</li>
-</ol>
-<p>El usuario <code>copias</code> puede borrar ficheros, pero no puede borrar instantáneas de <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>: hace falta ser administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Por eso las instantáneas actúan como copia <strong>inmutable</strong> frente a un atacante que solo tiene la clave del servidor.</p>
-<div class="admonition tip">
-<p class="admonition-title">Ampliación para quien vaya sobrado</p>
-<p>Se puede limitar lo que hace la clave en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Con <code>rrsync</code> (incluido con <code>rsync</code>) y la opción <code>command="..."</code> delante de la clave en <code>authorized_keys</code>, la clave solo puede ejecutar <code>rsync</code> dentro de una carpeta. Con <code>-wo</code> solo puede escribir (no leer) y con <code>-no-del</code> no puede borrar. Un atacante con la clave ya no podría ni leer ni borrar las copias. Es más sencillo probarlo con un destino Linux que con TrueNAS.</p>
+<p>También vale <code>shred -u -n 1 /mnt/prueba/paciente_{1..10}.txt</code>, que sobrescribe cada fichero antes de borrarlo. En un <abbr title="Hard Disk Drive: disco duro">HDD</abbr> con FAT32 funciona; en un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> o en sistemas de ficheros que no escriben siempre en el mismo sitio (con registro de diario, copia en escritura como <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> o Btrfs) no es fiable.</p>
+<div class="admonition note">
+<p class="admonition-title">Los nombres siguen ahí</p>
+<p>Rellenar el espacio libre borra el <strong>contenido</strong>, pero las entradas borradas del directorio (con el nombre del fichero) están en los clústeres del directorio, no en el espacio libre. Si el nombre del fichero ya es un dato personal (por ejemplo, <code>Juan_Garcia_VIH.pdf</code>), hay que tenerlo en cuenta: es otra razón para preferir el cifrado o el borrado de todo el soporte.</p>
 </div>
+<h2 id="preguntas-finales">Preguntas finales<a class="headerlink" href="#preguntas-finales" title="Permanent link">¶</a></h2>
+<h3 id="pregunta-5">Pregunta 5<a class="headerlink" href="#pregunta-5" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paso</th>
+<th style="text-align: left;">Nivel <abbr title="National Institute of Standards and Technology (EE. UU.)">NIST</abbr> 800-88</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Borrar los ficheros</td>
+<td style="text-align: left;"><strong>No es un borrado seguro</strong>: los datos siguen ahí.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Formateo rápido</td>
+<td style="text-align: left;"><strong>No es un borrado seguro</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sobrescribir todo con <code>dd</code></td>
+<td style="text-align: left;"><strong>Limpiar</strong> (<em>clear</em>) en un <abbr title="Hard Disk Drive: disco duro">HDD</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>luksErase</code></td>
+<td style="text-align: left;"><strong>Purgar</strong> (<em>purge</em>): borrado criptográfico, siempre que el disco estuviera cifrado desde el principio y la clave no se haya copiado a otro sitio.</td>
+</tr>
+</tbody>
+</table>
+<p>Ninguno es <strong>destruir</strong>: el soporte sigue funcionando.</p>
+<h3 id="pregunta-6">Pregunta 6<a class="headerlink" href="#pregunta-6" title="Permanent link">¶</a></h3>
+<p>No serían iguales:</p>
+<ul>
+<li><strong>Apartado 3.3</strong>: con TRIM activado, el sistema avisaría al <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de los bloques borrados y el disco los vaciaría poco después. Lo más probable es que el script encontrara menos marcas o ninguna, y PhotoRec no recuperaría casi nada. Pero no se puede <strong>garantizar</strong>: depende de cuándo actúe el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>.</li>
+<li><strong>Apartado 3.6</strong>: <code>dd</code> escribiría en todas las direcciones lógicas del disco, pero el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> reparte las escrituras entre sus celdas y tiene celdas de reserva que el sistema no ve. Datos antiguos podrían seguir en celdas que <code>dd</code> no alcanza. No es un método fiable.</li>
+</ul>
+<p>Para el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de un portátil: <strong>Sanitize / Secure Erase</strong> con la herramienta del fabricante, la BIOS o <code>nvme sanitize</code> / <code>hdparm</code>, o <strong>borrado criptográfico</strong> si el disco estaba cifrado con BitLocker o <abbr title="Linux Unified Key Setup: cifrado de discos en Linux">LUKS</abbr>. Si no se puede garantizar, destrucción física y donar el portátil con otro disco.</p>
+<h3 id="pregunta-7">Pregunta 7<a class="headerlink" href="#pregunta-7" title="Permanent link">¶</a></h3>
+<p>Ejemplo de procedimiento:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Soporte</th>
+<th style="text-align: left;">Método</th>
+<th style="text-align: left;">Quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Hard Disk Drive: disco duro">HDD</abbr> que sigue en la empresa</td>
+<td style="text-align: left;">Una pasada de sobrescritura de todo el disco (<code>nwipe</code>, ShredOS)</td>
+<td style="text-align: left;">Técnico de la clínica</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Hard Disk Drive: disco duro">HDD</abbr> o <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> que sale de la empresa (donación, renting, venta)</td>
+<td style="text-align: left;">Secure Erase / Sanitize o borrado criptográfico, con verificación</td>
+<td style="text-align: left;">Técnico o empresa certificada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Disco averiado que no se puede borrar</td>
+<td style="text-align: left;">Destrucción física por una empresa certificada (UNE-EN 15713), con certificado</td>
+<td style="text-align: left;">Empresa externa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Memorias USB, tarjetas, CD/DVD</td>
+<td style="text-align: left;">Destrucción física</td>
+<td style="text-align: left;">Técnico o empresa externa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Móviles y tabletas</td>
+<td style="text-align: left;">Cerrar cuentas y restablecer de fábrica (están cifrados)</td>
+<td style="text-align: left;">Técnico</td>
+</tr>
+</tbody>
+</table>
+<p>Registro de cada soporte: tipo, marca, modelo y <strong>número de serie</strong>, equipo del que sale, qué datos tenía, método aplicado, herramienta, fecha, responsable, resultado de la verificación y destino (reutilización, donación, destrucción). Los certificados de las empresas externas se guardan con el registro. Prevención: cifrar desde el principio todos los portátiles y discos con datos personales.</p>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

@@ -850,11 +850,23 @@
 </tr>
 </tbody>
 </table>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/foto_controladora_raid.jpg" data-desc-position="bottom"><img alt="Controladora RAID por hardware" class="center" src="img/02/foto_controladora_raid.jpg" style="width: 55%;"></a></p>
+<figcaption>
+<p>Controladora <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> por hardware (LSI MegaRAID <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> 300-8X): una tarjeta con su propio procesador (bajo el disipador), memoria caché y conectores para 8 discos. Foto: Dmitry Nosachev (<a href="https://commons.wikimedia.org/wiki/File:LSI_Logic_MegaRAID_SATA_300-8X_SATA_RAID_controller.jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</figcaption>
+</figure>
 <h3 id="hot-swap-y-hot-spare">Hot swap y hot spare<a class="headerlink" href="#hot-swap-y-hot-spare" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Hot swap</strong> (intercambio en caliente): cambiar un disco averiado <strong>sin apagar</strong> el servidor.</li>
 <li><strong>Hot spare</strong> (disco de reserva): disco instalado pero sin uso que <strong>sustituye automáticamente</strong> a uno averiado y empieza la reconstrucción sin esperar al técnico. Puede ser <strong>local</strong> (para un solo <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>) o <strong>global</strong> (para cualquier <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> del equipo).</li>
 </ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/foto_servidores_bahias.jpg" data-desc-position="bottom"><img alt="Servidores con bahías de discos intercambiables en caliente" class="center" src="img/02/foto_servidores_bahias.jpg" style="width: 75%;"></a></p>
+<figcaption>
+<p>Servidores Dell PowerEdge en un rack. Cada disco va en un <strong>carro</strong> (<em>caddy</em>) que se saca por delante sin apagar el equipo (<em>hot swap</em>). Los pilotos de cada carro avisan de un disco averiado. Foto: Dell Inc. (<a href="https://commons.wikimedia.org/wiki/File:Dell_PowerEdge_R610_and_R720.jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
+</figcaption>
+</figure>
 <h2 id="42-niveles-raid-basicos">4.2. Niveles <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> básicos<a class="headerlink" href="#42-niveles-raid-basicos" title="Permanent link">¶</a></h2>
 <p>En este apartado y en el siguiente, <strong>n</strong> es el número de discos y <strong>C</strong> la capacidad de cada uno.</p>
 <h3 id="raid-0-striping"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0 (striping)<a class="headerlink" href="#raid-0-striping" title="Permanent link">¶</a></h3>
@@ -1038,6 +1050,12 @@
 </ul>
 <p>Con discos de muchos TB, una reconstrucción de <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 o <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6 en un servidor en uso puede durar <strong>días</strong>.</p>
 <p>Pero la ventana de riesgo no empieza al cambiar el disco, sino cuando <strong>falla</strong>. Si nadie se entera hasta el lunes o no hay repuesto, el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> pasa días degradado antes de empezar a reconstruir.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/ventana_riesgo.svg" data-desc-position="bottom"><img alt="La ventana de riesgo de un RAID" class="center" src="img/02/ventana_riesgo.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Casi todo el tiempo degradado se pierde esperando. Con un disco de reserva, la reconstrucción empieza en cuanto falla el disco</p>
+</figcaption>
+</figure>
 <h3 id="por-que-el-segundo-fallo-es-mas-probable-de-lo-que-parece">Por qué el segundo fallo es más probable de lo que parece<a class="headerlink" href="#por-que-el-segundo-fallo-es-mas-probable-de-lo-que-parece" title="Permanent link">¶</a></h3>
 <p>Si los fallos fueran independientes, la probabilidad de que falle otro disco en unas horas sería muy baja. Pero no lo son:</p>
 <ul>
@@ -1125,8 +1143,8 @@
 </tr>
 <tr>
 <td style="text-align: left;">Escritura aleatoria</td>
-<td style="text-align: left;">360 IOPS</td>
-<td style="text-align: left;">240 IOPS</td>
+<td style="text-align: left;">360 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></td>
+<td style="text-align: left;">240 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></td>
 </tr>
 <tr>
 <td style="text-align: left;">Datos a leer al reconstruir</td>
@@ -1143,9 +1161,9 @@
 <p>La reconstrucción dura al menos <strong>17,8 horas</strong> en los dos casos y hay que leer 112 TB. <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6 cuesta un disco más y un tercio de la escritura aleatoria, pero sobrevive a un segundo fallo o a un sector ilegible durante esas horas. Para datos importantes, <strong><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6</strong>.</p>
 </li>
 <li>
-<p><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 50 tiene la misma capacidad que <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6 (96 TB) y la escritura aleatoria de <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 (360 IOPS), pero al reconstruir solo lee <strong>su grupo</strong>: 3 discos, <strong>48 TB</strong> en vez de 112. Eso sí, solo aguanta un segundo fallo si es del otro grupo.</p>
+<p><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 50 tiene la misma capacidad que <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6 (96 TB) y la escritura aleatoria de <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 (360 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr>), pero al reconstruir solo lee <strong>su grupo</strong>: 3 discos, <strong>48 TB</strong> en vez de 112. Eso sí, solo aguanta un segundo fallo si es del otro grupo.</p>
 </li>
-<li>La escritura aleatoria pasa de <strong>180 IOPS</strong> a <strong>30 000 IOPS</strong>. La reconstrucción mínima baja de unas <strong>4,4 horas</strong> a unas <strong>2,2 horas</strong>.</li>
+<li>La escritura aleatoria pasa de <strong>180 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></strong> a <strong>30 000 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></strong>. La reconstrucción mínima baja de unas <strong>4,4 horas</strong> a unas <strong>2,2 horas</strong>.</li>
 </ol>
 </details>
 <h2 id="46-elegir-el-nivel-de-raid">4.6. Elegir el nivel de <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr><a class="headerlink" href="#46-elegir-el-nivel-de-raid" title="Permanent link">¶</a></h2>
@@ -1229,7 +1247,7 @@
 </tr>
 </tbody>
 </table>
-<p>Para comparar con cifras concretas (TB, MB/s, IOPS, horas de reconstrucción), usa el <a href="#45-simulador-raid">simulador</a>.</p>
+<p>Para comparar con cifras concretas (TB, MB/s, <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr>, horas de reconstrucción), usa el <a href="#45-simulador-raid">simulador</a>.</p>
 <h3 id="recomendaciones-segun-la-necesidad">Recomendaciones según la necesidad<a class="headerlink" href="#recomendaciones-segun-la-necesidad" title="Permanent link">¶</a></h3>
 <table>
 <thead>
@@ -1342,6 +1360,19 @@
 <p><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> doméstico o de pyme con dos bahías para discos (Synology DS223j). Foto: DYVER (<a href="https://commons.wikimedia.org/wiki/File:Synology_Disk_Station_DS223J_-_NAS-Server.jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 </figcaption>
 </figure>
+<p>Las cabinas de una <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr> son equipos de rack llenos de discos, con dos controladoras para que no haya un punto único de fallo. Las más grandes ocupan varios armarios completos:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/foto_cabina_san.jpg" data-desc-position="bottom"><img alt="Cabina de discos de una SAN" class="center" src="img/02/foto_cabina_san.jpg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Cabina de discos HP 3PAR StoreServ 7200 en un rack, con 24 bahías para discos de 2,5". Foto: Redline (<a href="https://commons.wikimedia.org/wiki/File:HP_3par_7200-1.jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</figcaption>
+</figure>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/foto_armarios_san.jpg" data-desc-position="bottom"><img alt="Armarios de una SAN de gran tamaño" class="center" src="img/02/foto_armarios_san.jpg" style="width: 40%;"></a></p>
+<figcaption>
+<p>Cabinas IBM DS8000 en un <abbr title="Centro de Procesamiento de Datos">CPD</abbr>: cada cabina ocupa uno o varios armarios y puede alojar cientos de discos. Foto: Elizabeth K. Joseph (<a href="https://commons.wikimedia.org/wiki/File:IBM_DS8000_series_storage_(1).jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+</figcaption>
+</figure>
 <div class="admonition note">
 <p class="admonition-title"><abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr></p>
 <p>Una <strong><abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr></strong> (<em>Logical Unit Number</em>) es un disco virtual que la cabina de una <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr> presenta a un servidor. El servidor la formatea y la usa como si fuera un disco interno.</p>
@@ -1406,6 +1437,22 @@
 <li><strong>Almacenamiento definido por software</strong> (<strong><abbr title="Software Defined Storage: almacenamiento definido por software">SDS</abbr></strong>, <em>Software Defined Storage</em>): el software gestiona la redundancia y el reparto, con discos y servidores estándar en lugar de cabinas propietarias. Ejemplos: Ceph, TrueNAS (basado en <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>) o Espacios de almacenamiento en Windows Server.</li>
 <li><strong>Infraestructura hiperconvergente</strong> (<strong>HCI</strong>): cada servidor aporta CPU, memoria <strong>y discos</strong>, y el software une los discos de todos en un almacenamiento compartido. Ejemplos: VMware vSAN, Nutanix, Proxmox con Ceph.</li>
 </ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/hiperconvergente.svg" data-desc-position="bottom"><img alt="Almacenamiento tradicional frente a hiperconvergente" class="center" src="img/02/hiperconvergente.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>En la arquitectura tradicional los discos están en una cabina aparte. En la hiperconvergente, cada servidor pone sus discos</p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Ideas clave</p>
+<ul>
+<li>Un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> une varios discos para ganar <strong>capacidad</strong>, <strong>rendimiento</strong> o <strong>tolerancia a fallos</strong>. <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0 no tolera ningún fallo.</li>
+<li><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 1 y <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10 copian los datos; <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 y <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6 guardan <strong>paridad</strong> para recalcular lo que falta.</li>
+<li>Mientras un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> está <strong>degradado</strong>, un segundo fallo puede perderlo todo. Hay que vigilarlo y tener discos de reserva.</li>
+<li><strong>Un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> no es una copia de seguridad</strong>: un borrado o un ransomware afectan a todos los discos.</li>
+<li>Un <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong> comparte ficheros por la red local; una <strong><abbr title="Storage Area Network: red de almacenamiento">SAN</abbr></strong> ofrece discos virtuales a los servidores por una red dedicada.</li>
+</ul>
+</div>
 <h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://es.wikipedia.org/wiki/RAID"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr></a> (Wikipedia).</li>
@@ -1415,7 +1462,9 @@
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

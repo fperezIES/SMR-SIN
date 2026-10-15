@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Grabación CMR frente a SMR">
+<title>Grabación CMR frente a SMR</title>
+<rect x="1" y="1" width="898" height="488" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="450" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Grabación CMR frente a SMR: reescribir la pista 2</text>
+
+<!-- ===== CMR ===== -->
+<rect x="20" y="62" width="420" height="370" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="230" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#263238">CMR (grabación convencional)</text>
+<text x="230" y="110" text-anchor="middle" font-size="12.5" fill="#546e7a">Pistas separadas: cada una se escribe sola</text>
+
+<!-- separaciones -->
+<rect x="80" y="174" width="280" height="14" fill="#eceff1"/>
+<rect x="80" y="212" width="280" height="14" fill="#eceff1"/>
+<rect x="80" y="250" width="280" height="14" fill="#eceff1"/>
+<rect x="80" y="288" width="280" height="14" fill="#eceff1"/>
+<!-- pistas -->
+<rect x="80" y="150" width="280" height="24" rx="3" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.2"/>
+<text x="92" y="166" font-size="11.5" font-weight="700" fill="#263238">Pista 1</text>
+<rect x="80" y="188" width="280" height="24" rx="3" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.8"/>
+<text x="92" y="204" font-size="11.5" font-weight="700" fill="#263238">Pista 2 (se reescribe)</text>
+<rect x="80" y="226" width="280" height="24" rx="3" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.2"/>
+<text x="92" y="242" font-size="11.5" font-weight="700" fill="#263238">Pista 3</text>
+<rect x="80" y="264" width="280" height="24" rx="3" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.2"/>
+<text x="92" y="280" font-size="11.5" font-weight="700" fill="#263238">Pista 4</text>
+<rect x="80" y="302" width="280" height="24" rx="3" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.2"/>
+<text x="92" y="318" font-size="11.5" font-weight="700" fill="#263238">Pista 5</text>
+<!-- etiqueta separación -->
+<line x1="362" y1="219" x2="372" y2="219" stroke="#546e7a" stroke-width="1"/>
+<text x="375" y="223" font-size="11" fill="#546e7a">separación</text>
+<!-- cabezal -->
+<line x1="30" y1="200" x2="50" y2="200" stroke="#263238" stroke-width="3"/>
+<rect x="50" y="188" width="24" height="24" rx="3" fill="#263238"/>
+<text x="62" y="181" text-anchor="middle" font-size="10.5" fill="#263238">cabezal</text>
+
+<text x="40" y="373" font-size="13" fill="#263238"><tspan font-weight="700">Escribe:</tspan> solo la pista 2.</text>
+<text x="40" y="395" font-size="13" fill="#263238"><tspan font-weight="700" fill="#43a047">+</tspan> Rendimiento estable, válido para RAID.</text>
+<text x="40" y="415" font-size="13" fill="#263238"><tspan font-weight="700" fill="#ef6c00">−</tspan> Las separaciones ocupan sitio.</text>
+
+<!-- ===== SMR ===== -->
+<rect x="460" y="62" width="420" height="370" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="670" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#263238">SMR (grabación en tejas)</text>
+<text x="670" y="110" text-anchor="middle" font-size="12.5" fill="#546e7a">Pistas solapadas: cada una pisa parte de la anterior</text>
+
+<!-- pistas solapadas (se dibujan en orden: la siguiente tapa a la anterior) -->
+<rect x="520" y="150" width="280" height="34" rx="3" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.2"/>
+<text x="532" y="171" font-size="11.5" font-weight="700" fill="#263238">Pista 1</text>
+<rect x="520" y="174" width="280" height="34" rx="3" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="532" y="195" font-size="11.5" font-weight="700" fill="#263238">Pista 2 (se reescribe)</text>
+<rect x="520" y="198" width="280" height="34" rx="3" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="532" y="219" font-size="11.5" font-weight="700" fill="#263238">Pista 3 (se reescribe)</text>
+<rect x="520" y="222" width="280" height="34" rx="3" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="532" y="243" font-size="11.5" font-weight="700" fill="#263238">Pista 4 (se reescribe)</text>
+<rect x="520" y="246" width="280" height="34" rx="3" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="532" y="267" font-size="11.5" font-weight="700" fill="#263238">Pista 5 (se reescribe)</text>
+<rect x="520" y="270" width="280" height="34" rx="3" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="532" y="292" font-size="11.5" font-weight="700" fill="#263238">Pista 6 (se reescribe)</text>
+<!-- hueco y banda siguiente -->
+<rect x="520" y="304" width="280" height="12" fill="#eceff1"/>
+<rect x="520" y="316" width="280" height="30" rx="3" fill="#eceff1" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="532" y="335" font-size="11.5" fill="#546e7a">Banda siguiente (no se toca)</text>
+<!-- zona que pisa el cabezal -->
+<rect x="520" y="174" width="280" height="34" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6 4"/>
+<!-- llave de banda -->
+<path d="M806 150 h6 v154 h-6" fill="none" stroke="#546e7a" stroke-width="1.2"/>
+<line x1="812" y1="227" x2="818" y2="227" stroke="#546e7a" stroke-width="1"/>
+<text x="821" y="231" font-size="11" fill="#546e7a">banda</text>
+<line x1="802" y1="310" x2="818" y2="310" stroke="#546e7a" stroke-width="1"/>
+<text x="821" y="314" font-size="11" fill="#546e7a">hueco</text>
+<!-- cabezal (más ancho que la pista visible) -->
+<line x1="466" y1="191" x2="484" y2="191" stroke="#263238" stroke-width="3"/>
+<rect x="484" y="174" width="24" height="34" rx="3" fill="#263238"/>
+<text x="496" y="222" text-anchor="middle" font-size="10.5" fill="#263238">cabezal</text>
+
+<text x="480" y="373" font-size="13" fill="#263238"><tspan font-weight="700">Escribe:</tspan> pistas 2 a 6 (hasta el final de la banda).</text>
+<text x="480" y="395" font-size="13" fill="#263238"><tspan font-weight="700" fill="#43a047">+</tspan> Más pistas en el mismo espacio: más capacidad.</text>
+<text x="480" y="415" font-size="13" fill="#263238"><tspan font-weight="700" fill="#ef6c00">−</tspan> Escrituras aleatorias muy lentas. No apto para RAID.</text>
+
+<!-- ===== leyenda ===== -->
+<rect x="150" y="450" width="22" height="14" rx="2" fill="#b3e5fc" stroke="#0288d1" stroke-width="1.2"/>
+<text x="178" y="462" font-size="12" fill="#263238">Pista sin cambios</text>
+<rect x="300" y="450" width="22" height="14" rx="2" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="328" y="462" font-size="12" fill="#263238">Pista que se reescribe</text>
+<rect x="475" y="450" width="22" height="14" rx="2" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="503" y="462" font-size="12" fill="#263238">Ancho que pisa el cabezal</text>
+<rect x="670" y="450" width="22" height="14" rx="2" fill="#eceff1" stroke="#cfd8dc" stroke-width="1.2"/>
+<text x="698" y="462" font-size="12" fill="#263238">Separación / hueco</text>
+</svg>

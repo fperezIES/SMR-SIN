@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T4.truenas.html">
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD2/Tareas/2.T3.truenas.html">
       
       
       
@@ -15,7 +15,7 @@
     
     
       
-        <title>Tarea 2.T4: NAS con TrueNAS (RAID-Z, SMB, instantáneas e iSCSI) - 2SMR Seguridad Informática</title>
+        <title>Tarea 2.T3: NAS con TrueNAS (RAID-Z, SMB, instantáneas e iSCSI) - 2SMR Seguridad Informática</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tarea-2t4-nas-con-truenas-raid-z-smb-instantaneas-e-iscsi" class="md-skip">
+        <a href="#tarea-2t3-nas-con-truenas-raid-z-smb-instantaneas-e-iscsi" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tarea 2.T4: NAS con TrueNAS (RAID-Z, SMB, instantáneas e iSCSI)
+              Tarea 2.T3: NAS con TrueNAS (RAID-Z, SMB, instantáneas e iSCSI)
             
           </span>
         </div>
@@ -666,7 +666,7 @@
 
 
 
-<h1 id="tarea-2t4-nas-con-truenas-raid-z-smb-instantaneas-e-iscsi">Tarea 2.T4: <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con TrueNAS (<abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z, <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr>, instantáneas e <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>)<a class="headerlink" href="#tarea-2t4-nas-con-truenas-raid-z-smb-instantaneas-e-iscsi" title="Permanent link">¶</a></h1>
+<h1 id="tarea-2t3-nas-con-truenas-raid-z-smb-instantaneas-e-iscsi">Tarea 2.T3: <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con TrueNAS (<abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z, <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr>, instantáneas e <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>)<a class="headerlink" href="#tarea-2t3-nas-con-truenas-raid-z-smb-instantaneas-e-iscsi" title="Permanent link">¶</a></h1>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/TrueNAS_logo.svg" data-desc-position="bottom"><img alt="Logo de TrueNAS" class="center" src="img/TrueNAS_logo.svg" style="width: 40%;"></a></p>
 <h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
 <p>Una clínica dental con seis empleados guarda documentos y radiografías en el disco de un PC. Te piden montar un <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong> que proteja esos datos frente a la avería de un disco y frente a borrados accidentales o un ransomware.</p>
@@ -845,16 +845,12 @@
 <li><strong>Reconstrucción más rápida</strong>: solo copia los bloques con datos, no el disco entero.</li>
 </ul>
 <h3 id="23-esquema-de-la-practica">2.3. Esquema de la práctica<a class="headerlink" href="#23-esquema-de-la-practica" title="Permanent link">¶</a></h3>
-<pre class="mermaid"><code>flowchart LR
-    subgraph VM["Máquina virtual TrueNAS (nas-apellido)"]
-        SO[("Disco sistema&lt;br&gt;20 GB")]
-        subgraph POOL["Pool «datos» (RAID-Z1)"]
-            D1[("datos1")] --- D2[("datos2")] --- D3[("datos3")]
-        end
-        SP[("datos4&lt;br&gt;libre para el reto")]
-    end
-    C["Tu equipo (cliente)"] --&gt;|"SMB&lt;br&gt;carpeta clinica&lt;br&gt;(parte 1)"| POOL
-    C -.-&gt;|"iSCSI&lt;br&gt;disco de 5 GB&lt;br&gt;(reto)"| POOL</code></pre>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/esquema_truenas.svg" data-desc-position="bottom"><img alt="Esquema de la práctica de TrueNAS" class="center" src="img/esquema_truenas.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>El cliente accede a la carpeta del pool por <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr> y, en el reto, a un disco de 5 GB por <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></p>
+</figcaption>
+</figure>
 <h3 id="24-como-se-evalua">2.4. Cómo se evalúa<a class="headerlink" href="#24-como-se-evalua" title="Permanent link">¶</a></h3>
 <p>No tienes que hacer un informe con decenas de capturas. Las pruebas de tu trabajo salen del propio <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>:</p>
 <ol>
@@ -1354,7 +1350,9 @@
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

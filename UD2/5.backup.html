@@ -800,7 +800,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Fallo de hardware</strong></td>
-<td style="text-align: left;">Un disco que se avería (apartado 3.4).</td>
+<td style="text-align: left;">Un disco que se avería (apartado 3.6).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Error humano</strong></td>
@@ -826,33 +826,48 @@
 <thead>
 <tr>
 <th style="text-align: left;">Técnica</th>
-<th style="text-align: left;">Protege frente a</th>
-<th style="text-align: left;"><strong>No</strong> protege frente a</th>
+<th style="text-align: center;">Avería de un disco</th>
+<th style="text-align: center;">Borrado por error</th>
+<th style="text-align: center;">Ransomware</th>
+<th style="text-align: center;">Incendio o robo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><strong><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr></strong> (apartado 4)</td>
-<td style="text-align: left;">Avería de un disco</td>
-<td style="text-align: left;">Borrados, ransomware, incendio: el daño se copia en todos los discos al instante.</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Sincronización</strong> (OneDrive, Google Drive, Dropbox)</td>
-<td style="text-align: left;">Pérdida del portátil</td>
-<td style="text-align: left;">Borrados y ransomware: el fichero borrado o cifrado se sincroniza también en la nube.</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Instantánea</strong> (<em>snapshot</em>) en el mismo equipo</td>
-<td style="text-align: left;">Borrados y cambios recientes</td>
-<td style="text-align: left;">Avería del equipo o incendio: está en los mismos discos.</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">⚠️</td>
+<td style="text-align: center;">❌</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Copia de seguridad</strong></td>
-<td style="text-align: left;">Todo lo anterior, si se guarda en otro sitio y se protege bien</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>Copia de seguridad</strong> guardada en otro sitio</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li>El <strong><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr></strong> copia al instante en todos los discos lo que pasa: también un borrado o un fichero cifrado.</li>
+<li>La <strong>sincronización</strong> lleva a la nube el fichero borrado o cifrado en pocos segundos.</li>
+<li>La <strong>instantánea</strong> está en los mismos discos: si el equipo se avería o se quema, se pierde con él. Frente al ransomware solo sirve si el atacante no consigue borrarla (⚠️).</li>
+</ul>
 <div class="admonition warning">
 <p class="admonition-title">Sincronizar no es hacer copia</p>
 <p>Si un ransomware cifra la carpeta de OneDrive de un portátil, los ficheros cifrados sustituyen a los buenos en la nube en pocos segundos. Algunos servicios guardan versiones anteriores durante un tiempo, lo que ayuda, pero no sustituye a una copia de seguridad.</p>
@@ -915,6 +930,12 @@
 </table>
 <p>Si se hiciera una copia completa cada día, ocuparían 5 × 500 = 2500 GB.</p>
 </div>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/tipos_copia.svg" data-desc-position="bottom"><img alt="Tipos de copia en una semana" class="center" src="img/02/tipos_copia.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>El mismo ejemplo en dibujo: lo que guarda cada día cada tipo de copia y qué copias hacen falta para restaurar el jueves</p>
+</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -982,6 +1003,12 @@
 <h3 id="rotacion-y-retencion">Rotación y retención<a class="headerlink" href="#rotacion-y-retencion" title="Permanent link">¶</a></h3>
 <p>La <strong>retención</strong> es cuánto tiempo se guarda cada copia. No basta con la copia de ayer: si un fichero se corrompió hace tres semanas y nadie se dio cuenta, hace falta una copia de hace un mes. Pero guardar todas las copias para siempre es imposible. Por eso se usa un <strong>esquema de rotación</strong>: unas copias se reutilizan y otras se conservan más tiempo.</p>
 <p>El esquema más usado es <strong>abuelo-padre-hijo</strong> (<strong><abbr title="Grandfather-Father-Son: esquema de rotación abuelo-padre-hijo">GFS</abbr></strong>, <em>Grandfather-Father-Son</em>):</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/rotacion_gfs.svg" data-desc-position="bottom"><img alt="Rotación abuelo-padre-hijo" class="center" src="img/02/rotacion_gfs.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Las copias diarias y semanales se reutilizan; las mensuales se guardan todo el año</p>
+</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -1043,10 +1070,12 @@
 <li><strong>1</strong> copia <strong>desconectada</strong> (<em>air gap</em>) o <strong>inmutable</strong>: un disco que se desenchufa tras la copia, o un almacenamiento en la nube que no permite modificar ni borrar las copias durante un tiempo, ni siquiera al administrador.</li>
 <li><strong>0</strong> errores: las copias se <strong>comprueban</strong> y se prueba a restaurarlas (apartado 5.6).</li>
 </ul>
-<pre class="mermaid"><code>flowchart LR
-    O[("Original&lt;br&gt;servidor")] --&gt;|"copia cada noche"| N[("Copia 1&lt;br&gt;NAS de la oficina")]
-    N --&gt;|"réplica cifrada"| C[("Copia 2&lt;br&gt;nube inmutable&lt;br&gt;(fuera)")]
-    N -.-&gt;|"semanal, se desconecta"| D[("Disco USB&lt;br&gt;guardado fuera")]</code></pre>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/regla_321.svg" data-desc-position="bottom"><img alt="La regla 3-2-1" class="center" src="img/02/regla_321.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Un ejemplo que cumple la regla 3-2-1-1-0 en una pyme</p>
+</figcaption>
+</figure>
 <h3 id="medios-para-las-copias">Medios para las copias<a class="headerlink" href="#medios-para-las-copias" title="Permanent link">¶</a></h3>
 <table>
 <thead>
@@ -1096,6 +1125,12 @@
 </tr>
 </tbody>
 </table>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/02/foto_biblioteca_cintas.jpg" data-desc-position="bottom"><img alt="Interior de una biblioteca de cintas" class="center" src="img/02/foto_biblioteca_cintas.jpg" style="width: 70%;"></a></p>
+<figcaption>
+<p>Interior de una biblioteca de cintas StorageTek en un centro de cálculo: miles de cintas en estanterías y un brazo robótico (abajo) que las lleva a las unidades lectoras. Foto: Derrick Coetzee (<a href="https://commons.wikimedia.org/wiki/File:Interior_of_StorageTek_tape_library_at_NERSC_(1).jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+</figcaption>
+</figure>
 <div class="admonition warning">
 <p class="admonition-title">Las copias también contienen datos personales</p>
 <p>Una copia de seguridad tiene los mismos datos que el original: clientes, nóminas, historias clínicas. Debe <strong>cifrarse</strong>, sobre todo si sale de la oficina o va a la nube, y guardarse con el mismo control de acceso que los originales. El <abbr title="Reglamento General de Protección de Datos">RGPD</abbr> exige proteger también las copias.</p>
@@ -1227,6 +1262,16 @@
 <li><strong>Pruebas</strong>: revisar los avisos cada día; restaurar un fichero al mes; restaurar el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> completo una vez al año en otro equipo y medir el tiempo. Debe ser menor de un día (<abbr title="Recovery Time Objective: tiempo máximo sin servicio">RTO</abbr>): con 2 TB en la nube, comprobar que la conexión lo permite.</li>
 </ul>
 </details>
+<div class="admonition note">
+<p class="admonition-title">Ideas clave</p>
+<ul>
+<li>Una copia de seguridad es una copia <strong>aparte</strong> de los originales. <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>, sincronización e instantáneas <strong>no</strong> lo son.</li>
+<li><strong>Incremental</strong>: copias pequeñas, pero para restaurar hacen falta todas. <strong>Diferencial</strong>: crece cada día, pero basta con la completa y la última.</li>
+<li>La <strong>frecuencia</strong> depende de cuántos datos se pueden perder (<abbr title="Recovery Point Objective: datos que se pueden perder, medidos en tiempo">RPO</abbr>). La <strong>rotación</strong> (<abbr title="Grandfather-Father-Son: esquema de rotación abuelo-padre-hijo">GFS</abbr>) permite volver a días, semanas y meses atrás.</li>
+<li>Regla <strong>3-2-1-1-0</strong>: 3 copias, 2 soportes, 1 fuera, 1 desconectada o inmutable y 0 errores.</li>
+<li>Una copia que no se ha <strong>restaurado</strong> nunca no se sabe si sirve.</li>
+</ul>
+</div>
 <h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
 <ul>
 <li>INCIBE. <a href="https://www.incibe.es/empresas/blog/copias-seguridad-guia-aproximacion-el-empresario">Copias de seguridad: una guía de aproximación para el empresario</a>.</li>
@@ -1238,7 +1283,9 @@
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
-     Formato: *[SIGLA]: Significado -->
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
 
 
 

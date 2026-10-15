@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="¿Qué disco elijo? Primero, el uso">
+<title>¿Qué disco elijo? Primero, el uso</title>
+<defs>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker>
+</defs>
+<rect x="1" y="1" width="898" height="558" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="450.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">¿Qué disco elijo? Primero, el uso</text>
+<rect x="8.0" y="64" width="164" height="110" rx="12" fill="#eceff1"/>
+<rect x="60" y="86" width="60" height="38" rx="3" fill="#263238"/><rect x="64" y="90" width="52" height="30" fill="#0288d1" opacity="0.35"/><path d="M52,126 H128 L122,134 H58 Z" fill="#546e7a"/>
+<text x="90" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#546e7a">PC o portátil</text>
+<path d="M90,176 V206" stroke="#90a4ae" stroke-width="3" marker-end="url(#aG)"/>
+<rect x="188.0" y="64" width="164" height="110" rx="12" fill="#eceff1"/>
+<rect x="240" y="82" width="60" height="54" rx="5" fill="#263238"/><rect x="246" y="88" width="9" height="38" rx="1" fill="#546e7a"/><circle cx="250.5" cy="131" r="1.8" fill="#43a047"/><rect x="258" y="88" width="9" height="38" rx="1" fill="#546e7a"/><circle cx="262.5" cy="131" r="1.8" fill="#43a047"/><rect x="270" y="88" width="9" height="38" rx="1" fill="#546e7a"/><circle cx="274.5" cy="131" r="1.8" fill="#43a047"/><rect x="282" y="88" width="9" height="38" rx="1" fill="#546e7a"/><circle cx="286.5" cy="131" r="1.8" fill="#43a047"/>
+<text x="270" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#0288d1">NAS</text>
+<path d="M270,176 V206" stroke="#90a4ae" stroke-width="3" marker-end="url(#aG)"/>
+<rect x="368.0" y="64" width="164" height="110" rx="12" fill="#eceff1"/>
+<rect x="416" y="80" width="68" height="58" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="2"/><rect x="422" y="86" width="56" height="13" rx="1" fill="#263238"/><circle cx="472" cy="92.5" r="2" fill="#43a047"/><rect x="426" y="89" width="8" height="7" fill="#546e7a"/><rect x="437" y="89" width="8" height="7" fill="#546e7a"/><rect x="448" y="89" width="8" height="7" fill="#546e7a"/><rect x="422" y="103" width="56" height="13" rx="1" fill="#263238"/><circle cx="472" cy="109.5" r="2" fill="#43a047"/><rect x="426" y="106" width="8" height="7" fill="#546e7a"/><rect x="437" y="106" width="8" height="7" fill="#546e7a"/><rect x="448" y="106" width="8" height="7" fill="#546e7a"/><rect x="422" y="120" width="56" height="13" rx="1" fill="#263238"/><circle cx="472" cy="126.5" r="2" fill="#43a047"/><rect x="426" y="123" width="8" height="7" fill="#546e7a"/><rect x="437" y="123" width="8" height="7" fill="#546e7a"/><rect x="448" y="123" width="8" height="7" fill="#546e7a"/>
+<text x="450" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Servidor</text>
+<path d="M450,176 V206" stroke="#90a4ae" stroke-width="3" marker-end="url(#aG)"/>
+<rect x="548.0" y="64" width="164" height="110" rx="12" fill="#eceff1"/>
+<rect x="600" y="92" width="50" height="24" rx="6" fill="#eceff1" stroke="#263238" stroke-width="2" transform="rotate(12 630 112)"/><circle cx="652" cy="111" r="9" fill="#263238"/><circle cx="652" cy="111" r="4" fill="#0288d1"/><path d="M616,118 V134 M604,136 H628" stroke="#546e7a" stroke-width="4" stroke-linecap="round"/><circle cx="612" cy="100" r="2.5" fill="#e53935"/>
+<text x="630" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#7b1fa2">Videovigilancia</text>
+<path d="M630,176 V206" stroke="#90a4ae" stroke-width="3" marker-end="url(#aG)"/>
+<rect x="728.0" y="64" width="164" height="110" rx="12" fill="#eceff1"/>
+<ellipse cx="810" cy="94" rx="20" ry="7" fill="#43a047" stroke="#263238" stroke-width="1.5"/><path d="M790,94 V124 A20,7 0 0 0 830,124 V94" fill="#43a047" stroke="#263238" stroke-width="1.5"/><path d="M790,108 A20,7 0 0 0 830,108" fill="none" stroke="#263238" stroke-width="1.5"/><path d="M840,98 A32,32 0 0 1 836,132" fill="none" stroke="#546e7a" stroke-width="3"/><path d="M830,128 l7,8 l4,-10 Z" fill="#546e7a"/>
+<text x="810" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#43a047">Copias de seguridad</text>
+<path d="M810,176 V206" stroke="#90a4ae" stroke-width="3" marker-end="url(#aG)"/>
+<rect x="8.0" y="222" width="164" height="128" rx="10" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<rect x="57.5" y="211" width="65" height="22" rx="11" fill="#546e7a"/>
+<text x="90" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Sistema</text>
+<rect x="50" y="259" width="80" height="22" rx="2" fill="#2e7d32" stroke="#263238"/><rect x="60" y="263" width="22" height="14" fill="#263238"/><rect x="86" y="263" width="22" height="14" fill="#263238"/><rect x="123" y="260" width="6" height="20" fill="#c9a227"/><rect x="123" y="273" width="6" height="3" fill="#ffffff"/>
+<text x="90" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">SSD NVMe M.2</text>
+<text x="90" y="330" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">una muesca (M)</text>
+<text x="90" y="344" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">SATA si no hay M.2</text>
+<rect x="8.0" y="378" width="164" height="128" rx="10" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<rect x="50.5" y="367" width="79" height="22" rx="11" fill="#546e7a"/>
+<text x="90" y="382" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Muchos TB</text>
+<rect x="68" y="400" width="44" height="52" rx="4" fill="#cfd8dc" stroke="#546e7a" stroke-width="1.5"/><rect x="73" y="406" width="34" height="22" rx="2" fill="#546e7a"/><text x="90" y="421" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">PC</text><rect x="78" y="444" width="8" height="3" fill="#263238"/><rect x="88" y="444" width="14" height="3" fill="#263238"/>
+<text x="90" y="470" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">HDD de escritorio</text>
+<text x="90" y="486" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">3,5", no 24×7</text>
+<rect x="188.0" y="222" width="164" height="128" rx="10" fill="#ffffff" stroke="#0288d1" stroke-width="2"/>
+<rect x="213.0" y="211" width="114" height="22" rx="11" fill="#0288d1"/>
+<text x="270" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Hasta 8 bahías</text>
+<rect x="248" y="244" width="44" height="52" rx="4" fill="#cfd8dc" stroke="#546e7a" stroke-width="1.5"/><rect x="253" y="250" width="34" height="22" rx="2" fill="#0288d1"/><text x="270" y="265" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">NAS</text><rect x="258" y="288" width="8" height="3" fill="#263238"/><rect x="268" y="288" width="14" height="3" fill="#263238"/>
+<text x="270" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">HDD de NAS</text>
+<text x="270" y="330" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">CMR, ERC/TLER</text>
+<text x="270" y="344" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">24×7, 180 TB/año</text>
+<rect x="188.0" y="378" width="164" height="128" rx="10" fill="#ffffff" stroke="#0288d1" stroke-width="2"/>
+<rect x="209.5" y="367" width="121" height="22" rx="11" fill="#0288d1"/>
+<text x="270" y="382" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Más de 8 bahías</text>
+<rect x="248" y="400" width="44" height="52" rx="4" fill="#cfd8dc" stroke="#546e7a" stroke-width="1.5"/><rect x="253" y="406" width="34" height="22" rx="2" fill="#263238"/><text x="270" y="421" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">PRO</text><rect x="258" y="444" width="8" height="3" fill="#263238"/><rect x="268" y="444" width="14" height="3" fill="#263238"/>
+<text x="270" y="470" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">HDD NAS Pro o empresa</text>
+<text x="270" y="486" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">sensores de vibración</text>
+<text x="270" y="500" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">300-550 TB/año</text>
+<rect x="368.0" y="222" width="164" height="128" rx="10" fill="#ffffff" stroke="#263238" stroke-width="2"/>
+<rect x="403.5" y="211" width="93" height="22" rx="11" fill="#263238"/>
+<text x="450" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Rendimiento</text>
+<rect x="430" y="244" width="40" height="52" rx="4" fill="#b3e5fc" stroke="#546e7a" stroke-width="1.5"/><rect x="435" y="250" width="30" height="20" rx="2" fill="#0288d1"/><text x="450" y="264" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">SSD</text><text x="450" y="284" text-anchor="middle" font-size="8" font-weight="700" fill="#263238">PLP</text>
+<text x="450" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">SSD de centro de datos</text>
+<text x="450" y="330" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">BD, máquinas virtuales</text>
+<text x="450" y="344" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">DWPD ≥ 1, con PLP</text>
+<rect x="368.0" y="378" width="164" height="128" rx="10" fill="#ffffff" stroke="#263238" stroke-width="2"/>
+<rect x="410.5" y="367" width="79" height="22" rx="11" fill="#263238"/>
+<text x="450" y="382" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Capacidad</text>
+<rect x="428" y="400" width="44" height="52" rx="4" fill="#cfd8dc" stroke="#546e7a" stroke-width="1.5"/><rect x="433" y="406" width="34" height="22" rx="2" fill="#263238"/><text x="450" y="421" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">EMP</text><rect x="438" y="444" width="8" height="3" fill="#263238"/><rect x="448" y="444" width="14" height="3" fill="#263238"/>
+<text x="450" y="470" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">HDD de empresa</text>
+<text x="450" y="486" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">SATA o SAS, CMR</text>
+<text x="450" y="500" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">550 TB/año, 5 años</text>
+<rect x="548.0" y="222" width="164" height="128" rx="10" fill="#ffffff" stroke="#7b1fa2" stroke-width="2"/>
+<rect x="562.5" y="211" width="135" height="22" rx="11" fill="#7b1fa2"/>
+<text x="630" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">24 horas grabando</text>
+<rect x="608" y="244" width="44" height="52" rx="4" fill="#cfd8dc" stroke="#546e7a" stroke-width="1.5"/><rect x="613" y="250" width="34" height="22" rx="2" fill="#7b1fa2"/><text x="630" y="265" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">CCTV</text><rect x="618" y="288" width="8" height="3" fill="#263238"/><rect x="628" y="288" width="14" height="3" fill="#263238"/>
+<text x="630" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">HDD de vigilancia</text>
+<text x="630" y="330" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">escritura continua</text>
+<text x="630" y="344" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">de varias cámaras</text>
+<rect x="728.0" y="222" width="164" height="128" rx="10" fill="#ffffff" stroke="#43a047" stroke-width="2"/>
+<rect x="739.0" y="211" width="142" height="22" rx="11" fill="#43a047"/>
+<text x="810" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Copia desconectada</text>
+<rect x="786" y="246" width="48" height="42" rx="8" fill="#263238"/><circle cx="824" cy="280" r="2.5" fill="#43a047"/><path d="M810,288 C810,300 840,290 844,300" fill="none" stroke="#546e7a" stroke-width="3"/><rect x="840" y="298" width="10" height="6" fill="#546e7a"/>
+<text x="810" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">HDD externo</text>
+<text x="810" y="330" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">SMR aceptable:</text>
+<text x="810" y="344" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">escritura secuencial</text>
+<rect x="728.0" y="378" width="164" height="128" rx="10" fill="#ffffff" stroke="#43a047" stroke-width="2"/>
+<rect x="749.5" y="367" width="121" height="22" rx="11" fill="#43a047"/>
+<text x="810" y="382" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Muchos TB, años</text>
+<rect x="786" y="402" width="48" height="46" rx="3" fill="#263238"/><rect x="792" y="408" width="36" height="12" fill="#ffffff"/><text x="810" y="417" text-anchor="middle" font-size="9" font-weight="700" fill="#263238">LTO</text><rect x="792" y="432" width="36" height="8" rx="2" fill="#546e7a"/>
+<text x="810" y="470" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Cinta LTO</text>
+<text x="810" y="486" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">barata por TB</text>
+<text x="810" y="500" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">dura décadas</text>
+<text x="630" y="428" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">No uses un disco</text>
+<text x="630" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">de vigilancia para</text>
+<text x="630" y="460" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">los datos de la empresa</text>
+<text x="450.0" y="540" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Después, comprueba la ficha técnica: formato, interfaz, horas al año, carga de trabajo y garantía.</text>
+</svg>

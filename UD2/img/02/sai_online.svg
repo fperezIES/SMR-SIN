@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="SAI online (doble conversión)">
+<title>SAI online (doble conversión)</title>
+<defs>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker>
+</defs>
+<rect x="1" y="1" width="798" height="428" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="400.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">SAI online (doble conversión)</text>
+<rect x="150" y="66" width="480" height="276" rx="14" fill="#f7f9fa" stroke="#546e7a" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="166" y="330" text-anchor="start" font-size="16" font-weight="700" fill="#546e7a">SAI</text>
+<rect x="46" y="126" width="68" height="68" rx="12" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<circle cx="80" cy="160" r="24" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<circle cx="70" cy="160" r="4" fill="#263238"/><circle cx="90" cy="160" r="4" fill="#263238"/>
+<rect x="77" y="134" width="6" height="6" fill="#90a4ae"/><rect x="77" y="180" width="6" height="6" fill="#90a4ae"/>
+<text x="80" y="214" text-anchor="middle" font-size="14" font-weight="500" fill="#263238">Red eléctrica</text>
+<text x="80" y="231" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">230 V ~</text>
+<rect x="655" y="126" width="62" height="44" rx="4" fill="#263238"/>
+<rect x="659" y="130" width="54" height="34" rx="2" fill="#0288d1" opacity="0.35"/>
+<rect x="682" y="170" width="8" height="12" fill="#546e7a"/><rect x="670" y="181" width="32" height="5" rx="2" fill="#546e7a"/>
+<rect x="725" y="120" width="30" height="66" rx="4" fill="#546e7a" stroke="#263238" stroke-width="2"/>
+<line x1="731" y1="130" x2="749" y2="130" stroke="#cfd8dc" stroke-width="2"/><line x1="731" y1="137" x2="749" y2="137" stroke="#cfd8dc" stroke-width="2"/>
+<circle cx="740" cy="174" r="4" fill="#43a047"/>
+<text x="705" y="214" text-anchor="middle" font-size="14" font-weight="500" fill="#263238">Equipos</text>
+<path d="M128,160 V102 H600 V152" fill="none" stroke="#90a4ae" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#aG)"/>
+<text x="394" y="96" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">Bypass: solo si se avería el SAI</text>
+<path d="M114,160 H198" fill="none" stroke="#0288d1" stroke-width="5" stroke-linejoin="round" marker-end="url(#aB)"/>
+<path d="M310,160 H338" fill="none" stroke="#0288d1" stroke-width="5" stroke-linejoin="round" marker-end="url(#aB)"/>
+<path d="M444,160 H470" fill="none" stroke="#0288d1" stroke-width="5" stroke-linejoin="round" marker-end="url(#aB)"/>
+<path d="M580,160 H648" fill="none" stroke="#0288d1" stroke-width="5" stroke-linejoin="round" marker-end="url(#aB)"/>
+<circle cx="128" cy="160" r="5" fill="#0288d1"/>
+<circle cx="600" cy="160" r="5" fill="#90a4ae"/>
+<rect x="199.0" y="124.0" width="110" height="72" rx="8" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<rect x="237" y="133" width="34" height="34" fill="none" stroke="#546e7a" stroke-width="1.5"/>
+<line x1="237" y1="167" x2="271" y2="133" stroke="#546e7a" stroke-width="1.5"/>
+<path d="M240,143 q3.5,-7 7,0 t7,0" fill="none" stroke="#263238" stroke-width="2"/><path d="M254,155 h14 M254,161 h14" stroke="#263238" stroke-width="2"/>
+<text x="254" y="186.0" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Rectificador</text>
+<rect x="344" y="130" width="100" height="60" rx="8" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<rect x="364" y="138" width="56" height="26" rx="3" fill="#eceff1" stroke="#263238" stroke-width="2"/>
+<rect x="420" y="145" width="5" height="12" rx="1" fill="#263238"/>
+<rect x="368" y="142" width="13" height="18" rx="1" fill="#43a047"/>
+<rect x="385" y="142" width="13" height="18" rx="1" fill="#43a047"/>
+<rect x="402" y="142" width="13" height="18" rx="1" fill="#43a047"/>
+<text x="394" y="181" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Baterías</text>
+<rect x="470.0" y="124.0" width="110" height="72" rx="8" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<rect x="508" y="133" width="34" height="34" fill="none" stroke="#546e7a" stroke-width="1.5"/>
+<line x1="508" y1="167" x2="542" y2="133" stroke="#546e7a" stroke-width="1.5"/>
+<path d="M511,140 h14 M511,146 h14" stroke="#263238" stroke-width="2"/><path d="M525,158 q3.5,-7 7,0 t7,0" fill="none" stroke="#263238" stroke-width="2"/>
+<text x="525" y="186.0" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Inversor</text>
+<text x="160" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#90a4ae">AC</text>
+<text x="324" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#90a4ae">DC</text>
+<text x="457" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#90a4ae">DC</text>
+<text x="615" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#90a4ae">AC</text>
+<path d="M199,208 H581" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="394" y="234" text-anchor="middle" font-size="13" font-weight="400" fill="#263238">Con red: el rectificador alimenta al inversor y carga las baterías.</text>
+<text x="394" y="256" text-anchor="middle" font-size="13" font-weight="400" fill="#ef6c00">Corte: el rectificador se para y las baterías siguen alimentando al inversor.</text>
+<rect x="317.6" y="283" width="152.8" height="22" rx="11" fill="#546e7a"/>
+<text x="394" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Transferencia: 0 ms</text>
+<path d="M40,394 h44" fill="none" stroke="#0288d1" stroke-width="5" stroke-linejoin="round"/>
+<text x="94" y="399" text-anchor="start" font-size="13" font-weight="400" fill="#263238">Siempre: AC → DC → AC</text>
+<path d="M271.0,394 h44" fill="none" stroke="#90a4ae" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="325.0" y="399" text-anchor="start" font-size="13" font-weight="400" fill="#263238">Bypass</text>
+</svg>
