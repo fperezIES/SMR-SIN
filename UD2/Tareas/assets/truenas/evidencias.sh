@@ -25,7 +25,10 @@ seccion() {
     zpool list -v "$POOL"
 
     seccion "HISTORIAL DEL POOL (creación, sustituciones, resilver, instantáneas)"
-    zpool history -il "$POOL" | grep -Ei 'create|replace|attach|detach|scan|spare|snapshot|rollback|clone|destroy' | grep -v '@auto-boot'
+    # "zpool add" registra el disco de reserva; "scan done" es el final del resilver
+    zpool history -il "$POOL" \
+        | grep -Ei 'create|replace|attach|detach|zpool add|remove|scan|spare|snapshot|rollback|clone|destroy' \
+        | grep -Ev '@auto-boot|/\.system|ioctl '
 
     seccion "DATASETS Y ZVOLS"
     zfs list -r -o name,type,used,avail,volsize,mountpoint "$POOL"

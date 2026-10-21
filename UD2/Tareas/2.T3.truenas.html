@@ -929,9 +929,10 @@
 <h3 id="33-primer-acceso-y-nombre-del-nas">3.3. Primer acceso y nombre del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr><a class="headerlink" href="#33-primer-acceso-y-nombre-del-nas" title="Permanent link">¶</a></h3>
 <ol>
 <li>Desde el navegador de tu equipo, abre la IP que muestra la consola.</li>
-<li>Inicia sesión con <code>truenas_admin</code> y la contraseña que pusiste.</li>
+<li>Inicia sesión con <code>truenas_admin</code> y la contraseña que pusiste. La pantalla de inicio sale en el idioma de tu navegador, pero dentro los menús están en inglés, como en esta práctica.</li>
 <li>Echa un vistazo al <strong>Dashboard</strong>: CPU, memoria, red y versión de TrueNAS.</li>
-<li>Ve a <strong>Network</strong>, pulsa <strong>Settings</strong> en <strong>Global Configuration</strong> y cambia el <strong>Hostname</strong> a <code>nas-tuapellido</code> (en minúsculas, sin tildes ni eñes). Guarda.</li>
+<li>Ve a <strong>System &gt; Network</strong>, pulsa <strong>Settings</strong> en <strong>Network Configuration</strong> y cambia el <strong>Hostname</strong> a <code>nas-tuapellido</code> (en minúsculas, sin tildes ni eñes). Guarda.</li>
+<li>Ve a <strong>System &gt; General Settings</strong>, pulsa <strong>Settings</strong> en <strong>Localization</strong> y cambia <strong>Timezone</strong> a <code>Europe/Madrid</code>. TrueNAS viene con la hora de Los Ángeles, y es la que saldría en tus evidencias.</li>
 </ol>
 <h3 id="34-crear-el-pool-raid-z1">3.4. Crear el pool <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1<a class="headerlink" href="#34-crear-el-pool-raid-z1" title="Permanent link">¶</a></h3>
 <ol>
@@ -956,7 +957,7 @@
 <li>Pulsa <strong>Save</strong> y, cuando lo pida, <strong>arranca el servicio <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr></strong>.</li>
 </ul>
 </li>
-<li><strong>Permisos de la carpeta</strong>: en la lista de recursos compartidos, pulsa <strong>Edit Filesystem <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr></strong> sobre <code>clinica</code>. Pon como <strong>Owner</strong> al usuario <code>recepcion</code>, pulsa <strong>Apply Owner</strong> y guarda con <strong>Save</strong>.</li>
+<li><strong>Permisos de la carpeta</strong>: en la lista de recursos compartidos, abre el menú <strong>⋮</strong> de <code>clinica</code> y pulsa <strong>Edit Filesystem <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr></strong>. Pon como <strong>Owner</strong> al usuario <code>recepcion</code>, pulsa <strong>Apply Owner</strong> y guarda con <strong>Save</strong>.</li>
 <li>
 <p><strong>Accede desde tu equipo</strong>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">Linux</label><label for="__tabbed_1_3">macOS</label></div>
@@ -994,18 +995,19 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Windows (PowerShell)</label><label for="__tabbed_2_2">Linux / macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">&amp;</span> <span class="s2">"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"</span> <span class="n">showvminfo</span> <span class="s2">"TrueNAS"</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">SATA</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">&amp;</span> <span class="s2">"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"</span> <span class="n">showvminfo</span> <span class="s2">"TrueNAS"</span> <span class="p">-</span><span class="n">-machinereadable</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="s1">'"SATA-\d+-0"'</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>VBoxManage<span class="w"> </span>showvminfo<span class="w"> </span><span class="s2">"TrueNAS"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>sata
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>VBoxManage<span class="w"> </span>showvminfo<span class="w"> </span><span class="s2">"TrueNAS"</span><span class="w"> </span>--machinereadable<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'"SATA-[0-9]*-0"'</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
+<p>Cada línea indica un puerto y lo que tiene conectado. Por ejemplo, <code>"SATA-2-0"="...datos2.vdi"</code> significa que <code>datos2</code> está en el puerto 2. Según cómo hayas creado la máquina, el lector de DVD puede ocupar un puerto y los discos estar desplazados: usa el puerto que veas, no el del ejemplo.</p>
 </li>
 <li>
-<p>Quita en caliente el disco <code>datos2</code> (por ejemplo, si está en el puerto 2):</p>
+<p>Quita en caliente el disco <code>datos2</code> (en el ejemplo, en el puerto 2):</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Windows (PowerShell)</label><label for="__tabbed_3_2">Linux / macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1024,10 +1026,18 @@
 <ul>
 <li>El icono de <strong>alertas</strong> (campana) en la parte superior.</li>
 <li>El <strong>Storage Dashboard</strong>: el pool aparece como <strong>DEGRADED</strong> (degradado).</li>
-<li><strong>View VDEVs</strong> en el pool <code>datos</code>: el disco que falta aparece como <strong>REMOVED</strong> o <strong>UNAVAIL</strong>.</li>
+<li><strong>View VDEVs</strong> en el pool <code>datos</code>: despliega el VDEV <code>RAIDZ1</code> con la flecha. El disco que falta aparece con un número largo (su identificador en <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>) y estado <strong>REMOVED</strong> o <strong>UNAVAIL</strong>.</li>
 </ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/truenas/storage_degraded.png" data-desc-position="bottom"><img alt="Storage Dashboard con el pool degradado" class="center" src="img/truenas/storage_degraded.png" style="width: 100%;"></a></p>
+<figcaption>
+<p>La campana marca una alerta y <strong>Storage Health</strong> está en rojo. El espacio útil (<em>Usable Capacity</em>) es el de la pregunta 1</p>
+</figcaption>
+</figure>
 </li>
-<li><strong>Con el pool degradado</strong>, vuelve al cliente: abre los ficheros de <code>radiografias</code>, modifica <code>pacientes.txt</code> y crea un fichero nuevo <code>durante_fallo.txt</code>.</li>
+<li>
+<p><strong>Con el pool degradado</strong>, vuelve al cliente: abre los ficheros de <code>radiografias</code>, modifica <code>pacientes.txt</code> y crea un fichero nuevo <code>durante_fallo.txt</code>.</p>
+</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Si no puedes quitar el disco en caliente</p>
@@ -1040,29 +1050,38 @@
 <h3 id="37-sustituir-el-disco-y-reconstruir">3.7. Sustituir el disco y reconstruir<a class="headerlink" href="#37-sustituir-el-disco-y-reconstruir" title="Permanent link">¶</a></h3>
 <ol>
 <li>
-<p>Crea un disco nuevo de 10 GB <code>datos5.vdi</code> y conéctalo en el puerto libre. Puedes hacerlo en caliente:</p>
+<p>Crea un disco nuevo de 10 GB <code>datos5.vdi</code> y conéctalo en el puerto que ha quedado libre. Puedes hacerlo en caliente:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Windows (PowerShell)</label><label for="__tabbed_4_2">Linux / macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">$vbm</span> <span class="p">=</span> <span class="s2">"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">&amp;</span> <span class="nv">$vbm</span> <span class="n">createmedium</span> <span class="n">disk</span> <span class="p">-</span><span class="n">-filename</span> <span class="n">datos5</span><span class="p">.</span><span class="n">vdi</span> <span class="p">-</span><span class="n">-size</span> <span class="n">10240</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">&amp;</span> <span class="nv">$vbm</span> <span class="n">storageattach</span> <span class="s2">"TrueNAS"</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">"SATA"</span> <span class="p">-</span><span class="n">-port</span> <span class="n">2</span> <span class="p">-</span><span class="n">-device</span> <span class="n">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">hdd</span> <span class="p">-</span><span class="n">-medium</span> <span class="n">datos5</span><span class="p">.</span><span class="n">vdi</span> <span class="p">-</span><span class="n">-hotpluggable</span> <span class="n">on</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">&amp;</span> <span class="nv">$vbm</span> <span class="n">storageattach</span> <span class="s2">"TrueNAS"</span> <span class="p">-</span><span class="n">-storagectl</span> <span class="s2">"SATA"</span> <span class="p">-</span><span class="n">-port</span> <span class="n">2</span> <span class="p">-</span><span class="n">-device</span> <span class="n">0</span> <span class="p">-</span><span class="n">-type</span> <span class="n">hdd</span> <span class="p">-</span><span class="n">-medium</span> <span class="n">datos5</span><span class="p">.</span><span class="n">vdi</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">&amp;</span> <span class="nv">$vbm</span> <span class="n">showmediuminfo</span> <span class="n">datos5</span><span class="p">.</span><span class="n">vdi</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="s2">"^UUID"</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>VBoxManage<span class="w"> </span>createmedium<span class="w"> </span>disk<span class="w"> </span>--filename<span class="w"> </span>datos5.vdi<span class="w"> </span>--size<span class="w"> </span><span class="m">10240</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>VBoxManage<span class="w"> </span>storageattach<span class="w"> </span><span class="s2">"TrueNAS"</span><span class="w"> </span>--storagectl<span class="w"> </span><span class="s2">"SATA"</span><span class="w"> </span>--port<span class="w"> </span><span class="m">2</span><span class="w"> </span>--device<span class="w"> </span><span class="m">0</span><span class="w"> </span>--type<span class="w"> </span>hdd<span class="w"> </span>--medium<span class="w"> </span>datos5.vdi<span class="w"> </span>--hotpluggable<span class="w"> </span>on
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>VBoxManage<span class="w"> </span>storageattach<span class="w"> </span><span class="s2">"TrueNAS"</span><span class="w"> </span>--storagectl<span class="w"> </span><span class="s2">"SATA"</span><span class="w"> </span>--port<span class="w"> </span><span class="m">2</span><span class="w"> </span>--device<span class="w"> </span><span class="m">0</span><span class="w"> </span>--type<span class="w"> </span>hdd<span class="w"> </span>--medium<span class="w"> </span>datos5.vdi
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>VBoxManage<span class="w"> </span>showmediuminfo<span class="w"> </span>datos5.vdi<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"^UUID"</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
-<p>Si lo prefieres, apaga la máquina y añade el disco desde la interfaz de VirtualBox.</p>
+<p>No hace falta <code>--hotpluggable on</code>: el puerto ya era de conexión en caliente. Con la máquina encendida, esa opción da el error <em>The machine is not mutable</em>. Si lo prefieres, apaga la máquina y añade el disco desde la interfaz de VirtualBox.</p>
+<p>Apunta los primeros caracteres del <strong>UUID</strong>: te servirán para reconocer el disco nuevo en TrueNAS.</p>
 </li>
 <li>
-<p>En TrueNAS, ve a <strong>Storage</strong>, pulsa <strong>View VDEVs</strong> en el pool <code>datos</code> y selecciona el disco que falta.</p>
+<p>En TrueNAS, ve a <strong>Storage</strong>, pulsa <strong>View VDEVs</strong> en el pool <code>datos</code>, despliega <code>RAIDZ1</code> y selecciona el disco que falta. A la derecha aparece <strong>Replace</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/truenas/vdevs_removed.png" data-desc-position="bottom"><img alt="View VDEVs con el disco que falta seleccionado" class="center" src="img/truenas/vdevs_removed.png" style="width: 100%;"></a></p>
 </li>
-<li>Pulsa <strong>Replace</strong>. En <strong>Member Disk</strong>, elige el disco nuevo y pulsa <strong>Replace Disk</strong>.</li>
-<li>TrueNAS borra el disco nuevo y empieza el <strong>resilver</strong>. Con tan pocos datos dura segundos; con discos reales de varios TB, horas o días.</li>
+<li>
+<p>Pulsa <strong>Replace</strong>. En <strong>Member Disk</strong> aparecen <strong>dos</strong> discos libres: el nuevo y <code>datos4</code>, que guardas para el reto. Para distinguirlos, abre <strong>Storage &gt; Disks</strong> en otra pestaña: la columna <strong>Serial</strong> de VirtualBox es <code>VB</code> seguido de los primeros caracteres del UUID del disco. Elige el nuevo y pulsa <strong>Replace Disk</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/truenas/replace_disk.png" data-desc-position="bottom"><img alt="Diálogo Replacing disk" class="center" src="img/truenas/replace_disk.png" style="width: 100%;"></a></p>
+</li>
+<li>
+<p>TrueNAS borra el disco nuevo y empieza el <strong>resilver</strong>. Con tan pocos datos dura segundos; con discos reales de varios TB, horas o días. Si la página sigue mostrando <strong>REPLACING</strong>, recárgala.</p>
+</li>
 <li>Comprueba que el pool vuelve a estar <strong>ONLINE</strong> y que todos los ficheros, incluido <code>durante_fallo.txt</code>, siguen en el cliente.</li>
 </ol>
 <h3 id="38-instantaneas-recuperar-un-borrado">3.8. Instantáneas: recuperar un borrado<a class="headerlink" href="#38-instantaneas-recuperar-un-borrado" title="Permanent link">¶</a></h3>
@@ -1070,18 +1089,37 @@
 <ol>
 <li><strong>Programa instantáneas</strong>: ve a <strong>Data Protection &gt; Periodic Snapshot Tasks</strong> y pulsa <strong>Add</strong>.<ul>
 <li><strong>Dataset</strong>: <code>datos/clinica</code>.</li>
-<li><strong>Snapshot Lifetime</strong>: 2 semanas.</li>
-<li><strong>Schedule</strong>: <strong>Hourly</strong> (cada hora).</li>
+<li><strong>Snapshot Lifetime</strong>: 2 semanas (2 <strong>WEEK</strong>, el valor por defecto).</li>
+<li><strong>Schedule</strong>: <strong>Hourly</strong> (cada hora). Por defecto viene <em>Daily</em>.</li>
 </ul>
 </li>
-<li><strong>Haz una instantánea manual ahora</strong>: ve a <strong>Datasets</strong>, selecciona <code>clinica</code> y, en el bloque <strong>Data Protection</strong>, pulsa <strong>Create Snapshot</strong>. Nómbrala <code>antes_del_desastre</code>.</li>
-<li><strong>Simula el desastre</strong>: desde el cliente, borra la carpeta <code>radiografias</code> y sobrescribe <code>pacientes.txt</code> con el texto <code>CIFRADO POR RANSOMWARE</code>.</li>
-<li><strong>Recupera</strong>: en <strong>Datasets</strong> &gt; <code>clinica</code> &gt; <strong>Manage Snapshots</strong>, despliega <code>antes_del_desastre</code> y pulsa <strong>Rollback</strong>. Confirma.</li>
-<li>Comprueba en el cliente que <code>radiografias</code> y el contenido original de <code>pacientes.txt</code> han vuelto. <strong>Captura 1</strong>: el cliente mostrando la carpeta <code>clinica</code> recuperada, con la barra de direcciones visible.</li>
+<li>
+<p><strong>Haz una instantánea manual ahora</strong>: ve a <strong>Datasets</strong>, selecciona <code>clinica</code> y, en el bloque <strong>Data Protection</strong>, pulsa <strong>Take Snapshot</strong>. En <strong>Name</strong>, borra el nombre propuesto (<code>manual-...</code>), escribe <code>antes_del_desastre</code> y pulsa <strong>Save</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/truenas/take_snapshot.png" data-desc-position="bottom"><img alt="Formulario Add Snapshot" class="center" src="img/truenas/take_snapshot.png" style="width: 100%;"></a></p>
+</li>
+<li>
+<p><strong>Simula el desastre</strong>: desde el cliente, borra la carpeta <code>radiografias</code> y sobrescribe <code>pacientes.txt</code> con el texto <code>CIFRADO POR RANSOMWARE</code>.</p>
+</li>
+<li>
+<p><strong>Recupera</strong>: en <strong>Datasets</strong> &gt; <code>clinica</code> &gt; <strong>View Snapshots</strong>, despliega <code>antes_del_desastre</code> con la flecha y pulsa <strong>Rollback</strong>. Marca <strong>Confirm</strong> y pulsa <strong>Rollback</strong>.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/truenas/rollback.png" data-desc-position="bottom"><img alt="Diálogo de Rollback" class="center" src="img/truenas/rollback.png" style="width: 100%;"></a></p>
+<figcaption>
+<p>Con la opción marcada por defecto, el rollback se detiene si hay instantáneas más recientes (ver el aviso de abajo)</p>
+</figcaption>
+</figure>
+</li>
+<li>
+<p>Comprueba en el cliente que <code>radiografias</code> y el contenido original de <code>pacientes.txt</code> han vuelto. <strong>Captura 1</strong>: el cliente mostrando la carpeta <code>clinica</code> recuperada, con la barra de direcciones visible.</p>
+</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Rollback deshace todo lo posterior</p>
-<p>El <strong>Rollback</strong> devuelve el dataset entero al momento de la instantánea: se pierde <strong>todo</strong> lo creado después. Para recuperar un solo fichero sin perder lo demás, es mejor <strong>Clone to New Dataset</strong> y copiar desde el clon solo lo que haga falta.</p>
+<p>El <strong>Rollback</strong> devuelve el dataset entero al momento de la instantánea: se pierde <strong>todo</strong> lo creado después. Para recuperar un solo fichero sin perder lo demás, es mejor <strong>Clone To New Dataset</strong> y copiar desde el clon solo lo que haga falta.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Error <em>more recent snapshots or bookmarks exist</em></p>
+<p>La tarea programada crea una instantánea cada hora. Si se ha creado alguna entre <code>antes_del_desastre</code> y el rollback, la opción por defecto (<em>Newer Intermediate, Child, and Clone</em>) detiene el rollback con ese error. Para volver a <code>antes_del_desastre</code>, elige <strong>No Safety Check (CAUTION)</strong>: borra las instantáneas posteriores, que en este caso ya contienen el desastre. Para evitarlo, haz los pasos 2 a 4 seguidos.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Pregunta 3</p>
@@ -1098,7 +1136,7 @@
 <p>El <code>tr -d '\r'</code> quita los saltos de línea de Windows, por si el fichero se ha modificado al copiarlo.</p>
 </li>
 <li>
-<p>Abre <code>evidencias_nas-tuapellido.txt</code> desde el cliente y comprueba que aparecen tu hostname, el pool <code>datos</code> <strong>ONLINE</strong>, el <code>replace</code> y el resilver en el historial, la instantánea <code>antes_del_desastre</code>, el usuario <code>recepcion</code> y el recurso <code>clinica</code>.</p>
+<p>Abre <code>evidencias_nas-tuapellido.txt</code> desde el cliente y comprueba que aparecen tu hostname, el pool <code>datos</code> <strong>ONLINE</strong>, el <code>replace</code> en el historial seguido de <code>scan done errors=0</code> (el resilver), la instantánea <code>antes_del_desastre</code>, el usuario <code>recepcion</code> y el recurso <code>clinica</code>.</p>
 </li>
 </ol>
 <details class="example">
@@ -1130,34 +1168,37 @@
 </span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="w">    </span>zpool<span class="w"> </span>list<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$POOL</span><span class="s2">"</span>
 </span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>
 </span><span id="__span-7-27"><a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"HISTORIAL DEL POOL (creación, sustituciones, resilver, instantáneas)"</span>
-</span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="w">    </span>zpool<span class="w"> </span><span class="nb">history</span><span class="w"> </span>-il<span class="w"> </span><span class="s2">"</span><span class="nv">$POOL</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s1">'create|replace|attach|detach|scan|spare|snapshot|rollback|clone|destroy'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s1">'@auto-boot'</span>
-</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>
-</span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"DATASETS Y ZVOLS"</span>
-</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="w">    </span>zfs<span class="w"> </span>list<span class="w"> </span>-r<span class="w"> </span>-o<span class="w"> </span>name,type,used,avail,volsize,mountpoint<span class="w"> </span><span class="s2">"</span><span class="nv">$POOL</span><span class="s2">"</span>
+</span><span id="__span-7-28"><a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="w">    </span><span class="c1"># "zpool add" registra el disco de reserva; "scan done" es el final del resilver</span>
+</span><span id="__span-7-29"><a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a><span class="w">    </span>zpool<span class="w"> </span><span class="nb">history</span><span class="w"> </span>-il<span class="w"> </span><span class="s2">"</span><span class="nv">$POOL</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-30"><a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="w">        </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s1">'create|replace|attach|detach|zpool add|remove|scan|spare|snapshot|rollback|clone|destroy'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-31"><a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="w">        </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Ev<span class="w"> </span><span class="s1">'@auto-boot|/\.system|ioctl '</span>
 </span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>
-</span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"INSTANTÁNEAS"</span>
-</span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="w">    </span>zfs<span class="w"> </span>list<span class="w"> </span>-t<span class="w"> </span>snapshot<span class="w"> </span>-r<span class="w"> </span>-o<span class="w"> </span>name,creation,used<span class="w"> </span><span class="s2">"</span><span class="nv">$POOL</span><span class="s2">"</span>
+</span><span id="__span-7-33"><a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"DATASETS Y ZVOLS"</span>
+</span><span id="__span-7-34"><a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="w">    </span>zfs<span class="w"> </span>list<span class="w"> </span>-r<span class="w"> </span>-o<span class="w"> </span>name,type,used,avail,volsize,mountpoint<span class="w"> </span><span class="s2">"</span><span class="nv">$POOL</span><span class="s2">"</span>
 </span><span id="__span-7-35"><a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a>
-</span><span id="__span-7-36"><a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"TAREAS DE INSTANTÁNEAS PERIÓDICAS"</span>
-</span><span id="__span-7-37"><a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>pool.snapshottask.query
+</span><span id="__span-7-36"><a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"INSTANTÁNEAS"</span>
+</span><span id="__span-7-37"><a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a><span class="w">    </span>zfs<span class="w"> </span>list<span class="w"> </span>-t<span class="w"> </span>snapshot<span class="w"> </span>-r<span class="w"> </span>-o<span class="w"> </span>name,creation,used<span class="w"> </span><span class="s2">"</span><span class="nv">$POOL</span><span class="s2">"</span>
 </span><span id="__span-7-38"><a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a>
-</span><span id="__span-7-39"><a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"USUARIOS LOCALES"</span>
-</span><span id="__span-7-40"><a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>user.query<span class="w"> </span><span class="s1">'[["builtin","=",false]]'</span><span class="w"> </span><span class="s1">'{"select":["username","smb","home"]}'</span>
+</span><span id="__span-7-39"><a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"TAREAS DE INSTANTÁNEAS PERIÓDICAS"</span>
+</span><span id="__span-7-40"><a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>pool.snapshottask.query
 </span><span id="__span-7-41"><a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a>
-</span><span id="__span-7-42"><a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"RECURSOS SMB"</span>
-</span><span id="__span-7-43"><a id="__codelineno-7-43" name="__codelineno-7-43" href="#__codelineno-7-43"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>sharing.smb.query
+</span><span id="__span-7-42"><a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"USUARIOS LOCALES"</span>
+</span><span id="__span-7-43"><a id="__codelineno-7-43" name="__codelineno-7-43" href="#__codelineno-7-43"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>user.query<span class="w"> </span><span class="s1">'[["builtin","=",false]]'</span><span class="w"> </span><span class="s1">'{"select":["username","smb","home"]}'</span>
 </span><span id="__span-7-44"><a id="__codelineno-7-44" name="__codelineno-7-44" href="#__codelineno-7-44"></a>
-</span><span id="__span-7-45"><a id="__codelineno-7-45" name="__codelineno-7-45" href="#__codelineno-7-45"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"ISCSI (targets y extents)"</span>
-</span><span id="__span-7-46"><a id="__codelineno-7-46" name="__codelineno-7-46" href="#__codelineno-7-46"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>iscsi.target.query
-</span><span id="__span-7-47"><a id="__codelineno-7-47" name="__codelineno-7-47" href="#__codelineno-7-47"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>iscsi.extent.query<span class="w"> </span><span class="s1">'[]'</span><span class="w"> </span><span class="s1">'{"select":["name","type","disk","path"]}'</span>
-</span><span id="__span-7-48"><a id="__codelineno-7-48" name="__codelineno-7-48" href="#__codelineno-7-48"></a>
-</span><span id="__span-7-49"><a id="__codelineno-7-49" name="__codelineno-7-49" href="#__codelineno-7-49"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"SERVICIOS ACTIVOS"</span>
-</span><span id="__span-7-50"><a id="__codelineno-7-50" name="__codelineno-7-50" href="#__codelineno-7-50"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>service.query<span class="w"> </span><span class="s1">'[["state","=","RUNNING"]]'</span><span class="w"> </span><span class="s1">'{"select":["service"]}'</span>
-</span><span id="__span-7-51"><a id="__codelineno-7-51" name="__codelineno-7-51" href="#__codelineno-7-51"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
-</span><span id="__span-7-52"><a id="__codelineno-7-52" name="__codelineno-7-52" href="#__codelineno-7-52"></a>
-</span><span id="__span-7-53"><a id="__codelineno-7-53" name="__codelineno-7-53" href="#__codelineno-7-53"></a><span class="c1"># Mismo propietario que la carpeta compartida, para poder abrirlo desde el cliente</span>
-</span><span id="__span-7-54"><a id="__codelineno-7-54" name="__codelineno-7-54" href="#__codelineno-7-54"></a>chown<span class="w"> </span>--reference<span class="o">=</span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null
-</span><span id="__span-7-55"><a id="__codelineno-7-55" name="__codelineno-7-55" href="#__codelineno-7-55"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
+</span><span id="__span-7-45"><a id="__codelineno-7-45" name="__codelineno-7-45" href="#__codelineno-7-45"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"RECURSOS SMB"</span>
+</span><span id="__span-7-46"><a id="__codelineno-7-46" name="__codelineno-7-46" href="#__codelineno-7-46"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>sharing.smb.query
+</span><span id="__span-7-47"><a id="__codelineno-7-47" name="__codelineno-7-47" href="#__codelineno-7-47"></a>
+</span><span id="__span-7-48"><a id="__codelineno-7-48" name="__codelineno-7-48" href="#__codelineno-7-48"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"ISCSI (targets y extents)"</span>
+</span><span id="__span-7-49"><a id="__codelineno-7-49" name="__codelineno-7-49" href="#__codelineno-7-49"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>iscsi.target.query
+</span><span id="__span-7-50"><a id="__codelineno-7-50" name="__codelineno-7-50" href="#__codelineno-7-50"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>iscsi.extent.query<span class="w"> </span><span class="s1">'[]'</span><span class="w"> </span><span class="s1">'{"select":["name","type","disk","path"]}'</span>
+</span><span id="__span-7-51"><a id="__codelineno-7-51" name="__codelineno-7-51" href="#__codelineno-7-51"></a>
+</span><span id="__span-7-52"><a id="__codelineno-7-52" name="__codelineno-7-52" href="#__codelineno-7-52"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"SERVICIOS ACTIVOS"</span>
+</span><span id="__span-7-53"><a id="__codelineno-7-53" name="__codelineno-7-53" href="#__codelineno-7-53"></a><span class="w">    </span>midclt<span class="w"> </span>call<span class="w"> </span>service.query<span class="w"> </span><span class="s1">'[["state","=","RUNNING"]]'</span><span class="w"> </span><span class="s1">'{"select":["service"]}'</span>
+</span><span id="__span-7-54"><a id="__codelineno-7-54" name="__codelineno-7-54" href="#__codelineno-7-54"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-7-55"><a id="__codelineno-7-55" name="__codelineno-7-55" href="#__codelineno-7-55"></a>
+</span><span id="__span-7-56"><a id="__codelineno-7-56" name="__codelineno-7-56" href="#__codelineno-7-56"></a><span class="c1"># Mismo propietario que la carpeta compartida, para poder abrirlo desde el cliente</span>
+</span><span id="__span-7-57"><a id="__codelineno-7-57" name="__codelineno-7-57" href="#__codelineno-7-57"></a>chown<span class="w"> </span>--reference<span class="o">=</span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</span><span id="__span-7-58"><a id="__codelineno-7-58" name="__codelineno-7-58" href="#__codelineno-7-58"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
 </span></code></pre></div>
 </details>
 <div class="admonition tip">
@@ -1176,7 +1217,7 @@
 <ul>
 <li>Ofrece desde TrueNAS un disco de <strong>5 GiB</strong> por <strong><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong>, creado dentro del pool <code>datos</code>.</li>
 <li>Conecta la <strong>máquina virtual cliente</strong> a ese disco, dale formato y móntalo en <code>/mnt/radiografias</code>. Copia algún fichero dentro.</li>
-<li>La máquina virtual cliente debe estar en la <strong>misma red</strong> que TrueNAS: el mismo tipo de adaptador (puente o solo-anfitrión).</li>
+<li>La máquina virtual cliente debe estar en la <strong>misma red</strong> que TrueNAS: el mismo tipo de adaptador (puente o solo-anfitrión). Con solo-anfitrión, el cliente no tiene Internet para instalar paquetes: añádele un segundo adaptador <strong>NAT</strong>.</li>
 </ul>
 <p><strong>Cómo comprobarlo</strong>: el disco aparece en la máquina cliente como un disco más (por ejemplo, <code>/dev/sdb</code>) y montado en <code>/mnt/radiografias</code>. <strong>Captura 2</strong>: la terminal de la máquina cliente con la salida de <code>lsblk</code> y <code>df -h /mnt/radiografias</code>.</p>
 <div class="admonition warning">
@@ -1185,7 +1226,8 @@
 </div>
 <h3 id="43-reto-c-opcional-que-el-usuario-recupere-sus-ficheros">4.3. Reto C (opcional): que el usuario recupere sus ficheros<a class="headerlink" href="#43-reto-c-opcional-que-el-usuario-recupere-sus-ficheros" title="Permanent link">¶</a></h3>
 <p>Cada vez que alguien de la clínica borra un fichero sin querer, te llama. Quieren que cada usuario pueda recuperar versiones anteriores de un fichero <strong>él mismo</strong>, desde Windows.</p>
-<p><strong>Requisito</strong>: en Windows, clic derecho sobre <code>pacientes.txt</code> &gt; <strong>Propiedades</strong> &gt; <strong>Versiones anteriores</strong> muestra una versión por cada instantánea. <strong>Captura 3</strong>: esa pestaña con al menos una versión.</p>
+<p><strong>Requisito</strong>: en Windows, clic derecho sobre <code>pacientes.txt</code> &gt; <strong>Propiedades</strong> &gt; <strong>Versiones anteriores</strong> muestra versiones guardadas en las instantáneas. Recupera una versión anterior desde ahí. <strong>Captura 3</strong>: esa pestaña con al menos una versión.</p>
+<p>En la ficha, explica de dónde salen esas versiones y por qué un fichero que no ha cambiado no muestra ninguna.</p>
 <h3 id="44-pistas">4.4. Pistas<a class="headerlink" href="#44-pistas" title="Permanent link">¶</a></h3>
 <p>Ábrelas solo si llevas un rato atascado. Usar una pista no resta nota.</p>
 <details class="tip">
@@ -1193,6 +1235,7 @@
 <ul>
 <li>En <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>, el disco de reserva se llama <strong>spare</strong> o <em>hot spare</em>.</li>
 <li>Se añade al pool existente, no se crea un pool nuevo. Busca en <strong>Storage</strong> la gestión de los VDEV del pool.</li>
+<li>Cuando el spare entra en el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>, el pool sigue en <strong>DEGRADED</strong>: <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> espera a que decidas qué hacer con el disco averiado. Mira qué acciones ofrece <strong>View VDEVs</strong> sobre ese disco.</li>
 </ul>
 </details>
 <details class="tip">
@@ -1209,7 +1252,8 @@
 <summary>Pistas del reto C</summary>
 <ul>
 <li>Windows llama a esta función <em>Shadow Copies</em> (instantáneas de volumen).</li>
-<li>Mira las opciones avanzadas del recurso <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr> <code>clinica</code>.</li>
+<li>En TrueNAS 25.10, los recursos <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr> con <strong>Purpose: Default Share</strong> ya ofrecen las instantáneas a Windows: no hay ninguna opción que activar. Si no ves versiones, revisa si hay instantáneas del dataset y si el fichero ha cambiado desde la última.</li>
+<li>Windows solo muestra una versión cuando el fichero de la instantánea es distinto del actual.</li>
 </ul>
 </details>
 <h2 id="5-preguntas-y-ficha-del-reto">5. Preguntas y ficha del reto<a class="headerlink" href="#5-preguntas-y-ficha-del-reto" title="Permanent link">¶</a></h2>
