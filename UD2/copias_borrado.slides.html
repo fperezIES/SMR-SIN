@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>UD2 diapositivas (3/3): Copias y borrado seguro</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #01579b 100%)" -->
+
+<div class="box-title">
+<div class="unit">Seguridad informática · UD2 · Diapositivas 3/3</div>
+<h1>Copias y borrado seguro</h1>
+<p class="subtitle">La última línea de defensa cuando todo lo demás falla, y cómo eliminar los datos para que nadie los recupere.</p>
+<div class="lo">
+<div><b>RA 1 · Seguridad pasiva</b>Aplica medidas de seguridad pasiva en sistemas informáticos describiendo características de entornos y relacionándolas con sus necesidades.</div>
+</div>
+</div>
+<img class="cover" src="img/seguridad_pasiva.svg" alt="Amenazas que chocan contra el escudo de la seguridad pasiva; los datos siguen disponibles">
+
+--
+
+## Hoja de ruta
+
+<div class="cols">
+<div class="card blue">
+<h4><span class="ms">backup</span> 5. Copias de seguridad</h4>
+Qué es (y qué no es) una copia. Completa, incremental y diferencial. Frecuencia y rotación GFS. Regla 3-2-1-1-0 y medios. Imágenes del sistema. Probar la restauración. Herramientas.
+</div>
+<div class="card orange">
+<h4><span class="ms">delete_forever</span> 6. Borrado seguro y recuperación</h4>
+Qué pasa al borrar un fichero. Recuperar datos. Cuándo hace falta el borrado seguro y sus niveles (NIST). Métodos para HDD, SSD y otros soportes. Destrucción certificada.
+</div>
+</div>
+
+<div class="callout">La UD2 tiene tres presentaciones: <a href="cpd_sai.slides.html">1 · CPD y SAI</a>, <a href="almacenamiento_raid.slides.html">2 · Almacenamiento y RAID</a> y <a href="copias_borrado.slides.html">3 · Copias y borrado seguro</a>.</div>
+
+<div class="callout tip">Navega con <kbd>→</kbd> y <kbd>←</kbd>; <kbd>Esc</kbd> muestra todas las diapositivas. El enlace <span class="ms">menu_book</span> del pie abre la parte de los <a href="index.html">apuntes</a> que resume cada una.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="5 · Copias de seguridad" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #0277bd 100%)" -->
+
+<div class="box-divider">
+<div class="num">5</div>
+<h2>Copias de seguridad</h2>
+<p class="lead">Cuando el RAID, el antivirus y el cuidado del usuario han fallado, la copia es lo único que queda.</p>
+<div class="chips"><span>Causas de pérdida</span><span>RAID, sincronización e instantáneas</span><span>Completa · Incremental · Diferencial</span><span>GFS</span><span>3-2-1-1-0</span><span>Medios</span><span>Imágenes</span><span>Restaurar</span><span>Herramientas</span></div>
+<a class="notes-link" href="5.backup.html"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#51-que-es-una-copia-de-seguridad" data-ref-title="5.1 Qué es una copia de seguridad" -->
+
+## 5.1 ¿Por qué se pierden los datos?
+
+Una **copia de seguridad** es una copia **aparte** de los originales para poder **recuperarlos**.
+
+<div class="cols c5">
+<div class="card grey"><span class="ms big-icon">hard_drive</span><b>Hardware</b><br>Un disco que se avería.</div>
+<div class="card orange"><span class="ms big-icon">person_alert</span><b>Error humano</b><br>Borrar una carpeta; el servidor equivocado.</div>
+<div class="card red"><span class="ms big-icon">coronavirus</span><b>Malware</b><br>Ransomware: Jerez, WannaCry.</div>
+<div class="card red"><span class="ms big-icon">local_fire_department</span><b>Desastre</b><br>Incendio o riada: OVHcloud.</div>
+<div class="card grey"><span class="ms big-icon">no_backpack</span><b>Robo o pérdida</b><br>Un portátil olvidado en un tren.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#lo-que-no-es-una-copia-de-seguridad" data-ref-title="5.1 Lo que no es una copia de seguridad" -->
+
+## Lo que **no** es una copia de seguridad
+
+| Técnica | Disco averiado | Borrado por error | Ransomware | Incendio o robo |
+| :--- | :---: | :---: | :---: | :---: |
+| **RAID** | <span class="ok">✓</span> | <span class="bad">✗</span> | <span class="bad">✗</span> | <span class="bad">✗</span> |
+| **Sincronización** (OneDrive, Drive, Dropbox) | <span class="ok">✓</span> | <span class="bad">✗</span> | <span class="bad">✗</span> | <span class="ok">✓</span> |
+| **Instantánea** en el mismo equipo | <span class="bad">✗</span> | <span class="ok">✓</span> | <span class="meh">?</span> | <span class="bad">✗</span> |
+| **Copia de seguridad** en otro sitio | <span class="ok">✓</span> | <span class="ok">✓</span> | <span class="ok">✓</span> | <span class="ok">✓</span> |
+
+<div class="callout warning"><b>Sincronizar no es hacer copia.</b> El RAID y la sincronización replican al instante también el fichero <b>borrado</b> o <b>cifrado</b>. La instantánea vive en los mismos discos: si se quema el equipo, se pierde con él.</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#52-tipos-de-copia" data-ref-title="5.2 Tipos de copia" -->
+
+## 5.2 Tres tipos de copia
+
+<div class="cols c3">
+<div class="card blue"><span class="ms big-icon">inventory_2</span><h4>Completa</h4>Copia <b>todos</b> los datos seleccionados.</div>
+<div class="card green"><span class="ms big-icon">add_box</span><h4>Incremental</h4>Lo que ha cambiado desde la <b>última copia de cualquier tipo</b>.</div>
+<div class="card orange"><span class="ms big-icon">difference</span><h4>Diferencial</h4>Lo que ha cambiado desde la <b>última copia completa</b>.</div>
+</div>
+
+<img class="fig short" src="img/02/tipos_copia.svg" alt="Lo que guarda cada día cada tipo de copia y qué copias hacen falta para restaurar el jueves">
+
+--
+
+<!-- .slide: data-ref="5.backup.html#52-tipos-de-copia" data-ref-title="5.2 Tipos de copia: comparativa" -->
+
+## Una semana de copias (500 GB, 20 GB nuevos al día)
+
+<div class="cols">
+<div>
+
+<div class="bars" style="margin-top: 0;">
+<div class="bar-row" style="grid-template-columns: 200px 1fr;"><span>Completa cada día</span><div class="bar red" style="width: 100%;">2500 GB</div></div>
+<div class="bar-row" style="grid-template-columns: 200px 1fr;"><span>Diferencial</span><div class="bar orange" style="width: 28%;">700 GB</div></div>
+<div class="bar-row" style="grid-template-columns: 200px 1fr;"><span>Incremental</span><div class="bar green" style="width: 23.2%;">580 GB</div></div>
+</div>
+
+<div class="callout"><b>Deduplicación</b> (restic, Borg, Veeam): cada trozo se guarda <b>una vez</b>. Copias «completas» que ocupan como una incremental.</div>
+
+</div>
+<div>
+
+| | Incremental | Diferencial |
+| :--- | :--- | :--- |
+| Cada copia | Pequeña | Crece cada día |
+| Restaurar el jueves | Completa + **todas** (L, M, X, J) | Completa + **jueves** |
+| Si una copia se daña | Se pierde ese día **y los siguientes** | Bajo riesgo |
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#53-frecuencia-y-rotacion" data-ref-title="5.3 Frecuencia y rotación" -->
+
+## 5.3 Frecuencia: depende del RPO
+
+<div class="cols c3">
+<div class="card grey"><span class="ms big-icon">description</span><b>Cambian poco</b><br>Documentación, configuraciones.<p><span class="pill grey">Semanal o tras cada cambio</span></p></div>
+<div class="card blue"><span class="ms big-icon">work</span><b>Trabajo diario</b><br>Documentos, correo.<p><span class="pill blue">Diaria</span></p></div>
+<div class="card orange"><span class="ms big-icon">shopping_cart</span><b>Mucha actividad</b><br>Ventas, reservas.<p><span class="pill">Varias al día o réplica</span></p></div>
+</div>
+
+<div class="callout tip">Las copias se <b>programan</b> para que se hagan solas, fuera de horario, y <b>avisen si fallan</b>. Una copia que depende de que alguien se acuerde acaba por no hacerse.</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#rotacion-y-retencion" data-ref-title="5.3 Rotación y retención" -->
+
+## Rotación abuelo-padre-hijo (GFS)
+
+<img class="fig short" src="img/02/rotacion_gfs.svg" alt="Las copias diarias y semanales se reutilizan; las mensuales se guardan todo el año">
+
+| Nivel | Cuándo | Cuánto se guarda | Soportes |
+| :--- | :--- | :--- | :--- |
+| <span class="pill green">Hijo</span> | Lunes a jueves | Una semana | 4, se reutilizan |
+| <span class="pill blue">Padre</span> | Cada viernes | Un mes | 4 o 5, se reutilizan |
+| <span class="pill">Abuelo</span> | Último viernes del mes | Un año (o lo que diga la ley) | 12 |
+
+--
+
+<!-- .slide: data-ref="5.backup.html#la-regla-3-2-1" data-ref-title="5.4 La regla 3-2-1" -->
+
+## 5.4 La regla 3-2-1-1-0
+
+<div class="big-nums">
+<div><b>3</b>copias: el original y dos más</div>
+<div><b>2</b>soportes distintos: NAS y nube, NAS y disco USB</div>
+<div><b>1</b>copia <b>fuera</b> de las instalaciones</div>
+<div class="orange"><b>1</b>copia <b>desconectada</b> (<i>air gap</i>) o <b>inmutable</b></div>
+<div class="green"><b>0</b>errores: se comprueba y se prueba a restaurar</div>
+</div>
+
+<img class="fig" src="img/02/regla_321.svg" alt="Ejemplo de pyme que cumple la regla 3-2-1-1-0" style="max-height: 410px;">
+
+--
+
+<!-- .slide: data-ref="5.backup.html#medios-para-las-copias" data-ref-title="5.4 Medios para las copias" -->
+
+## Medios para las copias
+
+<table class="compact">
+<thead><tr><th>Medio</th><th>Ventajas</th><th>Inconvenientes</th><th>Uso típico</th></tr></thead>
+<tbody>
+<tr><td><span class="ms" style="color: var(--blue);">usb</span> <b>Disco USB</b></td><td>Barato, rápido, se desconecta y se lleva</td><td>Se pierde o se golpea; hay que rotarlo</td><td>Pymes, copia desconectada</td></tr>
+<tr><td><span class="ms" style="color: var(--blue);">storage</span> <b>NAS</b></td><td>Copias automáticas, instantáneas</td><td>En la misma red: el ransomware lo alcanza</td><td>Primera copia en la oficina</td></tr>
+<tr><td><span class="ms" style="color: var(--blue);">video_library</span> <b>Cinta LTO</b></td><td>Muy barata por TB, décadas, desconectada</td><td>Unidad cara; recuperar es lento</td><td>Grandes volúmenes, archivo</td></tr>
+<tr><td><span class="ms" style="color: var(--blue);">cloud</span> <b>Nube</b></td><td>Fuera sin moverse; puede ser inmutable</td><td>Internet; coste mensual; restaurar mucho tarda días</td><td>Copia fuera</td></tr>
+<tr><td><span class="ms" style="color: var(--red);">sd_card</span> <b>Memoria USB</b></td><td>Pequeña y cómoda</td><td>Fácil de perder, poco fiable</td><td><span class="bad">No para copias</span></td></tr>
+</tbody>
+</table>
+
+<div class="cols middle">
+<div class="callout warning" style="margin-top: 0;">Las copias tienen los mismos <b>datos personales</b> que el original: hay que <b>cifrarlas</b> y protegerlas igual. El RGPD también las cubre.</div>
+<div>
+<img class="fig photo" src="img/02/foto_biblioteca_cintas.jpg" alt="Interior de una biblioteca de cintas con un brazo robótico" style="max-height: 310px;">
+<p class="credit">Biblioteca de cintas StorageTek con brazo robótico. Foto: Derrick Coetzee, CC0</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#55-copias-del-sistema-imagenes" data-ref-title="5.5 Copias del sistema: imágenes" -->
+
+## 5.5 Imágenes del sistema
+
+Una **imagen** copia **todo el disco**: sistema, aplicaciones, configuración y datos. Restaurándola en un equipo nuevo, queda igual: **recuperación desde cero** (*bare-metal*).
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">ac_unit</span> En frío</h4>Se apaga, se arranca desde USB (<b>Clonezilla</b>) y se copia el disco. Fiable, pero el equipo no da servicio.</div>
+<div class="card orange"><h4><span class="ms">local_fire_department</span> En caliente</h4>Con el sistema en marcha. Se «congela» un instante: <b>VSS</b> en Windows, <b>LVM</b> o <b>ZFS</b> en Linux. Veeam Agent, Windows Server Backup.</div>
+</div>
+
+<div class="callout">Los <b>puntos de restauración</b> de Windows y las <b>instantáneas</b> de las VM sirven para deshacer cambios, pero están en el <b>mismo disco</b>: no son copias de seguridad.</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#56-probar-la-restauracion" data-ref-title="5.6 Probar la restauración" -->
+
+## 5.6 Una copia sin probar no se sabe si sirve
+
+<div class="cols wide-left">
+<div class="callout case" style="margin-top: 0;">
+<b>GitLab (2017)</b>: un técnico borró por error <b>300 GB</b> de la base de datos de producción. Al restaurar:
+<ul>
+<li>La copia diaria a la nube <b>llevaba tiempo fallando</b>. Los avisos se rechazaban por un error del correo.</li>
+<li>La réplica estaba rota y las instantáneas, desactivadas.</li>
+</ul>
+Les salvó una instantánea hecha a mano <b>6 horas antes</b>. Perdieron 6 h de datos y estuvieron <b>18 h</b> parados.
+</div>
+<div>
+
+- <span class="ms" style="color: var(--green);">mark_email_read</span> **Revisar los avisos** y que lleguen a alguien.
+- <span class="ms" style="color: var(--green);">restore</span> **Restaurar** ficheros a menudo y un sistema completo al año.
+- <span class="ms" style="color: var(--green);">timer</span> **Medir** el tiempo: ¿cabe en el RTO?
+- <span class="ms" style="color: var(--green);">menu_book</span> **Documentar** el procedimiento.
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#57-herramientas" data-ref-title="5.7 Herramientas" -->
+
+## 5.7 Herramientas
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">computer</span> Integradas</h4>
+<b>Historial de archivos</b> (Windows)<br><b>Windows Server Backup</b><br><b>Time Machine</b> (macOS)<br><code>rsync</code> y <code>tar</code> con <code>cron</code> (Linux)</div>
+<div class="card green"><h4><span class="ms">code</span> Libres</h4>
+<b>restic</b> y <b>BorgBackup</b>: cifradas y deduplicadas<br><b>Duplicati</b>: a la nube, interfaz web<br><b>UrBackup</b>, <b>Bacula</b>: centralizadas<br><b>Clonezilla</b>: imágenes en frío</div>
+<div class="card orange"><h4><span class="ms">business</span> Comerciales</h4>
+<b>Veeam</b>: el estándar en empresas para copiar servidores y máquinas virtuales.</div>
+</div>
+
+<div class="callout tip">En las tareas de la unidad practicarás con <b>TrueNAS</b> y con <b>rsync</b>.</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#52-tipos-de-copia" data-ref-title="Ejercicio 1: Tipos de copia" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+Una empresa hace copia **completa el domingo** y copias de lunes a viernes. Al restaurar el jueves por la mañana descubres que la copia del **martes** está dañada.
+
+¿Qué datos se pierden si las copias diarias son **incrementales**? ¿Y si son **diferenciales**?
+
+</div>
+
+<div class="answer fragment"><b>Incremental</b>: solo se recupera hasta el <b>lunes</b>; se pierden martes y miércoles, porque la del miércoles depende de la del martes. <b>Diferencial</b>: <b>no se pierde nada</b>; la del miércoles solo necesita la completa.</div>
+
+--
+
+## Ideas clave de las copias
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">backup</span> Qué es</h4>Una copia <b>aparte</b>. RAID, sincronización e instantáneas no lo son.</div>
+<div class="card blue"><h4><span class="ms">difference</span> Tipos</h4>Incremental: pequeña, pero necesita todas. Diferencial: completa + la última.</div>
+<div class="card orange"><h4><span class="ms">event_repeat</span> Frecuencia</h4>La marca el <b>RPO</b>. GFS permite volver días, semanas y meses.</div>
+<div class="card orange"><h4><span class="ms">filter_3</span> 3-2-1-1-0</h4>3 copias, 2 soportes, 1 fuera, 1 desconectada o inmutable, 0 errores.</div>
+<div class="card green"><h4><span class="ms">lock</span> Cifradas</h4>Mismos datos personales que el original.</div>
+<div class="card green"><h4><span class="ms">restore</span> Probadas</h4>Una copia que no se ha restaurado nunca no se sabe si sirve.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="6 · Borrado seguro y recuperación" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #0277bd 100%)" -->
+
+<div class="box-divider">
+<div class="num">6</div>
+<h2>Borrado seguro y recuperación</h2>
+<p class="lead">Borrar no elimina los datos: es una buena noticia para recuperar y un riesgo al deshacerse de un disco.</p>
+<div class="chips"><span>Tabla de ficheros</span><span>TRIM</span><span>Recuva · PhotoRec</span><span>NIST SP 800-88</span><span>Limpiar · Purgar · Destruir</span><span>HDD · SSD · Móviles</span><span>Certificado de destrucción</span></div>
+<a class="notes-link" href="6.borradoyrecuperacion.html"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#61-que-pasa-al-borrar-un-fichero" data-ref-title="6.1 Qué pasa al borrar un fichero" -->
+
+## 6.1 ¿Qué pasa al borrar un fichero?
+
+<img class="fig" style="max-height: 465px;" src="img/02/borrado_fichero.svg" alt="Al borrar solo desaparece la entrada del índice; los bloques conservan los datos">
+
+<div class="callout key">El sistema solo quita el fichero de la <b>tabla de ficheros</b> y marca su espacio como libre. Los datos siguen ahí hasta que otro fichero los <b>sobrescribe</b>.</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#61-que-pasa-al-borrar-un-fichero" data-ref-title="6.1 Acciones y SSD" -->
+
+## Cada acción borra una cosa distinta
+
+| Acción | Qué se borra de verdad | ¿Recuperable? |
+| :--- | :--- | :--- |
+| Enviar a la **papelera** | Nada: cambia de carpeta | <span class="ok">Sí</span>, desde la papelera |
+| **Borrar** (vaciar papelera, `rm`) | La entrada de la tabla | <span class="ok">Sí</span>, si no se ha sobrescrito |
+| **Formateo rápido** | La tabla entera | <span class="ok">Sí</span>, en gran parte |
+| **Formateo completo** (Windows) | Escribe ceros en el volumen | <span class="bad">No</span> en un HDD |
+| **Borrado seguro** | El contenido | <span class="bad">No</span> |
+
+<div class="callout warning"><b>En un SSD es distinto</b>: con <b>TRIM</b> el disco vacía los bloques borrados al poco tiempo. Un fichero borrado <b>casi nunca</b> se recupera, pero tampoco se puede garantizar que se haya borrado del todo.</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#62-recuperar-datos" data-ref-title="6.2 Recuperar datos" -->
+
+## 6.2 Recuperar datos
+
+<div class="callout danger" style="font-size: 0.9em; margin-top: 0;"><b>Lo primero: deja de usar el disco.</b> Cada fichero nuevo puede ocupar el espacio del borrado. Si es el disco del sistema, apaga y trabaja desde otro equipo o desde un USB.</div>
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">restore_page</span> Recuva</h4>Windows. Asistente gráfico para discos, USB y tarjetas.</div>
+<div class="card blue"><h4><span class="ms">search</span> PhotoRec · TestDisk</h4>Libres. PhotoRec busca la <b>firma</b> de los ficheros; TestDisk repara particiones.</div>
+<div class="card blue"><h4><span class="ms">content_copy</span> ddrescue</h4>Linux. Copia un disco que falla a una <b>imagen</b>, saltando las zonas dañadas.</div>
+</div>
+
+<div class="callout warning"><b>Avería física</b> (no gira, ruidos, la BIOS no lo ve): no insistas. <b>Laboratorio</b> con sala limpia: cientos o miles de euros y sin garantía. Una copia es mucho más barata.</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#63-borrado-seguro-cuando-y-como" data-ref-title="6.3 Borrado seguro: cuándo y cómo" -->
+
+## 6.3 ¿Cuándo hace falta el borrado seguro?
+
+Siempre que un soporte con datos **sale del control** de la empresa:
+
+<div class="cols c4">
+<div class="card orange"><span class="ms big-icon">sell</span><b>Vender, donar o reciclar</b> un equipo</div>
+<div class="card orange"><span class="ms big-icon">assignment_return</span><b>Devolver</b> un equipo de <i>renting</i> o un disco en garantía</div>
+<div class="card blue"><span class="ms big-icon">swap_horiz</span><b>Reutilizar</b> un equipo para otra persona</div>
+<div class="card grey"><span class="ms big-icon">gavel</span><b>La ley obliga</b> a eliminar: plazos, derecho de supresión (RGPD)</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#63-borrado-seguro-cuando-y-como" data-ref-title="6.3 Niveles de NIST SP 800-88" -->
+
+## Tres niveles (NIST SP 800-88)
+
+<img class="fig" src="img/02/niveles_borrado.svg" alt="Limpiar, purgar y destruir: cuanto más seguro, menos se puede reutilizar el soporte" style="max-height: 440px;">
+
+<div class="callout key">La pregunta clave es <b>adónde va el soporte</b>: si se queda dentro basta con <b>limpiar</b>; si sale, hay que <b>purgar</b> o <b>destruir</b>.</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#63-borrado-seguro-cuando-y-como" data-ref-title="6.3 Mito: hacen falta 35 pasadas" -->
+
+## Mito: «hacen falta 35 pasadas»
+
+<div class="cols middle">
+<div>
+
+<div class="bars">
+<div class="bar-row" style="grid-template-columns: 220px 1fr;"><span>Gutmann (años 90)</span><div class="bar red" style="width: 100%;">35 pasadas</div></div>
+<div class="bar-row" style="grid-template-columns: 220px 1fr;"><span>DoD 5220.22-M</span><div class="bar orange" style="width: 18%;">3</div></div>
+<div class="bar-row" style="grid-template-columns: 220px 1fr;"><span>HDD moderno</span><div class="bar green" style="width: 8%;">1</div></div>
+</div>
+
+</div>
+<div>
+
+<div class="callout tip" style="margin-top: 0;">En un <b>HDD moderno basta una pasada</b> sobre todo el disco. Más pasadas solo hacen perder horas.</div>
+
+<div class="callout danger">En un <b>SSD</b>, <b>ninguna</b> cantidad de pasadas garantiza el borrado.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#discos-duros-hdd" data-ref-title="6.4 Métodos: discos duros (HDD)" -->
+
+## 6.4 Discos duros (HDD)
+
+<div class="cols middle" style="grid-template-columns: 1.1fr 1fr;">
+<div>
+
+<div class="cols">
+<div class="card green"><h4>Sobrescribir</h4>Una pasada con <code>nwipe</code> o <code>shred</code> desde un USB. <b>Limpiar</b>.</div>
+<div class="card orange"><h4>Secure Erase</h4>El firmware borra también los sectores <b>reasignados</b>. <b>Purgar</b>.</div>
+<div class="card orange"><h4>Desmagnetizar</h4><i>Degausser</i>: solo HDD y cintas. Queda inservible.</div>
+<div class="card red"><h4>Destrucción</h4>Triturar o perforar los <b>platos</b>. Romper la carcasa no basta.</div>
+</div>
+
+</div>
+<div>
+<img class="fig photo" style="max-height: 440px;" src="img/02/foto_disco_triturado.jpg" alt="Restos de un disco duro triturado">
+<p class="credit">Disco triturado. Foto: IT Liquidators, CC BY-SA 3.0</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#ssd-y-memorias-flash" data-ref-title="6.4 SSD y memorias flash" -->
+
+## SSD: sobrescribir no es fiable
+
+<img class="fig" src="img/02/ssd_sobrescribir.svg" alt="El SSD escribe en celdas libres y deja las antiguas con los datos" style="max-height: 360px;">
+
+<div class="cols c3">
+<div class="card orange"><h4><span class="ms">memory</span> Secure Erase / Sanitize</h4>El firmware borra <b>todas</b> las celdas, también las de reserva. <code>hdparm</code>, <code>nvme sanitize</code>, Samsung Magician.</div>
+<div class="card green"><h4><span class="ms">key_off</span> Borrado criptográfico</h4>Si estaba <b>cifrado</b> (BitLocker, LUKS), basta con destruir la <b>clave</b>. El más rápido.</div>
+<div class="card red"><h4><span class="ms">delete_forever</span> Destrucción</h4>Trozos <b>pequeños</b>: los chips son diminutos. Desmagnetizar <b>no</b> sirve.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#resumen-que-metodo-usar" data-ref-title="6.4 Resumen: qué método usar" -->
+
+## ¿Qué método uso?
+
+| Soporte | Se queda en la empresa | Sale de la empresa | Está averiado |
+| :--- | :--- | :--- | :--- |
+| **HDD** | Sobrescribir una vez | *Secure Erase* o destruir | Destruir los platos |
+| **SSD** | *Sanitize* o criptográfico | *Sanitize* o criptográfico | Triturar en trozos pequeños |
+| **Móvil o tableta** | Restablecer de fábrica | Cerrar cuentas y restablecer | Destruir |
+| **USB y tarjetas** | Sobrescribir entera | Destruir | Destruir |
+
+<div class="cols">
+<div class="callout tip"><b>Cifra desde el primer día</b>: al final de su vida, borrar es destruir la clave. Y si se roba el equipo, los datos están protegidos.</div>
+<div class="callout"><b>CD/DVD</b>: destruir. <b>Cintas</b>: desmagnetizar o destruir. <b>Nube</b>: cifrar con claves propias y exigir el borrado por <b>contrato</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#65-herramientas-y-destruccion-certificada" data-ref-title="6.5 Herramientas y destrucción certificada" -->
+
+## 6.5 Herramientas y destrucción certificada
+
+<div class="cols">
+<div>
+
+| Herramienta | Para qué |
+| :--- | :--- |
+| **Eraser**, `cipher /w`, SDelete | Windows: ficheros y espacio libre (HDD) |
+| `shred` | Linux: sobrescribir (solo HDD) |
+| **ShredOS / nwipe** | USB: discos enteros con informe |
+| `hdparm`, `nvme sanitize` | Borrado del firmware |
+| **Blancco**, BitRaser | Muchos equipos con **certificado** |
+
+</div>
+<div>
+
+### Hay que poder demostrarlo
+
+- **Registro** de cada borrado: número de serie, método, quién, cuándo y resultado.
+- Empresa externa: **certificado de destrucción** y **cadena de custodia** (UNE-EN 15713).
+- Disco averiado: se **destruye** y se anota.
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#65-herramientas-y-destruccion-certificada" data-ref-title="6.5 Caso real: Morgan Stanley" -->
+
+## Caso real: Morgan Stanley (2022)
+
+<div class="cols wide-left middle">
+<div>
+
+El banco encargó retirar miles de discos y servidores a una empresa de mudanzas **sin experiencia en destrucción de datos** y no la supervisó.
+
+Los equipos acabaron **revendidos en subastas** por Internet con los **datos de clientes dentro**.
+
+<div class="callout key">Sin registro, sin certificado y sin control de la cadena de custodia, el borrado no existe.</div>
+
+</div>
+<div>
+
+<div class="big-nums" style="flex-direction: column;">
+<div class="orange"><b>35 M$</b>de multa de la SEC</div>
+<div class="orange"><b>15 M</b>de clientes afectados</div>
+</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.borradoyrecuperacion.html#65-herramientas-y-destruccion-certificada" data-ref-title="Ejercicio 2: Elegir el método de borrado" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+¿Qué harías con cada soporte?
+
+1. El HDD de un empleado que se jubila; el PC pasa a otro departamento.
+2. Diez portátiles con SSD cifrados con BitLocker que se devuelven a la empresa de *renting*.
+3. Un SSD **sin cifrar** con historias clínicas que se va a donar a una ONG.
+
+</div>
+
+<div class="answer fragment"><b>1.</b> Se queda dentro: <b>limpiar</b> con una pasada (<code>nwipe</code>) y reinstalar. <b>2.</b> <b>Borrado criptográfico</b> o <i>Sanitize</i>, registrar los números de serie y pedir certificado. <b>3.</b> Datos de salud: <i>Secure Erase / Sanitize</i> y verificar. Si no se puede garantizar, <b>no se dona</b>: se destruye.</div>
+
+--
+
+## Ideas clave del borrado y la recuperación
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">visibility_off</span> Borrar ≠ eliminar</h4>Borrar o formatear solo <b>oculta</b> los datos hasta que se sobrescriben.</div>
+<div class="card blue"><h4><span class="ms">pan_tool</span> Recuperar</h4><b>Deja de usar el disco</b> y recupera desde otro equipo.</div>
+<div class="card orange"><h4><span class="ms">logout</span> Antes de salir</h4><b>Purgar</b> o <b>destruir</b>, y dejarlo registrado.</div>
+<div class="card orange"><h4><span class="ms">hard_drive</span> HDD</h4>Basta <b>una pasada</b> de sobrescritura.</div>
+<div class="card red"><h4><span class="ms">memory</span> SSD</h4>Sobrescribir no sirve: <i>Secure Erase</i> o criptográfico.</div>
+<div class="card green"><h4><span class="ms">key</span> Cifrar</h4>Desde el primer día: al final basta con destruir la clave.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Fin" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Fin de la UD2</h2>
+<p class="lead">CPD protegido, energía garantizada, discos redundantes, copias probadas y borrado seguro: así se limita el daño cuando algo falla.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Volver a los apuntes</a>
+<a class="notes-link" href="cpd_sai.slides.html"><span class="ms">replay</span> Parte 1: CPD y SAI</a>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/slides.js"></script>
+</body>
+</html>

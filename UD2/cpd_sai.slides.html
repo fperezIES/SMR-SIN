@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>UD2 diapositivas (1/3): CPD y SAI</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #01579b 100%)" -->
+
+<div class="box-title">
+<div class="unit">Seguridad informática · UD2 · Diapositivas 1/3</div>
+<h1>El CPD y su energía</h1>
+<p class="subtitle">Dónde están los equipos importantes, cómo se protegen y cómo se mantienen encendidos cuando falla la luz.</p>
+<div class="lo">
+<div><b>RA 1 · Seguridad pasiva</b>Aplica medidas de seguridad pasiva en sistemas informáticos describiendo características de entornos y relacionándolas con sus necesidades.</div>
+</div>
+</div>
+<img class="cover" src="img/seguridad_pasiva.svg" alt="Amenazas que chocan contra el escudo de la seguridad pasiva; los datos siguen disponibles">
+
+--
+
+## Hoja de ruta
+
+<div class="cols">
+<div class="card blue">
+<h4><span class="ms">domain</span> 1. Seguridad física en CPD</h4>
+Seguridad física y lógica, activa y pasiva. Ubicación, incendios, climatización, electricidad, comunicaciones, control de acceso, centro de respaldo (RPO y RTO).
+</div>
+<div class="card orange">
+<h4><span class="ms">battery_charging_full</span> 2. SAI</h4>
+Anomalías eléctricas. Componentes y tipos (offline, interactivo, online). VA y W, dimensionamiento, puntos de aplicación, mantenimiento y apagado automático.
+</div>
+</div>
+
+<div class="callout">La UD2 tiene tres presentaciones: <a href="cpd_sai.slides.html">1 · CPD y SAI</a>, <a href="almacenamiento_raid.slides.html">2 · Almacenamiento y RAID</a> y <a href="copias_borrado.slides.html">3 · Copias y borrado seguro</a>.</div>
+
+--
+
+## Cómo usar estas diapositivas
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> diapositiva siguiente / anterior
+- <kbd>↓</kbd> / <kbd>↑</kbd> dentro de una sección
+- <kbd>Esc</kbd> vista general de todas
+- <kbd>F</kbd> pantalla completa
+- <kbd>Alt</kbd> + clic para ampliar
+
+</div>
+<div>
+
+<div class="callout tip">Cada sección es una <b>columna</b> de diapositivas. Pulsa <kbd>Esc</kbd> para ver todas las columnas y saltar a cualquiera.</div>
+
+<div class="callout">Las diapositivas son un resumen. Los detalles, los ejercicios y sus soluciones están en los <a href="index.html">apuntes de la unidad</a>. El enlace <span class="ms">menu_book</span> del pie abre la parte de los apuntes que resume cada diapositiva.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="1 · Seguridad física en CPD" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #0277bd 100%)" -->
+
+<div class="box-divider">
+<div class="num">1</div>
+<h2>Seguridad física en CPD</h2>
+<p class="lead">El lugar donde están los servidores: si falla el CPD, falla todo.</p>
+<div class="chips"><span>Física y lógica</span><span>Activa y pasiva</span><span>Ubicación</span><span>Incendios</span><span>Climatización</span><span>Electricidad</span><span>Control de acceso</span><span>Centro de respaldo</span><span>RPO y RTO</span></div>
+<a class="notes-link" href="1.fisica_CPD.html"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#11-introduccion" data-ref-title="1.1 Introducción" -->
+
+## 1.1 Dos formas de clasificar la seguridad
+
+<div class="cols">
+<div>
+
+### ¿Qué protege?
+
+<div class="cols">
+<div class="card grey"><span class="ms big-icon">dns</span><b>Física</b><br>El hardware y las instalaciones: robos, incendios, inundaciones, cortes de luz.</div>
+<div class="card grey"><span class="ms big-icon">lock</span><b>Lógica</b><br>El software y los datos: contraseñas, permisos, cifrado, antivirus.</div>
+</div>
+
+</div>
+<div>
+
+### ¿Cuándo actúa?
+
+<div class="cols">
+<div class="card blue"><span class="ms big-icon">shield</span><b>Activa</b><br><b>Evita</b> el incidente: control de acceso, antivirus.</div>
+<div class="card orange"><span class="ms big-icon">healing</span><b>Pasiva</b><br><b>Reduce el daño</b> cuando ya ha ocurrido: SAI, copias, extintores.</div>
+</div>
+
+</div>
+</div>
+
+<div class="callout key">El mejor cortafuegos no sirve de nada si alguien puede <b>llevarse el servidor</b>. Hacen falta las dos.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#12-ubicacion-de-los-equipos" data-ref-title="1.2 Ubicación de los equipos" -->
+
+## 1.2 El Centro de Procesamiento de Datos
+
+<div class="cols middle" style="grid-template-columns: 1.1fr 1fr;">
+<div>
+<img class="fig photo" style="max-height: 460px;" src="img/02/foto_cpd_racks.jpg" alt="Filas de racks en una sala de servidores">
+<p class="credit">Foto: NOIRLab/NSF/AURA/T. Slovinský, CC BY 4.0</p>
+</div>
+<div>
+
+**CPD** (*data center*): sala o edificio que concentra servidores, almacenamiento y red.
+
+- <span class="ok">+</span> **Menos costes**: vigilancia y climatización se pagan una vez.
+- <span class="ok">+</span> **Mejores comunicaciones**: cables cortos y rápidos.
+- <span class="ok">+</span> **Personal eficiente**: todo en un sitio.
+- <span class="bad">−</span> Es un **objetivo crítico**: si falla, falla todo.
+
+<div class="callout warning">El <b>plan de recuperación ante desastres</b> (DRP) dice qué hacer, en qué orden y quién. Hay que <b>actualizarlo</b> y <b>probarlo</b>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#13-proteccion-del-cpd" data-ref-title="1.3 Protección del CPD" -->
+
+## 1.3 Dónde colocar el CPD
+
+<div class="cols">
+<div>
+
+### El edificio
+
+- Zona con **poco riesgo natural**: terremotos, riadas, incendios forestales.
+- **Lejos** de ríos, costa, presas, aeropuertos, autopistas, industrias peligrosas.
+- **Dos accesos** por calles diferentes.
+- **Sin señalizar**: cuanta menos gente lo sepa, mejor.
+
+</div>
+<div>
+
+### La planta
+
+| Planta | Riesgo |
+| :--- | :--- |
+| <span class="bad">Sótano</span> | Inundaciones |
+| <span class="bad">Planta baja</span> | Robos, sabotajes, vehículos |
+| <span class="ok">Intermedia</span> | **La mejor opción** |
+| <span class="bad">Última</span> | Tejado, rayos, fuego que sube |
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#medidas-constructivas-y-de-acceso" data-ref-title="1.3 Medidas constructivas y de acceso" -->
+
+## Cómo se construye un CPD
+
+<div class="cols middle" style="grid-template-columns: 1fr 1fr;">
+<div>
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">layers</span> Falso suelo y techo</h4>Espacio para el cableado y para que circule el <b>aire frío</b>.</div>
+<div class="card blue"><h4><span class="ms">local_shipping</span> Pasillos anchos</h4>Y muelle de carga para mover racks.</div>
+<div class="card grey"><h4><span class="ms">format_paint</span> Materiales</h4>Pintura sin polvo, mobiliario <b>ignífugo</b> y <b>antiestático</b>.</div>
+<div class="card grey"><h4><span class="ms">key</span> Acceso restringido</h4>Solo personal autorizado, con registro de entradas.</div>
+</div>
+
+</div>
+<div>
+<img class="fig photo" style="max-height: 460px;" src="img/02/foto_baldosa_perforada.jpg" alt="Baldosa perforada del falso suelo">
+<p class="credit">Baldosa perforada: por ella sale el aire frío. Foto: JonathanLamb, dominio público</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#proteccion-contra-incendios" data-ref-title="1.3 Protección contra incendios" -->
+
+## Fuego en el CPD
+
+<div class="cols wide-left">
+<div>
+
+<div class="steps orange">
+<div><b>1. Detectar</b>Detectores de humo, también <b>bajo el falso suelo</b> y sobre el falso techo.</div>
+<div><b>2. Apagar con gas</b>Gases inertes (IG-541) o agentes limpios (FM-200, Novec 1230). No dañan los equipos.</div>
+<div><b>3. Extintor manual</b>De <b>CO₂</b>, adecuado para fuegos eléctricos.</div>
+</div>
+
+<div class="callout warning"><b>Agua y electrónica no se llevan bien.</b> Si la normativa obliga a poner rociadores, que sean de <b>preacción</b>: la tubería está seca hasta que se confirma el incendio.</div>
+
+<div class="callout case"><b>OVHcloud, Estrasburgo (2021)</b>: ardieron más de 14 000 servidores. Sin extinción automática ni corte eléctrico general. Muchos clientes perdieron también las copias: estaban en el mismo recinto.</div>
+
+</div>
+<div>
+<img class="fig tall photo" src="img/02/foto_extincion_inergen.jpg" alt="Botellas de gas inerte de un sistema de extinción" style="max-height: 470px;">
+<p class="credit">Botellas de gas inerte. Foto: Mikkel Thorsen, CC BY-SA 4.0</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#aislamiento-y-proteccion-ambiental" data-ref-title="1.3 Aislamiento y protección ambiental" -->
+
+## El entorno y los equipos fuera del CPD
+
+<div class="cols">
+<div>
+
+### Condiciones ambientales
+
+<div class="cols">
+<div class="card orange"><span class="ms big-icon">thermostat</span><b>Temperatura</b><br>Mucho calor en poco espacio.</div>
+<div class="card blue"><span class="ms big-icon">humidity_percentage</span><b>Humedad 40-60 %</b><br>Baja: estática. Alta: corrosión.</div>
+<div class="card grey"><span class="ms big-icon">electric_bolt</span><b>Interferencias</b><br>Lejos de motores; blindaje.</div>
+<div class="card grey"><span class="ms big-icon">volume_up</span><b>Ruido</b><br>Aislamiento acústico.</div>
+</div>
+
+</div>
+<div>
+
+### Fuera del CPD
+
+<img class="fig xshort photo" src="img/02/foto_candado_kensington.jpg" alt="Candado Kensington en un portátil">
+
+- **Armarios rack con llave** para la red de cada planta.
+- **Candado Kensington** para portátiles y monitores.
+- **Chasis con cerradura y precintos**.
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#14-ventilacion-y-climatizacion" data-ref-title="1.4 Ventilación y climatización" -->
+
+## 1.4 Pasillos fríos y calientes
+
+<div class="cols middle" style="grid-template-columns: 1fr 1.8fr;">
+<div>
+
+- **Sin ventanas**: no bastan para tanto calor y son un punto de entrada.
+- Aire de entrada entre **18 y 27 °C** (guía ASHRAE).
+- Climatización **redundante N+1**: si hacen falta N equipos, se pone uno más.
+- **Monitorización** de temperatura y humedad con alarmas.
+
+</div>
+<div>
+<img class="fig" style="max-height: 480px;" src="img/02/cpd_pasillos.svg" alt="Racks enfrentados: el aire frío entra por el pasillo frío y el caliente sale por el pasillo caliente">
+</div>
+</div>
+
+<div class="callout tip">Los racks se ponen <b>frente con frente</b> y <b>trasera con trasera</b>: el aire frío y el caliente no se mezclan.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#15-suministro-electrico" data-ref-title="1.5 Suministro eléctrico" -->
+
+## 1.5 Suministro eléctrico: siempre otro camino
+
+<div class="chain">
+<div><span class="ms">electrical_services</span><b>2 acometidas</b><br>Dos líneas de la compañía</div>
+<div class="arrow">➜</div>
+<div class="orange"><span class="ms">swap_horiz</span><b>Conmutador</b><br>Elige la línea con corriente</div>
+<div class="arrow">➜</div>
+<div class="green"><span class="ms">battery_charging_full</span><b>SAI A y B</b><br>Cubren los segundos del cambio</div>
+<div class="arrow">➜</div>
+<div><span class="ms">power</span><b>PDU A y B</b><br>Regletas del rack</div>
+<div class="arrow">➜</div>
+<div><span class="ms">dns</span><b>Servidor</b><br>Dos fuentes, una por línea</div>
+</div>
+
+<div class="cols">
+<div class="card orange"><h4><span class="ms">local_gas_station</span> Generador diésel</h4>Para <b>cortes largos</b>. El conmutador lo arranca si fallan las dos acometidas; el SAI aguanta mientras arranca.</div>
+<div class="card blue"><h4><span class="ms">call_split</span> Instalación separada</h4>Una avería en otra planta del edificio no debe afectar a los servidores.</div>
+</div>
+
+<div class="callout">Si falla <b>cualquier</b> elemento de la cadena, la corriente llega por el otro camino. Es la idea de <b>no tener un punto único de fallo</b>.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#15-suministro-electrico" data-ref-title="1.5 Suministro eléctrico" -->
+
+## Así se reparte en un CPD real
+
+<img class="fig" src="img/02/CPD_DataCenter.jpg" alt="Ilustración de un CPD: sala de servidores arriba y sala eléctrica abajo con transformador, generador, SAI y baterías" style="max-height: 440px;">
+
+<p class="small muted center">Arriba, racks y climatizadores (<i>CRAC</i>). Abajo, transformador, cuadro general, generador, conmutador (<i>transfer switch</i>), SAI (<i>UPS</i>) y baterías.</p>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#16-comunicaciones" data-ref-title="1.6 Comunicaciones" -->
+
+## 1.6 Comunicaciones
+
+<div class="cols c3">
+<div class="card blue"><span class="ms big-icon">hub</span><b>Dos proveedores</b><br>Contratar dos operadores de Internet distintos.</div>
+<div class="card blue"><span class="ms big-icon">settings_input_antenna</span><b>Tecnologías distintas</b><br>Fibra y radioenlace o 5G: un mismo fallo no afecta a las dos.</div>
+<div class="card blue"><span class="ms big-icon">alt_route</span><b>Rutas separadas</b><br>Entradas al edificio y recorridos distintos.</div>
+</div>
+
+<div class="callout warning">Una excavadora que corta una zanja no debe dejar sin servicio a <b>las dos</b> líneas. Un CPD sin conexión es tan inútil como un CPD sin luz.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#17-control-de-acceso" data-ref-title="1.7 Control de acceso" -->
+
+## 1.7 Control de acceso: tres factores
+
+<div class="cols c3">
+<div class="card blue"><span class="ms big-icon">password</span><h4>Algo que sabes</h4>PIN, contraseña.<p class="muted">Se espía, se adivina o se comparte.</p></div>
+<div class="card orange"><span class="ms big-icon">badge</span><h4>Algo que tienes</h4>Tarjeta, llave, móvil.<p class="muted">Se pierde, se presta o se roba.</p></div>
+<div class="card green"><span class="ms big-icon">fingerprint</span><h4>Algo que eres</h4>Huella, cara, iris.<p class="muted">No se cambia si se copia. Es dato de <b>categoría especial</b> (RGPD).</p></div>
+</div>
+
+<div class="callout key">Dos factores <b>distintos</b> = <b>autenticación multifactor</b>. Tarjeta + huella es lo habitual en la puerta de un CPD. Solo entra quien lo necesita: <b>mínimo privilegio</b>.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#otras-medidas" data-ref-title="1.7 Otras medidas" -->
+
+## Más medidas de acceso
+
+<div class="cols c5">
+<div class="card grey"><span class="ms big-icon">list_alt</span><b>Registro</b><br>Quién, cuándo y por qué.</div>
+<div class="card grey"><span class="ms big-icon">group</span><b>Visitas acompañadas</b><br>Siempre identificadas.</div>
+<div class="card blue"><span class="ms big-icon">door_sliding</span><b>Esclusa</b><br>Dos puertas que no abren a la vez.</div>
+<div class="card grey"><span class="ms big-icon">videocam</span><b>CCTV y sensores</b><br>Cumpliendo el RGPD.</div>
+<div class="card orange"><span class="ms big-icon">person_remove</span><b>Revisar permisos</b><br>Bajas y cambios de puesto.</div>
+</div>
+
+<div class="callout tip"><b>Ejercicio 1 de los apuntes</b>: Google muestra en vídeo las <b>6 capas</b> de seguridad física de sus CPD, desde el vallado hasta la sala donde se trituran los discos.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#18-centro-de-respaldo" data-ref-title="1.8 Centro de respaldo" -->
+
+## 1.8 Centro de respaldo
+
+<div class="cols wide-right middle">
+<div>
+
+Todas las medidas **reducen** el riesgo, pero no lo eliminan. El **centro de respaldo** (CR) sustituye al **centro principal** (CP) si este cae.
+
+- **Lejos** del CP: una misma riada no debe afectar a los dos.
+- Con **todos** los servicios o solo los **imprescindibles**.
+- Hoy, muchas veces, en la **nube**.
+
+</div>
+<div>
+<div class="chain" style="font-size: 0.68em;">
+<div><span class="ms">domain</span><b>Centro principal</b><br>Funcionamiento normal</div>
+<div class="arrow">⇢</div>
+<div class="green"><span class="ms">sync</span><b>Réplica</b><br>de los datos</div>
+<div class="arrow">⇢</div>
+<div class="orange"><span class="ms">domain_add</span><b>Centro de respaldo</b><br>A decenas o cientos de km</div>
+</div>
+<p class="small muted center">Los usuarios solo pasan al CR si falla el CP.</p>
+</div>
+</div>
+
+<div class="callout">El cambio al CR (<i>failover</i>) y la vuelta se documentan en el plan y se <b>prueban al menos una vez al año</b>.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#rpo-y-rto" data-ref-title="1.8 RPO y RTO" -->
+
+## RPO y RTO: las dos cifras clave
+
+<div class="chain" style="font-size: 0.8em;">
+<div class="green"><span class="ms">save</span><b>Última copia</b></div>
+<div class="arrow">━━</div>
+<div class="orange" style="flex: 1.6;"><b>RPO</b><br>datos que se pierden</div>
+<div class="arrow">━━</div>
+<div style="background: var(--red-light); border-color: var(--red);"><span class="ms" style="color: var(--red);">local_fire_department</span><b>Desastre</b></div>
+<div class="arrow">━━</div>
+<div class="orange" style="flex: 1.6;"><b>RTO</b><br>tiempo sin servicio</div>
+<div class="arrow">━━</div>
+<div class="green"><span class="ms">check_circle</span><b>Servicio recuperado</b></div>
+</div>
+
+<div class="cols">
+<div class="card orange"><h4>RPO · <i>Recovery Point Objective</i></h4>Cuántos <b>datos</b> se pueden perder, medido en tiempo. Copia cada noche → RPO de hasta 24 h.</div>
+<div class="card orange"><h4>RTO · <i>Recovery Time Objective</i></h4>Cuánto <b>tiempo</b> puede estar parado el servicio hasta que el CR funciona.</div>
+</div>
+
+<div class="callout key">Cuanto <b>más pequeños</b> son el RPO y el RTO, <b>más caro</b> es el centro de respaldo.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#tipos-de-centro-de-respaldo" data-ref-title="1.8 Tipos de centro de respaldo" -->
+
+## Tipos de centro de respaldo
+
+<div class="cols c3">
+<div class="card blue"><span class="ms big-icon">ac_unit</span><h4>Sala fría</h4>Local con luz, clima y red, pero <b>sin equipos</b> o apagados.<p><b>RTO</b>: días o semanas<br><b>RPO</b>: la última copia<br><b>Coste</b>: bajo</p></div>
+<div class="card orange"><span class="ms big-icon">device_thermostat</span><h4>Sala templada</h4>Equipos <b>instalados</b>; los datos se cargan desde copias o réplicas periódicas.<p><b>RTO</b>: horas<br><b>RPO</b>: horas<br><b>Coste</b>: medio</p></div>
+<div class="card red"><span class="ms big-icon">local_fire_department</span><h4>Sala caliente</h4>Equipos <b>funcionando</b> con réplica en <b>tiempo real</b>.<p><b>RTO</b>: minutos<br><b>RPO</b>: casi cero<br><b>Coste</b>: alto</p></div>
+</div>
+
+<div class="callout">En el nivel más alto, los dos centros trabajan a la vez (<b>activo-activo</b>): si uno cae, el otro asume toda la carga.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#19-entornos-de-produccion-y-preproduccion" data-ref-title="1.9 Producción y preproducción" -->
+
+## 1.9 Producción y preproducción
+
+<div class="steps green">
+<div><b>1. Preproducción</b>Se prueba el cambio en un entorno lo más parecido posible al real.</div>
+<div><b>2. Ventana de mantenimiento</b>Se pasa a producción en un momento planificado.</div>
+<div><b>3. Plan para deshacer</b>Si algo falla, se vuelve atrás.</div>
+<div><b>4. Despliegue gradual</b>Primero a pocos equipos, luego al resto.</div>
+</div>
+
+<div class="callout case"><b>CrowdStrike (2024)</b>: una actualización defectuosa llegó <b>a la vez</b> a unos 8,5 millones de equipos Windows y los dejó con pantalla azul. Paró aeropuertos, bancos y hospitales. Un despliegue gradual habría limitado el daño.</div>
+
+--
+
+<!-- .slide: data-ref="1.fisica_CPD.html#tipos-de-centro-de-respaldo" data-ref-title="Ejercicio 2: RPO, RTO y tipo de centro de respaldo" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+Una gestoría hace una copia cada noche a las **23:00** y la guarda fuera. Un jueves a las **18:00** se inunda el local.
+
+¿Cuántas horas de trabajo se pierden? ¿Qué centro de respaldo le conviene si puede estar **dos días** sin sistema?
+
+</div>
+
+<div class="answer fragment">Se pierden <b>19 horas</b> (desde el miércoles a las 23:00); su RPO real es de hasta 24 h. Le basta una <b>sala fría</b>, o incluso copias fuera y un acuerdo para alquilar equipos: un RTO de dos días no justifica más gasto.</div>
+
+--
+
+## Ideas clave del CPD
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">domain</span> Ubicación</h4>Planta intermedia, sin señalizar, lejos de riesgos naturales e industriales.</div>
+<div class="card orange"><h4><span class="ms">local_fire_department</span> Entorno</h4>Extinción por gas, 18-27 °C, pasillos fríos y calientes, clima N+1.</div>
+<div class="card green"><h4><span class="ms">alt_route</span> Sin punto único de fallo</h4>Dos acometidas, SAI, generador, dos fuentes y dos operadores.</div>
+<div class="card blue"><h4><span class="ms">fingerprint</span> Acceso</h4>Mínimo privilegio, multifactor, registro y esclusa.</div>
+<div class="card orange"><h4><span class="ms">sync_alt</span> Respaldo</h4>RPO = datos perdidos. RTO = tiempo parado. Fría, templada o caliente.</div>
+<div class="card green"><h4><span class="ms">science</span> Cambios</h4>Primero en preproducción, con plan para deshacer.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="2 · SAI" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #0277bd 100%)" -->
+
+<div class="box-divider">
+<div class="num">2</div>
+<h2>Sistemas de Alimentación Ininterrumpida</h2>
+<p class="lead">La principal protección del suministro eléctrico: aguantar cortes cortos y apagar bien en los largos.</p>
+<div class="chips"><span>Anomalías eléctricas</span><span>Componentes</span><span>Offline · Interactivo · Online</span><span>VA y W</span><span>Dimensionamiento</span><span>Puntos de aplicación</span><span>Mantenimiento</span><span>NUT</span></div>
+<a class="notes-link" href="2.SAI.html"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#21-que-es-un-sai" data-ref-title="2.1 Qué es un SAI" -->
+
+## 2.1 Qué es un SAI
+
+<div class="cols middle" style="grid-template-columns: 1.2fr 1fr;">
+<div>
+
+**SAI** (en inglés **UPS**, *Uninterruptible Power Supply*): equipo con **baterías** entre la red eléctrica y los dispositivos. Además **filtra** los problemas de la corriente.
+
+<div class="cols">
+<div class="card green"><span class="ms big-icon">timer</span><b>Cortes cortos</b><br>Segundos o pocos minutos: los equipos ni se enteran.</div>
+<div class="card orange"><span class="ms big-icon">power_settings_new</span><b>Cortes largos</b><br>Da tiempo a un <b>apagado ordenado</b> o a que arranque el generador.</div>
+</div>
+
+</div>
+<div>
+<img class="fig photo" style="max-height: 440px;" src="img/02/foto_sai_sobremesa.jpg" alt="SAI de sobremesa APC Back-UPS">
+<p class="credit">SAI de sobremesa. Foto: MSDN.WhiteKnight, CC0</p>
+</div>
+</div>
+
+<div class="callout warning">Un apagado brusco puede perder datos en memoria, <b>corromper</b> el sistema de ficheros o una base de datos y dañar discos.</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#22-anomalias-electricas" data-ref-title="2.2 Anomalías eléctricas" -->
+
+## 2.2 Anomalías eléctricas (red de 230 V y 50 Hz)
+
+<table class="compact">
+<thead><tr><th>Anomalía</th><th>Qué ocurre</th><th>Efecto en los equipos</th></tr></thead>
+<tbody>
+<tr><td><span class="ms" style="color: var(--red);">power_off</span> <b>Corte (apagón)</b></td><td>Desaparece la tensión: segundos u horas</td><td>Apagado brusco, pérdida de datos</td></tr>
+<tr><td><span class="ms" style="color: var(--red);">flash_off</span> <b>Microcorte</b></td><td>Corte de milisegundos</td><td>Reinicios, bloqueos</td></tr>
+<tr><td><span class="ms" style="color: var(--orange);">trending_down</span> <b>Subtensión</b></td><td>Baja la tensión (p. ej. 190 V) un tiempo</td><td>Fuentes forzadas, reinicios</td></tr>
+<tr><td><span class="ms" style="color: var(--orange);">trending_up</span> <b>Sobretensión</b></td><td>Sube la tensión (p. ej. 260 V) un tiempo</td><td>Calentamiento y desgaste</td></tr>
+<tr><td><span class="ms" style="color: var(--red);">bolt</span> <b>Pico o transitorio</b></td><td>Subida muy alta y muy corta (rayos, motores)</td><td>Componentes quemados al instante</td></tr>
+<tr><td><span class="ms" style="color: var(--grey);">graphic_eq</span> <b>Ruido eléctrico</b></td><td>Interferencias de alta frecuencia</td><td>Errores en datos, fallos aleatorios</td></tr>
+<tr><td><span class="ms" style="color: var(--grey);">waves</span> <b>Variación de frecuencia</b></td><td>Se aleja de 50 Hz (habitual con generadores)</td><td>Funcionamiento inestable</td></tr>
+</tbody>
+</table>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#22-anomalias-electricas" data-ref-title="2.2 Caso real: British Airways" -->
+
+## Caso real: British Airways (2017)
+
+<div class="cols wide-left middle">
+<div>
+
+Un técnico desconectó la alimentación de un CPD cerca de Heathrow. Al reconectarla de forma descontrolada, una **sobretensión** dañó servidores y cuadros eléctricos.
+
+<div class="callout key">Las operaciones eléctricas en un CPD siguen <b>procedimientos escritos</b>. La instalación no puede depender de <b>una sola persona</b> ni de <b>un solo punto de fallo</b>.</div>
+
+</div>
+<div>
+
+<div class="big-nums" style="flex-direction: column;">
+<div class="orange"><b>672</b>vuelos cancelados en dos días</div>
+<div class="orange"><b>75 000</b>pasajeros en tierra durante tres días</div>
+<div class="orange"><b>≈ 100 M€</b>de coste estimado</div>
+</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#23-componentes-y-funcionamiento" data-ref-title="2.3 Componentes y funcionamiento" -->
+
+## 2.3 Componentes de un SAI
+
+<div class="chain">
+<div><span class="ms">electrical_services</span><b>Red</b><br>Alterna (AC)</div>
+<div class="arrow">➜</div>
+<div><span class="ms">filter_alt</span><b>Filtros</b><br>Ruido y picos</div>
+<div class="arrow">➜</div>
+<div class="orange"><span class="ms">transform</span><b>Rectificador</b><br>AC → DC, carga baterías</div>
+<div class="arrow">➜</div>
+<div class="green"><span class="ms">battery_full</span><b>Baterías</b><br>Plomo-ácido (VRLA) o ion-litio</div>
+<div class="arrow">➜</div>
+<div class="orange"><span class="ms">transform</span><b>Inversor</b><br>DC → AC para los equipos</div>
+<div class="arrow">➜</div>
+<div><span class="ms">swap_horiz</span><b>Conmutador</b><br>Red o inversor</div>
+</div>
+
+<div class="callout">El <b>orden</b> y el <b>camino</b> que sigue la energía cuando hay red es lo que distingue los tres tipos de SAI.</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#23-componentes-y-funcionamiento" data-ref-title="2.3 Conexiones traseras" -->
+
+## La parte trasera de un SAI
+
+<div class="cols middle" style="grid-template-columns: 1fr 1.8fr;">
+<div>
+
+- **Entrada**: al enchufe de la pared.
+- **Battery backup**: tomas con batería y protección.
+- **Surge only**: solo contra picos, sin batería (p. ej. impresora).
+- **Puerto USB, serie o red**: para el apagado automático.
+- **RJ-11 / RJ-45**: protege el cable de datos (*IN* → *OUT*).
+- **Protector de sobrecarga**: se rearma con el botón.
+
+</div>
+<div>
+<img class="fig" style="max-height: 540px;" src="img/02/sai_trasera.svg" alt="Conexiones traseras de un SAI de sobremesa">
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#24-tipos-de-sai" data-ref-title="2.4 Tipos de SAI: offline" -->
+
+## 2.4 SAI offline (<i>standby</i>)
+
+<img class="fig" style="max-height: 395px;" src="img/02/sai_offline.svg" alt="Esquema de un SAI offline: con red la corriente pasa directa a los equipos">
+
+<div class="cols c3">
+<div class="card grey"><h4><span class="ms">alt_route</span> Con red</h4>Los equipos se alimentan <b>directamente</b> de la red filtrada. Las baterías esperan.</div>
+<div class="card grey"><h4><span class="ms">timer</span> Transferencia</h4><b>2-10 ms</b>. No corrige sub ni sobretensiones: pasa a batería.</div>
+<div class="card grey"><h4><span class="ms">home</span> Uso</h4>Hogar y puestos poco críticos. <b>El más barato</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#24-tipos-de-sai" data-ref-title="2.4 Tipos de SAI: interactivo" -->
+
+## SAI interactivo (<i>line-interactive</i>)
+
+<img class="fig" style="max-height: 395px;" src="img/02/sai_interactivo.svg" alt="Esquema de un SAI interactivo: el AVR corrige la tensión">
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">tune</span> AVR</h4>Un <b>regulador automático de tensión</b> sube o baja la tensión <b>sin gastar batería</b>.</div>
+<div class="card blue"><h4><span class="ms">timer</span> Transferencia</h4><b>2-4 ms</b>. Corrige sub y sobretensiones moderadas.</div>
+<div class="card blue"><h4><span class="ms">business</span> Uso</h4>Oficinas, armarios de red, servidores pequeños. <b>El más habitual</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#24-tipos-de-sai" data-ref-title="2.4 Tipos de SAI: online" -->
+
+## SAI online o en línea (doble conversión)
+
+<img class="fig" style="max-height: 395px;" src="img/02/sai_online.svg" alt="Esquema de un SAI online: la corriente siempre pasa por rectificador e inversor">
+
+<div class="cols c3">
+<div class="card green"><h4><span class="ms">sync</span> Siempre convierte</h4>AC → DC → AC. Los equipos <b>nunca</b> reciben la red directa.</div>
+<div class="card green"><h4><span class="ms">timer_off</span> Transferencia</h4><b>0 ms</b>: no conmuta. Protege de <b>todo</b>, también frecuencia.</div>
+<div class="card green"><h4><span class="ms">local_hospital</span> Uso</h4>CPD, servidores críticos, equipos médicos. Caro, consume y hace ruido.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#como-se-llaman-en-las-fichas-tecnicas" data-ref-title="2.4 Cómo se llaman en las fichas técnicas" -->
+
+## Comparativa y nombres en las fichas
+
+| | Offline | Interactivo | Online |
+| :--- | :---: | :---: | :---: |
+| Transferencia | 2-10 ms | 2-4 ms | **0 ms** |
+| Corrige sub/sobretensiones | <span class="bad">✗</span> | <span class="ok">✓</span> moderadas | <span class="ok">✓</span> |
+| Corrige frecuencia y ruido | <span class="bad">✗</span> | <span class="bad">✗</span> | <span class="ok">✓</span> |
+| En la ficha (*Topology*) | *Standby* · VFD | *Line Interactive*, **AVR** · VI | *Double conversion* · VFI |
+| Coste y uso | Bajo · hogar | Medio · oficina | Alto · CPD |
+
+<div class="callout warning"><b>Error típico</b>: «Interactivo» <b>no</b> es «en línea». El interactivo <b>conmuta</b> a batería (ms); el online <b>nunca</b> conmuta. Y «offline» no significa apagado.</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#como-se-llaman-en-las-fichas-tecnicas" data-ref-title="2.4 Onda senoidal y tiempo de transferencia" -->
+
+## Dos detalles importantes
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">hourglass_bottom</span> ¿Por qué aguantan los ms?</h4>Las fuentes de los ordenadores tienen condensadores que mantienen la tensión unos <b>16-20 ms</b> (<i>hold-up time</i>). Un corte de 2-10 ms no apaga el equipo.</div>
+<div class="card orange"><h4><span class="ms">airwave</span> Onda senoidal pura o simulada</h4>Muchos SAI baratos generan en batería una onda <b>escalonada</b>. Algunas fuentes con <b>PFC activo</b> se apagan con ella. Para servidores: <b>onda senoidal pura</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#25-caracteristicas-tecnicas" data-ref-title="2.5 Características técnicas" -->
+
+## 2.5 VA no es lo mismo que W
+
+<div class="formula">Potencia real (W) = Potencia aparente (VA) × Factor de potencia (FP)</div>
+
+<div class="cols">
+<div>
+
+- **VA**: la cifra grande del nombre («SAI 1500 VA»).
+- **W**: lo que consumen de verdad los equipos.
+- **FP**: 0,6-0,7 en sobremesa; 0,9-1 en profesionales.
+- **Autonomía**: depende de la **carga**; se mira en la tabla del fabricante.
+- Tomas **Schuko** o **IEC C13/C19**, formato torre o **rack** (1U = 4,45 cm), **SNMP**, baterías **hot-swap**.
+
+</div>
+<div>
+
+<div class="bars" style="margin-top: 0;">
+<div class="bar-row" style="grid-template-columns: 170px 1fr;"><span>SAI 1000 VA</span><div class="bar blue" style="width: 100%;">1000 VA</div></div>
+<div class="bar-row" style="grid-template-columns: 170px 1fr;"><span>Con FP 0,6</span><div class="bar green" style="width: 60%;">600 W</div></div>
+<div class="bar-row" style="grid-template-columns: 170px 1fr;"><span>Equipos</span><div class="bar red" style="width: 80%;">800 W ✗</div></div>
+</div>
+
+<div class="callout warning"><b>Error típico</b>: fijarse solo en los VA. Con 800 W conectados, este SAI se <b>sobrecarga</b>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#26-dimensionamiento-de-un-sai" data-ref-title="2.6 Dimensionamiento de un SAI" -->
+
+## 2.6 Dimensionar un SAI en 5 pasos
+
+<div class="steps">
+<div><b>1. Lista</b>Equipos y su consumo <b>real</b> en W.</div>
+<div><b>2. Suma</b>Total de vatios.</div>
+<div><b>3. Margen</b>+20-30 % para crecer y no ir al límite.</div>
+<div><b>4. A VA</b>VA = W / FP del SAI.</div>
+<div><b>5. Autonomía</b>Tabla del fabricante para esa carga.</div>
+</div>
+
+<div class="cols wide-left">
+<div class="card blue">
+<h4><span class="ms">calculate</span> Ejemplo: un rack pequeño</h4>
+2 servidores (600 W) + NAS (90 W) + switch (45 W) + router (35 W) = <b>770 W</b><br>
+Margen 25 %: 770 × 1,25 ≈ <b>963 W</b> → FP 0,9: 963 / 0,9 ≈ <b>1070 VA</b><br>
+Modelo comercial: <b>1500 VA / 1350 W</b>, interactivo u online, en rack. Carga real ≈ 57 %.
+</div>
+<div class="callout tip" style="margin-top: 0;">Una fuente de 750 W es el <b>máximo</b>, no el consumo. Mide con un <b>vatímetro</b> o con iDRAC, iLO o IPMI.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#26-dimensionamiento-de-un-sai" data-ref-title="2.6 Estimación de la autonomía" -->
+
+## Estimar la autonomía
+
+<div class="formula">Autonomía (h) ≈ (V batería × Ah × nº baterías × 0,85) / Consumo (W)</div>
+
+<div class="cols middle">
+<div>
+
+El **0,85** son las pérdidas del inversor.
+
+Con **2 baterías de 12 V y 9 Ah** y **770 W**:
+
+(12 × 9 × 2 × 0,85) / 770 ≈ 0,24 h ≈ **14 minutos**
+
+</div>
+<div>
+<div class="callout warning">La estimación es <b>optimista</b>: con cargas altas las baterías rinden menos y pierden capacidad con los años. Confirma siempre con la <b>tabla del fabricante</b>.</div>
+<div class="callout key">Unos minutos sirven para un <b>apagado ordenado</b>, no para seguir trabajando.</div>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#27-puntos-de-aplicacion" data-ref-title="2.7 Puntos de aplicación" -->
+
+## 2.7 Puntos de aplicación: ¿qué conecto?
+
+<div class="cols">
+<div class="card green">
+<h4><span class="ms">check_circle</span> Proteger (por prioridad)</h4>
+<ol>
+<li><b>Servidores y almacenamiento</b> (NAS, cabinas)</li>
+<li><b>Red</b>: router, cortafuegos, switches</li>
+<li><b>Seguridad</b>: cámaras, control de acceso, alarmas</li>
+<li><b>Puestos críticos</b>: centralita, facturación</li>
+</ol>
+</div>
+<div class="card red">
+<h4><span class="ms">cancel</span> No conectar</h4>
+<ul>
+<li><b>Impresoras láser</b>, calefactores, cafeteras: picos muy altos al arrancar</li>
+<li><b>Regletas encadenadas</b></li>
+</ul>
+</div>
+</div>
+
+| Enfoque | Descripción | Dónde |
+| :--- | :--- | :--- |
+| SAI individual | Uno pequeño por equipo | Puesto, servidor aislado |
+| SAI por rack | Uno en rack para todo el armario | Oficinas, CPD pequeños |
+| SAI centralizado | Grandes, reparten con **PDU** | CPD medianos y grandes |
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#27-puntos-de-aplicacion" data-ref-title="2.7 Cadena de alimentación de un CPD" -->
+
+## El SAI dentro de la cadena del CPD
+
+<img class="fig" src="img/02/cpd_alimentacion.svg" alt="Red y generador entran al ATS, que alimenta dos SAI, dos PDU y las dos fuentes del servidor" style="max-height: 465px;">
+
+<div class="callout tip">El SAI aguanta los <b>10-30 s</b> que tarda el generador. Nunca conectes las <b>dos fuentes</b> de un servidor al mismo SAI o regleta: sería un <b>punto único de fallo</b>.</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#28-verificacion-y-mantenimiento" data-ref-title="2.8 Verificación y mantenimiento" -->
+
+## 2.8 Verificación y mantenimiento
+
+<div class="cols">
+<div>
+
+### Comprobaciones periódicas
+
+- **Autotest** mensual (o programado).
+- **Indicadores y alarmas**: no ignores los pitidos.
+- **Prueba de corte controlada** en una ventana de mantenimiento.
+- **Registro de eventos**: historial de cortes.
+- **Carga** por debajo del **80 %**.
+
+</div>
+<div>
+
+### Baterías
+
+<div class="big-nums">
+<div class="orange"><b>3-5</b>años de vida (plomo-ácido)</div>
+<div class="orange"><b>+10 °C</b>por encima de 25 °C: vida a la mitad</div>
+</div>
+
+- Anota la **fecha de instalación** y planifica el cambio.
+- Son **residuos peligrosos**: a reciclar.
+
+</div>
+</div>
+
+<div class="callout warning">El SAI que nadie revisó: llega el corte, las baterías están agotadas y apaga los equipos al instante. Igual que <b>no tener SAI</b>.</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#29-monitorizacion-y-apagado-automatico" data-ref-title="2.9 Monitorización y apagado automático" -->
+
+## 2.9 Apagado automático con NUT (Linux)
+
+<div class="cols">
+<div>
+
+```ini
+# /etc/nut/ups.conf
+[sai]
+    driver = usbhid-ups
+    port = auto
+
+# /etc/nut/upsmon.conf
+MONITOR sai@localhost 1 monuser secreto primary
+SHUTDOWNCMD "/sbin/shutdown -h now"
+```
+
+```text
+$ upsc sai@localhost
+battery.charge: 100
+battery.runtime: 1260
+ups.load: 34
+ups.status: OL
+```
+
+</div>
+<div>
+
+| Estado | Significado |
+| :--- | :--- |
+| <span class="pill green">OL</span> | *Online*: con red |
+| <span class="pill">OB</span> | *On battery*: en batería |
+| <span class="pill red">LB</span> | *Low battery*: batería baja |
+
+Con **OB LB**, `upsmon` ejecuta el `SHUTDOWNCMD`.
+
+<div class="callout"><b>Windows</b>: el SAI por USB aparece como una <b>batería</b> (Opciones de energía). Para más: PowerChute, Eaton IPM o <b>SNMP</b>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.SAI.html#26-dimensionamiento-de-un-sai" data-ref-title="Ejercicio 2: Revisar las cifras de un SAI" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+Un compañero quiere conectar a un SAI de **1000 VA con FP 0,6** dos servidores de **350 W** cada uno. Dice: «700 es menos que 1000, así que vale».
+
+¿Tiene razón? ¿Qué SAI mínimo necesita con un margen del 25 %?
+
+</div>
+
+<div class="answer fragment">No: compara W con VA. El SAI da 1000 × 0,6 = <b>600 W</b>, menos que 700 W. Con margen: 700 × 1,25 = 875 W → 875 / 0,6 ≈ <b>1458 VA</b>. Necesita al menos <b>1500 VA</b>, o mejor un modelo profesional con FP 0,9.</div>
+
+--
+
+## Ideas clave del SAI
+
+<div class="cols c3">
+<div class="card orange"><h4><span class="ms">bolt</span> Anomalías</h4>Cortes, microcortes, sub y sobretensiones, picos, ruido y frecuencia.</div>
+<div class="card orange"><h4><span class="ms">battery_charging_full</span> Función</h4>Aguantar cortes cortos y dar tiempo a un <b>apagado ordenado</b>.</div>
+<div class="card blue"><h4><span class="ms">category</span> Tipos</h4>Offline (barato), interactivo con AVR (habitual), online 0 ms (crítico).</div>
+<div class="card blue"><h4><span class="ms">calculate</span> Cálculo</h4><b>W = VA × FP</b>. Suma W, +25 %, divide por FP, mira la autonomía.</div>
+<div class="card green"><h4><span class="ms">build</span> Mantenimiento</h4>Autotest, carga &lt; 80 %, baterías cada 3-5 años y lejos del calor.</div>
+<div class="card green"><h4><span class="ms">monitor_heart</span> Monitorización</h4>NUT, PowerChute o SNMP apagan los equipos solos con OB LB.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Fin" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Fin de la parte 1</h2>
+<p class="lead">Ya sabes cómo se protege el lugar donde están los equipos y su energía. Ahora toca proteger dónde se guardan los datos.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Volver a los apuntes</a>
+<a class="notes-link" href="almacenamiento_raid.slides.html"><span class="ms">arrow_forward</span> Parte 2: Almacenamiento y RAID</a>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/slides.js"></script>
+</body>
+</html>

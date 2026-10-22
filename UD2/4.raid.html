@@ -856,6 +856,23 @@
 <p>Controladora <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> por hardware (LSI MegaRAID <abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr> 300-8X): una tarjeta con su propio procesador (bajo el disipador), memoria caché y conectores para 8 discos. Foto: Dmitry Nosachev (<a href="https://commons.wikimedia.org/wiki/File:LSI_Logic_MegaRAID_SATA_300-8X_SATA_RAID_controller.jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 </figcaption>
 </figure>
+<h3 id="cual-se-usa-hoy">¿Cuál se usa hoy?<a class="headerlink" href="#cual-se-usa-hoy" title="Permanent link">¶</a></h3>
+<p>Hace años, la tarjeta <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> era la opción profesional: liberaba a una CPU lenta de calcular la paridad. Hoy la tendencia es la contraria, y en la mayoría de los casos se usa <strong><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> por software</strong>:</p>
+<ul>
+<li>Las CPU actuales calculan la paridad sin esfuerzo apreciable.</li>
+<li>Los discos no dependen de un modelo de controladora: si se estropea el servidor, se conectan a otro equipo con el mismo sistema y el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> sigue ahí.</li>
+<li><strong><abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr></strong>, el sistema de TrueNAS y Proxmox, une <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> y sistema de ficheros: guarda una suma de comprobación de cada bloque y detecta (y repara) datos dañados que un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> por hardware no ve.</li>
+<li>Los <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> <strong><abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr></strong> se conectan directamente al bus <abbr title="PCI Express: bus de alta velocidad de la placa base">PCIe</abbr>. Pasarlos por una tarjeta <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> clásica limita su velocidad.</li>
+</ul>
+<p>La tarjeta <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> sigue teniendo sentido en servidores con discos locales y <strong>Windows Server</strong> o <strong>VMware ESXi</strong>, que no trae <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> por software para sus discos locales. En ese caso, debe tener la <strong>caché protegida</strong> por batería o memoria flash: si se va la luz, termina de escribir lo pendiente.</p>
+<div class="admonition warning">
+<p class="admonition-title"><abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> no va detrás de una tarjeta <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr></p>
+<p><abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> necesita ver cada disco por separado para vigilar su estado y reparar errores. Los discos se conectan con una <strong><abbr title="Host Bus Adapter: tarjeta que conecta discos sin hacer RAID">HBA</abbr></strong> (<em>Host Bus Adapter</em>), una tarjeta que solo da conexiones sin hacer <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>, o con la tarjeta <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> configurada en <strong>modo <abbr title="Host Bus Adapter: tarjeta que conecta discos sin hacer RAID">HBA</abbr></strong> (también llamado <em>IT mode</em> o <em>JBOD</em>). Es lo que recomienda la documentación de TrueNAS.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Evita el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> de la placa base</p>
+<p>Muchas placas base ofrecen <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> desde la BIOS (<em>fake <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr></em>). Parece <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> por hardware, pero lo hace un controlador del sistema operativo atado a esa placa: no tiene las ventajas de una tarjeta y sí los problemas de depender de un hardware concreto. Es mejor el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> por software del sistema operativo.</p>
+</div>
 <h3 id="hot-swap-y-hot-spare">Hot swap y hot spare<a class="headerlink" href="#hot-swap-y-hot-spare" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Hot swap</strong> (intercambio en caliente): cambiar un disco averiado <strong>sin apagar</strong> el servidor.</li>
@@ -899,7 +916,7 @@
 <li><strong>Capacidad útil</strong>: (n − 1) × C.</li>
 <li><strong>Fallos tolerados</strong>: 1.</li>
 <li><strong>Ventajas</strong>: buen equilibrio. Solo se "pierde" un disco de capacidad y tolera un fallo.</li>
-<li><strong>Inconvenientes</strong>: escritura más lenta (hay que recalcular la paridad). Durante la reconstrucción, si falla un segundo disco, se pierde todo.</li>
+<li><strong>Inconvenientes</strong>: las escrituras pequeñas son lentas, porque cada una obliga a recalcular la paridad (ver la <em>penalización de escritura</em> en el apartado 4.5). Los ficheros grandes, en cambio, se escriben rápido. Durante la reconstrucción, si falla un segundo disco, se pierde todo.</li>
 <li><strong>Uso</strong>: servidores de ficheros y <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con discos de capacidad moderada.</li>
 </ul>
 <h3 id="raid-6-doble-paridad"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6 (doble paridad)<a class="headerlink" href="#raid-6-doble-paridad" title="Permanent link">¶</a></h3>
@@ -910,7 +927,7 @@
 <li><strong>Capacidad útil</strong>: (n − 2) × C.</li>
 <li><strong>Fallos tolerados</strong>: 2 cualesquiera.</li>
 <li><strong>Ventajas</strong>: tolera el fallo de <strong>dos</strong> discos a la vez.</li>
-<li><strong>Inconvenientes</strong>: escritura aún más lenta y se "pierden" dos discos de capacidad.</li>
+<li><strong>Inconvenientes</strong>: escrituras pequeñas aún más lentas (hay dos paridades que recalcular) y se "pierden" dos discos de capacidad.</li>
 <li><strong>Uso</strong>: <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> y cabinas con discos grandes (varios TB), donde la reconstrucción dura muchas horas y el riesgo de un segundo fallo es real.</li>
 </ul>
 <div class="admonition note">
@@ -926,7 +943,7 @@
 <li><strong>Mínimo</strong>: 4 discos, en número par.</li>
 <li><strong>Capacidad útil</strong>: n/2 × C, el 50 %.</li>
 <li><strong>Fallos tolerados</strong>: 1 seguro; hasta uno por espejo si caen en espejos distintos.</li>
-<li><strong>Ventajas</strong>: alto rendimiento también en escritura y reconstrucción rápida (solo se copia el espejo afectado). Soporta varios fallos si son de espejos distintos.</li>
+<li><strong>Ventajas</strong>: el mejor rendimiento en <strong>escrituras pequeñas</strong> de los niveles con redundancia, porque no hay paridad que calcular; y reconstrucción rápida (solo se copia el espejo afectado). Soporta varios fallos si son de espejos distintos.</li>
 <li><strong>Uso</strong>: bases de datos y virtualización.</li>
 </ul>
 <h3 id="raid-01"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 0+1<a class="headerlink" href="#raid-01" title="Permanent link">¶</a></h3>
@@ -1106,7 +1123,8 @@
 
 <div class="admonition note">
 <p class="admonition-title">Penalización de escritura</p>
-<p>En <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5, cada escritura pequeña obliga a <strong>leer</strong> el dato antiguo y la paridad antigua, y a <strong>escribir</strong> el dato nuevo y la paridad nueva: 4 operaciones de disco por cada escritura. En <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6 son 6, porque hay dos paridades. En un espejo son 2, una en cada disco. Esta <strong>penalización de escritura</strong> explica por qué la escritura aleatoria de los <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> con paridad es tan baja en el simulador.</p>
+<p>En <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5, cada escritura pequeña obliga a <strong>leer</strong> el dato antiguo y la paridad antigua, y a <strong>escribir</strong> el dato nuevo y la paridad nueva: 4 operaciones de disco por cada escritura. En <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6 son 6: hay que leer el dato y las <strong>dos</strong> paridades (P y Q), y escribir los tres. Cada paridad extra suma una lectura y una escritura, por eso se pasa de 4 a 6 y no a 5. En un espejo son 2, una en cada disco.</p>
+<p>Con <strong>n</strong> discos, el conjunto hace como máximo n veces las operaciones de un disco. Si cada escritura cuesta 2, 4 o 6 operaciones, la escritura pequeña queda en n/2 (espejo), n/4 (<abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5) o n/6 (<abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6) veces la de un disco. Esta <strong>penalización de escritura</strong> explica por qué la escritura aleatoria de los <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> con paridad es tan baja en el simulador.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Es un modelo teórico</p>
@@ -1176,8 +1194,8 @@
 <th style="text-align: center;">Mín. discos</th>
 <th style="text-align: left;">Capacidad útil</th>
 <th style="text-align: left;">Fallos tolerados</th>
-<th style="text-align: center;">Lectura</th>
-<th style="text-align: center;">Escritura</th>
+<th style="text-align: center;">Escritura grande (secuencial)</th>
+<th style="text-align: center;">Escritura pequeña (aleatoria)</th>
 <th style="text-align: left;">Si falla otro disco al reconstruir</th>
 </tr>
 </thead>
@@ -1187,8 +1205,8 @@
 <td style="text-align: center;">2</td>
 <td style="text-align: left;">n × C</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: center;">⬆⬆</td>
-<td style="text-align: center;">⬆⬆</td>
+<td style="text-align: center;">n ×</td>
+<td style="text-align: center;">n ×</td>
 <td style="text-align: left;">No hay reconstrucción: el primer fallo ya pierde todo</td>
 </tr>
 <tr>
@@ -1196,8 +1214,8 @@
 <td style="text-align: center;">2</td>
 <td style="text-align: left;">C</td>
 <td style="text-align: left;">n − 1</td>
-<td style="text-align: center;">⬆</td>
-<td style="text-align: center;">=</td>
+<td style="text-align: center;">1 ×</td>
+<td style="text-align: center;">1 ×</td>
 <td style="text-align: left;">Con 2 discos, se pierde todo</td>
 </tr>
 <tr>
@@ -1205,8 +1223,8 @@
 <td style="text-align: center;">3</td>
 <td style="text-align: left;">(n − 1) × C</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: center;">⬆</td>
-<td style="text-align: center;">⬇</td>
+<td style="text-align: center;">(n − 1) ×</td>
+<td style="text-align: center;">n/4 ×</td>
 <td style="text-align: left;">Se pierde todo</td>
 </tr>
 <tr>
@@ -1214,8 +1232,8 @@
 <td style="text-align: center;">4</td>
 <td style="text-align: left;">(n − 2) × C</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: center;">⬆</td>
-<td style="text-align: center;">⬇⬇</td>
+<td style="text-align: center;">(n − 2) ×</td>
+<td style="text-align: center;">n/6 ×</td>
 <td style="text-align: left;">Aguanta</td>
 </tr>
 <tr>
@@ -1223,8 +1241,8 @@
 <td style="text-align: center;">4 (par)</td>
 <td style="text-align: left;">n/2 × C</td>
 <td style="text-align: left;">1 seguro; uno por espejo</td>
-<td style="text-align: center;">⬆⬆</td>
-<td style="text-align: center;">⬆</td>
+<td style="text-align: center;">n/2 ×</td>
+<td style="text-align: center;">n/2 ×</td>
 <td style="text-align: left;">Solo es grave si es su compañero de espejo</td>
 </tr>
 <tr>
@@ -1232,8 +1250,8 @@
 <td style="text-align: center;">4 (par)</td>
 <td style="text-align: left;">n/2 × C</td>
 <td style="text-align: left;">1 seguro</td>
-<td style="text-align: center;">⬆⬆</td>
-<td style="text-align: center;">⬆</td>
+<td style="text-align: center;">n/2 ×</td>
+<td style="text-align: center;">n/2 ×</td>
 <td style="text-align: left;">Es grave si es de la otra mitad</td>
 </tr>
 <tr>
@@ -1241,12 +1259,44 @@
 <td style="text-align: center;">6</td>
 <td style="text-align: left;">(n − g) × C</td>
 <td style="text-align: left;">1 seguro; uno por grupo</td>
-<td style="text-align: center;">⬆⬆</td>
-<td style="text-align: center;">⬇</td>
+<td style="text-align: center;">(n − g) ×</td>
+<td style="text-align: center;">n/4 ×</td>
 <td style="text-align: left;">Es grave si es del mismo grupo</td>
 </tr>
 </tbody>
 </table>
+<p>La velocidad se da respecto a <strong>un solo disco</strong>. La lectura mejora en todos los niveles, porque los discos leen a la vez. En la escritura hay que distinguir dos casos:</p>
+<ul>
+<li><strong>Escritura grande</strong> (copiar ficheros grandes, copias de seguridad, vídeo): los <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> con paridad escriben bandas completas y calculan la paridad sin leer nada. Por eso <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 y <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6 son incluso más rápidos que <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10 con los mismos discos.</li>
+<li><strong>Escritura pequeña</strong> (bases de datos, máquinas virtuales): aquí pesa la <em>penalización de escritura</em> del apartado 4.5. Cada escritura cuesta 2 operaciones en <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10, 4 en <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 y 6 en <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6. Con los mismos discos, <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10 hace el doble de escrituras pequeñas que <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5 y el triple que <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6. Por eso es el preferido para bases de datos.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">8 discos <abbr title="Hard Disk Drive: disco duro">HDD</abbr> de 180 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr> y 250 MB/s</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 10</th>
+<th style="text-align: center;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 5</th>
+<th style="text-align: center;"><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Escritura pequeña</td>
+<td style="text-align: center;"><strong>720 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></strong></td>
+<td style="text-align: center;">360 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></td>
+<td style="text-align: center;">240 <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;">Escritura grande</td>
+<td style="text-align: center;">1000 MB/s</td>
+<td style="text-align: center;"><strong>1750 MB/s</strong></td>
+<td style="text-align: center;">1500 MB/s</td>
+</tr>
+</tbody>
+</table>
+</div>
 <p>Para comparar con cifras concretas (TB, MB/s, <abbr title="Input/Output Operations Per Second: operaciones de entrada/salida por segundo">IOPS</abbr>, horas de reconstrucción), usa el <a href="#45-simulador-raid">simulador</a>.</p>
 <h3 id="recomendaciones-segun-la-necesidad">Recomendaciones según la necesidad<a class="headerlink" href="#recomendaciones-segun-la-necesidad" title="Permanent link">¶</a></h3>
 <table>

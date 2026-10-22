@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="La tríada CID: lo que protege la seguridad informática">
+<title>La tríada CID: lo que protege la seguridad informática</title>
+<rect x="1" y="1" width="898" height="398" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="450" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">La tríada CID: lo que protege la seguridad</text>
+
+<!-- Triángulo -->
+<path d="M450,104 L300,300 L600,300 Z" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="3" stroke-linejoin="round"/>
+
+<!-- Escudo central -->
+<path d="M450,170 C472,179 484,181 494,181 L494,218 C494,246 474,262 450,272 C426,262 406,246 406,218 L406,181 C416,181 428,179 450,170 Z" fill="#0288d1"/>
+<path d="M440,212 v-8 a10,10 0 0 1 20,0 v8" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+<rect x="433" y="210" width="34" height="27" rx="4" fill="#ffffff"/>
+<circle cx="450" cy="221" r="3.5" fill="#0288d1"/>
+<rect x="448.5" y="222" width="3" height="8" fill="#0288d1"/>
+
+<!-- Confidencialidad -->
+<circle cx="450" cy="104" r="34" fill="#0288d1"/>
+<path d="M428,104 Q450,84 472,104 Q450,124 428,104 Z" fill="none" stroke="#ffffff" stroke-width="3"/>
+<circle cx="450" cy="104" r="6" fill="#ffffff"/>
+<line x1="433" y1="121" x2="467" y2="87" stroke="#0288d1" stroke-width="7"/>
+<line x1="433" y1="121" x2="467" y2="87" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<text x="496" y="98" font-size="16" font-weight="700" fill="#0288d1">Confidencialidad</text>
+<text x="496" y="116" font-size="12" fill="#546e7a">solo accede quien debe</text>
+
+<!-- Integridad -->
+<circle cx="300" cy="300" r="34" fill="#43a047"/>
+<path d="M288,282 h18 l8,8 v28 h-26 Z" fill="#ffffff"/>
+<path d="M293,302 l5,5 l10,-11" fill="none" stroke="#43a047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#43a047">Integridad</text>
+<text x="300" y="374" text-anchor="middle" font-size="12" fill="#546e7a">los datos no se alteran</text>
+
+<!-- Disponibilidad -->
+<circle cx="600" cy="300" r="34" fill="#ef6c00"/>
+<rect x="582" y="284" width="36" height="14" rx="2" fill="#ffffff"/>
+<rect x="582" y="302" width="36" height="14" rx="2" fill="#ffffff"/>
+<circle cx="610" cy="291" r="3" fill="#43a047"/>
+<circle cx="610" cy="309" r="3" fill="#43a047"/>
+<line x1="587" y1="291" x2="601" y2="291" stroke="#90a4ae" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="587" y1="309" x2="601" y2="309" stroke="#90a4ae" stroke-width="2.5" stroke-linecap="round"/>
+<text x="600" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#ef6c00">Disponibilidad</text>
+<text x="600" y="374" text-anchor="middle" font-size="12" fill="#546e7a">accesible cuando se necesita</text>
+
+<!-- Amenazas (izquierda) -->
+<circle cx="80" cy="160" r="26" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<g stroke="#ef6c00" stroke-width="2.5" stroke-linecap="round">
+<line x1="70" y1="156" x2="64" y2="152"/><line x1="90" y1="156" x2="96" y2="152"/>
+<line x1="70" y1="164" x2="63" y2="165"/><line x1="90" y1="164" x2="97" y2="165"/>
+<line x1="71" y1="171" x2="65" y2="177"/><line x1="89" y1="171" x2="95" y2="177"/>
+<line x1="77" y1="145" x2="73" y2="140"/><line x1="83" y1="145" x2="87" y2="140"/>
+</g>
+<circle cx="80" cy="149" r="5" fill="#ef6c00"/>
+<ellipse cx="80" cy="164" rx="9" ry="12" fill="#ef6c00"/>
+<line x1="80" y1="155" x2="80" y2="175" stroke="#fff3e0" stroke-width="1.5"/>
+<text x="116" y="156" font-size="15" font-weight="700" fill="#263238">Amenazas</text>
+<text x="116" y="173" font-size="12" fill="#546e7a">malware, ataques, errores</text>
+
+<circle cx="80" cy="240" r="26" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<path d="M71,237 v-9 a9,9 0 0 1 18,0" fill="none" stroke="#ef6c00" stroke-width="4"/>
+<rect x="67" y="237" width="26" height="20" rx="3" fill="#ef6c00"/>
+<path d="M80,241 L77,247 L82,249 L79,255" fill="none" stroke="#fff3e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="116" y="236" font-size="15" font-weight="700" fill="#263238">Vulnerabilidades</text>
+<text x="116" y="253" font-size="12" fill="#546e7a">fallos que se aprovechan</text>
+
+<!-- Gestión y leyes (derecha) -->
+<circle cx="820" cy="160" r="26" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
+<path d="M808,154 A13,13 0 0 1 832,155" fill="none" stroke="#0288d1" stroke-width="3.5"/>
+<path d="M832,166 A13,13 0 0 1 808,165" fill="none" stroke="#0288d1" stroke-width="3.5"/>
+<path d="M827,150 L834,158 L837,148 Z" fill="#0288d1"/>
+<path d="M813,170 L806,162 L803,172 Z" fill="#0288d1"/>
+<text x="784" y="156" text-anchor="end" font-size="15" font-weight="700" fill="#263238">SGSI y riesgos</text>
+<text x="784" y="173" text-anchor="end" font-size="12" fill="#546e7a">planificar, medir, mejorar</text>
+
+<circle cx="820" cy="240" r="26" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
+<g stroke="#0288d1" stroke-width="2.5" stroke-linecap="round" fill="none">
+<line x1="820" y1="226" x2="820" y2="254"/>
+<line x1="806" y1="232" x2="834" y2="232"/>
+<line x1="812" y1="254" x2="828" y2="254"/>
+<path d="M806,232 L800,246 M806,232 L812,246"/>
+<path d="M834,232 L828,246 M834,232 L840,246"/>
+</g>
+<path d="M799,246 h14 a7,5 0 0 1 -14,0 Z" fill="#0288d1"/>
+<path d="M827,246 h14 a7,5 0 0 1 -14,0 Z" fill="#0288d1"/>
+<text x="784" y="236" text-anchor="end" font-size="15" font-weight="700" fill="#263238">Cumplimiento legal</text>
+<text x="784" y="253" text-anchor="end" font-size="12" fill="#546e7a">RGPD, LOPDGDD, LSSI-CE</text>
+</svg>

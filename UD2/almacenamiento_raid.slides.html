@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>UD2 diapositivas (2/3): Almacenamiento y RAID</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #01579b 100%)" -->
+
+<div class="box-title">
+<div class="unit">Seguridad informática · UD2 · Diapositivas 2/3</div>
+<h1>Almacenamiento y RAID</h1>
+<p class="subtitle">Cómo elegir los discos, cómo leer su ficha técnica y cómo combinarlos para que el fallo de uno no pierda los datos.</p>
+<div class="lo">
+<div><b>RA 1 · Seguridad pasiva</b>Aplica medidas de seguridad pasiva en sistemas informáticos describiendo características de entornos y relacionándolas con sus necesidades.</div>
+</div>
+</div>
+<img class="cover" src="img/seguridad_pasiva.svg" alt="Amenazas que chocan contra el escudo de la seguridad pasiva; los datos siguen disponibles">
+
+--
+
+## Hoja de ruta
+
+<div class="cols">
+<div class="card blue">
+<h4><span class="ms">hard_drive</span> 3. Almacenamiento de la información</h4>
+HDD, SSD y cinta. Formatos e interfaces. Capacidad decimal y binaria. Rendimiento (MB/s e IOPS), fiabilidad (MTBF, URE, TBW), gamas de discos, cómo elegir y SMART.
+</div>
+<div class="card orange">
+<h4><span class="ms">storage</span> 4. Almacenamiento redundante y en red</h4>
+Niveles RAID básicos y anidados. Reconstrucción y ventana de riesgo. Elegir RAID. DAS, NAS, SAN e iSCSI. Nube, almacenamiento distribuido e hiperconvergencia.
+</div>
+</div>
+
+<div class="callout">La UD2 tiene tres presentaciones: <a href="cpd_sai.slides.html">1 · CPD y SAI</a>, <a href="almacenamiento_raid.slides.html">2 · Almacenamiento y RAID</a> y <a href="copias_borrado.slides.html">3 · Copias y borrado seguro</a>.</div>
+
+<div class="callout tip">Navega con <kbd>→</kbd> y <kbd>←</kbd>; <kbd>Esc</kbd> muestra todas las diapositivas. El enlace <span class="ms">menu_book</span> del pie abre la parte de los <a href="index.html">apuntes</a> que resume cada una.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="3 · Almacenamiento" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #0277bd 100%)" -->
+
+<div class="box-divider">
+<div class="num">3</div>
+<h2>Almacenamiento de la información</h2>
+<p class="lead">Elegir bien dónde se guardan los datos también es una medida de seguridad.</p>
+<div class="chips"><span>HDD · SSD · Cinta</span><span>CMR y SMR</span><span>Formatos e interfaces</span><span>TB y TiB</span><span>MB/s e IOPS</span><span>MTBF · URE · TBW</span><span>Gamas</span><span>Ficha técnica</span><span>SMART</span></div>
+<a class="notes-link" href="3.almacenamiento.html"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#31-factores-del-almacenamiento" data-ref-title="3.1 Factores del almacenamiento" -->
+
+## 3.1 Cuatro factores en equilibrio
+
+<div class="cols c4">
+<div class="card blue"><span class="ms big-icon">database</span><h4>Capacidad</h4>Cuántos datos caben, ahora y en el futuro.<p class="muted">Un servidor que crece 2 TB al año.</p></div>
+<div class="card orange"><span class="ms big-icon">speed</span><h4>Rendimiento</h4>Velocidad de lectura y escritura.<p class="muted">Una base de datos pide SSD.</p></div>
+<div class="card green"><span class="ms big-icon">verified</span><h4>Disponibilidad</h4>Seguir accesible aunque falle una pieza.<p class="muted">Un RAID con un disco roto.</p></div>
+<div class="card grey"><span class="ms big-icon">route</span><h4>Accesibilidad</h4>Cómo se llega: aleatorio o secuencial, local o red.<p class="muted">SSD al instante; cinta, avanzando.</p></div>
+</div>
+
+<div class="callout key">Mejorar un factor suele empeorar otro o subir el precio. No hay un almacenamiento «mejor», sino el <b>adecuado para cada uso</b>.</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#32-medios-de-almacenamiento" data-ref-title="3.2 Medios de almacenamiento" -->
+
+## 3.2 HDD, SSD y cinta
+
+<div class="cols c3">
+<div class="card grey">
+<h4><span class="ms">album</span> HDD</h4>
+<img style="height: 230px;" src="img/02/foto_hdd_interior.jpg" alt="Interior de un disco duro con plato y cabezal">
+<b>Platos</b> magnéticos que giran y un <b>cabezal</b> móvil.
+<p><span class="ok">+</span> Mucha capacidad, barato por TB<br><span class="bad">−</span> Golpes; acceso aleatorio lento</p>
+</div>
+<div class="card blue">
+<h4><span class="ms">memory</span> SSD</h4>
+<img style="height: 230px; object-fit: contain;" src="img/02/foto_ssd_m2.jpg" alt="SSD M.2 NVMe">
+Memoria <b>flash NAND</b>, sin piezas móviles.
+<p><span class="ok">+</span> Muy rápido, silencioso, resiste golpes<br><span class="bad">−</span> Más caro; las celdas se desgastan</p>
+</div>
+<div class="card orange">
+<h4><span class="ms">video_library</span> Cinta LTO</h4>
+<img style="height: 230px;" src="img/02/foto_cinta_lto.jpg" alt="Unidad y cinta LTO">
+Acceso <b>secuencial</b>. LTO-9: 18 TB.
+<p><span class="ok">+</span> Lo más barato, dura décadas, desconectada<br><span class="bad">−</span> Lenta; necesita unidad lectora</p>
+</div>
+</div>
+
+<p class="credit">Fotos: Evan-Amos (CC BY-SA 3.0), D-Kuru (CC BY-SA 4.0), Robert (CC BY 2.0), en Wikimedia Commons</p>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#discos-duros-hdd" data-ref-title="3.2 Discos duros (HDD): CMR y SMR" -->
+
+## CMR y SMR: cómo graba un HDD
+
+<img class="fig" style="max-height: 420px;" src="img/02/cmr_smr.svg" alt="Al reescribir una pista, un disco CMR escribe solo esa pista; un SMR reescribe todas las de la banda">
+
+<div class="cols">
+<div class="card green"><h4>CMR · grabación convencional</h4>Cada pista por separado. <b>Rendimiento estable</b>.</div>
+<div class="card red"><h4>SMR · grabación en tejas</h4>Pistas solapadas: más capacidad, pero escrituras aleatorias <b>muy lentas</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#unidades-de-estado-solido-ssd" data-ref-title="3.2 Unidades de estado sólido (SSD)" -->
+
+## SSD: bits por celda
+
+<div class="cols wide-left middle">
+<div>
+
+<div class="bars">
+<div class="bar-row" style="grid-template-columns: 210px 1fr;"><span><b>SLC</b> · 1 bit</span><div class="bar green" style="width: 100%;">Durabilidad muy alta</div></div>
+<div class="bar-row" style="grid-template-columns: 210px 1fr;"><span><b>MLC</b> · 2 bits</span><div class="bar green" style="width: 75%;">Alta</div></div>
+<div class="bar-row" style="grid-template-columns: 210px 1fr;"><span><b>TLC</b> · 3 bits</span><div class="bar orange" style="width: 50%;">Media</div></div>
+<div class="bar-row" style="grid-template-columns: 210px 1fr;"><span><b>QLC</b> · 4 bits</span><div class="bar red" style="width: 28%;">Baja</div></div>
+</div>
+
+</div>
+<div>
+<div class="callout key" style="margin-top: 0;">Más bits por celda → <b>más capacidad</b> y <b>menos precio</b>, pero <b>menos velocidad</b> y <b>menos durabilidad</b>.</div>
+<div class="callout">La mayoría de SSD actuales son <b>TLC</b>. Los <b>QLC</b>, para datos que se leen mucho y se escriben poco.</div>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#formatos-fisicos" data-ref-title="3.3 Formatos físicos" -->
+
+## 3.3 Formatos: ¿cabe en el equipo?
+
+<div class="cols middle" style="grid-template-columns: 5fr 8fr;">
+<div>
+
+| Formato | Dónde |
+| :--- | :--- |
+| **3,5"** | PC, NAS, servidores de almacenamiento |
+| **2,5"** | Portátiles, servidores |
+| **M.2** | Tarjeta en la placa. **2280** = 22 × 80 mm |
+| **U.2** | Como un 2,5", pero NVMe. Servidores, en caliente |
+
+</div>
+<div>
+<img class="fig" style="max-height: 520px;" src="img/02/formatos_disco.svg" alt="Formatos de disco a escala y muescas del conector M.2">
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#interfaces" data-ref-title="3.3 Interfaces" -->
+
+## Interfaces: ¿se puede conectar?
+
+| Interfaz | Velocidad máxima | Uso |
+| :--- | :--- | :--- |
+| **SATA III** | 6 Gb/s (≈ 600 MB/s) | HDD y SSD domésticos, NAS |
+| **SAS** | 12 o 24 Gb/s | Servidores: más fiable, **dos conexiones** por disco |
+| **NVMe** sobre PCIe | ≈ 7 GB/s con PCIe 4.0 | SSD de alto rendimiento |
+
+<img class="fig photo" src="img/02/foto_sas_vs_sata.jpg" alt="Conector SAS sin hueco frente a conector SATA con hueco" style="max-height: 220px;">
+<p class="credit">SAS (sin hueco) frente a SATA (con hueco). Foto: Gmelander, CC BY-SA 3.0</p>
+
+<div class="cols">
+<div class="callout warning" style="margin-top: 0;"><b>SAS admite SATA, pero no al revés.</b> Una bahía SAS acepta discos SATA; en una bahía SATA un disco SAS ni encaja.</div>
+<div class="callout" style="margin-top: 0;"><b>Gb/s</b> (interfaces) ≠ <b>MB/s</b> (discos). 1 byte = 8 bits: 6 Gb/s ≈ 600 MB/s útiles.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#interfaz-nvme" data-ref-title="3.3 Interfaz NVMe" -->
+
+## NVMe y la trampa del M.2
+
+<div class="cols middle">
+<div>
+
+**NVMe** no es un conector: es el **protocolo** con el que el SSD habla directamente por **PCIe**. Va en formato **M.2** (PC) o **U.2** (servidores).
+
+<img class="fig short photo" src="img/02/foto_m2_ranura.jpg" alt="SSD NVMe en una ranura M.2">
+<p class="credit">Foto: Ilya Plekhanov, CC BY-SA 4.0</p>
+
+</div>
+<div>
+
+<div class="callout warning" style="margin-top: 0;"><b>M.2 no siempre es NVMe.</b> Hay SSD M.2 <b>SATA</b> (≈ 550 MB/s).</div>
+
+<div class="cols">
+<div class="card blue"><span class="ms big-icon">counter_1</span><b>Una muesca</b><br><i>M key</i>: NVMe</div>
+<div class="card orange"><span class="ms big-icon">counter_2</span><b>Dos muescas</b><br><i>B+M key</i>: casi siempre SATA</div>
+</div>
+
+<div class="callout tip">Comprueba en la ficha del SSD <b>y</b> en el manual de la placa que los dos son <b>NVMe</b>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#34-capacidad-multiplos-decimales-y-binarios" data-ref-title="3.4 Capacidad: múltiplos decimales y binarios" -->
+
+## 3.4 ¿Dónde está mi espacio?
+
+<div class="cols middle">
+<div>
+
+| Fabricante (SI) | Sistema operativo (IEC) |
+| :--- | :--- |
+| 1 kB = 10³ bytes | 1 KiB = 2¹⁰ = 1024 bytes |
+| 1 GB = 10⁹ bytes | 1 GiB = 2³⁰ bytes |
+| 1 TB = 10¹² bytes | 1 TiB = 2⁴⁰ bytes |
+
+</div>
+<div>
+
+<div class="big-nums">
+<div><b>1 TB</b>en la caja del disco</div>
+<div class="orange"><b>931</b>GiB en Windows («931 GB»)</div>
+</div>
+
+</div>
+</div>
+
+<div class="callout key">No falta espacio: es <b>la misma cantidad</b> medida con otra unidad. 10¹² / 2³⁰ ≈ 931.</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#35-rendimiento" data-ref-title="3.5 Rendimiento" -->
+
+## 3.5 Secuencial frente a aleatorio
+
+<div class="cols c3">
+<div class="card blue"><span class="ms big-icon">movie</span><b>Secuencial (MB/s)</b><br>Datos <b>seguidos</b>: copiar un vídeo. La cifra grande de la caja.</div>
+<div class="card orange"><span class="ms big-icon">grain</span><b>Aleatorio (IOPS)</b><br>Bloques <b>pequeños y dispersos</b> de 4 KiB: arrancar el SO, bases de datos, VM.</div>
+<div class="card grey"><span class="ms big-icon">timer</span><b>Latencia</b><br>Lo que tarda en responder. En un HDD, mover el cabezal.</div>
+</div>
+
+| | HDD 7200 RPM | SSD SATA | SSD NVMe PCIe 4.0 |
+| :--- | :---: | :---: | :---: |
+| Secuencial | 150-280 MB/s | ≈ 550 MB/s | 5000-7000 MB/s |
+| Aleatoria 4 KiB | **80-200 IOPS** | **80 000-100 000 IOPS** | 500 000-1 000 000 IOPS |
+| Latencia | 5-10 ms | ≈ 0,1 ms | ≈ 0,02-0,05 ms |
+
+<div class="callout tip">En secuencial, un SSD SATA es 2-3 veces más rápido que un HDD. En aleatorio, <b>unas 500 veces</b>: por eso transforma un PC antiguo.</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#mtbf-y-afr" data-ref-title="3.6 MTBF y AFR" -->
+
+## 3.6 Fiabilidad: MTBF y AFR
+
+<div class="cols middle">
+<div>
+
+- **MTBF**: horas medias entre fallos en una **población grande** de discos. 1 000 000 h (doméstico) a 2 500 000 h (empresa).
+- **AFR**: % de discos que fallan en un año. Más fácil de entender.
+
+<div class="formula">AFR (%) ≈ 8760 / MTBF × 100</div>
+
+</div>
+<div>
+
+<div class="callout warning" style="margin-top: 0;"><b>Error típico</b>: MTBF de 1 000 000 h <b>no</b> significa que el disco dure 114 años.</div>
+
+<div class="big-nums">
+<div><b>1000</b>discos en un CPD</div>
+<div class="orange"><b>≈ 9</b>fallos al año (AFR 0,88 %)</div>
+</div>
+
+<p class="small muted">Los datos reales suelen ser peores: Backblaze mide un AFR medio en torno al 1,7 %.</p>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#condiciones-de-uso-horas-al-ano-y-carga-de-trabajo" data-ref-title="3.6 Condiciones de uso, URE y durabilidad" -->
+
+## Uso, errores de lectura y desgaste
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">schedule</span> Horas y carga</h4>
+<b>Horas al año</b>: PC ≈ 2400 h; NAS y servidor 8760 h (24×7).<br>
+<b>Carga de trabajo</b>: TB leídos + escritos al año.<p class="muted">200 GB/día × 365 ≈ 73 TB/año</p></div>
+<div class="card orange"><h4><span class="ms">report</span> URE</h4>
+<b>Unrecoverable Read Error</b> (error de lectura irrecuperable): un sector que el disco <b>no consigue leer</b>. Como máximo uno cada <b>10¹⁴ bits</b> (≈ 12,5 TB) en discos domésticos y NAS; <b>10¹⁵</b> en empresa.<p class="muted">Clave al reconstruir un RAID.</p></div>
+<div class="card green"><h4><span class="ms">battery_5_bar</span> SSD: TBW y DWPD</h4>
+<b>TBW</b>: TB escribibles en la garantía.<br><b>DWPD</b>: discos completos por día.<p class="muted">Garantía: años <b>o</b> TBW, lo que llegue antes.</p></div>
+</div>
+
+<div class="formula">TBW = DWPD × capacidad (TB) × 365 × años de garantía</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#gamas-de-hdd" data-ref-title="3.7 Gamas de HDD" -->
+
+## 3.7 Gamas de HDD
+
+<table class="compact">
+<thead><tr><th></th><th>PC</th><th>NAS</th><th>NAS profesional</th><th>Vigilancia</th><th>Empresa (CPD)</th></tr></thead>
+<tbody>
+<tr><td><b>Ejemplos</b></td><td>BarraCuda, WD Blue</td><td>IronWolf, WD Red Plus</td><td>IronWolf Pro, Red Pro</td><td>SkyHawk, WD Purple</td><td>Exos, Ultrastar</td></tr>
+<tr><td><b>Horas al año</b></td><td>≈ 2400</td><td>8760</td><td>8760</td><td>8760</td><td>8760</td></tr>
+<tr><td><b>Carga</b></td><td>≈ 55 TB/año</td><td>≈ 180 TB/año</td><td>≈ 300 TB/año</td><td>≈ 180 TB/año</td><td>≈ 550 TB/año</td></tr>
+<tr><td><b>MTBF</b></td><td>No suele darse</td><td>≈ 1 M h</td><td>1-1,2 M h</td><td>≈ 1 M h</td><td>2-2,5 M h</td></tr>
+<tr><td><b>Grabación</b></td><td><span class="bad">A menudo SMR</span></td><td>CMR</td><td>CMR</td><td>Según modelo</td><td>CMR</td></tr>
+<tr><td><b>ERC / TLER</b></td><td><span class="bad">No</span></td><td><span class="ok">Sí</span></td><td><span class="ok">Sí</span></td><td>Según modelo</td><td><span class="ok">Sí</span></td></tr>
+<tr><td><b>Garantía</b></td><td>2 años</td><td>3 años</td><td>5 años</td><td>3 años</td><td>5 años</td></tr>
+</tbody>
+</table>
+
+<div class="cols c3">
+<div class="card grey"><b>ERC / TLER</b>: deja de insistir con un sector malo y avisa al RAID. Un disco de PC insiste minutos y el RAID lo expulsa.</div>
+<div class="card grey"><b>Sensores de vibración</b>: compensan los discos vecinos en un NAS con muchas bahías.</div>
+<div class="card grey"><b>Firmware de vigilancia</b>: prefiere seguir grabando vídeo a reintentar. No para datos de empresa.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#gamas-de-ssd" data-ref-title="3.7 Gamas de SSD" -->
+
+## Gamas de SSD y el caso WD Red
+
+<div class="cols">
+<div>
+
+| | Cliente | Centro de datos |
+| :--- | :--- | :--- |
+| DWPD | ≈ 0,3 | 1 a 3 o más |
+| Rendimiento | Picos (caché) | **Sostenido** |
+| **PLP** | No | **Sí** |
+| Garantía | 3-5 años o TBW | 5 años o TBW |
+
+<div class="callout"><b>PLP</b>: condensadores que terminan de escribir si se va la luz. Es un «SAI dentro del disco».</div>
+
+</div>
+<div>
+
+<div class="callout case" style="margin-top: 0;"><b>WD Red SMR (2020)</b>: Western Digital puso discos <b>SMR</b> en su gama NAS sin indicarlo en la ficha. En un RAID, las reconstrucciones tardaban días o expulsaban el disco. Desde entonces, la gama CMR se llama <b>WD Red Plus</b>.</div>
+
+<div class="callout warning">Para un NAS o un RAID, compra siempre <b>CMR</b> y compruébalo en la ficha.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#primero-el-uso" data-ref-title="3.8 Cómo elegir un disco" -->
+
+## 3.8 Primero, el uso
+
+<img class="fig" src="img/02/elegir_disco.svg" alt="Tipo y gama de disco recomendados según el uso" style="max-height: 560px;">
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#despues-la-ficha-tecnica" data-ref-title="3.8 La ficha técnica" -->
+
+## Después, la ficha técnica (en inglés)
+
+<div class="cols">
+<div class="card grey">
+<h4><span class="ms">hard_drive</span> Seagate Exos X16 · 16 TB</h4>
+
+| En la ficha | Qué nos dice |
+| :--- | :--- |
+| *Spindle Speed* 7200 RPM | HDD rápido |
+| *Random 4K* 170 / 440 IOPS | Cientos, no miles |
+| *Power-On Hours* 8760 | 24×7 |
+| *MTBF* 2,5 M h | AFR 0,35 % |
+| *Nonrecoverable Read Errors* 10E15 | URE de empresa |
+| *Recording* Perpendicular | CMR: vale para RAID |
+
+</div>
+<div class="card blue">
+<h4><span class="ms">memory</span> Samsung PM9A3 · 3,84 TB</h4>
+
+| En la ficha | Qué nos dice |
+| :--- | :--- |
+| PCIe Gen4, NVMe, U.2 | Bahía de servidor |
+| V-NAND **TLC** | Precio y durabilidad |
+| *4KB Ran. Read* 1 M IOPS | Bases de datos, VM |
+| *TBW* 7008 TB | ≈ **1 DWPD** |
+| *Power loss protection* | PLP: sí |
+| *Warranty* 5 años o TBW | Lo que llegue antes |
+
+</div>
+</div>
+
+<div class="callout tip">Si la ficha <b>no publica</b> el MTBF, la grabación o las horas al año, desconfía. Busca el <i>product manual</i>.</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#lista-de-comprobacion" data-ref-title="3.8 Lista de comprobación" -->
+
+## Antes de comprar un disco
+
+<div class="cols">
+<div>
+
+- <span class="ms" style="color: var(--green);">check_box</span> **Formato**: ¿cabe? (3,5", 2,5", M.2, U.2)
+- <span class="ms" style="color: var(--green);">check_box</span> **Interfaz**: ¿la admite? (SATA, SAS, NVMe)
+- <span class="ms" style="color: var(--green);">check_box</span> **Gama** según el uso
+- <span class="ms" style="color: var(--green);">check_box</span> **Horas al año** y **carga de trabajo**
+- <span class="ms" style="color: var(--green);">check_box</span> HDD en RAID: **CMR** y **ERC/TLER**
+- <span class="ms" style="color: var(--green);">check_box</span> SSD: **TBW/DWPD** y **PLP** en servidor
+- <span class="ms" style="color: var(--green);">check_box</span> ¿Importan los **MB/s** o las **IOPS**?
+- <span class="ms" style="color: var(--green);">check_box</span> Capacidad, garantía y precio por TB
+
+</div>
+<div class="card red">
+<h4><span class="ms">error</span> Errores típicos</h4>
+<ul>
+<li>HDD de PC en un NAS 24×7</li>
+<li>HDD <b>SMR</b> en un RAID</li>
+<li>SSD QLC o de cliente en un servidor con muchas escrituras</li>
+<li>M.2 SATA cuando se quería NVMe</li>
+<li>Disco SAS en una bahía SATA</li>
+<li>Mirar solo los MB/s de la caja</li>
+</ul>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#39-monitorizacion-smart" data-ref-title="3.9 Monitorización SMART" -->
+
+## 3.9 SMART: avisar antes del fallo
+
+<div class="cols wide-left">
+<div>
+
+<table class="compact">
+<thead><tr><th>Atributo</th><th>Indica</th><th>Alarma</th></tr></thead>
+<tbody>
+<tr><td><b>Reallocated Sectors</b></td><td>Sectores dañados sustituidos</td><td>&gt; 0 y crece</td></tr>
+<tr><td><b>Current Pending Sector</b></td><td>Sectores dudosos (HDD)</td><td>&gt; 0</td></tr>
+<tr><td><b>Offline Uncorrectable</b></td><td>Sectores ilegibles (HDD)</td><td>&gt; 0</td></tr>
+<tr><td><b>Wear Leveling / % Used</b></td><td>Desgaste del SSD</td><td>Cerca del 100 %</td></tr>
+<tr><td><b>Temperature</b></td><td>Temperatura actual</td><td>&gt; 50 °C seguido</td></tr>
+<tr><td><b>Power-On Hours</b></td><td>Edad del disco</td><td>Informativo</td></tr>
+</tbody>
+</table>
+
+```bash
+sudo smartctl -H /dev/sda    # PASSED o FAILED
+sudo smartctl -a /dev/nvme0  # todos los atributos
+```
+
+</div>
+<div>
+
+<div class="big-nums" style="flex-direction: column;">
+<div class="orange"><b>36 %</b>de los discos que fallaron no mostraban ningún error SMART (Google, 2007)</div>
+</div>
+
+<div class="callout warning">SMART ayuda, pero <b>no sustituye</b> a la redundancia ni a las copias.</div>
+
+<div class="callout"><b>Windows</b>: CrystalDiskInfo.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.almacenamiento.html#39-monitorizacion-smart" data-ref-title="Ejercicio 5: Interpretar SMART" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+Dos discos de un servidor muestran:
+
+```text
+Disco A:  Reallocated_Sector_Ct 0    Current_Pending_Sector 0   Power_On_Hours 31200
+Disco B:  Reallocated_Sector_Ct 148  Current_Pending_Sector 8   Power_On_Hours 29800
+```
+
+¿Qué harías con cada uno?
+
+</div>
+
+<div class="answer fragment"><b>A</b>: sano, unos 3,5 años encendido; vigilar y planificar su renovación. <b>B</b>: se está degradando. Comprobar que la copia está al día y <b>sustituirlo cuanto antes</b>; si está en un RAID, antes de que falle otro.</div>
+
+--
+
+## Ideas clave del almacenamiento
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">album</span> Medios</h4>HDD: capacidad barata. SSD: velocidad. Cinta: archivo y copias.</div>
+<div class="card blue"><h4><span class="ms">cable</span> Encaje</h4>Formato (3,5", 2,5", M.2, U.2) e interfaz (SATA, SAS, NVMe).</div>
+<div class="card orange"><h4><span class="ms">speed</span> Rendimiento</h4>MB/s para ficheros grandes; <b>IOPS</b> para el día a día.</div>
+<div class="card orange"><h4><span class="ms">monitoring</span> Fiabilidad</h4>MTBF ≠ vida. AFR, URE, TBW y horas al año.</div>
+<div class="card green"><h4><span class="ms">category</span> Gama</h4>La del uso. Para RAID: <b>CMR</b> y <b>ERC/TLER</b>.</div>
+<div class="card green"><h4><span class="ms">monitor_heart</span> SMART</h4>Avisa de muchos fallos, no de todos.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="4 · RAID y almacenamiento en red" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #0277bd 100%)" -->
+
+<div class="box-divider">
+<div class="num">4</div>
+<h2>Almacenamiento redundante y en red</h2>
+<p class="lead">Todos los discos acaban fallando. La respuesta es la redundancia.</p>
+<div class="chips"><span>Striping · Espejo · Paridad</span><span>RAID 0, 1, 5, 6</span><span>RAID 10, 0+1, 50</span><span>Ventana de riesgo</span><span>Elegir RAID</span><span>DAS · NAS · SAN</span><span>iSCSI</span><span>Nube</span><span>Hiperconvergencia</span></div>
+<a class="notes-link" href="4.raid.html"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#41-raid-conceptos-basicos" data-ref-title="4.1 RAID: conceptos básicos" -->
+
+## 4.1 RAID: tres técnicas
+
+**RAID** (*Redundant Array of Independent Disks*): varios discos que el sistema ve como **uno solo**.
+
+<div class="cols c3">
+<div class="card blue"><span class="ms big-icon">view_column</span><h4>Striping</h4>Reparte los datos entre discos para leer y escribir <b>en paralelo</b>.</div>
+<div class="card green"><span class="ms big-icon">content_copy</span><h4>Mirroring (espejo)</h4>Escribe <b>los mismos</b> datos en dos o más discos.</div>
+<div class="card orange"><span class="ms big-icon">calculate</span><h4>Paridad</h4>Un dato <b>calculado</b> que permite reconstruir un disco perdido.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#como-funciona-la-paridad" data-ref-title="4.1 Cómo funciona la paridad" -->
+
+## La paridad con XOR
+
+<img class="fig" style="max-height: 480px;" src="img/02/raid5_paridad.svg" alt="Paridad XOR: si se pierde un valor, se recalcula con los demás">
+
+<div class="callout key"><b>XOR (⊕)</b>: 1 si el número de unos es impar, 0 si es par. Si se pierde <b>uno</b> de los valores, se recalcula con los demás.</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#raid-por-hardware-o-por-software" data-ref-title="4.1 RAID por hardware o por software; hot swap y hot spare" -->
+
+## Hardware o software · Hot swap y hot spare
+
+<div class="cols">
+<div>
+
+| | Hardware | Software |
+| :--- | :--- | :--- |
+| Quién | **Controladora** RAID | El sistema operativo |
+| Ejemplos | Dell PERC, HPE Smart Array | `mdadm`, ZFS, Espacios de almacenamiento |
+| + | No usa CPU; caché con batería | Gratis, flexible |
+| − | Si falla, otra compatible | Algo de CPU |
+
+</div>
+<div>
+
+<img class="fig photo" style="max-height: 370px;" src="img/02/foto_servidores_bahias.jpg" alt="Servidores con bahías de discos intercambiables en caliente">
+<p class="credit">Foto: Dell Inc., CC BY-SA 2.0</p>
+
+- **Hot swap**: cambiar un disco **sin apagar**.
+- **Hot spare**: disco de reserva que **sustituye solo** al averiado y empieza a reconstruir.
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#cual-se-usa-hoy" data-ref-title="4.1 ¿Cuál se usa hoy?" -->
+
+## ¿Tarjeta RAID o RAID por software?
+
+<div class="cols">
+<div class="card green">
+<h4><span class="ms">thumb_up</span> Lo habitual hoy: software</h4>
+<ul>
+<li><b>ZFS</b> (TrueNAS, Proxmox), <code>mdadm</code>, Espacios de almacenamiento.</li>
+<li>Las CPU actuales calculan la paridad <b>sin esfuerzo</b>.</li>
+<li>Los discos se leen en <b>cualquier equipo</b>: no dependes de una controladora.</li>
+<li>ZFS comprueba la <b>integridad</b> de cada bloque.</li>
+<li>Con SSD <b>NVMe</b>, una tarjeta RAID sería un cuello de botella.</li>
+</ul>
+</div>
+<div class="card blue">
+<h4><span class="ms">memory</span> Cuándo tiene sentido la tarjeta</h4>
+<ul>
+<li>Servidores <b>Windows</b> o <b>VMware ESXi</b> con discos locales (ESXi no trae RAID por software).</li>
+<li>Siempre con <b>caché protegida</b> por batería o memoria flash.</li>
+<li>Repuesto: otra controladora <b>compatible</b>.</li>
+</ul>
+<img src="img/02/foto_controladora_raid.jpg" alt="Controladora RAID por hardware con procesador, caché y conectores para 8 discos" style="height: 120px; object-fit: contain; background: #ffffff;">
+<p class="credit" style="margin: 0;">Controladora LSI MegaRAID. Foto: Dmitry Nosachev, CC BY-SA 4.0</p>
+</div>
+</div>
+
+<div class="cols">
+<div class="callout warning"><b>ZFS nunca detrás de una tarjeta RAID</b>: necesita ver cada disco. Se conectan con una <b>HBA</b> (o la tarjeta en modo HBA).</div>
+<div class="callout danger">Evita el <b>RAID de la placa base</b> (<i>fake RAID</i>): depende del sistema y de la placa, sin las ventajas de ninguno.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#42-niveles-raid-basicos" data-ref-title="4.2 RAID 0 y RAID 1" -->
+
+## 4.2 RAID 0 y RAID 1
+
+<p class="small muted">n = número de discos · C = capacidad de cada uno</p>
+
+<div class="cols">
+<div class="card red">
+<h4><span class="ms">bolt</span> RAID 0 · striping</h4>
+<div class="cols middle" style="grid-template-columns: 1.3fr 1fr; gap: 12px;">
+<img class="fig" style="max-height: 400px;" src="img/02/raid0.svg" alt="RAID 0: bloques repartidos entre dos discos">
+<div>Mín. <b>2</b> · Capacidad <b>n × C</b><br>Fallos tolerados: <b>0</b><br>Máximo rendimiento.<br><span class="bad">Si falla uno, se pierde todo.</span></div>
+</div>
+<p class="muted">Datos temporales: render, cachés.</p>
+</div>
+<div class="card green">
+<h4><span class="ms">content_copy</span> RAID 1 · espejo</h4>
+<div class="cols middle" style="grid-template-columns: 1.3fr 1fr; gap: 12px;">
+<img class="fig" style="max-height: 400px;" src="img/02/raid1.svg" alt="RAID 1: los mismos bloques en dos discos">
+<div>Mín. <b>2</b> · Capacidad <b>C</b><br>Fallos tolerados: <b>n − 1</b><br>Sencillo, reconstrucción rápida.<br>Solo usa un disco de capacidad.</div>
+</div>
+<p class="muted">Disco del sistema en servidores.</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#raid-5-paridad-distribuida" data-ref-title="4.2 RAID 5 y RAID 6" -->
+
+## RAID 5 y RAID 6
+
+<div class="cols">
+<div class="card blue">
+<h4><span class="ms">calculate</span> RAID 5 · paridad distribuida</h4>
+<img class="fig" style="max-height: 390px;" src="img/02/raid5.svg" alt="RAID 5: datos y paridad repartidos entre tres discos">
+Mín. <b>3</b> · Capacidad <b>(n − 1) × C</b> · Tolera <b>1</b><br>
+Buen equilibrio. Escrituras pequeñas lentas (<b>4</b> operaciones). <span class="bad">Un 2.º fallo al reconstruir lo pierde todo.</span>
+</div>
+<div class="card orange">
+<h4><span class="ms">functions</span> RAID 6 · doble paridad</h4>
+<img class="fig" style="max-height: 390px;" src="img/02/raid6.svg" alt="RAID 6: dos bloques de paridad por banda en cuatro discos">
+Mín. <b>4</b> · Capacidad <b>(n − 2) × C</b> · Tolera <b>2</b><br>
+Escrituras pequeñas aún más lentas (<b>6</b>). <span class="ok">Para discos grandes</span>, donde reconstruir dura horas.
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#43-raid-anidados" data-ref-title="4.3 RAID anidados: 10 y 0+1" -->
+
+## 4.3 RAID 10 frente a RAID 0+1
+
+<div class="cols">
+<div class="card green">
+<h4><span class="ms">thumb_up</span> RAID 10 (1+0)</h4>
+<img class="fig" src="img/02/raid10.svg" alt="RAID 10: parejas en espejo con los datos repartidos entre ellas" style="max-height: 362px;">
+Espejos (RAID 1) abajo, striping (RAID 0) arriba. Mín. <b>4</b> (par) · <b>n/2 × C</b>.<br>Solo es grave si falla el <b>compañero de espejo</b>. Escrituras pequeñas rápidas: bases de datos y VM.
+</div>
+<div class="card red">
+<h4><span class="ms">thumb_down</span> RAID 0+1</h4>
+<img class="fig" src="img/02/raid01.svg" alt="RAID 0+1: dos RAID 0 en espejo" style="max-height: 362px;">
+Dos RAID 0 en espejo. Misma capacidad.<br>Al fallar un disco cae <b>toda su mitad</b>: cualquier fallo del otro lado lo pierde todo.
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#raid-50-50" data-ref-title="4.3 RAID 50" -->
+
+## RAID 50 (5+0)
+
+<div class="cols middle" style="grid-template-columns: 1fr 2fr;">
+<div>
+
+Varios **RAID 5** unidos con **RAID 0**.
+
+- Mín. **6** discos (2 grupos de 3).
+- Capacidad **(n − g) × C**, g = grupos.
+- Tolera **1** seguro; hasta uno **por grupo**.
+- Más rendimiento que un RAID 5 grande; reconstruir solo afecta a **un grupo**.
+- <span class="bad">Dos fallos en el mismo grupo: se pierde todo.</span>
+
+</div>
+<div>
+<img class="fig" style="max-height: 520px;" src="img/02/raid50.svg" alt="RAID 50: dos grupos RAID 5 unidos con RAID 0">
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#43-raid-anidados" data-ref-title="Ejercicio 1: Capacidad y tolerancia" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+Tienes **6 discos de 4 TB**. ¿Qué capacidad útil y cuántos fallos toleras en RAID 0, 5, 6, 10 y 50?
+
+</div>
+
+<div class="fragment">
+
+| Nivel | Capacidad útil | Fallos tolerados |
+| :--- | :--- | :--- |
+| RAID 0 | 6 × 4 = **24 TB** | Ninguno |
+| RAID 5 | 5 × 4 = **20 TB** | 1 |
+| RAID 6 | 4 × 4 = **16 TB** | 2 cualesquiera |
+| RAID 10 | 3 × 4 = **12 TB** | 1 seguro; hasta 3 en espejos distintos |
+| RAID 50 (2 × 3) | 4 × 4 = **16 TB** | 1 seguro; 2 en grupos distintos |
+
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#44-reconstruccion-la-ventana-de-riesgo" data-ref-title="4.4 Reconstrucción: la ventana de riesgo" -->
+
+## 4.4 RAID degradado y reconstrucción
+
+<div class="steps orange">
+<div><b>1. Falla un disco</b>El RAID queda <b>degradado</b>: funciona, pero sin toda su redundancia.</div>
+<div><b>2. Se cambia</b>Disco nuevo (o el <i>hot spare</i> entra solo).</div>
+<div><b>3. Reconstruye</b>Recalcula su contenido con los demás. Va <b>más lento</b>.</div>
+</div>
+
+| Nivel | Si falla otro disco durante la reconstrucción |
+| :--- | :--- |
+| RAID 1 (2 discos) · RAID 5 | <span class="bad">Se pierde todo</span>. En RAID 5 basta un <b>sector ilegible</b>. |
+| RAID 6 | <span class="ok">Aguanta</span>: le queda una paridad. |
+| RAID 10 | Solo es grave si es su **compañero de espejo**. |
+| RAID 0+1 · RAID 50 | Grave si es de la **otra mitad** · del **mismo grupo**. |
+
+--
+
+<!-- .slide: data-ref="4.raid.html#cuanto-dura" data-ref-title="4.4 Cuánto dura" -->
+
+## La ventana de riesgo
+
+<img class="fig" style="max-height: 450px;" src="img/02/ventana_riesgo.svg" alt="Tiempo degradado: esperando a que alguien se entere, esperando el disco y reconstruyendo">
+
+<div class="cols">
+<div><div class="formula" style="margin-top: 0;">Tiempo mínimo ≈ capacidad / velocidad<br><span class="small">12 TB a 200 MB/s ≈ 17 h</span></div></div>
+<div><div class="callout warning" style="margin-top: 0;">La ventana empieza cuando el disco <b>falla</b>, no cuando se cambia. Casi todo el tiempo se pierde <b>esperando</b>.</div></div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#por-que-el-segundo-fallo-es-mas-probable-de-lo-que-parece" data-ref-title="4.4 Por qué el segundo fallo es más probable" -->
+
+## ¿Por qué el segundo fallo es tan probable?
+
+<div class="cols c3">
+<div class="card orange"><span class="ms big-icon">inventory_2</span><b>Mismo lote, misma edad</b><br>Comprados juntos y con las mismas horas.</div>
+<div class="card orange"><span class="ms big-icon">local_fire_department</span><b>Más esfuerzo</b><br>Horas leyendo sin parar, con más calor y vibración.</div>
+<div class="card red"><span class="ms big-icon">report</span><b>Errores de lectura (URE)</b><br><i>Unrecoverable Read Error</i>: un sector que el disco <b>no consigue leer</b>. Las fichas admiten 1 cada 10¹⁴ bits (≈ 12,5 TB). Reconstruir un RAID 5 de 4 × 4 TB obliga a leer 12 TB: uno es <b>casi seguro</b>, y ya no queda paridad para recuperarlo.</div>
+</div>
+
+<div class="callout tip"><b>Reducir la ventana</b>: alertas al móvil, <b>hot spare</b>, discos de repuesto, <b>RAID 6 o 10</b> con discos grandes, lotes distintos, discos con URE de 1 por 10¹⁵ bits y la copia de seguridad al día antes de tocar nada.</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#45-simulador-raid" data-ref-title="4.5 Simulador RAID" -->
+
+## 4.5 Pruébalo en el simulador
+
+<div class="cols middle">
+<div>
+
+Los apuntes incluyen un **simulador RAID**: elige nivel, número de discos, capacidad y tipo, y **pulsa un disco** para averiarlo.
+
+<a class="notes-link" href="4.raid.html#45-simulador-raid" style="display: inline-block; padding: 10px 20px; border-radius: 8px; color: #fff; background: var(--blue);"><span class="ms">play_circle</span> Abrir el simulador</a>
+
+</div>
+<div>
+
+<div class="callout"><b>Penalización de escritura</b>: cada escritura pequeña cuesta <b>4</b> operaciones en RAID 5, <b>6</b> en RAID 6 y <b>2</b> en un espejo.</div>
+
+<div class="callout tip">Prueba: 6 discos en RAID 10 frente a RAID 0+1, avería el disco 0 y mira qué otros discos pueden fallar.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#comparativa-de-los-niveles" data-ref-title="4.6 Comparativa de los niveles" -->
+
+## 4.6 Todos los niveles comparados
+
+<p class="small muted" style="margin-top: 0;">Velocidad respecto a <b>un solo disco</b>, con <b>n</b> discos (g = grupos en RAID 50). La lectura mejora en todos los niveles: los discos leen a la vez.</p>
+
+<table>
+<thead><tr><th>Nivel</th><th>Mín.</th><th>Capacidad</th><th>Tolera</th><th>Escritura grande<br>(secuencial)</th><th>Escritura pequeña<br>(aleatoria)</th><th>Otro fallo al reconstruir</th></tr></thead>
+<tbody>
+<tr><td><b>RAID 0</b></td><td>2</td><td>n × C</td><td>0</td><td>n ×</td><td>n ×</td><td>El primer fallo ya pierde todo</td></tr>
+<tr><td><b>RAID 1</b></td><td>2</td><td>C</td><td>n − 1</td><td>1 ×</td><td>1 ×</td><td>Con 2 discos, se pierde todo</td></tr>
+<tr><td><b>RAID 5</b></td><td>3</td><td>(n − 1) × C</td><td>1</td><td><span class="ok">(n − 1) ×</span></td><td><span class="bad">n/4 ×</span></td><td><span class="bad">Se pierde todo</span></td></tr>
+<tr><td><b>RAID 6</b></td><td>4</td><td>(n − 2) × C</td><td>2</td><td><span class="ok">(n − 2) ×</span></td><td><span class="bad">n/6 ×</span></td><td><span class="ok">Aguanta</span></td></tr>
+<tr><td><b>RAID 10</b></td><td>4</td><td>n/2 × C</td><td>1 seguro</td><td>n/2 ×</td><td><span class="ok">n/2 ×</span></td><td>Grave si es su compañero</td></tr>
+<tr><td><b>RAID 0+1</b></td><td>4</td><td>n/2 × C</td><td>1 seguro</td><td>n/2 ×</td><td><span class="ok">n/2 ×</span></td><td>Grave si es de la otra mitad</td></tr>
+<tr><td><b>RAID 50</b></td><td>6</td><td>(n − g) × C</td><td>1 seguro</td><td><span class="ok">(n − g) ×</span></td><td><span class="bad">n/4 ×</span></td><td>Grave si es del mismo grupo</td></tr>
+</tbody>
+</table>
+
+<div class="callout key">Con paridad, los ficheros <b>grandes</b> se escriben rápido, pero cada escritura <b>pequeña</b> es cara. Con los mismos discos, RAID 10 hace el <b>doble</b> de escrituras pequeñas que RAID 5 y el <b>triple</b> que RAID 6.</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#45-simulador-raid" data-ref-title="4.5 Penalización de escritura" -->
+
+## ¿Por qué RAID 10 para bases de datos?
+
+<div class="cols">
+<div>
+
+### Operaciones por cada escritura pequeña
+
+<div class="steps green" style="margin-top: 8px;">
+<div><b>RAID 10 · 2</b>Escribe el dato en los dos discos del espejo.</div>
+</div>
+<div class="steps orange">
+<div><b>RAID 5 · 4</b>Lee el dato y la paridad antiguos; escribe el dato y la paridad nuevos.</div>
+</div>
+<div class="steps orange">
+<div><b>RAID 6 · 6</b>Lee el dato, P y Q antiguos; escribe el dato, P y Q nuevos. Cada paridad suma una lectura <b>y</b> una escritura.</div>
+</div>
+
+</div>
+<div>
+
+### Ejemplo con 8 discos HDD
+
+<div class="bars" style="margin: 8px 0;">
+<p class="small muted" style="margin: 0;">Cada disco: 180 IOPS y 250 MB/s. Escritura <b>pequeña</b>: bases de datos, máquinas virtuales</p>
+<div class="bar-row" style="grid-template-columns: 110px 1fr; margin: 8px 0;"><span>RAID 10</span><div class="bar green" style="width: 100%;">720 IOPS</div></div>
+<div class="bar-row" style="grid-template-columns: 110px 1fr; margin: 8px 0;"><span>RAID 5</span><div class="bar orange" style="width: 50%;">360 IOPS</div></div>
+<div class="bar-row" style="grid-template-columns: 110px 1fr; margin: 8px 0;"><span>RAID 6</span><div class="bar red" style="width: 33.3%;">240 IOPS</div></div>
+<p class="small muted" style="margin: 14px 0 0;">Escritura <b>grande</b>: copias, vídeo, archivo</p>
+<div class="bar-row" style="grid-template-columns: 110px 1fr; margin: 8px 0;"><span>RAID 10</span><div class="bar orange" style="width: 57%;">1000 MB/s</div></div>
+<div class="bar-row" style="grid-template-columns: 110px 1fr; margin: 8px 0;"><span>RAID 5</span><div class="bar green" style="width: 100%;">1750 MB/s</div></div>
+<div class="bar-row" style="grid-template-columns: 110px 1fr; margin: 8px 0;"><span>RAID 6</span><div class="bar green" style="width: 86%;">1500 MB/s</div></div>
+</div>
+
+</div>
+</div>
+
+<div class="callout tip">Una base de datos hace <b>miles de escrituras pequeñas</b> por segundo: ahí RAID 10 gana. Para ficheros grandes, RAID 5 y 6 escriben incluso <b>más rápido</b> y desperdician menos capacidad.</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#recomendaciones-segun-la-necesidad" data-ref-title="4.6 Recomendaciones según la necesidad" -->
+
+## ¿Qué RAID elijo?
+
+<div class="cols wide-left middle">
+<div>
+
+| Necesidad | Nivel |
+| :--- | :--- |
+| Disco del sistema en un servidor | <span class="pill green">RAID 1</span> |
+| NAS de oficina, 3-4 discos medianos | <span class="pill blue">RAID 5</span> |
+| NAS o cabina con discos de 8 TB o más | <span class="pill">RAID 6</span> |
+| Bases de datos, máquinas virtuales | <span class="pill green">RAID 10</span> |
+| Velocidad con datos que se pueden perder | <span class="pill red">RAID 0</span> |
+
+</div>
+<div>
+
+<div class="callout danger" style="font-size: 0.9em;"><b>RAID no es una copia de seguridad.</b> Un borrado, un ransomware, un fallo de la controladora o un incendio afectan <b>a la vez</b> a todos los discos.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#47-almacenamiento-en-red" data-ref-title="4.7 Almacenamiento en red" -->
+
+## 4.7 DAS, NAS y SAN
+
+<img class="fig" src="img/02/das_nas_san.svg" alt="Comparación de DAS, NAS y SAN" style="max-height: 500px;">
+
+<div class="cols c3 small">
+<div><b>DAS</b>: discos conectados a <b>un</b> equipo.</div>
+<div><b>NAS</b>: comparte <b>ficheros</b> por la red local.</div>
+<div><b>SAN</b>: red <b>dedicada</b> que da <b>bloques</b> a los servidores.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#47-almacenamiento-en-red" data-ref-title="4.7 NAS frente a SAN" -->
+
+## NAS frente a SAN
+
+<div class="cols wide-left">
+<div>
+
+| | NAS | SAN |
+| :--- | :--- | :--- |
+| Ofrece | **Ficheros** y carpetas | **Bloques**: discos virtuales (LUN) |
+| Protocolos | SMB, NFS | iSCSI, Fibre Channel |
+| Red | La red local | Red **dedicada** |
+| Quién la usa | Usuarios y equipos | Servidores |
+| Coste | Bajo | Alto |
+| Uso | Pymes, copias | CPD, virtualización |
+
+</div>
+<div>
+<img class="fig photo" style="max-height: 320px;" src="img/02/foto_nas.jpg" alt="NAS de dos bahías">
+<p class="credit">NAS de dos bahías. Foto: DYVER, CC BY-SA 4.0</p>
+<img class="fig photo" src="img/02/foto_cabina_san.jpg" alt="Cabina de discos de una SAN en un rack" style="margin-top: 12px;">
+<p class="credit">Cabina SAN de 24 bahías. Foto: Redline, CC BY-SA 3.0</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#iscsi-un-disco-por-la-red-ethernet" data-ref-title="4.7 iSCSI: un disco por la red Ethernet" -->
+
+## iSCSI: un disco por la red Ethernet
+
+<div class="chain">
+<div><span class="ms">computer</span><b>Initiator</b><br>Cliente (Windows y Linux lo traen)</div>
+<div class="arrow">⇄</div>
+<div class="orange"><span class="ms">lan</span><b>Red separada</b><br>Switch o VLAN · TCP 3260 · CHAP</div>
+<div class="arrow">⇄</div>
+<div class="green"><span class="ms">storage</span><b>Target</b><br>Cabina o NAS que ofrece la LUN</div>
+</div>
+
+<div class="cols">
+<div class="callout" style="margin-top: 0;">El cliente ve la <b>LUN</b> como un disco nuevo: él crea particiones y sistema de ficheros. En un NAS es al revés.</div>
+<div class="callout warning" style="margin-top: 0;"><b>Una LUN no es una carpeta compartida.</b> Dos equipos escribiendo la misma LUN corrompen el sistema de ficheros (salvo con un sistema de ficheros de clúster).</div>
+</div>
+
+<div class="callout danger">El tráfico iSCSI va <b>sin cifrar</b>: red separada de los usuarios y contraseña con <b>CHAP</b>.</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#48-almacenamiento-en-la-nube" data-ref-title="4.8 Almacenamiento en la nube" -->
+
+## 4.8 Almacenamiento en la nube
+
+<div class="cols c3">
+<div class="card blue"><span class="ms big-icon">deployed_code</span><h4>Objetos</h4>Ficheros con metadatos por URL o API. Casi ilimitado.<p class="muted">Amazon S3, Azure Blob</p></div>
+<div class="card blue"><span class="ms big-icon">hard_drive_2</span><h4>Bloques</h4>Discos virtuales para VM (como una SAN).<p class="muted">Amazon EBS, Azure Managed Disks</p></div>
+<div class="card blue"><span class="ms big-icon">folder_shared</span><h4>Ficheros</h4>Carpetas por SMB o NFS (como un NAS).<p class="muted">Amazon EFS, Azure Files</p></div>
+</div>
+
+<div class="cols">
+<div><span class="ok">+</span> Crece sin comprar hardware, alta disponibilidad, acceso desde cualquier lugar.<br><span class="bad">−</span> Depende de Internet, coste mensual, dependencia del proveedor.</div>
+<div class="callout warning" style="margin-top: 0;"><b>Datos personales</b>: RGPD. Saber el país, contrato de encargado del tratamiento, cifrado y control de acceso.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#49-almacenamiento-distribuido-y-definido-por-software" data-ref-title="4.9 Distribuido y definido por software" -->
+
+## 4.9 Distribuido, SDS e hiperconvergencia
+
+<div class="cols middle" style="grid-template-columns: 1fr 2.2fr;">
+<div>
+
+- **Distribuido**: datos repartidos y replicados entre **muchos servidores** (Ceph).
+- **SDS**: el **software** gestiona la redundancia con hardware estándar (Ceph, TrueNAS/ZFS).
+- **HCI**: cada servidor pone CPU, memoria **y discos**; el software los une (vSAN, Nutanix, Proxmox + Ceph).
+
+</div>
+<div>
+<img class="fig" style="max-height: 520px;" src="img/02/hiperconvergente.svg" alt="Almacenamiento tradicional con cabina aparte frente a hiperconvergente">
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.raid.html#47-almacenamiento-en-red" data-ref-title="Ejercicio 5: ¿NAS o SAN?" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+¿DAS, NAS o SAN?
+
+1. Una clínica dental de 6 empleados quiere una carpeta común para documentos y radiografías.
+2. Tres servidores de virtualización deben compartir los discos de las VM para moverlas sin pararlas.
+3. Un portátil necesita más espacio para fotos.
+
+</div>
+
+<div class="answer fragment"><b>1. NAS</b>: comparte ficheros por SMB, sencillo y barato. <b>2. SAN</b> (iSCSI o Fibre Channel): los hipervisores necesitan bloques compartidos. <b>3. DAS</b>: un disco USB externo basta.</div>
+
+--
+
+## Ideas clave de RAID y almacenamiento en red
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">storage</span> RAID</h4>Capacidad, rendimiento o tolerancia. <b>RAID 0 no tolera nada</b>.</div>
+<div class="card blue"><h4><span class="ms">calculate</span> Cómo</h4>RAID 1 y 10 copian; RAID 5 y 6 guardan <b>paridad</b>.</div>
+<div class="card orange"><h4><span class="ms">warning</span> Degradado</h4>Un 2.º fallo puede perderlo todo: alertas y <b>hot spare</b>.</div>
+<div class="card red"><h4><span class="ms">block</span> No es copia</h4>Borrados y ransomware afectan a <b>todos</b> los discos.</div>
+<div class="card green"><h4><span class="ms">lan</span> NAS y SAN</h4>NAS: ficheros en la red local. SAN: bloques por red dedicada.</div>
+<div class="card green"><h4><span class="ms">cloud</span> Nube y HCI</h4>El software reparte y replica los datos entre servidores.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Fin" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Fin de la parte 2</h2>
+<p class="lead">El RAID mantiene el servicio cuando falla un disco. Para todo lo demás hacen falta copias de seguridad.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Volver a los apuntes</a>
+<a class="notes-link" href="copias_borrado.slides.html"><span class="ms">arrow_forward</span> Parte 3: Copias y borrado seguro</a>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/slides.js"></script>
+</body>
+</html>

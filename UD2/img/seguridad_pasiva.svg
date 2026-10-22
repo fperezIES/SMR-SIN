@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Seguridad pasiva: los datos sobreviven al fallo">
+<title>Seguridad pasiva: los datos sobreviven al fallo</title>
+<defs>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#43a047"/></marker>
+</defs>
+<rect x="1" y="1" width="898" height="398" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="450" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Seguridad pasiva: los datos sobreviven al fallo</text>
+
+<!-- Amenazas -->
+<circle cx="80" cy="112" r="26" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<path d="M84,96 L72,114 L80,114 L76,128 L89,109 L81,109 Z" fill="#ef6c00"/>
+<text x="116" y="108" font-size="15" font-weight="700" fill="#263238">Apagón</text>
+<text x="116" y="125" font-size="12" fill="#546e7a">corte o pico eléctrico</text>
+
+<circle cx="80" cy="187" r="26" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<path d="M80,170 C93,182 93,190 91,195 C89,203 71,203 69,195 C67,189 72,181 75,185 C76,179 78,174 80,170 Z" fill="#ef6c00"/>
+<text x="116" y="183" font-size="15" font-weight="700" fill="#263238">Incendio</text>
+<text x="116" y="200" font-size="12" fill="#546e7a">o inundación</text>
+
+<circle cx="80" cy="262" r="26" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<rect x="67" y="246" width="26" height="32" rx="3" fill="#546e7a"/>
+<circle cx="80" cy="259" r="9" fill="#cfd8dc"/>
+<circle cx="80" cy="259" r="2" fill="#546e7a"/>
+<path d="M64,268 L74,261 L80,270 L86,262 L96,268" fill="none" stroke="#ef6c00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="116" y="258" font-size="15" font-weight="700" fill="#263238">Disco averiado</text>
+<text x="116" y="275" font-size="12" fill="#546e7a">todos acaban fallando</text>
+
+<circle cx="80" cy="337" r="26" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<rect x="68" y="325" width="24" height="4" rx="1" fill="#ef6c00"/>
+<rect x="76" y="321" width="8" height="4" rx="1" fill="#ef6c00"/>
+<path d="M70,331 L72,351 L88,351 L90,331 Z" fill="#ef6c00"/>
+<line x1="76" y1="335" x2="76" y2="347" stroke="#fff3e0" stroke-width="2"/>
+<line x1="84" y1="335" x2="84" y2="347" stroke="#fff3e0" stroke-width="2"/>
+<text x="116" y="333" font-size="15" font-weight="700" fill="#263238">Borrado o ransomware</text>
+<text x="116" y="350" font-size="12" fill="#546e7a">error humano o malware</text>
+
+<!-- Flechas de las amenazas contra el escudo -->
+<path d="M290,118 L336,124" fill="none" stroke="#ef6c00" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#aO)"/>
+<path d="M248,190 L336,190" fill="none" stroke="#ef6c00" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#aO)"/>
+<path d="M290,262 L348,256" fill="none" stroke="#ef6c00" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#aO)"/>
+<path d="M300,330 L394,322" fill="none" stroke="#ef6c00" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#aO)"/>
+
+<!-- Escudo con el rack y el SAI -->
+<path d="M450,72 C500,92 530,98 552,98 L552,200 C552,282 502,322 450,354 C398,322 348,282 348,200 L348,98 C370,98 400,92 450,72 Z" fill="#e1f5fe" stroke="#0288d1" stroke-width="3"/>
+<text x="450" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#0288d1">Seguridad pasiva</text>
+<rect x="405" y="128" width="90" height="134" rx="6" fill="#263238"/>
+<g fill="#546e7a">
+<rect x="413" y="137" width="74" height="22" rx="2"/>
+<rect x="413" y="167" width="74" height="22" rx="2"/>
+<rect x="413" y="197" width="74" height="22" rx="2"/>
+<rect x="413" y="227" width="74" height="22" rx="2"/>
+</g>
+<g fill="#90a4ae">
+<rect x="419" y="142" width="12" height="12" rx="1"/><rect x="434" y="142" width="12" height="12" rx="1"/><rect x="449" y="142" width="12" height="12" rx="1"/>
+<rect x="419" y="172" width="12" height="12" rx="1"/><rect x="434" y="172" width="12" height="12" rx="1"/><rect x="449" y="172" width="12" height="12" rx="1"/>
+<rect x="419" y="202" width="12" height="12" rx="1"/><rect x="434" y="202" width="12" height="12" rx="1"/><rect x="449" y="202" width="12" height="12" rx="1"/>
+<rect x="419" y="232" width="12" height="12" rx="1"/><rect x="434" y="232" width="12" height="12" rx="1"/><rect x="449" y="232" width="12" height="12" rx="1"/>
+</g>
+<g fill="#43a047">
+<circle cx="478" cy="148" r="3.5"/><circle cx="478" cy="178" r="3.5"/><circle cx="478" cy="208" r="3.5"/><circle cx="478" cy="238" r="3.5"/>
+</g>
+<rect x="418" y="276" width="60" height="28" rx="4" fill="#ffffff" stroke="#0288d1" stroke-width="2.5"/>
+<rect x="478" y="284" width="6" height="12" rx="1" fill="#0288d1"/>
+<rect x="424" y="282" width="14" height="16" rx="1" fill="#43a047"/>
+<rect x="441" y="282" width="14" height="16" rx="1" fill="#43a047"/>
+<rect x="458" y="282" width="14" height="16" rx="1" fill="#43a047"/>
+<text x="450" y="322" text-anchor="middle" font-size="12" font-weight="700" fill="#0288d1">SAI</text>
+
+<!-- Resultado: los datos siguen disponibles -->
+<path d="M566,212 L640,212" fill="none" stroke="#43a047" stroke-width="3.5" marker-end="url(#aG)"/>
+<g stroke="#546e7a" stroke-width="2" stroke-linejoin="round">
+<path d="M660,150 h42 l14,14 v56 h-56 Z" fill="#ffffff"/>
+<path d="M672,162 h42 l14,14 v56 h-56 Z" fill="#ffffff"/>
+<path d="M684,174 h42 l14,14 v56 h-56 Z" fill="#ffffff"/>
+<path d="M726,174 v14 h14" fill="none"/>
+</g>
+<g stroke="#90a4ae" stroke-width="3" stroke-linecap="round">
+<line x1="693" y1="196" x2="717" y2="196"/>
+<line x1="693" y1="207" x2="731" y2="207"/>
+<line x1="693" y1="218" x2="723" y2="218"/>
+<line x1="693" y1="229" x2="731" y2="229"/>
+</g>
+<circle cx="740" cy="240" r="17" fill="#43a047"/>
+<path d="M732,240 L738,246 L749,234" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="822" cy="186" r="15" fill="#0288d1"/>
+<path d="M798,240 v-16 a24,20 0 0 1 48,0 v16 Z" fill="#0288d1"/>
+<text x="752" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Datos disponibles</text>
+<text x="752" y="310" text-anchor="middle" font-size="12" fill="#546e7a">el trabajo continúa o</text>
+<text x="752" y="326" text-anchor="middle" font-size="12" fill="#546e7a">se recupera a tiempo</text>
+</svg>

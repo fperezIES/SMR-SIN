@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Seguridad informática: proteger la información en todas sus capas">
+<title>Seguridad informática: proteger la información en todas sus capas</title>
+<rect x="1" y="1" width="898" height="398" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="450" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Proteger la información en todas sus capas</text>
+
+<!-- Equipos a proteger: portátil, escudo y servidor -->
+<rect x="250" y="112" width="92" height="60" rx="5" fill="#263238"/>
+<rect x="257" y="119" width="78" height="46" rx="2" fill="#e1f5fe"/>
+<path d="M238,176 h116 l-8,10 h-100 Z" fill="#546e7a"/>
+<g stroke="#90a4ae" stroke-width="3" stroke-linecap="round">
+<line x1="265" y1="130" x2="300" y2="130"/><line x1="265" y1="141" x2="325" y2="141"/><line x1="265" y1="152" x2="310" y2="152"/>
+</g>
+
+<rect x="568" y="96" width="68" height="96" rx="5" fill="#263238"/>
+<g fill="#546e7a"><rect x="575" y="104" width="54" height="18" rx="2"/><rect x="575" y="128" width="54" height="18" rx="2"/><rect x="575" y="152" width="54" height="18" rx="2"/></g>
+<g fill="#43a047"><circle cx="621" cy="113" r="3"/><circle cx="621" cy="137" r="3"/><circle cx="621" cy="161" r="3"/></g>
+
+<path d="M450,66 C486,80 508,84 524,84 L524,150 C524,196 490,222 450,240 C410,222 376,196 376,150 L376,84 C392,84 414,80 450,66 Z" fill="#0288d1"/>
+<path d="M434,150 v-12 a16,16 0 0 1 32,0 v12" fill="none" stroke="#ffffff" stroke-width="7"/>
+<rect x="422" y="148" width="56" height="44" rx="6" fill="#ffffff"/>
+<circle cx="450" cy="166" r="6" fill="#0288d1"/>
+<rect x="447.5" y="168" width="5" height="13" fill="#0288d1"/>
+
+<!-- Conexiones con los bloques del módulo -->
+<g fill="none" stroke="#90a4ae" stroke-width="2.5" stroke-dasharray="6 6">
+<path d="M450,240 L130,286"/><path d="M450,240 L290,286"/><path d="M450,240 L450,286"/><path d="M450,240 L610,286"/><path d="M450,240 L770,286"/>
+</g>
+
+<!-- 1. Riesgos y leyes -->
+<circle cx="130" cy="300" r="30" fill="#546e7a"/>
+<g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none">
+<line x1="130" y1="285" x2="130" y2="314"/><line x1="115" y1="290" x2="145" y2="290"/><line x1="122" y1="314" x2="138" y2="314"/>
+<path d="M115,290 L109,304 M115,290 L121,304 M145,290 L139,304 M145,290 L151,304"/>
+</g>
+<path d="M108,304 h14 a7,5 0 0 1 -14,0 Z M138,304 h14 a7,5 0 0 1 -14,0 Z" fill="#ffffff"/>
+<text x="130" y="354" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Riesgos y leyes</text>
+<text x="130" y="372" text-anchor="middle" font-size="12" fill="#546e7a">CID, SGSI, RGPD</text>
+
+<!-- 2. Seguridad pasiva -->
+<circle cx="290" cy="300" r="30" fill="#ef6c00"/>
+<rect x="274" y="289" width="28" height="22" rx="3" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="302" y="295" width="4" height="10" rx="1" fill="#ffffff"/>
+<path d="M291,292 L283,301 L289,301 L286,309 L295,299 L289,299 Z" fill="#ffffff"/>
+<text x="290" y="354" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Seguridad pasiva</text>
+<text x="290" y="372" text-anchor="middle" font-size="12" fill="#546e7a">SAI, RAID, copias</text>
+
+<!-- 3. Criptografía -->
+<circle cx="450" cy="300" r="30" fill="#43a047"/>
+<g transform="translate(436,300)"><circle cx="0" cy="0" r="9" fill="none" stroke="#ffffff" stroke-width="4"/><rect x="8" y="-2.5" width="22" height="5" rx="1" fill="#ffffff"/><rect x="21" y="1" width="4" height="7" fill="#ffffff"/><rect x="26" y="1" width="4" height="9" fill="#ffffff"/></g>
+<text x="450" y="354" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Criptografía</text>
+<text x="450" y="372" text-anchor="middle" font-size="12" fill="#546e7a">cifrado, firma, certificados</text>
+
+<!-- 4. Fortificar equipos -->
+<circle cx="610" cy="300" r="30" fill="#0288d1"/>
+<rect x="594" y="286" width="32" height="22" rx="2" fill="#ffffff"/>
+<rect x="604" y="308" width="12" height="5" fill="#ffffff"/>
+<rect x="598" y="313" width="24" height="3" rx="1" fill="#ffffff"/>
+<path d="M603,297 l5,5 l9,-10" fill="none" stroke="#0288d1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="610" y="354" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Fortificar equipos</text>
+<text x="610" y="372" text-anchor="middle" font-size="12" fill="#546e7a">accesos, malware, parches</text>
+
+<!-- 5. Redes seguras -->
+<circle cx="770" cy="300" r="30" fill="#e53935"/>
+<g fill="#ffffff">
+<rect x="752" y="286" width="16" height="8" rx="1"/><rect x="771" y="286" width="16" height="8" rx="1"/>
+<rect x="752" y="297" width="7" height="8" rx="1"/><rect x="762" y="297" width="16" height="8" rx="1"/><rect x="781" y="297" width="7" height="8" rx="1"/>
+<rect x="752" y="308" width="16" height="8" rx="1"/><rect x="771" y="308" width="16" height="8" rx="1"/>
+</g>
+<text x="770" y="354" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Redes seguras</text>
+<text x="770" y="372" text-anchor="middle" font-size="12" fill="#546e7a">cortafuegos, VPN, IDS</text>
+</svg>
