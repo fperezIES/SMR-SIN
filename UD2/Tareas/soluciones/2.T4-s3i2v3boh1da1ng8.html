@@ -760,14 +760,14 @@
 </ul>
 <h2 id="reto-b-proteccion-frente-a-un-atacante">Reto B: protección frente a un atacante<a class="headerlink" href="#reto-b-proteccion-frente-a-un-atacante" title="Permanent link">¶</a></h2>
 <ol>
-<li>En TrueNAS, <strong>Data Protection &gt; Periodic Snapshot Tasks &gt; Add</strong>: dataset <code>data/copias</code>, <strong>Snapshot Lifetime</strong> 30 días, <strong>Schedule</strong> diario.</li>
+<li>En TrueNAS, <strong>Data Protection &gt; Periodic Snapshot Tasks &gt; Add</strong>: dataset <code>datos/copias</code>, <strong>Snapshot Lifetime</strong> 30 días, <strong>Schedule</strong> diario.</li>
 <li>Hacer una instantánea manual antes del ataque para no esperar a la programada.</li>
-<li>Simular el ataque desde el servidor: <code>ssh copias@IP "rm -rf /mnt/data/copias/srv-apellido/*"</code>.</li>
+<li>Simular el ataque desde el servidor: <code>ssh copias@IP "rm -rf /mnt/datos/copias/srv-apellido/*"</code>.</li>
 <li>Recuperar, como administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, de una de estas formas:<ul>
 <li><strong>Rollback</strong> del dataset <code>copias</code> a la instantánea (deshace todo lo posterior).</li>
 <li>
 <p>Copiar desde la instantánea, conservando los enlaces duros:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span>/mnt/data/copias/.zfs/snapshot/NOMBRE/srv-apellido/.<span class="w"> </span>/mnt/data/copias/srv-apellido/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span>/mnt/datos/copias/.zfs/snapshot/NOMBRE/srv-apellido/.<span class="w"> </span>/mnt/datos/copias/srv-apellido/
 </span></code></pre></div>
 </li>
 </ul>

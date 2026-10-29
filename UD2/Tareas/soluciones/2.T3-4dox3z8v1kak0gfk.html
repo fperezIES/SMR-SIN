@@ -675,10 +675,10 @@
 <ul>
 <li><code>EQUIPO</code>: hostname <code>nas-apellido</code>. La hora sale en la zona horaria de TrueNAS: si el alumno no hizo el paso 3.3.5, sale la de <code>America/Los_Angeles</code> (9 horas menos que en España).</li>
 <li><code>POOL</code>: <code>state: ONLINE</code>, un <code>raidz1-0</code> con 3 discos y, si ha hecho el reto A, <code>spares</code> con un disco <code>AVAIL</code>. <code>zpool list</code> muestra <strong>29.5G</strong>: es el tamaño bruto con la paridad, no el espacio útil.</li>
-<li><code>HISTORIAL</code>: <code>zpool replace</code> seguido de <code>scan done errors=0</code> (es el resilver; la palabra <em>resilver</em> solo aparece en la línea <code>scan:</code> de <code>zpool status</code>). Después, <code>snapshot ...@antes_del_desastre</code> y <code>zfs rollback</code>. Reto A: <code>zpool add data</code> (al añadir el spare; el historial no dice "spare" en esa línea), <code>vdev attach spare in</code> (el spare entra solo) y, si lo deja ONLINE, <code>detach</code>.</li>
-<li><code>DATASETS</code>: reto B, un <code>volume</code> <code>data/radiografias</code> con <code>VOLSIZE 5G</code>.</li>
+<li><code>HISTORIAL</code>: <code>zpool replace</code> seguido de <code>scan done errors=0</code> (es el resilver; la palabra <em>resilver</em> solo aparece en la línea <code>scan:</code> de <code>zpool status</code>). Después, <code>snapshot ...@antes_del_desastre</code> y <code>zfs rollback</code>. Reto A: <code>zpool add datos</code> (al añadir el spare; el historial no dice "spare" en esa línea), <code>vdev attach spare in</code> (el spare entra solo) y, si lo deja ONLINE, <code>detach</code>.</li>
+<li><code>DATASETS</code>: reto B, un <code>volume</code> <code>datos/radiografias</code> con <code>VOLSIZE 5G</code>.</li>
 <li><code>TAREAS</code>: <code>"hour": "*"</code>, <code>"lifetime_value": 2</code>, <code>"lifetime_unit": "WEEK"</code>.</li>
-<li><code>ISCSI</code>: un target y un extent <code>DISK</code> sobre <code>zvol/data/...</code>. <code>SERVICIOS</code>: <code>cifs</code> e <code>iscsitarget</code>.</li>
+<li><code>ISCSI</code>: un target y un extent <code>DISK</code> sobre <code>zvol/datos/...</code>. <code>SERVICIOS</code>: <code>cifs</code> e <code>iscsitarget</code>.</li>
 <li>Para detectar copias: hostname, fechas del historial y los identificadores de los discos (<code>46d3abf9-...</code>), que son distintos en cada instalación.</li>
 <li><code>RESUMEN</code>: las comprobaciones <code>[OK]</code>/<code>[FALTA]</code> del propio script. Es orientativo; confírmalo con las secciones de abajo.</li>
 <li><code>FIRMA</code>: comprueba que nadie ha editado el fichero con <code>python3 tools/verificar_evidencias.py evidencias_*.txt</code>. Da <code>OK</code>, <code>MODIFICADO</code> o <code>SIN FIRMA</code>. La clave está en el propio script, así que quien lo lea y entienda el <abbr title="Hash-based Message Authentication Code: hash calculado con una clave secreta">HMAC</abbr> puede volver a firmar un fichero modificado. Detecta las ediciones a mano, no a quien falsifica a propósito: en caso de duda, que enseñe el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> en clase.</li>
@@ -708,7 +708,7 @@
 <h2 id="reto-a-disco-de-reserva-hot-spare">Reto A: disco de reserva (<em>hot spare</em>)<a class="headerlink" href="#reto-a-disco-de-reserva-hot-spare" title="Permanent link">¶</a></h2>
 <h3 id="pasos">Pasos<a class="headerlink" href="#pasos" title="Permanent link">¶</a></h3>
 <ol>
-<li><strong>Storage</strong> &gt; pool <code>data</code> &gt; <strong>View VDEVs</strong> &gt; <strong>Add VDEV</strong>. Se abre el asistente <strong>Add VDEVs to Pool</strong>.</li>
+<li><strong>Storage</strong> &gt; pool <code>datos</code> &gt; <strong>View VDEVs</strong> &gt; <strong>Add VDEV</strong>. Se abre el asistente <strong>Add VDEVs to Pool</strong>.</li>
 <li>Avanza con <strong>Next</strong> hasta el paso <strong>Spare (Optional)</strong> y elige el disco libre de 10 GiB (<code>datos4</code>). No añadas nada en <strong>Data</strong>.</li>
 <li>Revisa y confirma. En <strong>View VDEVs</strong> aparece un grupo <strong>Spare</strong> con el disco en estado <strong>AVAIL</strong>.</li>
 <li>
@@ -718,7 +718,7 @@
 </li>
 <li>
 <p>En unos <strong>15 segundos</strong>, sin hacer nada, el spare entra en el VDEV y se reconstruye (en la prueba, 3 MB en 1 segundo):</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>data                                        DEGRADED
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>datos                                       DEGRADED
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  raidz1-0                                  DEGRADED
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    spare-0                                 DEGRADED
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>      46d3abf9-...                          REMOVED
@@ -740,7 +740,7 @@
 </div>
 <h3 id="errores-habituales">Errores habituales<a class="headerlink" href="#errores-habituales" title="Permanent link">¶</a></h3>
 <ul>
-<li>Crear un pool nuevo con <code>datos4</code> en lugar de añadirlo al pool <code>data</code>.</li>
+<li>Crear un pool nuevo con <code>datos4</code> en lugar de añadirlo al pool <code>datos</code>.</li>
 <li>Añadir <code>datos4</code> en <strong>Data</strong> en lugar de <strong>Spare</strong>: se crea un segundo VDEV sin redundancia y el pool entero pasa a depender de ese disco. Un VDEV de datos no se puede quitar de un pool con <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z.</li>
 <li>Pensar que no funciona porque el pool sigue en DEGRADED después de que entre el spare (paso 6).</li>
 <li>Al conectar el disco nuevo con la máquina encendida, <code>--hotpluggable on</code> da el error <em>The machine is not mutable</em>, aunque el disco <strong>sí</strong> se conecta. El puerto conserva la opción de conexión en caliente, así que basta con el comando sin <code>--hotpluggable on</code>.</li>
@@ -780,7 +780,7 @@
 <tr>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Pool/Dataset</td>
-<td style="text-align: left;"><code>/mnt/data</code></td>
+<td style="text-align: left;"><code>/mnt/datos</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -805,7 +805,7 @@
 </tbody>
 </table>
 <p>Al pulsar <strong>Save</strong>, TrueNAS pregunta si arranca el servicio <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>: <strong>Start</strong>, con <em>Enable this service to start automatically</em> marcado.</p>
-<p>El resultado es un zvol <code>data/radiografias</code> de 5 GiB y el target <code>iqn.2005-10.org.freenas.ctl:radiografias</code>, que escucha en el puerto 3260.</p>
+<p>El resultado es un zvol <code>datos/radiografias</code> de 5 GiB y el target <code>iqn.2005-10.org.freenas.ctl:radiografias</code>, que escucha en el puerto 3260.</p>
 <h3 id="en-el-cliente-almalinux">En el cliente AlmaLinux<a class="headerlink" href="#en-el-cliente-almalinux" title="Permanent link">¶</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>iscsi-initiator-utils
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
