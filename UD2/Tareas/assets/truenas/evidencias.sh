@@ -1,9 +1,9 @@
 #!/bin/bash
 # Recoge las evidencias de la práctica de TrueNAS en un fichero de texto.
 # Uso (en System > Shell de TrueNAS):
-#   sudo sh -c "cd /mnt/datos/clinica && tr -d '\r' < evidencias.sh | bash"
+#   sudo sh -c "cd /mnt/data/clinica && tr -d '\r' < evidencias.sh | bash"
 
-POOL="datos"
+POOL="data"
 # Si el pool tiene otro nombre, se busca el que contiene el dataset clinica
 if ! zpool list "$POOL" >/dev/null 2>&1; then
     POOL=$(zfs list -H -o name | grep -m1 '/clinica$' | cut -d/ -f1)
@@ -64,7 +64,7 @@ propietario_recepcion() {
 # El resilver termina con "scan done errors=0" después de la sustitución
 replace_y_resilver() {
     zpool history -i "$POOL" | awk '
-        /vdev attach replace/ { r = 1 }
+        /vdev attach replace|zpool replace/ { r = 1 }
         r && /scan done errors=0/ { ok = 1 }
         END { exit !ok }'
 }
@@ -96,7 +96,7 @@ resumen() {
     comprobar obligatorio "Hostname con tu apellido ($(hostname -s))" nombre_nas
     comprobar obligatorio "Zona horaria Europe/Madrid" \
         midclt_cumple 'd["timezone"] == "Europe/Madrid"' system.general.config
-    comprobar obligatorio "Pool llamado datos" zpool list datos
+    comprobar obligatorio "Pool llamado data" zpool list data
     comprobar obligatorio "Pool RAIDZ1 de 3 discos" raidz1_3_discos
     comprobar obligatorio "Pool ONLINE" pool_online
     comprobar obligatorio "Usuario recepcion con SMB activado" \

@@ -821,7 +821,7 @@
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/estructura_zfs.svg" data-desc-position="bottom"><img alt="Estructura de ZFS: discos, VDEV, pool, datasets y zvols" class="center" src="img/estructura_zfs.svg" style="width: 100%;"></a></p>
 <figcaption>
-<p>Un pool con dos VDEV y un disco de reserva. En esta práctica el pool <code>datos</code> tiene un solo VDEV <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1 de tres discos</p>
+<p>Un pool con dos VDEV y un disco de reserva. En esta práctica el pool <code>data</code> tiene un solo VDEV <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1 de tres discos</p>
 </figcaption>
 </figure>
 <div class="admonition note">
@@ -937,7 +937,7 @@
 <h3 id="34-crear-el-pool-raid-z1">3.4. Crear el pool <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1<a class="headerlink" href="#34-crear-el-pool-raid-z1" title="Permanent link">¶</a></h3>
 <ol>
 <li>Ve a <strong>Storage</strong> y pulsa <strong>Create Pool</strong>.</li>
-<li>Nombre: <code>datos</code> (<abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> solo admite minúsculas, números y algunos símbolos).</li>
+<li>Nombre: <code>data</code> (<abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> solo admite minúsculas, números y algunos símbolos).</li>
 <li>En <strong>Data</strong>, elige el <strong>Layout</strong> <strong>RAIDZ1</strong>, el tamaño de disco de 10 GB y <strong>Width = 3</strong>. Deja <strong>Number of VDEVs = 1</strong>.</li>
 <li>No añadas nada en <strong>Log</strong>, <strong>Spare</strong>, <strong>Cache</strong>, <strong>Metadata</strong> ni <strong>Dedup</strong>.</li>
 <li>En <strong>Review</strong>, comprueba el resumen y pulsa <strong>Create Pool</strong>. Acepta el aviso de que se borrarán los discos.</li>
@@ -952,7 +952,7 @@
 <ol>
 <li><strong>Crea un usuario</strong>: ve a <strong>Credentials &gt; Users</strong>, pulsa <strong>Add</strong> y crea <code>recepcion</code> con contraseña. Comprueba que está marcada la opción <strong><abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr> User</strong>. Sin ella el usuario no puede entrar por <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr>.</li>
 <li><strong>Crea la carpeta compartida</strong>: ve a <strong>Shares</strong> y, en el bloque <strong>Windows (<abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr>) Shares</strong>, pulsa <strong>Add</strong>.<ul>
-<li>En <strong>Path</strong>, pulsa <strong>Create Dataset</strong>, escribe <code>clinica</code> y créalo dentro de <code>/mnt/datos</code>. El nombre del dataset será el nombre del recurso compartido.</li>
+<li>En <strong>Path</strong>, pulsa <strong>Create Dataset</strong>, escribe <code>clinica</code> y créalo dentro de <code>/mnt/data</code>. El nombre del dataset será el nombre del recurso compartido.</li>
 <li><strong>Purpose</strong>: <strong>Default Share</strong>.</li>
 <li>Pulsa <strong>Save</strong> y, cuando lo pida, <strong>arranca el servicio <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr></strong>.</li>
 </ul>
@@ -981,7 +981,7 @@
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Nunca compartas el pool raíz</p>
-<p>Comparte siempre un dataset creado dentro del pool (<code>/mnt/datos/clinica</code>), nunca <code>/mnt/datos</code> directamente. Compartir la raíz del pool da problemas de permisos y de configuración.</p>
+<p>Comparte siempre un dataset creado dentro del pool (<code>/mnt/data/clinica</code>), nunca <code>/mnt/data</code> directamente. Compartir la raíz del pool da problemas de permisos y de configuración.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Conectar como unidad de red</p>
@@ -1026,7 +1026,7 @@
 <ul>
 <li>El icono de <strong>alertas</strong> (campana) en la parte superior.</li>
 <li>El <strong>Storage Dashboard</strong>: el pool aparece como <strong>DEGRADED</strong> (degradado).</li>
-<li><strong>View VDEVs</strong> en el pool <code>datos</code>: despliega el VDEV <code>RAIDZ1</code> con la flecha. El disco que falta aparece con un número largo (su identificador en <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>) y estado <strong>REMOVED</strong> o <strong>UNAVAIL</strong>.</li>
+<li><strong>View VDEVs</strong> en el pool <code>data</code>: despliega el VDEV <code>RAIDZ1</code> con la flecha. El disco que falta aparece con un número largo (su identificador en <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>) y estado <strong>REMOVED</strong> o <strong>UNAVAIL</strong>.</li>
 </ul>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/truenas/storage_degraded.png" data-desc-position="bottom"><img alt="Storage Dashboard con el pool degradado" class="center" src="img/truenas/storage_degraded.png" style="width: 100%;"></a></p>
@@ -1072,7 +1072,7 @@
 <p>Apunta los primeros caracteres del <strong>UUID</strong>: te servirán para reconocer el disco nuevo en TrueNAS.</p>
 </li>
 <li>
-<p>En TrueNAS, ve a <strong>Storage</strong>, pulsa <strong>View VDEVs</strong> en el pool <code>datos</code>, despliega <code>RAIDZ1</code> y selecciona el disco que falta. A la derecha aparece <strong>Replace</strong>.</p>
+<p>En TrueNAS, ve a <strong>Storage</strong>, pulsa <strong>View VDEVs</strong> en el pool <code>data</code>, despliega <code>RAIDZ1</code> y selecciona el disco que falta. A la derecha aparece <strong>Replace</strong>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/truenas/vdevs_removed.png" data-desc-position="bottom"><img alt="View VDEVs con el disco que falta seleccionado" class="center" src="img/truenas/vdevs_removed.png" style="width: 100%;"></a></p>
 </li>
 <li>
@@ -1088,7 +1088,7 @@
 <p>El <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> protege frente a la <strong>avería de un disco</strong>, pero no frente a un <strong>borrado</strong> o un <strong>ransomware</strong>: si un usuario borra un fichero, el <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> lo borra en todos los discos. Las <strong>instantáneas</strong> sí protegen frente a eso.</p>
 <ol>
 <li><strong>Programa instantáneas</strong>: ve a <strong>Data Protection &gt; Periodic Snapshot Tasks</strong> y pulsa <strong>Add</strong>.<ul>
-<li><strong>Dataset</strong>: <code>datos/clinica</code>.</li>
+<li><strong>Dataset</strong>: <code>data/clinica</code>.</li>
 <li><strong>Snapshot Lifetime</strong>: 2 semanas (2 <strong>WEEK</strong>, el valor por defecto).</li>
 <li><strong>Schedule</strong>: <strong>Hourly</strong> (cada hora). Por defecto viene <em>Daily</em>.</li>
 </ul>
@@ -1131,7 +1131,7 @@
 <li>Descarga el script (clic derecho &gt; <strong>Guardar enlace como</strong>) y cópialo a la carpeta compartida <code>clinica</code> desde tu equipo.</li>
 <li>
 <p>En TrueNAS, abre <strong>System &gt; Shell</strong> y ejecuta (te pedirá la contraseña de <code>truenas_admin</code>):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"cd /mnt/datos/clinica &amp;&amp; tr -d '\r' &lt; evidencias.sh | bash"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"cd /mnt/data/clinica &amp;&amp; tr -d '\r' &lt; evidencias.sh | bash"</span>
 </span></code></pre></div>
 <p>El <code>cd</code> entra en la carpeta del script, que es donde se guarda el resultado. El <code>tr -d '\r'</code> quita los saltos de línea de Windows, por si el fichero se ha modificado al copiarlo. Todo va dentro de <code>sudo sh -c "..."</code> porque <code>truenas_admin</code> no tiene permiso para leer la carpeta <code>clinica</code>: el fichero lo tiene que leer <code>root</code>.</p>
 <div class="admonition warning">
@@ -1144,14 +1144,14 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>--- Parte 1 ---
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>[OK]    Hostname con tu apellido (nas-garcia)
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>[OK]    Zona horaria Europe/Madrid
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>[OK]    Pool llamado datos
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>[OK]    Pool llamado data
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>...
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>[FALTA] Disco sustituido (replace) y resilver terminado sin errores
 </span></code></pre></div>
 <p>El resumen es orientativo: comprueba lo que se ve desde el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, pero no lo que haces en el cliente.</p>
 </li>
 <li>
-<p>Abre <code>evidencias_nas-tuapellido.txt</code> desde el cliente y comprueba que aparecen tu hostname, el pool <code>datos</code> <strong>ONLINE</strong>, el <code>replace</code> en el historial seguido de <code>scan done errors=0</code> (el resilver), la instantánea <code>antes_del_desastre</code>, el usuario <code>recepcion</code> y el recurso <code>clinica</code>.</p>
+<p>Abre <code>evidencias_nas-tuapellido.txt</code> desde el cliente y comprueba que aparecen tu hostname, el pool <code>data</code> <strong>ONLINE</strong>, el <code>replace</code> en el historial seguido de <code>scan done errors=0</code> (el resilver), la instantánea <code>antes_del_desastre</code>, el usuario <code>recepcion</code> y el recurso <code>clinica</code>.</p>
 </li>
 </ol>
 <details class="example">
@@ -1159,9 +1159,9 @@
 <div class="language-bash highlight"><span class="filename">evidencias.sh</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="ch">#!/bin/bash</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="c1"># Recoge las evidencias de la práctica de TrueNAS en un fichero de texto.</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Uso (en System &gt; Shell de TrueNAS):</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1">#   sudo sh -c "cd /mnt/datos/clinica &amp;&amp; tr -d '\r' &lt; evidencias.sh | bash"</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1">#   sudo sh -c "cd /mnt/data/clinica &amp;&amp; tr -d '\r' &lt; evidencias.sh | bash"</span>
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="nv">POOL</span><span class="o">=</span><span class="s2">"datos"</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="nv">POOL</span><span class="o">=</span><span class="s2">"data"</span>
 </span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># Si el pool tiene otro nombre, se busca el que contiene el dataset clinica</span>
 </span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>zpool<span class="w"> </span>list<span class="w"> </span><span class="s2">"</span><span class="nv">$POOL</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 </span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="nv">POOL</span><span class="o">=</span><span class="k">$(</span>zfs<span class="w"> </span>list<span class="w"> </span>-H<span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-m1<span class="w"> </span><span class="s1">'/clinica$'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d/<span class="w"> </span>-f1<span class="k">)</span>
@@ -1222,7 +1222,7 @@
 </span><span id="__span-8-64"><a id="__codelineno-8-64" name="__codelineno-8-64" href="#__codelineno-8-64"></a><span class="c1"># El resilver termina con "scan done errors=0" después de la sustitución</span>
 </span><span id="__span-8-65"><a id="__codelineno-8-65" name="__codelineno-8-65" href="#__codelineno-8-65"></a>replace_y_resilver<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 </span><span id="__span-8-66"><a id="__codelineno-8-66" name="__codelineno-8-66" href="#__codelineno-8-66"></a><span class="w">    </span>zpool<span class="w"> </span><span class="nb">history</span><span class="w"> </span>-i<span class="w"> </span><span class="s2">"</span><span class="nv">$POOL</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'</span>
-</span><span id="__span-8-67"><a id="__codelineno-8-67" name="__codelineno-8-67" href="#__codelineno-8-67"></a><span class="s1">        /vdev attach replace/ { r = 1 }</span>
+</span><span id="__span-8-67"><a id="__codelineno-8-67" name="__codelineno-8-67" href="#__codelineno-8-67"></a><span class="s1">        /vdev attach replace|zpool replace/ { r = 1 }</span>
 </span><span id="__span-8-68"><a id="__codelineno-8-68" name="__codelineno-8-68" href="#__codelineno-8-68"></a><span class="s1">        r &amp;&amp; /scan done errors=0/ { ok = 1 }</span>
 </span><span id="__span-8-69"><a id="__codelineno-8-69" name="__codelineno-8-69" href="#__codelineno-8-69"></a><span class="s1">        END { exit !ok }'</span>
 </span><span id="__span-8-70"><a id="__codelineno-8-70" name="__codelineno-8-70" href="#__codelineno-8-70"></a><span class="o">}</span>
@@ -1254,7 +1254,7 @@
 </span><span id="__span-8-96"><a id="__codelineno-8-96" name="__codelineno-8-96" href="#__codelineno-8-96"></a><span class="w">    </span>comprobar<span class="w"> </span>obligatorio<span class="w"> </span><span class="s2">"Hostname con tu apellido (</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">)"</span><span class="w"> </span>nombre_nas
 </span><span id="__span-8-97"><a id="__codelineno-8-97" name="__codelineno-8-97" href="#__codelineno-8-97"></a><span class="w">    </span>comprobar<span class="w"> </span>obligatorio<span class="w"> </span><span class="s2">"Zona horaria Europe/Madrid"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-8-98"><a id="__codelineno-8-98" name="__codelineno-8-98" href="#__codelineno-8-98"></a><span class="w">        </span>midclt_cumple<span class="w"> </span><span class="s1">'d["timezone"] == "Europe/Madrid"'</span><span class="w"> </span>system.general.config
-</span><span id="__span-8-99"><a id="__codelineno-8-99" name="__codelineno-8-99" href="#__codelineno-8-99"></a><span class="w">    </span>comprobar<span class="w"> </span>obligatorio<span class="w"> </span><span class="s2">"Pool llamado datos"</span><span class="w"> </span>zpool<span class="w"> </span>list<span class="w"> </span>datos
+</span><span id="__span-8-99"><a id="__codelineno-8-99" name="__codelineno-8-99" href="#__codelineno-8-99"></a><span class="w">    </span>comprobar<span class="w"> </span>obligatorio<span class="w"> </span><span class="s2">"Pool llamado data"</span><span class="w"> </span>zpool<span class="w"> </span>list<span class="w"> </span>data
 </span><span id="__span-8-100"><a id="__codelineno-8-100" name="__codelineno-8-100" href="#__codelineno-8-100"></a><span class="w">    </span>comprobar<span class="w"> </span>obligatorio<span class="w"> </span><span class="s2">"Pool RAIDZ1 de 3 discos"</span><span class="w"> </span>raidz1_3_discos
 </span><span id="__span-8-101"><a id="__codelineno-8-101" name="__codelineno-8-101" href="#__codelineno-8-101"></a><span class="w">    </span>comprobar<span class="w"> </span>obligatorio<span class="w"> </span><span class="s2">"Pool ONLINE"</span><span class="w"> </span>pool_online
 </span><span id="__span-8-102"><a id="__codelineno-8-102" name="__codelineno-8-102" href="#__codelineno-8-102"></a><span class="w">    </span>comprobar<span class="w"> </span>obligatorio<span class="w"> </span><span class="s2">"Usuario recepcion con SMB activado"</span><span class="w"> </span><span class="se">\</span>
@@ -1354,7 +1354,7 @@
 <p>El programa de radiografías no funciona sobre carpetas compartidas: necesita un <strong>disco local</strong>. El proveedor dice que vale un disco que llegue por la red "como en una <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr>".</p>
 <p><strong>Requisitos</strong>:</p>
 <ul>
-<li>Ofrece desde TrueNAS un disco de <strong>5 GiB</strong> por <strong><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong>, creado dentro del pool <code>datos</code>.</li>
+<li>Ofrece desde TrueNAS un disco de <strong>5 GiB</strong> por <strong><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong>, creado dentro del pool <code>data</code>.</li>
 <li>Conecta la <strong>máquina virtual cliente</strong> a ese disco, dale formato y móntalo en <code>/mnt/radiografias</code>. Copia algún fichero dentro.</li>
 <li>La máquina virtual cliente debe estar en la <strong>misma red</strong> que TrueNAS: el mismo tipo de adaptador (puente o solo-anfitrión). Con solo-anfitrión, el cliente no tiene Internet para instalar paquetes: añádele un segundo adaptador <strong>NAT</strong>.</li>
 </ul>
@@ -1469,7 +1469,7 @@
 <td style="text-align: left;">Pool <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: left;">Evidencias: <code>POOL</code></td>
-<td style="text-align: left;">Pool <code>datos</code> RAIDZ1 de 3 discos, ONLINE</td>
+<td style="text-align: left;">Pool <code>data</code> RAIDZ1 de 3 discos, ONLINE</td>
 <td style="text-align: left;">Pool creado con otro nivel o con errores</td>
 <td style="text-align: left;">No hay pool</td>
 </tr>

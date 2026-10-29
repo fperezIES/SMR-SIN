@@ -713,13 +713,13 @@
 <h2 id="2-punto-de-partida">2. Punto de partida<a class="headerlink" href="#2-punto-de-partida" title="Permanent link">¶</a></h2>
 <h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">¶</a></h3>
 <ul>
-<li>El <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> TrueNAS</strong> de la tarea 2.T3, con el pool <code>datos</code>.</li>
+<li>El <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> TrueNAS</strong> de la tarea 2.T3, con el pool <code>data</code>.</li>
 <li>Una máquina virtual <strong>AlmaLinux 10</strong> sin entorno gráfico, con <strong>1 GB</strong> de RAM (2 GB durante la instalación), en la <strong>misma red</strong> que TrueNAS (adaptador puente o solo-anfitrión, igual que TrueNAS). Será el servidor de citas. Puede ser la máquina cliente de la tarea 2.T3.</li>
 <li>Haber leído el apartado <a href="../5.backup.html">5. Copias de seguridad</a> de los apuntes.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Si no tienes TrueNAS</p>
-<p>Puedes usar como destino una segunda máquina AlmaLinux con un usuario <code>copias</code> y la carpeta <code>/mnt/datos/copias</code>. Los comandos del servidor son los mismos. Solo cambia el apartado 3.2, y no podrás hacer el reto B.</p>
+<p>Puedes usar como destino una segunda máquina AlmaLinux con un usuario <code>copias</code> y la carpeta <code>/mnt/data/copias</code>. Los comandos del servidor son los mismos. Solo cambia el apartado 3.2, y no podrás hacer el reto B.</p>
 </div>
 <h3 id="22-conceptos-previos">2.2. Conceptos previos<a class="headerlink" href="#22-conceptos-previos" title="Permanent link">¶</a></h3>
 <table>
@@ -803,15 +803,15 @@
 </ol>
 <h3 id="32-preparar-el-destino-en-truenas">3.2. Preparar el destino en TrueNAS<a class="headerlink" href="#32-preparar-el-destino-en-truenas" title="Permanent link">¶</a></h3>
 <ol>
-<li><strong>Dataset</strong>: en <strong>Datasets</strong>, selecciona el pool <code>datos</code> y pulsa <strong>Add Dataset</strong>. Nómbralo <code>copias</code>.</li>
+<li><strong>Dataset</strong>: en <strong>Datasets</strong>, selecciona el pool <code>data</code> y pulsa <strong>Add Dataset</strong>. Nómbralo <code>copias</code>.</li>
 <li><strong>Usuario</strong>: en <strong>Credentials &gt; Users</strong>, pulsa <strong>Add</strong> y crea el usuario <code>copias</code>:<ul>
 <li>Contraseña: cualquiera segura (no la usarás para las copias).</li>
-<li>Marca <strong>Create Home Directory</strong> y elige como ruta <code>/mnt/datos/copias</code>. Hace falta una carpeta personal para poder entrar por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>.</li>
+<li>Marca <strong>Create Home Directory</strong> y elige como ruta <code>/mnt/data/copias</code>. Hace falta una carpeta personal para poder entrar por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>.</li>
 <li>Marca <strong><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Access</strong>. Deja <strong>desmarcada</strong> la opción de entrar por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> con contraseña: usarás una clave.</li>
 <li>Deja el campo <strong>Public <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Key</strong> vacío por ahora: lo rellenarás en el apartado 3.3.</li>
 </ul>
 </li>
-<li><strong>Permisos del dataset</strong>: en <strong>Datasets</strong>, selecciona <code>copias</code> y, en el bloque <strong>Permissions</strong>, pulsa <strong>Edit</strong>. Pon como propietario (<strong>Owner</strong> o <strong>User</strong>) al usuario <code>copias</code>, aplícalo y guarda. Sin esto, <code>copias</code> no puede crear carpetas en <code>/mnt/datos/copias</code>.</li>
+<li><strong>Permisos del dataset</strong>: en <strong>Datasets</strong>, selecciona <code>copias</code> y, en el bloque <strong>Permissions</strong>, pulsa <strong>Edit</strong>. Pon como propietario (<strong>Owner</strong> o <strong>User</strong>) al usuario <code>copias</code>, aplícalo y guarda. Sin esto, <code>copias</code> no puede crear carpetas en <code>/mnt/data/copias</code>.</li>
 <li><strong>Servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong>: en <strong>System &gt; Services</strong>, activa <strong><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong> y marca <strong>Start Automatically</strong>.</li>
 </ol>
 <div class="admonition note">
@@ -837,7 +837,7 @@
 <p>Desde el servidor, comprueba que entras <strong>sin contraseña</strong> (cambia la IP por la de tu <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>). La primera vez te pedirá confirmar la huella del servidor: escribe <code>yes</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"hostname; pwd"</span>
 </span></code></pre></div>
-<p>Debe mostrar <code>nas-tuapellido</code> y la carpeta personal de <code>copias</code>, dentro de <code>/mnt/datos/copias</code>.</p>
+<p>Debe mostrar <code>nas-tuapellido</code> y la carpeta personal de <code>copias</code>, dentro de <code>/mnt/data/copias</code>.</p>
 </li>
 </ol>
 <div class="admonition warning">
@@ -889,15 +889,15 @@
 </li>
 <li>
 <p><strong>Copia al <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>rsync<span class="w"> </span>-av<span class="w"> </span>--stats<span class="w"> </span>/srv/clinica/<span class="w"> </span>copias@192.168.1.50:/mnt/datos/copias/espejo/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>rsync<span class="w"> </span>-av<span class="w"> </span>--stats<span class="w"> </span>/srv/clinica/<span class="w"> </span>copias@192.168.1.50:/mnt/data/copias/espejo/
 </span></code></pre></div>
 <p>Repite el comando: fíjate en el resumen de <code>--stats</code>. ¿Cuántos ficheros se transfieren la segunda vez?</p>
 </li>
 <li>
 <p><strong>Copia espejo con <code>--delete</code></strong>. Borra <code>informe_1.txt</code> en el servidor. Lanza primero la simulación y después la copia real:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>rm<span class="w"> </span>/srv/clinica/documentos/informe_1.txt
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>rsync<span class="w"> </span>-avn<span class="w"> </span>--delete<span class="w"> </span>/srv/clinica/<span class="w"> </span>copias@192.168.1.50:/mnt/datos/copias/espejo/
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>rsync<span class="w"> </span>-av<span class="w"> </span>--delete<span class="w"> </span>/srv/clinica/<span class="w"> </span>copias@192.168.1.50:/mnt/datos/copias/espejo/
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>rsync<span class="w"> </span>-avn<span class="w"> </span>--delete<span class="w"> </span>/srv/clinica/<span class="w"> </span>copias@192.168.1.50:/mnt/data/copias/espejo/
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>rsync<span class="w"> </span>-av<span class="w"> </span>--delete<span class="w"> </span>/srv/clinica/<span class="w"> </span>copias@192.168.1.50:/mnt/data/copias/espejo/
 </span></code></pre></div>
 </li>
 </ol>
@@ -920,7 +920,7 @@
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="c1"># Cambia la IP por la de tu TrueNAS.</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nv">NAS</span><span class="o">=</span><span class="s2">"copias@192.168.1.50"</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nv">ORIGEN</span><span class="o">=</span><span class="s2">"/srv/clinica/"</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nv">DESTINO</span><span class="o">=</span><span class="s2">"/mnt/datos/copias/</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nv">DESTINO</span><span class="o">=</span><span class="s2">"/mnt/data/copias/</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="nv">LOG</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/copias.log"</span>
 </span></code></pre></div>
 <div class="language-bash highlight"><span class="filename">copia.sh</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="ch">#!/bin/bash</span>
@@ -969,7 +969,7 @@
 </li>
 <li>
 <p>Comprueba en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> cuánto ocupa cada copia y si <code>citas.db</code> es el mismo fichero en las dos:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"cd /mnt/datos/copias/srv-tuapellido &amp;&amp; ls -l &amp;&amp; du -sh 2* &amp;&amp; ls -li 2*/citas/citas.db"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"cd /mnt/data/copias/srv-tuapellido &amp;&amp; ls -l &amp;&amp; du -sh 2* &amp;&amp; ls -li 2*/citas/citas.db"</span>
 </span></code></pre></div>
 </li>
 </ol>
@@ -1009,7 +1009,7 @@
 <li>
 <p><strong>Un fichero</strong>: borra <code>informe_5.txt</code> en el servidor y recupéralo de la última copia:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>rm<span class="w"> </span>/srv/clinica/documentos/informe_5.txt
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>rsync<span class="w"> </span>-av<span class="w"> </span>copias@192.168.1.50:/mnt/datos/copias/srv-tuapellido/ultima/documentos/informe_5.txt<span class="w"> </span>/srv/clinica/documentos/
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>rsync<span class="w"> </span>-av<span class="w"> </span>copias@192.168.1.50:/mnt/data/copias/srv-tuapellido/ultima/documentos/informe_5.txt<span class="w"> </span>/srv/clinica/documentos/
 </span></code></pre></div>
 </li>
 <li>
@@ -1017,7 +1017,7 @@
 </li>
 <li>
 <p><strong>Todo</strong>: restaura la última copia completa en una carpeta nueva y compárala con el original. <code>diff -r</code> no debe mostrar diferencias (salvo lo que hayas cambiado después de la copia):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>rsync<span class="w"> </span>-a<span class="w"> </span>copias@192.168.1.50:/mnt/datos/copias/srv-tuapellido/ultima/<span class="w"> </span>/tmp/restauracion/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>rsync<span class="w"> </span>-a<span class="w"> </span>copias@192.168.1.50:/mnt/data/copias/srv-tuapellido/ultima/<span class="w"> </span>/tmp/restauracion/
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>diff<span class="w"> </span>-r<span class="w"> </span>/srv/clinica<span class="w"> </span>/tmp/restauracion<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Copia correcta"</span>
 </span></code></pre></div>
 </li>
@@ -1087,7 +1087,7 @@
 </ul>
 <p><strong>Cómo comprobarlo</strong>: crea en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> carpetas falsas de los últimos 40 días y ejecuta tu script:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">40</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"mkdir -p /mnt/datos/copias/srv-tuapellido/</span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"-</span><span class="nv">$i</span><span class="s2"> days"</span><span class="w"> </span>+%F<span class="k">)</span><span class="s2">_2300"</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"mkdir -p /mnt/data/copias/srv-tuapellido/</span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"-</span><span class="nv">$i</span><span class="s2"> days"</span><span class="w"> </span>+%F<span class="k">)</span><span class="s2">_2300"</span>
 </span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">done</span>
 </span></code></pre></div>
 <p>Después de ejecutar <code>limpieza.sh</code> deben quedar las de los últimos 7 días, como mucho 3 o 4 domingos anteriores y las copias reales de hoy.</p>
@@ -1095,17 +1095,17 @@
 <p>Un ransomware que tome el control del servidor también tiene su clave <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>: podría entrar en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como <code>copias</code> y borrar todas las copias antes de cifrar los datos. La clínica quiere que, aunque pase eso, se puedan recuperar.</p>
 <p><strong>Requisitos</strong>:</p>
 <ul>
-<li>En TrueNAS, haz que el dataset <code>datos/copias</code> tenga <strong>instantáneas diarias</strong> que se guarden <strong>30 días</strong>.</li>
+<li>En TrueNAS, haz que el dataset <code>data/copias</code> tenga <strong>instantáneas diarias</strong> que se guarden <strong>30 días</strong>.</li>
 <li>Demuestra que un ataque desde el servidor no las afecta: desde el servidor, borra todas las copias del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como haría el atacante y recupera después la carpeta de copias desde una instantánea.</li>
 </ul>
-<div class="language-bash highlight"><span class="filename">Simulación del ataque (solo en el laboratorio)</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"rm -rf /mnt/datos/copias/srv-tuapellido/*"</span>
+<div class="language-bash highlight"><span class="filename">Simulación del ataque (solo en el laboratorio)</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"rm -rf /mnt/data/copias/srv-tuapellido/*"</span>
 </span></code></pre></div>
-<p><strong>Cómo comprobarlo</strong>: tras la recuperación, la carpeta <code>srv-tuapellido</code> vuelve a tener sus copias y <code>ultima</code>. Ejecuta el <code>evidencias.sh</code> de la tarea 2.T3 en TrueNAS: debe mostrar la tarea de instantáneas de <code>datos/copias</code> y las instantáneas.</p>
+<p><strong>Cómo comprobarlo</strong>: tras la recuperación, la carpeta <code>srv-tuapellido</code> vuelve a tener sus copias y <code>ultima</code>. Ejecuta el <code>evidencias.sh</code> de la tarea 2.T3 en TrueNAS: debe mostrar la tarea de instantáneas de <code>data/copias</code> y las instantáneas.</p>
 <h3 id="43-pistas">4.3. Pistas<a class="headerlink" href="#43-pistas" title="Permanent link">¶</a></h3>
 <details class="tip">
 <summary>Pistas del reto A</summary>
 <ul>
-<li><code>ssh copias@IP "ls /mnt/datos/copias/srv-tuapellido"</code> devuelve la lista de carpetas. Filtra solo las que empiezan por una fecha con <code>grep -E '^[0-9]{4}-'</code>.</li>
+<li><code>ssh copias@IP "ls /mnt/data/copias/srv-tuapellido"</code> devuelve la lista de carpetas. Filtra solo las que empiezan por una fecha con <code>grep -E '^[0-9]{4}-'</code>.</li>
 <li><code>${carpeta%%_*}</code> quita todo lo que hay a partir del primer <code>_</code>: de <code>2025-11-03_2300</code> deja <code>2025-11-03</code>.</li>
 <li><code>date -d 2025-11-03 +%s</code> da la fecha en segundos; restando a <code>date +%s</code> y dividiendo entre 86400 obtienes los días de antigüedad.</li>
 <li><code>date -d 2025-11-03 +%u</code> da el día de la semana: <code>7</code> es domingo.</li>
@@ -1118,7 +1118,7 @@
 <ul>
 <li>Es lo mismo que hiciste en el apartado 3.8 de la tarea 2.T3, pero con otro dataset.</li>
 <li>El usuario <code>copias</code> puede borrar ficheros, pero <strong>no</strong> puede borrar instantáneas de <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>: eso solo lo hace un administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>.</li>
-<li>Para no deshacer todo con <strong>Rollback</strong>, puedes copiar desde la instantánea: <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> las muestra, de solo lectura, en la carpeta oculta <code>/mnt/datos/copias/.zfs/snapshot/</code>.</li>
+<li>Para no deshacer todo con <strong>Rollback</strong>, puedes copiar desde la instantánea: <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> las muestra, de solo lectura, en la carpeta oculta <code>/mnt/data/copias/.zfs/snapshot/</code>.</li>
 </ul>
 </details>
 <h2 id="5-preguntas-y-fichas-del-reto">5. Preguntas y fichas del reto<a class="headerlink" href="#5-preguntas-y-fichas-del-reto" title="Permanent link">¶</a></h2>

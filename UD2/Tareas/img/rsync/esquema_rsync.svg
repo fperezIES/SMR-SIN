@@ -34,7 +34,7 @@
 <text x="392" y="88" text-anchor="start" font-size="15" font-weight="700" fill="#546e7a">Máquina virtual TrueNAS</text>
 <text x="392" y="106" text-anchor="start" font-size="12" font-weight="400" fill="#546e7a">nombre: nas-tuapellido</text>
 <rect x="396" y="118" width="470" height="330" rx="12" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
-<text x="412" y="142" text-anchor="start" font-size="15" font-weight="700" fill="#0288d1">Dataset datos/copias/srv-tuapellido</text>
+<text x="412" y="142" text-anchor="start" font-size="15" font-weight="700" fill="#0288d1">Dataset data/copias/srv-tuapellido</text>
 <path d="M464,158 h22 l6,7 h40 v40 h-68 Z" fill="#b3e5fc" stroke="#0288d1" stroke-width="2"/><path d="M464,172 h68" stroke="#0288d1" stroke-width="1.5"/>
 <text x="498" y="222" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">2025-11-03_2300</text>
 <text x="498" y="238" text-anchor="middle" font-size="11.5" font-weight="400" fill="#546e7a">lunes: copia completa</text>
