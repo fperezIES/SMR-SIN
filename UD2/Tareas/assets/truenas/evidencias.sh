@@ -1,11 +1,17 @@
 #!/bin/bash
 # Recoge las evidencias de la práctica de TrueNAS en un fichero de texto.
 # Uso (en System > Shell de TrueNAS):
-#   tr -d '\r' < /mnt/datos/clinica/evidencias.sh | sudo bash
+#   sudo sh -c "cd /mnt/datos/clinica && tr -d '\r' < evidencias.sh | bash"
 
 POOL="datos"
-DATASET="datos/clinica"
-DESTINO="/mnt/${DATASET}"
+# Si el pool tiene otro nombre, se busca el que contiene el dataset clinica
+if ! zpool list "$POOL" >/dev/null 2>&1; then
+    POOL=$(zfs list -H -o name | grep -m1 '/clinica$' | cut -d/ -f1)
+fi
+DATASET="${POOL}/clinica"
+# El resultado se guarda junto al script (la carpeta desde la que se ejecuta)
+DESTINO="$PWD"
+[ -f "$DESTINO/evidencias.sh" ] || DESTINO="/mnt/${DATASET}"
 [ -d "$DESTINO" ] || DESTINO="/tmp"
 SALIDA="${DESTINO}/evidencias_$(hostname -s).txt"
 
