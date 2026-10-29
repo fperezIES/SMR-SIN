@@ -675,7 +675,7 @@
 <ul>
 <li><code>EQUIPO</code>: hostname <code>nas-apellido</code>. La hora sale en la zona horaria de TrueNAS: si el alumno no hizo el paso 3.3.5, sale la de <code>America/Los_Angeles</code> (9 horas menos que en España).</li>
 <li><code>POOL</code>: <code>state: ONLINE</code>, un <code>raidz1-0</code> con 3 discos y, si ha hecho el reto A, <code>spares</code> con un disco <code>AVAIL</code>. <code>zpool list</code> muestra <strong>29.5G</strong>: es el tamaño bruto con la paridad, no el espacio útil.</li>
-<li><code>HISTORIAL</code>: <code>zpool replace</code> seguido de <code>scan done errors=0</code> (es el resilver; la palabra <em>resilver</em> solo aparece en la línea <code>scan:</code> de <code>zpool status</code>). Después, <code>snapshot ...@antes_del_desastre</code> y <code>zfs rollback</code>. Reto A: <code>zpool add datos</code> (al añadir el spare; el historial no dice "spare" en esa línea), <code>vdev attach spare in</code> (el spare entra solo) y, si lo deja ONLINE, <code>detach</code>.</li>
+<li><code>HISTORIAL</code>: <code>zpool replace</code> seguido de <code>scan done errors=0</code> (es el resilver; la palabra <em>resilver</em> solo aparece en la línea <code>scan:</code> de <code>zpool status</code>). Después, <code>snapshot ...@antes_del_desastre</code> y <code>zfs rollback -f datos/clinica@antes_del_desastre</code>; si hay un rollback de <code>datos@...</code>, el alumno lo hizo sobre la raíz del pool en lugar de sobre <code>clinica</code>. Reto A: <code>zpool add datos</code> (al añadir el spare; el historial no dice "spare" en esa línea), <code>vdev attach spare in</code> (el spare entra solo) y, si lo deja ONLINE, <code>detach</code>.</li>
 <li><code>DATASETS</code>: reto B, un <code>volume</code> <code>datos/radiografias</code> con <code>VOLSIZE 5G</code>.</li>
 <li><code>TAREAS</code>: <code>"hour": "*"</code>, <code>"lifetime_value": 2</code>, <code>"lifetime_unit": "WEEK"</code>.</li>
 <li><code>ISCSI</code>: un target y un extent <code>DISK</code> sobre <code>zvol/datos/...</code>. <code>SERVICIOS</code>: <code>cifs</code> e <code>iscsitarget</code>.</li>
@@ -850,6 +850,12 @@
 <h2 id="reto-c-versiones-anteriores-en-windows">Reto C: versiones anteriores en Windows<a class="headerlink" href="#reto-c-versiones-anteriores-en-windows" title="Permanent link">¶</a></h2>
 <p>En TrueNAS 25.10, los recursos <abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr> con <strong>Purpose: Default Share</strong> ya publican las instantáneas como <strong>versiones anteriores</strong> de Windows (<em>Shadow Copies</em>). En el formulario del recurso ya no hay ninguna opción que activar. Basta con que el dataset tenga instantáneas: la manual <code>antes_del_desastre</code> y las de la tarea periódica.</p>
 <p>En Windows: clic derecho en <code>pacientes.txt</code> &gt; <strong>Propiedades</strong> &gt; <strong>Versiones anteriores</strong>. Aparece una versión por cada instantánea en la que el fichero era distinto del actual. Si la lista sale vacía, modifica el fichero después de una instantánea y espera a la siguiente (o crea una manual).</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/truenas/windows_versiones_anteriores.png" data-desc-position="bottom"><img alt="Pestaña Versiones anteriores de Windows con dos versiones de un fichero" class="center" src="../img/truenas/windows_versiones_anteriores.png" style="width: 50%;"></a></p>
+<figcaption>
+<p>Dos versiones de un fichero de <code>clinica</code>, una por cada instantánea en la que había cambiado</p>
+</figcaption>
+</figure>
 <p>Comprobación desde Linux, sin Windows: <code>smbclient</code> muestra las instantáneas que ve el cliente (líneas <code>@GMT-...</code>):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>smbclient<span class="w"> </span>//IP_TRUENAS/clinica<span class="w"> </span>-U<span class="w"> </span>recepcion<span class="w"> </span>-c<span class="w"> </span><span class="s1">'allinfo pacientes.txt'</span>
 </span></code></pre></div>

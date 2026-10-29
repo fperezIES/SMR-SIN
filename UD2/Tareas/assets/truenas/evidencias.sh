@@ -87,6 +87,11 @@ spare_disponible() {
         END { exit !ok }'
 }
 
+# El rollback de la interfaz queda en el historial como "zfs rollback -f datos/clinica@..."
+rollback_antes_del_desastre() {
+    zpool history -i "$POOL" | grep -Eq "zfs rollback .*${DATASET}@antes_del_desastre"
+}
+
 zvol_5gib() {
     zfs list -Hp -t volume -o volsize -r "$POOL" | grep -qx 5368709120
 }
@@ -112,8 +117,12 @@ resumen() {
     comprobar obligatorio "Tarea de instantáneas cada hora de ${DATASET}" \
         midclt_cumple "any(t['dataset'] == '${DATASET}' and t['enabled'] and t['schedule']['hour'] == '*' for t in d)" \
         pool.snapshottask.query
+    comprobar obligatorio "Las instantáneas programadas se guardan 2 semanas" \
+        midclt_cumple "any(t['dataset'] == '${DATASET}' and t['lifetime_value'] == 2 and t['lifetime_unit'] == 'WEEK' for t in d)" \
+        pool.snapshottask.query
     comprobar obligatorio "Instantánea antes_del_desastre" \
         zfs list -t snapshot "${DATASET}@antes_del_desastre"
+    comprobar obligatorio "Rollback de clinica a antes_del_desastre" rollback_antes_del_desastre
     echo
     echo "--- Reto A: disco de reserva ---"
     comprobar obligatorio "Disco de reserva (spare) añadido al pool" spare_anadido
