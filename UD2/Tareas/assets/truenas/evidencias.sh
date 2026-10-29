@@ -14,6 +14,8 @@ DESTINO="$PWD"
 [ -f "$DESTINO/evidencias.sh" ] || DESTINO="/mnt/${DATASET}"
 [ -d "$DESTINO" ] || DESTINO="/tmp"
 SALIDA="${DESTINO}/evidencias_$(hostname -s).txt"
+# Clave de la firma: si se modifica el fichero, la firma deja de coincidir
+CLAVE_FIRMA="a57a901e59d8da51f3adcad36abdcebfc00b5ee85a6a55a8f65e216087c09fc4"
 
 seccion() {
     printf '\n========== %s ==========\n' "$1"
@@ -174,6 +176,13 @@ RESUMEN=$(resumen)
     seccion "SERVICIOS ACTIVOS"
     midclt call service.query '[["state","=","RUNNING"]]' '{"select":["service"]}'
 } > "$SALIDA" 2>&1
+
+# Firma HMAC-SHA256 de todo lo anterior. La comprueba tools/verificar_evidencias.py
+FIRMA=$(openssl dgst -sha256 -hmac "$CLAVE_FIRMA" < "$SALIDA" | awk '{print $NF}')
+{
+    seccion "FIRMA"
+    echo "HMAC-SHA256: $FIRMA"
+} >> "$SALIDA"
 
 # Mismo propietario que la carpeta compartida, para poder abrirlo desde el cliente
 chown --reference="$DESTINO" "$SALIDA" 2>/dev/null

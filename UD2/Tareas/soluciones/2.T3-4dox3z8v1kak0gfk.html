@@ -678,8 +678,10 @@
 <li><code>HISTORIAL</code>: <code>zpool replace</code> seguido de <code>scan done errors=0</code> (es el resilver; la palabra <em>resilver</em> solo aparece en la línea <code>scan:</code> de <code>zpool status</code>). Después, <code>snapshot ...@antes_del_desastre</code> y <code>zfs rollback</code>. Reto A: <code>zpool add data</code> (al añadir el spare; el historial no dice "spare" en esa línea), <code>vdev attach spare in</code> (el spare entra solo) y, si lo deja ONLINE, <code>detach</code>.</li>
 <li><code>DATASETS</code>: reto B, un <code>volume</code> <code>data/radiografias</code> con <code>VOLSIZE 5G</code>.</li>
 <li><code>TAREAS</code>: <code>"hour": "*"</code>, <code>"lifetime_value": 2</code>, <code>"lifetime_unit": "WEEK"</code>.</li>
-<li><code>ISCSI</code>: un target y un extent <code>DISK</code> sobre <code>zvol/datos/...</code>. <code>SERVICIOS</code>: <code>cifs</code> e <code>iscsitarget</code>.</li>
+<li><code>ISCSI</code>: un target y un extent <code>DISK</code> sobre <code>zvol/data/...</code>. <code>SERVICIOS</code>: <code>cifs</code> e <code>iscsitarget</code>.</li>
 <li>Para detectar copias: hostname, fechas del historial y los identificadores de los discos (<code>46d3abf9-...</code>), que son distintos en cada instalación.</li>
+<li><code>RESUMEN</code>: las comprobaciones <code>[OK]</code>/<code>[FALTA]</code> del propio script. Es orientativo; confírmalo con las secciones de abajo.</li>
+<li><code>FIRMA</code>: comprueba que nadie ha editado el fichero con <code>python3 tools/verificar_evidencias.py evidencias_*.txt</code>. Da <code>OK</code>, <code>MODIFICADO</code> o <code>SIN FIRMA</code>. La clave está en el propio script, así que quien lo lea y entienda el <abbr title="Hash-based Message Authentication Code: hash calculado con una clave secreta">HMAC</abbr> puede volver a firmar un fichero modificado. Detecta las ediciones a mano, no a quien falsifica a propósito: en caso de duda, que enseñe el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> en clase.</li>
 </ul>
 </div>
 <h2 id="parte-guiada">Parte guiada<a class="headerlink" href="#parte-guiada" title="Permanent link">¶</a></h2>
