@@ -84,6 +84,17 @@ Una **copia de seguridad** es una copia **aparte** de los originales para poder 
 
 --
 
+<!-- .slide: data-ref="5.backup.html#51-que-es-una-copia-de-seguridad" data-ref-title="5.1 Qué es una copia de seguridad" -->
+
+## Y si no había copia...
+
+<img class="fig photo" src="img/03/data-Loss-stages.jpg" alt="Viñeta en cuatro partes: negación, ira, depresión y aceptación tras perder los datos" style="height: 480px; max-height: none;">
+<p class="credit"><i>Stages of Data Loss</i>, Jorge Cham, <a href="https://phdcomics.com/comics/archive.php?comicid=382">PHD Comics</a> (2003)</p>
+
+<div class="callout">Negación, ira, depresión y aceptación. La única forma de saltarse las cuatro etapas es tener una <b>copia de seguridad</b>.</div>
+
+--
+
 <!-- .slide: data-ref="5.backup.html#lo-que-no-es-una-copia-de-seguridad" data-ref-title="5.1 Lo que no es una copia de seguridad" -->
 
 ## Lo que **no** es una copia de seguridad
@@ -109,7 +120,7 @@ Una **copia de seguridad** es una copia **aparte** de los originales para poder 
 <div class="card orange"><span class="ms big-icon">difference</span><h4>Diferencial</h4>Lo que ha cambiado desde la <b>última copia completa</b>.</div>
 </div>
 
-<img class="fig short" src="img/02/tipos_copia.svg" alt="Lo que guarda cada día cada tipo de copia y qué copias hacen falta para restaurar el jueves">
+<img class="fig" style="max-height: 380px;" src="img/02/tipos_copia.svg" alt="Lo que guarda cada día cada tipo de copia y qué copias hacen falta para restaurar el jueves">
 
 --
 
@@ -160,7 +171,7 @@ Una **copia de seguridad** es una copia **aparte** de los originales para poder 
 
 ## Rotación abuelo-padre-hijo (GFS)
 
-<img class="fig short" src="img/02/rotacion_gfs.svg" alt="Las copias diarias y semanales se reutilizan; las mensuales se guardan todo el año">
+<img class="fig" style="max-height: 405px;" src="img/02/rotacion_gfs.svg" alt="Las copias diarias y semanales se reutilizan; las mensuales se guardan todo el año">
 
 | Nivel | Cuándo | Cuánto se guarda | Soportes |
 | :--- | :--- | :--- | :--- |
@@ -182,7 +193,7 @@ Una **copia de seguridad** es una copia **aparte** de los originales para poder 
 <div class="green"><b>0</b>errores: se comprueba y se prueba a restaurar</div>
 </div>
 
-<img class="fig" src="img/02/regla_321.svg" alt="Ejemplo de pyme que cumple la regla 3-2-1-1-0" style="max-height: 410px;">
+<img class="fig" src="img/02/regla_321.svg" alt="Ejemplo de pyme que cumple la regla 3-2-1-1-0" style="max-height: 430px;">
 
 --
 
@@ -204,7 +215,7 @@ Una **copia de seguridad** es una copia **aparte** de los originales para poder 
 <div class="cols middle">
 <div class="callout warning" style="margin-top: 0;">Las copias tienen los mismos <b>datos personales</b> que el original: hay que <b>cifrarlas</b> y protegerlas igual. El RGPD también las cubre.</div>
 <div>
-<img class="fig photo" src="img/02/foto_biblioteca_cintas.jpg" alt="Interior de una biblioteca de cintas con un brazo robótico" style="max-height: 310px;">
+<img class="fig photo" src="img/02/foto_biblioteca_cintas.jpg" alt="Interior de una biblioteca de cintas con un brazo robótico" style="max-height: 330px;">
 <p class="credit">Biblioteca de cintas StorageTek con brazo robótico. Foto: Derrick Coetzee, CC0</p>
 </div>
 </div>
@@ -313,7 +324,7 @@ Una empresa hace copia **completa el domingo** y copias de lunes a viernes. Al r
 
 ## 6.1 ¿Qué pasa al borrar un fichero?
 
-<img class="fig" style="max-height: 465px;" src="img/02/borrado_fichero.svg" alt="Al borrar solo desaparece la entrada del índice; los bloques conservan los datos">
+<img class="fig" style="max-height: 485px;" src="img/02/borrado_fichero.svg" alt="Al borrar solo desaparece la entrada del índice; los bloques conservan los datos">
 
 <div class="callout key">El sistema solo quita el fichero de la <b>tabla de ficheros</b> y marca su espacio como libre. Los datos siguen ahí hasta que otro fichero los <b>sobrescribe</b>.</div>
 
@@ -370,7 +381,7 @@ Siempre que un soporte con datos **sale del control** de la empresa:
 
 ## Tres niveles (NIST SP 800-88)
 
-<img class="fig" src="img/02/niveles_borrado.svg" alt="Limpiar, purgar y destruir: cuanto más seguro, menos se puede reutilizar el soporte" style="max-height: 440px;">
+<img class="fig" src="img/02/niveles_borrado.svg" alt="Limpiar, purgar y destruir: cuanto más seguro, menos se puede reutilizar el soporte" style="max-height: 515px;">
 
 <div class="callout key">La pregunta clave es <b>adónde va el soporte</b>: si se queda dentro basta con <b>limpiar</b>; si sale, hay que <b>purgar</b> o <b>destruir</b>.</div>
 
@@ -405,7 +416,7 @@ Siempre que un soporte con datos **sale del control** de la empresa:
 
 ## 6.4 Discos duros (HDD)
 
-<div class="cols middle" style="grid-template-columns: 1.1fr 1fr;">
+<div class="cols middle" style="grid-template-columns: 1fr 1.2fr;">
 <div>
 
 <div class="cols">
@@ -417,7 +428,7 @@ Siempre que un soporte con datos **sale del control** de la empresa:
 
 </div>
 <div>
-<img class="fig photo" style="max-height: 440px;" src="img/02/foto_disco_triturado.jpg" alt="Restos de un disco duro triturado">
+<img class="fig photo" style="max-height: 500px;" src="img/02/foto_disco_triturado.jpg" alt="Restos de un disco duro triturado">
 <p class="credit">Disco triturado. Foto: IT Liquidators, CC BY-SA 3.0</p>
 </div>
 </div>
@@ -428,7 +439,7 @@ Siempre que un soporte con datos **sale del control** de la empresa:
 
 ## SSD: sobrescribir no es fiable
 
-<img class="fig" src="img/02/ssd_sobrescribir.svg" alt="El SSD escribe en celdas libres y deja las antiguas con los datos" style="max-height: 360px;">
+<img class="fig" src="img/02/ssd_sobrescribir.svg" alt="El SSD escribe en celdas libres y deja las antiguas con los datos" style="max-height: 380px;">
 
 <div class="cols c3">
 <div class="card orange"><h4><span class="ms">memory</span> Secure Erase / Sanitize</h4>El firmware borra <b>todas</b> las celdas, también las de reserva. <code>hdparm</code>, <code>nvme sanitize</code>, Samsung Magician.</div>
