@@ -19,7 +19,123 @@ seccion() {
     printf '\n========== %s ==========\n' "$1"
 }
 
+# Uso: comprobar obligatorio|opcional "descripción" orden...
+# Escribe [OK] si la orden tiene éxito; si no, [FALTA] o [ -- ] (opcional)
+comprobar() {
+    local tipo="$1" texto="$2"
+    shift 2
+    if "$@" >/dev/null 2>&1; then
+        echo "[OK]    $texto"
+    elif [ "$tipo" = "opcional" ]; then
+        echo "[ -- ]  $texto"
+    else
+        echo "[FALTA] $texto"
+    fi
+}
+
+# Éxito si la expresión de Python es cierta para la respuesta (d) de midclt
+midclt_cumple() {
+    local expr="$1"
+    shift
+    midclt call "$@" 2>/dev/null \
+        | python3 -c "import json, sys; d = json.load(sys.stdin); sys.exit(0 if ($expr) else 1)"
+}
+
+nombre_nas() {
+    hostname -s | grep -Eq '^nas-[a-z]+$' && [ "$(hostname -s)" != "nas-tuapellido" ]
+}
+
+pool_online() {
+    [ "$(zpool list -H -o health "$POOL")" = "ONLINE" ]
+}
+
+# Cuenta los miembros del VDEV raidz1 en zpool status (un grupo spare-N o replacing-N cuenta como uno)
+raidz1_3_discos() {
+    zpool status "$POOL" | awk '
+        /raidz1-/ { ind = match($0, /[^ \t]/); dentro = 1; next }
+        dentro { i = match($0, /[^ \t]/); if (NF == 0 || i <= ind) dentro = 0; else if (i == ind + 2) n++ }
+        END { exit !(n == 3) }'
+}
+
+propietario_recepcion() {
+    [ "$(stat -c %U "/mnt/${DATASET}")" = "recepcion" ]
+}
+
+# El resilver termina con "scan done errors=0" después de la sustitución
+replace_y_resilver() {
+    zpool history -i "$POOL" | awk '
+        /vdev attach replace/ { r = 1 }
+        r && /scan done errors=0/ { ok = 1 }
+        END { exit !ok }'
+}
+
+spare_anadido() {
+    zpool status "$POOL" | grep -Eq '^[[:space:]]*spares' \
+        || zpool history -i "$POOL" | grep -Eq 'vdev attach spare in|zpool add .*spare'
+}
+
+spare_automatico() {
+    zpool history -i "$POOL" | grep -q 'vdev attach spare in'
+}
+
+spare_disponible() {
+    zpool status "$POOL" | awk '
+        /^[ \t]*spares/ { s = 1; next }
+        s && /AVAIL/ { ok = 1 }
+        END { exit !ok }'
+}
+
+zvol_5gib() {
+    zfs list -Hp -t volume -o volsize -r "$POOL" | grep -qx 5368709120
+}
+
+resumen() {
+    echo "Resumen automático y orientativo: la nota la pone el profesor."
+    echo
+    echo "--- Parte 1 ---"
+    comprobar obligatorio "Hostname con tu apellido ($(hostname -s))" nombre_nas
+    comprobar obligatorio "Zona horaria Europe/Madrid" \
+        midclt_cumple 'd["timezone"] == "Europe/Madrid"' system.general.config
+    comprobar obligatorio "Pool llamado datos" zpool list datos
+    comprobar obligatorio "Pool RAIDZ1 de 3 discos" raidz1_3_discos
+    comprobar obligatorio "Pool ONLINE" pool_online
+    comprobar obligatorio "Usuario recepcion con SMB activado" \
+        midclt_cumple 'any(u["smb"] for u in d)' user.query '[["username","=","recepcion"]]'
+    comprobar obligatorio "Recurso SMB clinica activado" \
+        midclt_cumple 'any(r["name"] == "clinica" and r["enabled"] for r in d)' sharing.smb.query
+    comprobar obligatorio "Carpeta clinica con propietario recepcion" propietario_recepcion
+    comprobar obligatorio "Servicio SMB en marcha" \
+        midclt_cumple 'len(d) > 0' service.query '[["service","=","cifs"],["state","=","RUNNING"]]'
+    comprobar obligatorio "Disco sustituido (replace) y resilver terminado sin errores" replace_y_resilver
+    comprobar obligatorio "Tarea de instantáneas cada hora de ${DATASET}" \
+        midclt_cumple "any(t['dataset'] == '${DATASET}' and t['enabled'] and t['schedule']['hour'] == '*' for t in d)" \
+        pool.snapshottask.query
+    comprobar obligatorio "Instantánea antes_del_desastre" \
+        zfs list -t snapshot "${DATASET}@antes_del_desastre"
+    echo
+    echo "--- Reto A: disco de reserva ---"
+    comprobar obligatorio "Disco de reserva (spare) añadido al pool" spare_anadido
+    comprobar obligatorio "El spare entró solo al fallar un disco" spare_automatico
+    comprobar opcional "Queda otro disco de reserva disponible (AVAIL)" spare_disponible
+    echo
+    echo "--- Reto B: iSCSI ---"
+    comprobar obligatorio "Zvol de 5 GiB en el pool" zvol_5gib
+    comprobar obligatorio "Target iSCSI creado" midclt_cumple 'len(d) > 0' iscsi.target.query
+    comprobar obligatorio "Extent de tipo disco (zvol)" \
+        midclt_cumple 'any(e["type"] == "DISK" for e in d)' iscsi.extent.query
+    comprobar obligatorio "Target y extent asociados" midclt_cumple 'len(d) > 0' iscsi.targetextent.query
+    comprobar obligatorio "Servicio iSCSI en marcha" \
+        midclt_cumple 'len(d) > 0' service.query '[["service","=","iscsitarget"],["state","=","RUNNING"]]'
+    comprobar opcional "Cliente conectado ahora (solo si la MV cliente está encendida)" \
+        midclt_cumple 'len(d) > 0' iscsi.global.sessions
+}
+
+RESUMEN=$(resumen)
+
 {
+    seccion "RESUMEN"
+    echo "$RESUMEN"
+
     seccion "EQUIPO"
     echo "Hostname: $(hostname)"
     echo "Fecha:    $(date '+%F %T %Z')"
@@ -61,4 +177,6 @@ seccion() {
 
 # Mismo propietario que la carpeta compartida, para poder abrirlo desde el cliente
 chown --reference="$DESTINO" "$SALIDA" 2>/dev/null
+echo "$RESUMEN"
+echo
 echo "Evidencias guardadas en: $SALIDA"
