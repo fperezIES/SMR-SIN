@@ -65,12 +65,15 @@ seccion() {
 
     # Reto B: instantáneas de ZFS del dataset de copias, vistas desde el servidor.
     # La carpeta .zfs está oculta, pero se puede entrar en ella (solo lectura).
+    # En un dataset ZFS existe siempre, aunque no tenga instantáneas.
     SNAPDIR="$(dirname "$DESTINO")/.zfs/snapshot"
     seccion "INSTANTÁNEAS ZFS DEL DATASET DE COPIAS (reto B)"
-    if ssh "$NAS" "test -d '$SNAPDIR'"; then
-        ssh "$NAS" "ls -l '$SNAPDIR'"
+    if ! ssh "$NAS" "test -d '$SNAPDIR'"; then
+        echo "El destino no es un dataset ZFS: no hay instantáneas."
+    elif [ -z "$(ssh "$NAS" "ls '$SNAPDIR'")" ]; then
+        echo "El dataset no tiene instantáneas: no se ha hecho el reto B."
     else
-        echo "No hay instantáneas: el destino no es un dataset ZFS o no se ha hecho el reto B."
+        ssh "$NAS" "ls -lt '$SNAPDIR'"
     fi
 
     seccion "ORIGEN"

@@ -722,7 +722,7 @@
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Si no tienes TrueNAS</p>
-<p>Puedes usar como destino una segunda máquina AlmaLinux con un usuario <code>copias</code> y la carpeta <code>/mnt/datos/copias</code>. Los comandos del servidor son los mismos. Solo cambia el apartado 3.2, y no podrás hacer el reto B.</p>
+<p>Puedes usar como destino una segunda máquina AlmaLinux con un usuario <code>copias</code> y la carpeta <code>/mnt/datos/copias</code>. Los comandos del servidor son los mismos. Solo cambia el apartado 3.3, y no podrás hacer el reto B.</p>
 </div>
 <h3 id="22-conceptos-previos">2.2. Conceptos previos<a class="headerlink" href="#22-conceptos-previos" title="Permanent link">¶</a></h3>
 <table>
@@ -803,24 +803,7 @@
 </span></code></pre></div>
 </li>
 </ol>
-<h3 id="32-preparar-el-destino-en-truenas">3.2. Preparar el destino en TrueNAS<a class="headerlink" href="#32-preparar-el-destino-en-truenas" title="Permanent link">¶</a></h3>
-<ol>
-<li><strong>Dataset</strong>: en <strong>Datasets</strong>, selecciona el pool <code>datos</code> y pulsa <strong>Add Dataset</strong>. Nómbralo <code>copias</code>.</li>
-<li><strong>Usuario</strong>: en <strong>Credentials &gt; Users</strong>, pulsa <strong>Add</strong> y crea el usuario <code>copias</code>:<ul>
-<li>Contraseña: cualquiera segura (no la usarás para las copias).</li>
-<li>Marca <strong>Create Home Directory</strong> y elige como ruta <code>/mnt/datos/copias</code>. Hace falta una carpeta personal para poder entrar por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>.</li>
-<li>Marca <strong><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Access</strong>. Deja <strong>desmarcada</strong> la opción de entrar por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> con contraseña: usarás una clave.</li>
-<li>Deja el campo <strong>Public <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Key</strong> vacío por ahora: lo rellenarás en el apartado 3.3.</li>
-</ul>
-</li>
-<li><strong>Permisos del dataset</strong>: en <strong>Datasets</strong>, selecciona <code>copias</code> y, en el bloque <strong>Permissions</strong>, pulsa <strong>Edit</strong>. Pon como propietario (<strong>Owner</strong> o <strong>User</strong>) al usuario <code>copias</code>, aplícalo y guarda. Sin esto, <code>copias</code> no puede crear carpetas en <code>/mnt/datos/copias</code>.</li>
-<li><strong>Servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong>: en <strong>System &gt; Services</strong>, activa <strong><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong> y marca <strong>Start Automatically</strong>.</li>
-</ol>
-<div class="admonition note">
-<p class="admonition-title">Los nombres pueden cambiar</p>
-<p>TrueNAS cambia a veces los nombres de los menús entre versiones. Si alguno no coincide, busca la opción equivalente en la <a href="https://www.truenas.com/docs/scale/25.10/scaletutorials/credentials/manageusers/">documentación de usuarios</a>.</p>
-</div>
-<h3 id="33-acceso-por-ssh-con-clave">3.3. Acceso por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> con clave<a class="headerlink" href="#33-acceso-por-ssh-con-clave" title="Permanent link">¶</a></h3>
+<h3 id="32-clave-ssh-del-servidor">3.2. Clave <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> del servidor<a class="headerlink" href="#32-clave-ssh-del-servidor" title="Permanent link">¶</a></h3>
 <ol>
 <li>
 <p>En el servidor, genera un par de claves. Cuando pregunte por la frase de paso (<em>passphrase</em>), pulsa <strong>Intro</strong> sin escribir nada: la copia tiene que funcionar sin nadie delante.</p>
@@ -828,23 +811,45 @@
 </span></code></pre></div>
 </li>
 <li>
-<p>Muestra la clave <strong>pública</strong> y cópiala entera (una sola línea que empieza por <code>ssh-ed25519</code>):</p>
+<p>Muestra la clave <strong>pública</strong> y cópiala entera (una sola línea que empieza por <code>ssh-ed25519</code>). La pegarás en TrueNAS al crear el usuario:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cat<span class="w"> </span>~/.ssh/id_ed25519.pub
 </span></code></pre></div>
-</li>
-<li>
-<p>En TrueNAS, edita el usuario <code>copias</code> y pega la clave en <strong>Public <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Key</strong>. Guarda.</p>
-</li>
-<li>
-<p>Desde el servidor, comprueba que entras <strong>sin contraseña</strong> (cambia la IP por la de tu <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>). La primera vez te pedirá confirmar la huella del servidor: escribe <code>yes</code>.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"hostname; pwd"</span>
-</span></code></pre></div>
-<p>Debe mostrar <code>nas-tuapellido</code> y la carpeta personal de <code>copias</code>, dentro de <code>/mnt/datos/copias</code>.</p>
 </li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">La clave privada no se comparte nunca</p>
 <p><code>~/.ssh/id_ed25519</code> (sin <code>.pub</code>) es la clave <strong>privada</strong>: quien la tenga puede entrar en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como <code>copias</code>. No la copies a ningún sitio. En una empresa se protege con una frase de paso o se limita lo que puede hacer en el servidor (lo verás en el reto B).</p>
+</div>
+<h3 id="33-preparar-el-destino-en-truenas">3.3. Preparar el destino en TrueNAS<a class="headerlink" href="#33-preparar-el-destino-en-truenas" title="Permanent link">¶</a></h3>
+<ol>
+<li><strong>Dataset</strong>: en <strong>Datasets</strong>, selecciona el pool <code>datos</code> y pulsa <strong>Add Dataset</strong>. Nómbralo <code>copias</code> y deja <strong>Dataset Preset</strong> en <code>Generic</code>.</li>
+<li><strong>Usuario</strong>: en <strong>Credentials &gt; Users</strong>, pulsa <strong>Add</strong> y crea el usuario <code>copias</code>:<ul>
+<li>En <strong>Allow Access</strong>, marca <strong><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Access</strong> (<strong>Shell Access</strong> se marca solo) y desmarca <strong><abbr title="Server Message Block: protocolo de carpetas compartidas de Windows">SMB</abbr> Access</strong>: este usuario solo entra por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>.</li>
+<li><strong>Password</strong>: cualquiera segura (no la usarás para las copias). Deja <strong>desmarcada</strong> la opción <strong>Allow <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Login with Password</strong>: usarás la clave.</li>
+<li><strong>Public <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Key</strong>: pega la clave pública del apartado 3.2. Si lo dejas vacío, TrueNAS no deja guardar el usuario: no tendría forma de entrar por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>.</li>
+<li>En <strong>Additional Details</strong>, pulsa en <strong>Home Directory</strong>, marca <strong>Create Home Directory</strong> y en <strong>Create Home Directory Under</strong> elige <code>/mnt/datos/copias</code>. TrueNAS crea dentro la carpeta personal <code>/mnt/datos/copias/copias</code>. Hace falta para poder entrar por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Permisos del dataset</strong>: en <strong>Datasets</strong>, selecciona <code>copias</code> y, en el bloque <strong>Permissions</strong>, pulsa <strong>Edit</strong>. En <strong>Owner &gt; User</strong> elige <code>copias</code>, marca <strong>Apply User</strong> y pulsa <strong>Save</strong>. Sin esto, <code>copias</code> no puede crear carpetas en <code>/mnt/datos/copias</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Sin <strong>Apply User</strong> no cambia nada</p>
+<p>Si eliges el usuario pero no marcas <strong>Apply User</strong>, TrueNAS guarda sin dar ningún error y el propietario sigue siendo <code>root</code>. Lo notarás después, cuando <code>copia.sh</code> falle con <code>Permission denied</code>. En el bloque <strong>Permissions</strong> debe aparecer <code>Owner: copias:root</code>.</p>
+</div>
+</li>
+<li>
+<p><strong>Servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong>: en <strong>System &gt; Services</strong>, arranca <strong><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong> y activa <strong>Start Automatically</strong>.</p>
+</li>
+<li>
+<p>Desde el servidor, comprueba que entras <strong>sin contraseña</strong> y que <code>copias</code> puede escribir en el dataset (cambia la IP por la de tu <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>). La primera vez te pedirá confirmar la huella del servidor: escribe <code>yes</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"hostname; pwd; mkdir /mnt/datos/copias/prueba &amp;&amp; rmdir /mnt/datos/copias/prueba &amp;&amp; echo Permisos OK"</span>
+</span></code></pre></div>
+<p>Debe mostrar <code>nas-tuapellido</code>, la carpeta personal <code>/mnt/datos/copias/copias</code> y <code>Permisos OK</code>. Si sale <code>Permission denied</code>, revisa el paso 3.</p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Los nombres pueden cambiar</p>
+<p>TrueNAS cambia a veces los nombres de los menús entre versiones. Si alguno no coincide, busca la opción equivalente en la <a href="https://www.truenas.com/docs/scale/25.10/scaletutorials/credentials/manageusers/">documentación de usuarios</a>.</p>
 </div>
 <h3 id="34-primeras-copias-con-rsync">3.4. Primeras copias con rsync<a class="headerlink" href="#34-primeras-copias-con-rsync" title="Permanent link">¶</a></h3>
 <p>La sintaxis básica es <code>rsync [opciones] ORIGEN DESTINO</code>, donde el destino puede ser una carpeta local o <code>usuario@equipo:carpeta</code>.</p>
@@ -1098,19 +1103,22 @@
 </span><span id="__span-19-65"><a id="__codelineno-19-65" name="__codelineno-19-65" href="#__codelineno-19-65"></a>
 </span><span id="__span-19-66"><a id="__codelineno-19-66" name="__codelineno-19-66" href="#__codelineno-19-66"></a><span class="w">    </span><span class="c1"># Reto B: instantáneas de ZFS del dataset de copias, vistas desde el servidor.</span>
 </span><span id="__span-19-67"><a id="__codelineno-19-67" name="__codelineno-19-67" href="#__codelineno-19-67"></a><span class="w">    </span><span class="c1"># La carpeta .zfs está oculta, pero se puede entrar en ella (solo lectura).</span>
-</span><span id="__span-19-68"><a id="__codelineno-19-68" name="__codelineno-19-68" href="#__codelineno-19-68"></a><span class="w">    </span><span class="nv">SNAPDIR</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span><span class="k">)</span><span class="s2">/.zfs/snapshot"</span>
-</span><span id="__span-19-69"><a id="__codelineno-19-69" name="__codelineno-19-69" href="#__codelineno-19-69"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"INSTANTÁNEAS ZFS DEL DATASET DE COPIAS (reto B)"</span>
-</span><span id="__span-19-70"><a id="__codelineno-19-70" name="__codelineno-19-70" href="#__codelineno-19-70"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"test -d '</span><span class="nv">$SNAPDIR</span><span class="s2">'"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-19-71"><a id="__codelineno-19-71" name="__codelineno-19-71" href="#__codelineno-19-71"></a><span class="w">        </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"ls -l '</span><span class="nv">$SNAPDIR</span><span class="s2">'"</span>
-</span><span id="__span-19-72"><a id="__codelineno-19-72" name="__codelineno-19-72" href="#__codelineno-19-72"></a><span class="w">    </span><span class="k">else</span>
-</span><span id="__span-19-73"><a id="__codelineno-19-73" name="__codelineno-19-73" href="#__codelineno-19-73"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No hay instantáneas: el destino no es un dataset ZFS o no se ha hecho el reto B."</span>
-</span><span id="__span-19-74"><a id="__codelineno-19-74" name="__codelineno-19-74" href="#__codelineno-19-74"></a><span class="w">    </span><span class="k">fi</span>
-</span><span id="__span-19-75"><a id="__codelineno-19-75" name="__codelineno-19-75" href="#__codelineno-19-75"></a>
-</span><span id="__span-19-76"><a id="__codelineno-19-76" name="__codelineno-19-76" href="#__codelineno-19-76"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"ORIGEN"</span>
-</span><span id="__span-19-77"><a id="__codelineno-19-77" name="__codelineno-19-77" href="#__codelineno-19-77"></a><span class="w">    </span>ls<span class="w"> </span>-lR<span class="w"> </span><span class="s2">"</span><span class="nv">$ORIGEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">60</span>
-</span><span id="__span-19-78"><a id="__codelineno-19-78" name="__codelineno-19-78" href="#__codelineno-19-78"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
-</span><span id="__span-19-79"><a id="__codelineno-19-79" name="__codelineno-19-79" href="#__codelineno-19-79"></a>
-</span><span id="__span-19-80"><a id="__codelineno-19-80" name="__codelineno-19-80" href="#__codelineno-19-80"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
+</span><span id="__span-19-68"><a id="__codelineno-19-68" name="__codelineno-19-68" href="#__codelineno-19-68"></a><span class="w">    </span><span class="c1"># En un dataset ZFS existe siempre, aunque no tenga instantáneas.</span>
+</span><span id="__span-19-69"><a id="__codelineno-19-69" name="__codelineno-19-69" href="#__codelineno-19-69"></a><span class="w">    </span><span class="nv">SNAPDIR</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span><span class="k">)</span><span class="s2">/.zfs/snapshot"</span>
+</span><span id="__span-19-70"><a id="__codelineno-19-70" name="__codelineno-19-70" href="#__codelineno-19-70"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"INSTANTÁNEAS ZFS DEL DATASET DE COPIAS (reto B)"</span>
+</span><span id="__span-19-71"><a id="__codelineno-19-71" name="__codelineno-19-71" href="#__codelineno-19-71"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"test -d '</span><span class="nv">$SNAPDIR</span><span class="s2">'"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-19-72"><a id="__codelineno-19-72" name="__codelineno-19-72" href="#__codelineno-19-72"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"El destino no es un dataset ZFS: no hay instantáneas."</span>
+</span><span id="__span-19-73"><a id="__codelineno-19-73" name="__codelineno-19-73" href="#__codelineno-19-73"></a><span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"ls '</span><span class="nv">$SNAPDIR</span><span class="s2">'"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-19-74"><a id="__codelineno-19-74" name="__codelineno-19-74" href="#__codelineno-19-74"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"El dataset no tiene instantáneas: no se ha hecho el reto B."</span>
+</span><span id="__span-19-75"><a id="__codelineno-19-75" name="__codelineno-19-75" href="#__codelineno-19-75"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-19-76"><a id="__codelineno-19-76" name="__codelineno-19-76" href="#__codelineno-19-76"></a><span class="w">        </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"ls -lt '</span><span class="nv">$SNAPDIR</span><span class="s2">'"</span>
+</span><span id="__span-19-77"><a id="__codelineno-19-77" name="__codelineno-19-77" href="#__codelineno-19-77"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-19-78"><a id="__codelineno-19-78" name="__codelineno-19-78" href="#__codelineno-19-78"></a>
+</span><span id="__span-19-79"><a id="__codelineno-19-79" name="__codelineno-19-79" href="#__codelineno-19-79"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"ORIGEN"</span>
+</span><span id="__span-19-80"><a id="__codelineno-19-80" name="__codelineno-19-80" href="#__codelineno-19-80"></a><span class="w">    </span>ls<span class="w"> </span>-lR<span class="w"> </span><span class="s2">"</span><span class="nv">$ORIGEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">60</span>
+</span><span id="__span-19-81"><a id="__codelineno-19-81" name="__codelineno-19-81" href="#__codelineno-19-81"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-19-82"><a id="__codelineno-19-82" name="__codelineno-19-82" href="#__codelineno-19-82"></a>
+</span><span id="__span-19-83"><a id="__codelineno-19-83" name="__codelineno-19-83" href="#__codelineno-19-83"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
 </span></code></pre></div>
 </details>
 <h2 id="4-parte-2-reto">4. Parte 2: reto<a class="headerlink" href="#4-parte-2-reto" title="Permanent link">¶</a></h2>
@@ -1202,8 +1210,12 @@
 <p><strong>Requisitos</strong>:</p>
 <ul>
 <li>En TrueNAS, haz que el dataset <code>datos/copias</code> tenga <strong>instantáneas diarias</strong> que se guarden <strong>30 días</strong>.</li>
-<li>Demuestra que un ataque desde el servidor no las afecta: desde el servidor, borra todas las copias del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como haría el atacante y recupera después la carpeta de copias desde una instantánea.</li>
+<li>Demuestra que un ataque desde el servidor no las afecta: haz una instantánea manual de <code>datos/copias</code>, borra desde el servidor todas las copias del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como haría el atacante y recupera después la carpeta de copias desde la instantánea.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">La primera instantánea programada tarda</p>
+<p>La tarea diaria hace la primera instantánea a las 00:00, y solo si el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> está encendido a esa hora. Por eso necesitas la manual para probar el ataque en clase.</p>
+</div>
 <div class="language-bash highlight"><span class="filename">Simulación del ataque (solo en el laboratorio)</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"rm -rf /mnt/datos/copias/srv-tuapellido/*"</span>
 </span></code></pre></div>
 <p><strong>Cómo comprobarlo</strong>: tras la recuperación, la carpeta <code>srv-tuapellido</code> vuelve a tener sus copias y <code>ultima</code>. Al ejecutar <code>evidencias_copias.sh</code>, la sección <code>INSTANTÁNEAS ZFS</code> muestra las instantáneas de <code>datos/copias</code>. En la ficha añade:</p>
@@ -1272,7 +1284,7 @@
 <ul>
 <li>Es lo mismo que hiciste en el apartado 3.8 de la tarea 2.T3, pero con otro dataset.</li>
 <li>El usuario <code>copias</code> puede borrar ficheros, pero <strong>no</strong> puede borrar instantáneas de <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>: eso solo lo hace un administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>.</li>
-<li>Para no deshacer todo con <strong>Rollback</strong>, puedes copiar desde la instantánea: <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> las muestra, de solo lectura, en la carpeta oculta <code>/mnt/datos/copias/.zfs/snapshot/</code>.</li>
+<li>Para no deshacer todo con <strong>Rollback</strong>, puedes copiar desde la instantánea: <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> las muestra, de solo lectura, en la carpeta oculta <code>/mnt/datos/copias/.zfs/snapshot/</code>. Copia con <code>cp -a</code>, que conserva los enlaces duros y el enlace <code>ultima</code>. Si copias con otra orden, cada copia volverá a ocupar 50 MB.</li>
 </ul>
 </details>
 <h2 id="5-preguntas-y-fichas-del-reto">5. Preguntas y fichas del reto<a class="headerlink" href="#5-preguntas-y-fichas-del-reto" title="Permanent link">¶</a></h2>

@@ -670,7 +670,7 @@
 <div class="admonition note">
 <p class="admonition-title">Para el profesor</p>
 <p>Esta página se publica con una dirección aleatoria que no aparece en la navegación, el buscador ni el <code>sitemap.xml</code>. Solo llega a ella quien tenga el enlace: compártelo cuando quieras dar la solución.</p>
-<p><code>copia.sh</code> está probado con un <code>ssh</code> simulado: la segunda copia comparte <code>citas.db</code> por enlace duro (mismo inodo) y <code>du</code> cuenta 50 MB para la primera copia y unos pocos KB para las siguientes. El reto A está probado con restic 0.19.1 (EPEL) en AlmaLinux 10.2 contra TrueNAS 25.10.7 por SFTP, con el usuario <code>copias</code> de la parte 1: <code>init</code>, la deduplicación, las 40 copias falsas con la rotación del ejemplo, <code>check</code>, la restauración, <code>cron</code> y las secciones nuevas de <code>evidencias_copias.sh</code>.</p>
+<p>La parte 1 está probada en TrueNAS 25.10.7 (el apartado 3.3 en la web, con un usuario nuevo) y AlmaLinux 10.2: la segunda copia comparte <code>citas.db</code> por enlace duro (mismo inodo) y <code>du</code> cuenta 50 MB para la primera copia y unos pocos KB para las siguientes. El reto A está probado con restic 0.19.1 (EPEL) en AlmaLinux 10.2 contra TrueNAS 25.10.7 por SFTP, con el usuario <code>copias</code> de la parte 1: <code>init</code>, la deduplicación, las 40 copias falsas con la rotación del ejemplo, <code>check</code>, la restauración, <code>cron</code> y las secciones nuevas de <code>evidencias_copias.sh</code>. El reto B está probado en el mismo laboratorio: tarea de instantáneas desde la web, ataque desde el servidor, intentos de borrar las instantáneas como <code>copias</code> y recuperación con <code>cp -a</code>.</p>
 <p>Qué mirar en las evidencias:</p>
 <ul>
 <li><code>REGISTRO</code>: varias líneas <code>OK copia</code> con minutos múltiplos de 5 (pruebas con cron) y, si se ha dejado funcionando, a las 23:00.</li>
@@ -680,7 +680,7 @@
 <li>Reto A, <code>RESTIC: INSTANTÁNEAS</code>: las copias que deja la rotación (ver el ejemplo del reto A) con <code>Host</code> <code>srv-apellido</code> y una sola ruta, <code>/srv/clinica</code>. Si aparecen dos rutas (con y sin barra final), la rotación no se ha aplicado a uno de los grupos.</li>
 <li>Reto A, <code>RESTIC: COMPROBACIÓN</code>: <code>no errors were found</code>. <code>CIFRADO</code>: muchos ficheros en las copias de <code>rsync</code> y <strong>0</strong> en el repositorio.</li>
 <li>Reto A, <code>RESTIC: CONFIGURACIÓN</code>: <code>.restic-pass</code> con permisos <code>-rw-------</code>.</li>
-<li>Reto B, <code>INSTANTÁNEAS ZFS</code>: instantáneas <code>auto-…</code> de días distintos (una al día) y, normalmente, la manual de antes del ataque. La duración de 30 días no se ve desde el servidor: se comprueba en la captura de la ficha.</li>
+<li>Reto B, <code>INSTANTÁNEAS ZFS</code>: la instantánea manual de antes del ataque y, si el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> estuvo encendido a las 00:00, instantáneas <code>auto-…</code> (una por día). Si el alumno apaga el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> cada día, puede no haber ninguna <code>auto-…</code>: la tarea se comprueba en la captura de la ficha, donde también se ve la duración de 30 días.</li>
 </ul>
 </div>
 <h2 id="parte-guiada">Parte guiada<a class="headerlink" href="#parte-guiada" title="Permanent link">¶</a></h2>
@@ -724,6 +724,12 @@
 </ul>
 <h3 id="pregunta-7">Pregunta 7<a class="headerlink" href="#pregunta-7" title="Permanent link">¶</a></h3>
 <p><code>informe_1.txt</code> se borró en el apartado 3.4, antes de la primera copia versionada, y la copia <code>espejo</code> con <code>--delete</code> también lo borró. Solo se puede recuperar de las copias locales de prueba <code>/tmp/prueba1</code> o <code>/tmp/prueba2</code>, si siguen existiendo (en muchos sistemas <code>/tmp</code> se vacía al reiniciar). Conclusión: una copia espejo no protege frente a borrados; sin versiones, lo que se borra antes de la copia se pierde en la copia.</p>
+<h3 id="errores-habituales-de-la-parte-guiada">Errores habituales de la parte guiada<a class="headerlink" href="#errores-habituales-de-la-parte-guiada" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Save desactivado al crear el usuario <code>copias</code></strong>: falta la clave en <strong>Public <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Key</strong>. Con <em><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> Access</em> y sin entrada por contraseña, TrueNAS no deja guardar sin ella. Se genera antes, en el apartado 3.2.</li>
+<li><strong><code>Permission denied</code> al crear carpetas en <code>/mnt/datos/copias</code></strong> (en la comprobación del 3.3 o en <code>copia.sh</code>): en los permisos del dataset se eligió el usuario sin marcar <strong>Apply User</strong>. TrueNAS guarda sin avisar y el dueño sigue siendo <code>root</code>. En el bloque <strong>Permissions</strong> debe verse <code>Owner: copias:root</code>.</li>
+<li><strong><code>pwd</code> muestra <code>/mnt/datos/copias/copias</code></strong>: es correcto. <em>Create Home Directory Under</em> crea la carpeta personal dentro de la ruta elegida.</li>
+</ul>
 <h2 id="reto-a-copias-con-restic">Reto A: copias con restic<a class="headerlink" href="#reto-a-copias-con-restic" title="Permanent link">¶</a></h2>
 <h3 id="montaje">Montaje<a class="headerlink" href="#montaje" title="Permanent link">¶</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>epel-release
@@ -895,17 +901,18 @@
 <li>En TrueNAS, <strong>Data Protection &gt; Periodic Snapshot Tasks &gt; Add</strong>: dataset <code>datos/copias</code>, <strong>Snapshot Lifetime</strong> 30 días, <strong>Schedule</strong> diario.</li>
 <li>Hacer una instantánea manual antes del ataque para no esperar a la programada.</li>
 <li>Simular el ataque desde el servidor: <code>ssh copias@IP "rm -rf /mnt/datos/copias/srv-apellido/*"</code>.</li>
-<li>Recuperar, como administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, de una de estas formas:<ul>
-<li><strong>Rollback</strong> del dataset <code>copias</code> a la instantánea (deshace todo lo posterior).</li>
+<li>Recuperar de una de estas formas:<ul>
+<li><strong>Rollback</strong> del dataset <code>copias</code> a la instantánea, desde la web de TrueNAS (deshace todo lo posterior).</li>
 <li>
-<p>Copiar desde la instantánea, conservando los enlaces duros:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span>/mnt/datos/copias/.zfs/snapshot/NOMBRE/srv-apellido/.<span class="w"> </span>/mnt/datos/copias/srv-apellido/
+<p>Copiar desde la instantánea, conservando los enlaces duros. Lo puede hacer el propio usuario <code>copias</code> desde el servidor, porque las instantáneas se pueden leer:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ssh<span class="w"> </span>copias@IP<span class="w"> </span><span class="s2">"cp -a /mnt/datos/copias/.zfs/snapshot/NOMBRE/srv-apellido/. /mnt/datos/copias/srv-apellido/"</span>
 </span></code></pre></div>
+<p>Mientras dure la instantánea, los datos recuperados así ocupan el doble: los bloques originales siguen en la instantánea. El <em>Rollback</em> no ocupa más.</p>
 </li>
 </ul>
 </li>
 </ol>
-<p>El usuario <code>copias</code> puede borrar ficheros, pero no puede borrar instantáneas de <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>: hace falta ser administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Por eso las instantáneas actúan como copia <strong>inmutable</strong> frente a un atacante que solo tiene la clave del servidor.</p>
+<p>El usuario <code>copias</code> puede borrar ficheros, pero no puede borrar instantáneas de <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>: hace falta ser administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Por eso las instantáneas actúan como copia <strong>inmutable</strong> frente a un atacante que solo tiene la clave del servidor. Probado como <code>copias</code>: <code>rm -rf</code> dentro de <code>.zfs/snapshot/...</code> da <code>Read-only file system</code>, <code>rmdir</code> y <code>mkdir</code> en <code>.zfs/snapshot</code> dan <code>Permission denied</code> (con permisos, borrarían o crearían una instantánea) y <code>zfs destroy</code> da <code>permission denied</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Ampliación para quien vaya sobrado</p>
 <p>Se puede limitar lo que hace la clave en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Con <code>rrsync</code> (incluido con <code>rsync</code>) y la opción <code>command="..."</code> delante de la clave en <code>authorized_keys</code>, la clave solo puede ejecutar <code>rsync</code> dentro de una carpeta. Con <code>-wo</code> solo puede escribir (no leer) y con <code>-no-del</code> no puede borrar. Un atacante con la clave ya no podría ni leer ni borrar las copias. Es más sencillo probarlo con un destino Linux que con TrueNAS.</p>
