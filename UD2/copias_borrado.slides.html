@@ -112,43 +112,78 @@ Una **copia de seguridad** es una copia **aparte** de los originales para poder 
 
 <!-- .slide: data-ref="5.backup.html#52-tipos-de-copia" data-ref-title="5.2 Tipos de copia" -->
 
-## 5.2 Tres tipos de copia
+## 5.2 Tipos de copia
 
-<div class="cols c3">
-<div class="card blue"><span class="ms big-icon">inventory_2</span><h4>Completa</h4>Copia <b>todos</b> los datos seleccionados.</div>
-<div class="card green"><span class="ms big-icon">add_box</span><h4>Incremental</h4>Lo que ha cambiado desde la <b>última copia de cualquier tipo</b>.</div>
-<div class="card orange"><span class="ms big-icon">difference</span><h4>Diferencial</h4>Lo que ha cambiado desde la <b>última copia completa</b>.</div>
-</div>
-
-<img class="fig" style="max-height: 380px;" src="img/02/tipos_copia.svg" alt="Lo que guarda cada día cada tipo de copia y qué copias hacen falta para restaurar el jueves">
+<img class="fig" style="max-height: 580px;" src="img/02/tipos_copia.svg" alt="Lo que guarda cada día cada tipo de copia y qué copias hacen falta para restaurar el jueves">
 
 --
 
 <!-- .slide: data-ref="5.backup.html#52-tipos-de-copia" data-ref-title="5.2 Tipos de copia: comparativa" -->
 
-## Una semana de copias (500 GB, 20 GB nuevos al día)
+## Una semana de copias
+
+<p class="small">Ejemplo: <b>500 GB</b> de datos, <b>20 GB nuevos</b> cada día. Completa el domingo y copias de lunes a jueves.</p>
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">inventory_2</span> Completa</h4>
+Copia <b>todos</b> los datos, cambien o no.
+<ul>
+<li>Cada copia: <b>500 GB</b></li>
+<li>Restaurar el jueves: <b>solo la del jueves</b></li>
+<li>Lenta y ocupa mucho</li>
+</ul></div>
+<div class="card green"><h4><span class="ms">add_box</span> Incremental</h4>
+Lo cambiado desde la <b>última copia</b>, sea del tipo que sea.
+<ul>
+<li>Cada copia: <b>20 GB</b></li>
+<li>Restaurar el jueves: completa + <b>L, M, X y J</b></li>
+<li>Si se daña una, se pierde ese día <b>y los siguientes</b></li>
+</ul></div>
+<div class="card orange"><h4><span class="ms">difference</span> Diferencial</h4>
+Lo cambiado desde la <b>última completa</b>.
+<ul>
+<li>Cada copia <b>crece</b>: 20, 40, 60, 80 GB</li>
+<li>Restaurar el jueves: completa + <b>la del jueves</b></li>
+<li>Si se daña una, solo falla ese día</li>
+</ul></div>
+</div>
+
+<div class="bars" style="margin: 14px 0 0;">
+<div class="bar-row" style="grid-template-columns: 330px 1fr; margin: 8px 0;"><span>Completa cada día (5 × 500)</span><div class="bar blue" style="width: 100%;">2500 GB</div></div>
+<div class="bar-row" style="grid-template-columns: 330px 1fr; margin: 8px 0;"><span>Diferencial (500 + 20 + 40 + 60 + 80)</span><div class="bar orange" style="width: 28%;">700 GB</div></div>
+<div class="bar-row" style="grid-template-columns: 330px 1fr; margin: 8px 0;"><span>Incremental (500 + 4 × 20)</span><div class="bar green" style="width: 23.2%;">580 GB</div></div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.backup.html#52-tipos-de-copia" data-ref-title="5.2 Tipos de copia: deduplicación" -->
+
+## Deduplicación: cada trozo, una sola vez
+
+<div class="cols wide-left middle">
+<div>
+
+<div class="dedup">
+<div class="dedup-row"><span class="dedup-label">Copia del lunes</span><span class="chunk">A</span><span class="chunk">B</span><span class="chunk">C</span><span class="chunk">D</span></div>
+<div class="dedup-row"><span class="dedup-label">Copia del martes</span><span class="chunk ghost">A</span><span class="chunk ghost">B</span><span class="chunk new">C'</span><span class="chunk ghost">D</span></div>
+<div class="dedup-row"><span class="dedup-label">Copia del miércoles</span><span class="chunk ghost">A</span><span class="chunk new">B'</span><span class="chunk ghost">C'</span><span class="chunk ghost">D</span></div>
+<div class="dedup-row repo"><span class="dedup-label"><span class="ms">database</span> Repositorio</span><span class="chunk">A</span><span class="chunk">B</span><span class="chunk">C</span><span class="chunk">D</span><span class="chunk new">C'</span><span class="chunk new">B'</span></div>
+</div>
+<p class="small muted">Gris claro: el trozo ya estaba guardado; la copia solo apunta a él. Naranja: trozo nuevo que sí se guarda.</p>
+
+</div>
+<div>
+
+1. La herramienta parte cada fichero en **trozos** (alrededor de 1 MB).
+2. De cada trozo calcula su **huella** (*hash*): un código que solo depende del contenido.
+3. Si esa huella ya está en el repositorio, **no lo vuelve a guardar**.
+
+</div>
+</div>
 
 <div class="cols">
-<div>
-
-<div class="bars" style="margin-top: 0;">
-<div class="bar-row" style="grid-template-columns: 200px 1fr;"><span>Completa cada día</span><div class="bar red" style="width: 100%;">2500 GB</div></div>
-<div class="bar-row" style="grid-template-columns: 200px 1fr;"><span>Diferencial</span><div class="bar orange" style="width: 28%;">700 GB</div></div>
-<div class="bar-row" style="grid-template-columns: 200px 1fr;"><span>Incremental</span><div class="bar green" style="width: 23.2%;">580 GB</div></div>
-</div>
-
-<div class="callout"><b>Deduplicación</b> (restic, Borg, Veeam): cada trozo se guarda <b>una vez</b>. Copias «completas» que ocupan como una incremental.</div>
-
-</div>
-<div>
-
-| | Incremental | Diferencial |
-| :--- | :--- | :--- |
-| Cada copia | Pequeña | Crece cada día |
-| Restaurar el jueves | Completa + **todas** (L, M, X, J) | Completa + **jueves** |
-| Si una copia se daña | Se pierde ese día **y los siguientes** | Bajo riesgo |
-
-</div>
+<div class="callout tip">Cada copia es una <b>lista de trozos</b>: se restaura como una <b>completa</b> y ocupa como una <b>incremental</b>. También ahorra entre equipos: 20 PC con el mismo Windows guardan sus ficheros del sistema una vez. Lo hacen restic, BorgBackup y Veeam.</div>
+<div class="callout warning">Un trozo dañado afecta a <b>todas</b> las copias que lo usan. Por eso hay que comprobar el repositorio (<code>restic check</code>) y tener otra copia aparte (regla 3-2-1).</div>
 </div>
 
 --
@@ -157,13 +192,15 @@ Una **copia de seguridad** es una copia **aparte** de los originales para poder 
 
 ## 5.3 Frecuencia: depende del RPO
 
+<div class="callout key" style="margin-bottom: 40px;"><b>RPO</b> (<i>Recovery Point Objective</i>, punto de recuperación objetivo): cuántos <b>datos</b> puede permitirse perder la empresa, medido en <b>tiempo</b>. Si la copia se hace cada noche y el disco falla a las 18:00, se pierde el trabajo de ese día: RPO de 24 horas. Cuanto menor sea el RPO, más a menudo hay que copiar.</div>
+
 <div class="cols c3">
 <div class="card grey"><span class="ms big-icon">description</span><b>Cambian poco</b><br>Documentación, configuraciones.<p><span class="pill grey">Semanal o tras cada cambio</span></p></div>
 <div class="card blue"><span class="ms big-icon">work</span><b>Trabajo diario</b><br>Documentos, correo.<p><span class="pill blue">Diaria</span></p></div>
 <div class="card orange"><span class="ms big-icon">shopping_cart</span><b>Mucha actividad</b><br>Ventas, reservas.<p><span class="pill">Varias al día o réplica</span></p></div>
 </div>
 
-<div class="callout tip">Las copias se <b>programan</b> para que se hagan solas, fuera de horario, y <b>avisen si fallan</b>. Una copia que depende de que alguien se acuerde acaba por no hacerse.</div>
+<div class="callout tip" style="margin-top: 32px;">Las copias se <b>programan</b> para que se hagan solas, fuera de horario, y <b>avisen si fallan</b>. Una copia que depende de que alguien se acuerde acaba por no hacerse.</div>
 
 --
 
@@ -267,15 +304,27 @@ Les salvó una instantánea hecha a mano <b>6 horas antes</b>. Perdieron 6 h de 
 ## 5.7 Herramientas
 
 <div class="cols c3">
-<div class="card blue"><h4><span class="ms">computer</span> Integradas</h4>
-<b>Historial de archivos</b> (Windows)<br><b>Windows Server Backup</b><br><b>Time Machine</b> (macOS)<br><code>rsync</code> y <code>tar</code> con <code>cron</code> (Linux)</div>
+<div class="card blue"><h4><span class="ms">computer</span> Integradas en el sistema</h4>
+<div class="tools">
+<div class="tool"><span class="ms tool-icon">history</span><div><b>Historial de archivos</b><br>Windows</div></div>
+<div class="tool"><span class="ms tool-icon">dns</span><div><b>Windows Server Backup</b><br>Windows Server</div></div>
+<div class="tool"><span class="ms tool-icon">schedule</span><div><b>Time Machine</b><br>macOS</div></div>
+<div class="tool"><img src="Tareas/img/rsync/synclogo.jpg" alt="Logo de rsync"><div><b>rsync</b> y <b>tar</b> con <code>cron</code><br>Linux</div></div>
+</div></div>
 <div class="card green"><h4><span class="ms">code</span> Libres</h4>
-<b>restic</b> y <b>BorgBackup</b>: cifradas y deduplicadas<br><b>Duplicati</b>: a la nube, interfaz web<br><b>UrBackup</b>, <b>Bacula</b>: centralizadas<br><b>Clonezilla</b>: imágenes en frío</div>
+<div class="tools">
+<div class="tool"><img src="Tareas/img/restic/restic_logo.png" alt="Logo de restic"><div><b>restic</b> · cifradas y deduplicadas</div></div>
+<div class="tool"><img src="img/02/logos/borgbackup_logo.svg" alt="Logo de BorgBackup"><div><b>BorgBackup</b> · ídem, muy usado en Linux</div></div>
+<div class="tool"><img src="img/02/logos/duplicati_logo.png" alt="Logo de Duplicati"><div><b>Duplicati</b> · a la nube, interfaz web</div></div>
+<div class="tool"><img src="img/02/logos/bacula_logo.png" alt="Logo de Bacula"><div><b>Bacula</b>, <b>UrBackup</b> · centralizadas</div></div>
+<div class="tool"><img src="Tareas/img/clonezilla/clonezilla_logo.jpeg" alt="Logo de Clonezilla"><div><b>Clonezilla</b> · imágenes en frío</div></div>
+</div></div>
 <div class="card orange"><h4><span class="ms">business</span> Comerciales</h4>
-<b>Veeam</b>: el estándar en empresas para copiar servidores y máquinas virtuales.</div>
+<img class="tool-hero" src="img/02/logos/veeam_logo.svg" alt="Logo de Veeam">
+<b>Veeam</b>: el estándar en empresas para copiar servidores y máquinas virtuales (VMware, Hyper-V, Proxmox) y equipos.</div>
 </div>
 
-<div class="callout tip">En las tareas de la unidad practicarás con <b>TrueNAS</b> y con <b>rsync</b>.</div>
+<div class="callout tip tools-tip"><img src="Tareas/img/TrueNAS_logo.svg" alt="Logo de TrueNAS"><span>En las tareas de la unidad practicarás con <b>TrueNAS</b>, <b>rsync</b> y, en el reto, <b>restic</b>.</span></div>
 
 --
 

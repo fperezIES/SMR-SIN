@@ -15,7 +15,7 @@
     
     
       
-        <title>Solución 2.T4: Copias de seguridad con rsync - 2SMR Seguridad Informática</title>
+        <title>Solución 2.T4: Copias de seguridad con rsync y restic - 2SMR Seguridad Informática</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#solucion-2t4-copias-de-seguridad-con-rsync" class="md-skip">
+        <a href="#solucion-2t4-copias-de-seguridad-con-rsync-y-restic" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Solución 2.T4: Copias de seguridad con rsync
+              Solución 2.T4: Copias de seguridad con rsync y restic
             
           </span>
         </div>
@@ -666,17 +666,20 @@
 
 
 
-<h1 id="solucion-2t4-copias-de-seguridad-con-rsync">Solución 2.T4: Copias de seguridad con rsync<a class="headerlink" href="#solucion-2t4-copias-de-seguridad-con-rsync" title="Permanent link">¶</a></h1>
+<h1 id="solucion-2t4-copias-de-seguridad-con-rsync-y-restic">Solución 2.T4: Copias de seguridad con rsync y restic<a class="headerlink" href="#solucion-2t4-copias-de-seguridad-con-rsync-y-restic" title="Permanent link">¶</a></h1>
 <div class="admonition note">
 <p class="admonition-title">Para el profesor</p>
 <p>Esta página se publica con una dirección aleatoria que no aparece en la navegación, el buscador ni el <code>sitemap.xml</code>. Solo llega a ella quien tenga el enlace: compártelo cuando quieras dar la solución.</p>
-<p><code>copia.sh</code> está probado con un <code>ssh</code> simulado: la segunda copia comparte <code>citas.db</code> por enlace duro (mismo inodo) y <code>du</code> cuenta 50 MB para la primera copia y unos pocos KB para las siguientes. <code>limpieza.sh</code> está probado en Ubuntu 24.04 (GNU <code>date</code>) con 40 carpetas falsas.</p>
+<p><code>copia.sh</code> está probado con un <code>ssh</code> simulado: la segunda copia comparte <code>citas.db</code> por enlace duro (mismo inodo) y <code>du</code> cuenta 50 MB para la primera copia y unos pocos KB para las siguientes. El reto A está probado con restic 0.19.1 (EPEL) en AlmaLinux 10.2 contra TrueNAS 25.10.7 por SFTP, con el usuario <code>copias</code> de la parte 1: <code>init</code>, la deduplicación, las 40 copias falsas con la rotación del ejemplo, <code>check</code>, la restauración, <code>cron</code> y las secciones nuevas de <code>evidencias_copias.sh</code>.</p>
 <p>Qué mirar en las evidencias:</p>
 <ul>
 <li><code>REGISTRO</code>: varias líneas <code>OK copia</code> con minutos múltiplos de 5 (pruebas con cron) y, si se ha dejado funcionando, a las 23:00.</li>
 <li><code>ESPACIO</code>: la primera copia con unos 50 MB y las demás con pocos KB. Si todas ocupan 50 MB, no funciona <code>--link-dest</code> (suele ser un error en la ruta de <code>ultima</code>).</li>
 <li><code>INODOS</code>: el mismo número en todas las líneas.</li>
 <li>El hostname <code>srv-apellido</code> y las fechas permiten detectar copias entre alumnos.</li>
+<li>Reto A, <code>RESTIC: INSTANTÁNEAS</code>: las copias que deja la rotación (ver el ejemplo del reto A) con <code>Host</code> <code>srv-apellido</code> y una sola ruta, <code>/srv/clinica</code>. Si aparecen dos rutas (con y sin barra final), la rotación no se ha aplicado a uno de los grupos.</li>
+<li>Reto A, <code>RESTIC: COMPROBACIÓN</code>: <code>no errors were found</code>. <code>CIFRADO</code>: muchos ficheros en las copias de <code>rsync</code> y <strong>0</strong> en el repositorio.</li>
+<li>Reto A, <code>RESTIC: CONFIGURACIÓN</code>: <code>.restic-pass</code> con permisos <code>-rw-------</code>.</li>
 </ul>
 </div>
 <h2 id="parte-guiada">Parte guiada<a class="headerlink" href="#parte-guiada" title="Permanent link">¶</a></h2>
@@ -720,44 +723,172 @@
 </ul>
 <h3 id="pregunta-7">Pregunta 7<a class="headerlink" href="#pregunta-7" title="Permanent link">¶</a></h3>
 <p><code>informe_1.txt</code> se borró en el apartado 3.4, antes de la primera copia versionada, y la copia <code>espejo</code> con <code>--delete</code> también lo borró. Solo se puede recuperar de las copias locales de prueba <code>/tmp/prueba1</code> o <code>/tmp/prueba2</code>, si siguen existiendo (en muchos sistemas <code>/tmp</code> se vacía al reiniciar). Conclusión: una copia espejo no protege frente a borrados; sin versiones, lo que se borra antes de la copia se pierde en la copia.</p>
-<h2 id="reto-a-rotacion">Reto A: rotación<a class="headerlink" href="#reto-a-rotacion" title="Permanent link">¶</a></h2>
-<p>Una solución:</p>
-<div class="language-bash highlight"><span class="filename">limpieza.sh</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/bin/bash</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Rotación de copias (reto A de la tarea 2.T4).</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Conserva las copias de los últimos 7 días y, de las anteriores,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># solo las de los domingos de las últimas 4 semanas.</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/copias.conf"</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">HOY</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">ULTIMA</span><span class="o">=</span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"readlink '</span><span class="nv">$DESTINO</span><span class="s2">/ultima'"</span><span class="k">)</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">for</span><span class="w"> </span>carpeta<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"ls '</span><span class="nv">$DESTINO</span><span class="s2">'"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^[0-9]{4}-[0-9]{2}-[0-9]{2}_'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="nv">dia</span><span class="o">=</span><span class="si">${</span><span class="nv">carpeta</span><span class="p">%%_*</span><span class="si">}</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="nv">edad</span><span class="o">=</span><span class="k">$((</span><span class="w"> </span><span class="o">(</span><span class="nv">HOY</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$dia</span><span class="s2">"</span><span class="w"> </span>+%s<span class="k">)</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">86400</span><span class="w"> </span><span class="k">))</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="nv">semana</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$dia</span><span class="s2">"</span><span class="w"> </span>+%u<span class="k">)</span><span class="w">    </span><span class="c1"># 1 = lunes ... 7 = domingo</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$carpeta</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ULTIMA</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">        </span><span class="k">continue</span><span class="w">                    </span><span class="c1"># nunca se borra la última copia</span>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$edad</span><span class="s2">"</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">        </span><span class="k">continue</span><span class="w">                    </span><span class="c1"># hijo: copias diarias de la última semana</span>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$edad</span><span class="s2">"</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$semana</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">        </span><span class="k">continue</span><span class="w">                    </span><span class="c1"># padre: domingos de las últimas 4 semanas</span>
-</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">    </span><span class="k">fi</span>
-</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
-</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%F %T'</span><span class="k">)</span><span class="s2"> Rotación: borro </span><span class="nv">$carpeta</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span>
-</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">    </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"rm -rf '</span><span class="nv">$DESTINO</span><span class="s2">/</span><span class="nv">$carpeta</span><span class="s2">'"</span>
-</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="k">done</span>
+<h2 id="reto-a-copias-con-restic">Reto A: copias con restic<a class="headerlink" href="#reto-a-copias-con-restic" title="Permanent link">¶</a></h2>
+<h3 id="montaje">Montaje<a class="headerlink" href="#montaje" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>epel-release
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>restic
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>head<span class="w"> </span>-c<span class="w"> </span><span class="m">32</span><span class="w"> </span>/dev/urandom<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>&gt;<span class="w"> </span>~/.restic-pass<span class="w">   </span><span class="c1"># AlmaLinux minimal no trae openssl</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.restic-pass
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># restic.env descargado en ~ con la IP del NAS</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nb">source</span><span class="w"> </span>~/restic.env
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>restic<span class="w"> </span>init
 </span></code></pre></div>
-<p>Y en el <code>crontab</code>, que solo limpie si la copia ha ido bien:</p>
-<div class="language-text highlight"><span class="filename">crontab</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>0 23 * * * /home/usuario/copia.sh &amp;&amp; /home/usuario/limpieza.sh
+<p><code>restic init</code> muestra <code>created restic repository ... at sftp:copias@...</code> y avisa de que sin la contraseña no se pueden recuperar los datos. Funciona porque <code>restic</code> usa el <code>ssh</code> del sistema con la clave y el <code>known_hosts</code> de la parte 1.</p>
+<div class="language-bash highlight"><span class="filename">copia_restic.sh</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># Copia con restic (reto A de la tarea 2.T4): copia, rotación abuelo-padre-hijo</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># y comprobación del repositorio. Si falla un paso, no se hacen los siguientes.</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/restic.env"</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nv">LOG</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/copias.log"</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>registrar<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%F %T'</span><span class="k">)</span><span class="s2"> </span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="o">}</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>registrar<span class="w"> </span><span class="s2">"Inicio de la copia restic"</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="c1"># Quita los bloqueos que haya dejado un restic interrumpido (Ctrl+C, apagado...).</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="c1"># Solo borra bloqueos de procesos que ya no existen.</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>restic<span class="w"> </span>unlock<span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">if</span><span class="w"> </span>restic<span class="w"> </span>backup<span class="w"> </span>/srv/clinica<span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">   </span>restic<span class="w"> </span>forget<span class="w"> </span>--keep-daily<span class="w"> </span><span class="m">7</span><span class="w"> </span>--keep-weekly<span class="w"> </span><span class="m">4</span><span class="w"> </span>--keep-monthly<span class="w"> </span><span class="m">12</span><span class="w"> </span>--prune<span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">   </span>restic<span class="w"> </span>check<span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span>registrar<span class="w"> </span><span class="s2">"OK restic"</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="k">else</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">    </span>registrar<span class="w"> </span><span class="s2">"ERROR restic"</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="k">fi</span>
 </span></code></pre></div>
-<p>Con las carpetas falsas, si hoy es martes 13 de octubre de 2026, quedan las del 7 al 13 de octubre y los domingos 20 y 27 de septiembre y 4 de octubre, además de las copias reales de hoy.</p>
+<div class="language-text highlight"><span class="filename">crontab</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>0 23 * * * /home/usuario/copia.sh
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>30 23 * * * /home/usuario/copia_restic.sh
+</span></code></pre></div>
+<h3 id="deduplicacion">Deduplicación<a class="headerlink" href="#deduplicacion" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Copia después de cambiar 1 MB de <code>citas.db</code></th>
+<th style="text-align: left;">Espacio nuevo en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>rsync</code> (<code>du -sh</code> de la carpeta nueva)</td>
+<td style="text-align: left;">Unos <strong>50 MB</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>restic</code> (<code>Added to the repository</code>)</td>
+<td style="text-align: left;"><strong>Unos pocos MB</strong> (2,9 MiB en la prueba)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>citas.db</code> ha cambiado (fecha y contenido), así que <code>rsync</code> no puede hacer un enlace duro a la copia anterior: guarda <strong>otro fichero entero</strong> de 50 MB.</li>
+<li><code>restic</code> corta el fichero en trozos según su contenido. Solo cambian el trozo donde está el MB modificado y quizá el de al lado; los demás ya estaban en el repositorio. La cifra exacta depende de dónde caigan los cortes, por eso varía entre alumnos.</li>
+<li><code>citas.db</code> son datos aleatorios y no se comprimen: lo que dice <code>stored</code> es casi igual que lo añadido.</li>
+</ul>
+<h3 id="rotacion">Rotación<a class="headerlink" href="#rotacion" title="Permanent link">¶</a></h3>
+<p>Ejemplo con la prueba hecha el <strong>jueves 29 de octubre de 2026</strong>: 40 instantáneas falsas (del 19 de septiembre al 28 de octubre, a las 23:00) y varias copias reales de ese día. <code>forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12</code> conserva 11:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Copia</th>
+<th style="text-align: left;"><code>Reasons</code></th>
+<th style="text-align: left;">Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">29 oct, la última del día</td>
+<td style="text-align: left;">daily, weekly, monthly snapshot</td>
+<td style="text-align: left;">La más reciente del día, de la semana y del mes</td>
+</tr>
+<tr>
+<td style="text-align: left;">28, 27, 26, 24 y 23 oct</td>
+<td style="text-align: left;">daily snapshot</td>
+<td style="text-align: left;">Últimos 7 días con copias</td>
+</tr>
+<tr>
+<td style="text-align: left;">25 oct (domingo)</td>
+<td style="text-align: left;">daily snapshot, weekly snapshot</td>
+<td style="text-align: left;">También es la última de su semana</td>
+</tr>
+<tr>
+<td style="text-align: left;">18 y 11 oct (domingos)</td>
+<td style="text-align: left;">weekly snapshot</td>
+<td style="text-align: left;">Última copia de cada semana: las semanas van de lunes a domingo</td>
+</tr>
+<tr>
+<td style="text-align: left;">30 sep</td>
+<td style="text-align: left;">monthly snapshot</td>
+<td style="text-align: left;">Última copia de septiembre</td>
+</tr>
+<tr>
+<td style="text-align: left;">19 sep</td>
+<td style="text-align: left;">oldest monthly snapshot</td>
+<td style="text-align: left;">Solo hay copias de 2 meses de los 12 pedidos: <code>restic</code> conserva además la más antigua</td>
+</tr>
+</tbody>
+</table>
+<p>Se borran las otras copias reales del 29 (solo se queda <strong>una por día</strong>) y el resto de falsas.</p>
+<p>Lo que suele sorprender, y conviene que expliquen en la ficha:</p>
+<ul>
+<li><code>--keep-weekly 4</code> cuenta la semana actual: solo quedan <strong>2 domingos</strong> anteriores a los 7 días, no 4.</li>
+<li><code>--keep-daily 7</code> cuenta días <strong>con copias</strong>, no días del calendario. Si el servidor estuvo apagado 3 días, la copia diaria más antigua es de hace 10 días.</li>
+<li>Con <code>restic</code>, <code>forget</code> solo borra la lista de copias; <code>--prune</code> es el que libera el espacio de los trozos que ya no usa ninguna copia. Aquí se libera poco: todas las copias comparten casi todos los trozos.</li>
+</ul>
+<h3 id="cifrado">Cifrado<a class="headerlink" href="#cifrado" title="Permanent link">¶</a></h3>
+<ul>
+<li><code>grep</code> encuentra <code>Informe</code> en decenas de ficheros de las copias de <code>rsync</code> y en <strong>0</strong> del repositorio: los trozos, la lista de ficheros y las propias instantáneas están cifrados.</li>
+<li>Frente a un ransomware que toma el servidor, el cifrado <strong>no protege</strong>: el atacante tiene <code>~/.restic-pass</code> y la clave <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>, así que puede leer las copias y borrarlas (<code>restic forget</code>, o <code>rm -rf</code> por SFTP).</li>
+<li>El cifrado protege de quien accede al <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> o al soporte</strong> sin pasar por el servidor: robo de discos o del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, un disco averiado que se envía a reparar, el proveedor de la nube si la copia sale fuera. Es lo que pide el <abbr title="Reglamento General de Protección de Datos">RGPD</abbr> para copias con datos de salud.</li>
+<li>Contra el borrado hacen falta copias que el servidor no pueda modificar: las instantáneas <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr> del reto B (que también cubren <code>/mnt/datos/copias/restic</code>), o un servidor <code>rest-server</code> en modo <code>--append-only</code>, que acepta copias nuevas pero no borrados.</li>
+</ul>
+<h3 id="restauracion-de-una-version-anterior">Restauración de una versión anterior<a class="headerlink" href="#restauracion-de-una-version-anterior" title="Permanent link">¶</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>restic<span class="w"> </span>snapshots<span class="w">                                   </span><span class="c1"># elegir una copia antigua</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>restic<span class="w"> </span>find<span class="w"> </span>informe_31.txt<span class="w">                         </span><span class="c1"># en qué copias está</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>restic<span class="w"> </span>restore<span class="w"> </span>1a2b3c4d<span class="w"> </span>--target<span class="w"> </span>/tmp/r<span class="w"> </span>--include<span class="w"> </span>/srv/clinica/documentos/informe_31.txt
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>cat<span class="w"> </span>/tmp/r/srv/clinica/documentos/informe_31.txt
+</span></code></pre></div>
+<p><code>restore</code> recrea la ruta completa dentro de <code>--target</code>. Si el alumno restaura <code>informe_1.txt</code>, no aparece en ninguna copia de <code>restic</code>: se borró en la parte 1, antes de la primera.</p>
 <p>Errores habituales:</p>
 <ul>
-<li>Borrar <code>ultima</code> o la carpeta a la que apunta: la siguiente copia no encuentra la referencia y vuelve a transferir todo.</li>
-<li>No filtrar con <code>grep</code> y borrar otras carpetas como <code>espejo</code>.</li>
-<li>Calcular la edad con la fecha de modificación de la carpeta (<code>stat</code>) en lugar del nombre: las carpetas falsas se crean todas hoy.</li>
+<li>El script funciona a mano pero no desde <code>cron</code>: falta <code>source ~/restic.env</code> dentro del script.</li>
+<li><code>Fatal: unable to open config file</code> o <code>wrong password</code>: <code>restic.env</code> no cargado, o <code>.restic-pass</code> regenerado después del <code>init</code>.</li>
+<li>Dos grupos de copias en <code>snapshots</code> por usar <code>/srv/clinica</code> y <code>/srv/clinica/</code>: la rotación se aplica a cada grupo por separado.</li>
+<li><code>--keep-...</code> sin <code>--prune</code>: el repositorio no baja de tamaño.</li>
+<li><code>ERROR restic</code> con <code>repository is already locked</code>: un comando de <code>restic</code> se interrumpió (Ctrl+C, o una tubería como <code>restic find ... | head</code>) y dejó su bloqueo. <code>forget</code> necesita el repositorio en exclusiva y no sigue. Se arregla con <code>restic unlock</code>, que el script hace al empezar.</li>
 </ul>
+<details class="example">
+<summary>Variante en bash: rotación de las copias de rsync</summary>
+<p>Era el reto A antes de usar <code>restic</code>. Puede servir de ampliación para quien quiera practicar scripts: conserva las copias de los últimos 7 días y los domingos de las últimas 4 semanas.</p>
+<div class="language-bash highlight"><span class="filename">limpieza.sh</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># Rotación de las copias de rsync.</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Conserva las copias de los últimos 7 días y, de las anteriores,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># solo las de los domingos de las últimas 4 semanas.</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/copias.conf"</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nv">HOY</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nv">ULTIMA</span><span class="o">=</span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"readlink '</span><span class="nv">$DESTINO</span><span class="s2">/ultima'"</span><span class="k">)</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="k">for</span><span class="w"> </span>carpeta<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"ls '</span><span class="nv">$DESTINO</span><span class="s2">'"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^[0-9]{4}-[0-9]{2}-[0-9]{2}_'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="nv">dia</span><span class="o">=</span><span class="si">${</span><span class="nv">carpeta</span><span class="p">%%_*</span><span class="si">}</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="nv">edad</span><span class="o">=</span><span class="k">$((</span><span class="w"> </span><span class="o">(</span><span class="nv">HOY</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$dia</span><span class="s2">"</span><span class="w"> </span>+%s<span class="k">)</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">86400</span><span class="w"> </span><span class="k">))</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="nv">semana</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$dia</span><span class="s2">"</span><span class="w"> </span>+%u<span class="k">)</span><span class="w">    </span><span class="c1"># 1 = lunes ... 7 = domingo</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$carpeta</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ULTIMA</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">        </span><span class="k">continue</span><span class="w">                    </span><span class="c1"># nunca se borra la última copia</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$edad</span><span class="s2">"</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">        </span><span class="k">continue</span><span class="w">                    </span><span class="c1"># hijo: copias diarias de la última semana</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$edad</span><span class="s2">"</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">28</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$semana</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">        </span><span class="k">continue</span><span class="w">                    </span><span class="c1"># padre: domingos de las últimas 4 semanas</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%F %T'</span><span class="k">)</span><span class="s2"> Rotación: borro </span><span class="nv">$carpeta</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">    </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"rm -rf '</span><span class="nv">$DESTINO</span><span class="s2">/</span><span class="nv">$carpeta</span><span class="s2">'"</span>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="k">done</span>
+</span></code></pre></div>
+</details>
 <h2 id="reto-b-proteccion-frente-a-un-atacante">Reto B: protección frente a un atacante<a class="headerlink" href="#reto-b-proteccion-frente-a-un-atacante" title="Permanent link">¶</a></h2>
 <ol>
 <li>En TrueNAS, <strong>Data Protection &gt; Periodic Snapshot Tasks &gt; Add</strong>: dataset <code>datos/copias</code>, <strong>Snapshot Lifetime</strong> 30 días, <strong>Schedule</strong> diario.</li>
@@ -767,7 +898,7 @@
 <li><strong>Rollback</strong> del dataset <code>copias</code> a la instantánea (deshace todo lo posterior).</li>
 <li>
 <p>Copiar desde la instantánea, conservando los enlaces duros:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span>/mnt/datos/copias/.zfs/snapshot/NOMBRE/srv-apellido/.<span class="w"> </span>/mnt/datos/copias/srv-apellido/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span>/mnt/datos/copias/.zfs/snapshot/NOMBRE/srv-apellido/.<span class="w"> </span>/mnt/datos/copias/srv-apellido/
 </span></code></pre></div>
 </li>
 </ul>

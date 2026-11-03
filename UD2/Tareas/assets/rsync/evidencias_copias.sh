@@ -37,6 +37,32 @@ seccion() {
     seccion "INODOS DE citas.db EN CADA COPIA (mismo número = mismo fichero)"
     ssh "$NAS" "ls -li '$DESTINO'/2*/citas/citas.db"
 
+    # Reto A: solo si se ha configurado restic
+    if [ -f "$HOME/restic.env" ]; then
+        source "$HOME/restic.env"
+        REPO="${RESTIC_REPOSITORY#sftp:*:}"    # quita "sftp:usuario@equipo:"
+
+        seccion "RESTIC: CONFIGURACIÓN"
+        # Oculta la contraseña si se ha escrito directamente en el fichero
+        sed -E 's/(RESTIC_PASSWORD=).*/\1*****/' "$HOME/restic.env"
+        restic version
+        ls -l "$RESTIC_PASSWORD_FILE"
+
+        seccion "RESTIC: INSTANTÁNEAS"
+        restic snapshots
+
+        seccion "RESTIC: ESPACIO (cada trozo de datos cuenta una sola vez)"
+        restic stats --mode raw-data
+        ssh "$NAS" "du -sh '$REPO'"
+
+        seccion "RESTIC: COMPROBACIÓN DEL REPOSITORIO"
+        restic check
+
+        seccion "CIFRADO: FICHEROS DEL NAS QUE CONTIENEN EL TEXTO 'Informe'"
+        echo "Copias de rsync:    $(ssh "$NAS" "grep -rl Informe '$DESTINO' | wc -l")"
+        echo "Repositorio restic: $(ssh "$NAS" "grep -rl Informe '$REPO' | wc -l")"
+    fi
+
     seccion "ORIGEN"
     ls -lR "$ORIGEN" | head -n 60
 } > "$SALIDA" 2>&1

@@ -15,7 +15,7 @@
     
     
       
-        <title>Tarea 2.T4: Copias de seguridad con rsync - 2SMR Seguridad Informática</title>
+        <title>Tarea 2.T4: Copias de seguridad con rsync y restic - 2SMR Seguridad Informática</title>
       
     
     
@@ -81,7 +81,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tarea-2t4-copias-de-seguridad-con-rsync" class="md-skip">
+        <a href="#tarea-2t4-copias-de-seguridad-con-rsync-y-restic" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tarea 2.T4: Copias de seguridad con rsync
+              Tarea 2.T4: Copias de seguridad con rsync y restic
             
           </span>
         </div>
@@ -666,14 +666,17 @@
 
 
 
-<h1 id="tarea-2t4-copias-de-seguridad-con-rsync">Tarea 2.T4: Copias de seguridad con rsync<a class="headerlink" href="#tarea-2t4-copias-de-seguridad-con-rsync" title="Permanent link">¶</a></h1>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/rsync/synclogo.jpg" data-desc-position="bottom"><img alt="Logo de rsync" class="center" src="img/rsync/synclogo.jpg" style="width: 30%;"></a></p>
+<h1 id="tarea-2t4-copias-de-seguridad-con-rsync-y-restic">Tarea 2.T4: Copias de seguridad con rsync y restic<a class="headerlink" href="#tarea-2t4-copias-de-seguridad-con-rsync-y-restic" title="Permanent link">¶</a></h1>
+<div style="text-align: center;">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/rsync/synclogo.jpg" data-desc-position="bottom"><img alt="Logo de rsync" src="img/rsync/synclogo.jpg" style="width: 30%; vertical-align: middle;"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/restic/restic_logo.png" data-desc-position="bottom"><img alt="Logo de restic" src="img/restic/restic_logo.png" style="width: 20%; vertical-align: middle; margin-left: 2rem;"></a></p>
+</div>
 <h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
 <p>La clínica dental ya tiene un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1 e instantáneas (tarea 2.T3). Pero el <strong>servidor de citas</strong>, un Linux con la base de datos y los informes, no tiene copia de seguridad: si se rompe o lo cifra un ransomware, se pierde todo. Te piden que el servidor haga <strong>copias automáticas cada noche</strong> en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, que se puedan recuperar los datos de <strong>días anteriores</strong> y que las copias <strong>no ocupen más de lo necesario</strong>.</p>
 <p>La práctica tiene dos partes:</p>
 <ul>
 <li><strong>Parte 1 (guiada)</strong>: preparas el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como destino, configuras el acceso por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> con claves, haces copias versionadas con <code>rsync</code>, las programas con <code>cron</code> y pruebas a restaurar.</li>
-<li><strong>Parte 2 (reto)</strong>: añades la rotación de copias y la protección frente a un atacante que intente borrarlas.</li>
+<li><strong>Parte 2 (reto)</strong>: repites las copias con <code>restic</code>, que las cifra, no guarda dos veces los mismos datos y aplica la rotación, y proteges las copias frente a un atacante que intente borrarlas.</li>
 </ul>
 <p>Al terminar serás capaz de:</p>
 <ul>
@@ -682,7 +685,7 @@
 <li>Hacer <strong>copias versionadas</strong> que solo transfieren y ocupan lo que ha cambiado.</li>
 <li><strong>Programar</strong> las copias con <code>cron</code> y registrar su resultado.</li>
 <li><strong>Restaurar</strong> ficheros y carpetas y comprobar que la copia es correcta.</li>
-<li>Aplicar un <strong>esquema de rotación</strong> y proteger las copias frente a un ransomware.</li>
+<li>Hacer copias <strong>cifradas</strong> y con <strong>deduplicación</strong> con <code>restic</code>, aplicar un <strong>esquema de rotación</strong> y proteger las copias frente a un ransomware.</li>
 </ul>
 <table>
 <thead>
@@ -694,11 +697,11 @@
 <tbody>
 <tr>
 <td style="text-align: left;">2e. Estrategias de copia de seguridad</td>
-<td style="text-align: left;">Copias versionadas con enlaces duros; tipo de copia (pregunta 4)</td>
+<td style="text-align: left;">Copias versionadas con enlaces duros; tipo de copia (pregunta 4); cifrado y deduplicación con <code>restic</code> (reto A)</td>
 </tr>
 <tr>
 <td style="text-align: left;">2f. Frecuencia y esquema de rotación</td>
-<td style="text-align: left;">Programación con <code>cron</code> (parte 1) y rotación <abbr title="Grandfather-Father-Son: esquema de rotación abuelo-padre-hijo">GFS</abbr> (reto A)</td>
+<td style="text-align: left;">Programación con <code>cron</code> (parte 1) y rotación <abbr title="Grandfather-Father-Son: esquema de rotación abuelo-padre-hijo">GFS</abbr> con <code>restic</code> (reto A)</td>
 </tr>
 <tr>
 <td style="text-align: left;">2g. Copias de seguridad con distintas estrategias</td>
@@ -763,7 +766,7 @@
 <h3 id="24-como-se-evalua">2.4. Cómo se evalúa<a class="headerlink" href="#24-como-se-evalua" title="Permanent link">¶</a></h3>
 <p>Como en la tarea 2.T3, las pruebas salen de los propios equipos:</p>
 <ol>
-<li>Al final ejecutas en el servidor el script <a href="assets/rsync/evidencias_copias.sh"><code>evidencias_copias.sh</code></a>, que guarda en un fichero tu <code>crontab</code>, tus scripts, el registro de copias y el estado de las copias en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>.</li>
+<li>Al final ejecutas en el servidor el script <a href="assets/rsync/evidencias_copias.sh"><code>evidencias_copias.sh</code></a>, que guarda en un fichero tu <code>crontab</code>, tus scripts, el registro de copias y el estado de las copias en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Si haces el reto A, añade también el estado del repositorio de <code>restic</code>.</li>
 <li>Si haces el reto B, ejecutas también el <code>evidencias.sh</code> de la tarea 2.T3 en TrueNAS, que muestra las instantáneas.</li>
 <li>Entregas una hoja de respuestas corta con las preguntas y las fichas del reto.</li>
 </ol>
@@ -1068,29 +1071,123 @@
 </span><span id="__span-19-37"><a id="__codelineno-19-37" name="__codelineno-19-37" href="#__codelineno-19-37"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"INODOS DE citas.db EN CADA COPIA (mismo número = mismo fichero)"</span>
 </span><span id="__span-19-38"><a id="__codelineno-19-38" name="__codelineno-19-38" href="#__codelineno-19-38"></a><span class="w">    </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"ls -li '</span><span class="nv">$DESTINO</span><span class="s2">'/2*/citas/citas.db"</span>
 </span><span id="__span-19-39"><a id="__codelineno-19-39" name="__codelineno-19-39" href="#__codelineno-19-39"></a>
-</span><span id="__span-19-40"><a id="__codelineno-19-40" name="__codelineno-19-40" href="#__codelineno-19-40"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"ORIGEN"</span>
-</span><span id="__span-19-41"><a id="__codelineno-19-41" name="__codelineno-19-41" href="#__codelineno-19-41"></a><span class="w">    </span>ls<span class="w"> </span>-lR<span class="w"> </span><span class="s2">"</span><span class="nv">$ORIGEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">60</span>
-</span><span id="__span-19-42"><a id="__codelineno-19-42" name="__codelineno-19-42" href="#__codelineno-19-42"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
-</span><span id="__span-19-43"><a id="__codelineno-19-43" name="__codelineno-19-43" href="#__codelineno-19-43"></a>
-</span><span id="__span-19-44"><a id="__codelineno-19-44" name="__codelineno-19-44" href="#__codelineno-19-44"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
+</span><span id="__span-19-40"><a id="__codelineno-19-40" name="__codelineno-19-40" href="#__codelineno-19-40"></a><span class="w">    </span><span class="c1"># Reto A: solo si se ha configurado restic</span>
+</span><span id="__span-19-41"><a id="__codelineno-19-41" name="__codelineno-19-41" href="#__codelineno-19-41"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/restic.env"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-19-42"><a id="__codelineno-19-42" name="__codelineno-19-42" href="#__codelineno-19-42"></a><span class="w">        </span><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/restic.env"</span>
+</span><span id="__span-19-43"><a id="__codelineno-19-43" name="__codelineno-19-43" href="#__codelineno-19-43"></a><span class="w">        </span><span class="nv">REPO</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">RESTIC_REPOSITORY</span><span class="p">#sftp:*:</span><span class="si">}</span><span class="s2">"</span><span class="w">    </span><span class="c1"># quita "sftp:usuario@equipo:"</span>
+</span><span id="__span-19-44"><a id="__codelineno-19-44" name="__codelineno-19-44" href="#__codelineno-19-44"></a>
+</span><span id="__span-19-45"><a id="__codelineno-19-45" name="__codelineno-19-45" href="#__codelineno-19-45"></a><span class="w">        </span>seccion<span class="w"> </span><span class="s2">"RESTIC: CONFIGURACIÓN"</span>
+</span><span id="__span-19-46"><a id="__codelineno-19-46" name="__codelineno-19-46" href="#__codelineno-19-46"></a><span class="w">        </span><span class="c1"># Oculta la contraseña si se ha escrito directamente en el fichero</span>
+</span><span id="__span-19-47"><a id="__codelineno-19-47" name="__codelineno-19-47" href="#__codelineno-19-47"></a><span class="w">        </span>sed<span class="w"> </span>-E<span class="w"> </span><span class="s1">'s/(RESTIC_PASSWORD=).*/\1*****/'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/restic.env"</span>
+</span><span id="__span-19-48"><a id="__codelineno-19-48" name="__codelineno-19-48" href="#__codelineno-19-48"></a><span class="w">        </span>restic<span class="w"> </span>version
+</span><span id="__span-19-49"><a id="__codelineno-19-49" name="__codelineno-19-49" href="#__codelineno-19-49"></a><span class="w">        </span>ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$RESTIC_PASSWORD_FILE</span><span class="s2">"</span>
+</span><span id="__span-19-50"><a id="__codelineno-19-50" name="__codelineno-19-50" href="#__codelineno-19-50"></a>
+</span><span id="__span-19-51"><a id="__codelineno-19-51" name="__codelineno-19-51" href="#__codelineno-19-51"></a><span class="w">        </span>seccion<span class="w"> </span><span class="s2">"RESTIC: INSTANTÁNEAS"</span>
+</span><span id="__span-19-52"><a id="__codelineno-19-52" name="__codelineno-19-52" href="#__codelineno-19-52"></a><span class="w">        </span>restic<span class="w"> </span>snapshots
+</span><span id="__span-19-53"><a id="__codelineno-19-53" name="__codelineno-19-53" href="#__codelineno-19-53"></a>
+</span><span id="__span-19-54"><a id="__codelineno-19-54" name="__codelineno-19-54" href="#__codelineno-19-54"></a><span class="w">        </span>seccion<span class="w"> </span><span class="s2">"RESTIC: ESPACIO (cada trozo de datos cuenta una sola vez)"</span>
+</span><span id="__span-19-55"><a id="__codelineno-19-55" name="__codelineno-19-55" href="#__codelineno-19-55"></a><span class="w">        </span>restic<span class="w"> </span>stats<span class="w"> </span>--mode<span class="w"> </span>raw-data
+</span><span id="__span-19-56"><a id="__codelineno-19-56" name="__codelineno-19-56" href="#__codelineno-19-56"></a><span class="w">        </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"du -sh '</span><span class="nv">$REPO</span><span class="s2">'"</span>
+</span><span id="__span-19-57"><a id="__codelineno-19-57" name="__codelineno-19-57" href="#__codelineno-19-57"></a>
+</span><span id="__span-19-58"><a id="__codelineno-19-58" name="__codelineno-19-58" href="#__codelineno-19-58"></a><span class="w">        </span>seccion<span class="w"> </span><span class="s2">"RESTIC: COMPROBACIÓN DEL REPOSITORIO"</span>
+</span><span id="__span-19-59"><a id="__codelineno-19-59" name="__codelineno-19-59" href="#__codelineno-19-59"></a><span class="w">        </span>restic<span class="w"> </span>check
+</span><span id="__span-19-60"><a id="__codelineno-19-60" name="__codelineno-19-60" href="#__codelineno-19-60"></a>
+</span><span id="__span-19-61"><a id="__codelineno-19-61" name="__codelineno-19-61" href="#__codelineno-19-61"></a><span class="w">        </span>seccion<span class="w"> </span><span class="s2">"CIFRADO: FICHEROS DEL NAS QUE CONTIENEN EL TEXTO 'Informe'"</span>
+</span><span id="__span-19-62"><a id="__codelineno-19-62" name="__codelineno-19-62" href="#__codelineno-19-62"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Copias de rsync:    </span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"grep -rl Informe '</span><span class="nv">$DESTINO</span><span class="s2">' | wc -l"</span><span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-19-63"><a id="__codelineno-19-63" name="__codelineno-19-63" href="#__codelineno-19-63"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Repositorio restic: </span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"grep -rl Informe '</span><span class="nv">$REPO</span><span class="s2">' | wc -l"</span><span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-19-64"><a id="__codelineno-19-64" name="__codelineno-19-64" href="#__codelineno-19-64"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-19-65"><a id="__codelineno-19-65" name="__codelineno-19-65" href="#__codelineno-19-65"></a>
+</span><span id="__span-19-66"><a id="__codelineno-19-66" name="__codelineno-19-66" href="#__codelineno-19-66"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"ORIGEN"</span>
+</span><span id="__span-19-67"><a id="__codelineno-19-67" name="__codelineno-19-67" href="#__codelineno-19-67"></a><span class="w">    </span>ls<span class="w"> </span>-lR<span class="w"> </span><span class="s2">"</span><span class="nv">$ORIGEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">60</span>
+</span><span id="__span-19-68"><a id="__codelineno-19-68" name="__codelineno-19-68" href="#__codelineno-19-68"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-19-69"><a id="__codelineno-19-69" name="__codelineno-19-69" href="#__codelineno-19-69"></a>
+</span><span id="__span-19-70"><a id="__codelineno-19-70" name="__codelineno-19-70" href="#__codelineno-19-70"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
 </span></code></pre></div>
 </details>
 <h2 id="4-parte-2-reto">4. Parte 2: reto<a class="headerlink" href="#4-parte-2-reto" title="Permanent link">¶</a></h2>
 <p>Como en la tarea 2.T3, aquí no hay pasos: tienes los requisitos y cómo comprobarlos.</p>
-<h3 id="41-reto-a-rotacion-de-copias">4.1. Reto A: rotación de copias<a class="headerlink" href="#41-reto-a-rotacion-de-copias" title="Permanent link">¶</a></h3>
-<p>Si se hace una copia cada noche y no se borra ninguna, el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> acabará lleno. La clínica quiere aplicar un esquema <strong>abuelo-padre-hijo</strong> simplificado (apartado 5.3 de los apuntes):</p>
-<p><strong>Requisitos</strong>:</p>
+<h3 id="41-reto-a-copias-cifradas-y-sin-datos-repetidos-con-restic">4.1. Reto A: copias cifradas y sin datos repetidos con restic<a class="headerlink" href="#41-reto-a-copias-cifradas-y-sin-datos-repetidos-con-restic" title="Permanent link">¶</a></h3>
+<p>Las copias con <code>rsync</code> tienen tres problemas para la clínica:</p>
 <ul>
-<li>Escribe un script <code>limpieza.sh</code> que se ejecute en el servidor después de cada copia.</li>
-<li>Debe <strong>conservar</strong> todas las copias de los <strong>últimos 7 días</strong> y, de las anteriores, solo las de los <strong>domingos</strong> de las <strong>últimas 4 semanas</strong>. Las demás se borran.</li>
-<li>No puede borrar nunca la copia a la que apunta <code>ultima</code>.</li>
+<li><strong>No están cifradas</strong>: quien se lleve un disco del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> puede leer los informes. El <abbr title="Reglamento General de Protección de Datos">RGPD</abbr> exige proteger también las copias (apartado 5.4 de los apuntes).</li>
+<li>Los enlaces duros funcionan con <strong>ficheros enteros</strong>: si cambia un solo registro de <code>citas.db</code>, esa noche se guardan otra vez sus 50 MB.</li>
+<li>Nada <strong>rota</strong> las copias ni <strong>comprueba</strong> que se pueden leer: si no se borra ninguna, el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> acabará lleno.</li>
 </ul>
-<p><strong>Cómo comprobarlo</strong>: crea en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> carpetas falsas de los últimos 40 días y ejecuta tu script:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">40</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"mkdir -p /mnt/datos/copias/srv-tuapellido/</span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"-</span><span class="nv">$i</span><span class="s2"> days"</span><span class="w"> </span>+%F<span class="k">)</span><span class="s2">_2300"</span>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">done</span>
+<p><a href="https://restic.net/">restic</a> resuelve los tres problemas. Es libre, funciona en Linux, Windows y macOS, y puede guardar las copias en un disco, en un servidor por SFTP o en la nube.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Término</th>
+<th style="text-align: left;">Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Repositorio</strong></td>
+<td style="text-align: left;">Carpeta donde <code>restic</code> guarda todas las copias. Su contenido está <strong>cifrado</strong> con una contraseña: sin ella no se puede leer nada, ni siquiera los nombres de los ficheros.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Instantánea de restic</strong> (<em>snapshot</em>)</td>
+<td style="text-align: left;">Cada copia que hace <code>restic</code>. Se restaura como una copia completa. No es lo mismo que una instantánea de <abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>: la de <code>restic</code> es una copia que está en otro equipo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deduplicación</strong></td>
+<td style="text-align: left;"><code>restic</code> divide los ficheros en <strong>trozos</strong> de alrededor de 1 MB y guarda cada trozo <strong>una sola vez</strong> (apartado 5.2 de los apuntes). Si cambia una parte de un fichero, solo se guardan los trozos nuevos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SFTP</strong></td>
+<td style="text-align: left;">Transferencia de ficheros por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>. <code>restic</code> lo usa para llegar al <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con el mismo usuario <code>copias</code> y la misma clave que <code>rsync</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Requisitos</strong>:</p>
+<ol>
+<li><strong>Repositorio</strong>: instala <code>restic</code> en el servidor y crea un repositorio <strong>cifrado</strong> en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, en <code>/mnt/datos/copias/restic</code>, accediendo por SFTP con el usuario <code>copias</code>. Pon la configuración en <code>~/restic.env</code> (descarga <a href="assets/rsync/restic.env"><code>restic.env</code></a> y cambia la IP). La contraseña del repositorio va en <code>~/.restic-pass</code>, que <strong>solo</strong> puede leer tu usuario.</li>
+<li><strong>Copia programada</strong>: escribe un script <code>copia_restic.sh</code> que se ejecute <strong>cada noche a las 23:30</strong> y:<ul>
+<li>Copie <code>/srv/clinica</code>.</li>
+<li>Aplique la rotación <strong>abuelo-padre-hijo</strong> completa (apartado 5.3): conservar una copia por día de los <strong>últimos 7 días</strong>, una por semana de las <strong>últimas 4 semanas</strong> y una por mes de los <strong>últimos 12 meses</strong>, y liberar el espacio de las demás.</li>
+<li>Compruebe la <strong>integridad</strong> del repositorio (el "0 errores" de la regla 3-2-1-1-0).</li>
+<li>Escriba en <code>~/copias.log</code> una línea <code>OK restic</code> si todo ha ido bien, o <code>ERROR restic</code> si ha fallado algún paso.</li>
+</ul>
+</li>
+<li><strong>Deduplicación</strong>: demuestra con números que <code>restic</code> guarda menos que <code>rsync</code> cuando cambia una parte de <code>citas.db</code>.</li>
+<li><strong>Cifrado</strong>: demuestra que en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> se pueden leer los informes de las copias de <code>rsync</code>, pero no los del repositorio de <code>restic</code>.</li>
+<li><strong>Restauración</strong>: recupera de <code>restic</code> la versión de un informe de una copia <strong>anterior</strong> a la última.</li>
+</ol>
+<p><strong>Cómo comprobarlo</strong>:</p>
+<ul>
+<li>
+<p><strong>Deduplicación</strong>: cambia 1 MB en medio de <code>citas.db</code> (sin cambiar su tamaño) y haz una copia con cada programa. Compara lo que ocupa la nueva copia de <code>rsync</code> (<code>du</code>) con lo que dice <code>restic</code> en la línea <code>Added to the repository</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/urandom<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/srv/clinica/citas/citas.db<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>1M<span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">seek</span><span class="o">=</span><span class="m">20</span><span class="w"> </span><span class="nv">conv</span><span class="o">=</span>notrunc
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>./copia.sh
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>./copia_restic.sh
 </span></code></pre></div>
-<p>Después de ejecutar <code>limpieza.sh</code> deben quedar las de los últimos 7 días, como mucho 3 o 4 domingos anteriores y las copias reales de hoy.</p>
+</li>
+<li>
+<p><strong>Rotación</strong>: crea 40 instantáneas falsas, una por cada uno de los 40 días anteriores, con la opción <code>--time</code>. Después, simula la rotación con <code>--dry-run</code> y comprueba en la columna <code>Reasons</code> por qué se queda cada copia:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nb">source</span><span class="w"> </span>~/restic.env
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">40</span><span class="w"> </span>-1<span class="w"> </span><span class="m">1</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span>restic<span class="w"> </span>backup<span class="w"> </span>/srv/clinica<span class="w"> </span>--quiet<span class="w"> </span>--time<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span>-d<span class="w"> </span><span class="s2">"-</span><span class="nv">$i</span><span class="s2"> days"</span><span class="w"> </span>+%F<span class="k">)</span><span class="s2"> 23:00:00"</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="k">done</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>restic<span class="w"> </span>snapshots
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>restic<span class="w"> </span>forget<span class="w"> </span>--keep-daily<span class="w"> </span><span class="m">7</span><span class="w"> </span>--keep-weekly<span class="w"> </span><span class="m">4</span><span class="w"> </span>--keep-monthly<span class="w"> </span><span class="m">12</span><span class="w"> </span>--dry-run
+</span></code></pre></div>
+<p>Después de ejecutar <code>copia_restic.sh</code> deben quedar las mismas copias que mostraba <code>--dry-run</code>, con la copia nueva en lugar de la última de hoy.</p>
+</li>
+<li>
+<p><strong>Cifrado</strong>: cuenta los ficheros del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> que contienen el texto <code>Informe</code>. En las copias de <code>rsync</code> deben salir muchos y en el repositorio, <strong>ninguno</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"grep -rl Informe /mnt/datos/copias/srv-tuapellido | wc -l"</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"grep -rl Informe /mnt/datos/copias/restic | wc -l"</span>
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Integridad</strong>: <code>restic check</code> termina con <code>no errors were found</code>.</p>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Sin la contraseña no hay copia</p>
+<p>Si se pierde la contraseña del repositorio, <strong>nadie</strong> puede recuperar los datos: ni tú, ni el administrador del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, ni los autores de <code>restic</code>. Guárdala también fuera del servidor (en un gestor de contraseñas o impresa en la caja fuerte de la clínica). Si solo está en el servidor y el servidor se rompe, las copias no sirven.</p>
+</div>
 <h3 id="42-reto-b-que-un-atacante-no-pueda-borrar-las-copias">4.2. Reto B: que un atacante no pueda borrar las copias<a class="headerlink" href="#42-reto-b-que-un-atacante-no-pueda-borrar-las-copias" title="Permanent link">¶</a></h3>
 <p>Un ransomware que tome el control del servidor también tiene su clave <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>: podría entrar en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como <code>copias</code> y borrar todas las copias antes de cifrar los datos. La clínica quiere que, aunque pase eso, se puedan recuperar.</p>
 <p><strong>Requisitos</strong>:</p>
@@ -1098,19 +1195,63 @@
 <li>En TrueNAS, haz que el dataset <code>datos/copias</code> tenga <strong>instantáneas diarias</strong> que se guarden <strong>30 días</strong>.</li>
 <li>Demuestra que un ataque desde el servidor no las afecta: desde el servidor, borra todas las copias del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como haría el atacante y recupera después la carpeta de copias desde una instantánea.</li>
 </ul>
-<div class="language-bash highlight"><span class="filename">Simulación del ataque (solo en el laboratorio)</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"rm -rf /mnt/datos/copias/srv-tuapellido/*"</span>
+<div class="language-bash highlight"><span class="filename">Simulación del ataque (solo en el laboratorio)</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"rm -rf /mnt/datos/copias/srv-tuapellido/*"</span>
 </span></code></pre></div>
 <p><strong>Cómo comprobarlo</strong>: tras la recuperación, la carpeta <code>srv-tuapellido</code> vuelve a tener sus copias y <code>ultima</code>. Ejecuta el <code>evidencias.sh</code> de la tarea 2.T3 en TrueNAS: debe mostrar la tarea de instantáneas de <code>datos/copias</code> y las instantáneas.</p>
 <h3 id="43-pistas">4.3. Pistas<a class="headerlink" href="#43-pistas" title="Permanent link">¶</a></h3>
 <details class="tip">
 <summary>Pistas del reto A</summary>
 <ul>
-<li><code>ssh copias@IP "ls /mnt/datos/copias/srv-tuapellido"</code> devuelve la lista de carpetas. Filtra solo las que empiezan por una fecha con <code>grep -E '^[0-9]{4}-'</code>.</li>
-<li><code>${carpeta%%_*}</code> quita todo lo que hay a partir del primer <code>_</code>: de <code>2025-11-03_2300</code> deja <code>2025-11-03</code>.</li>
-<li><code>date -d 2025-11-03 +%s</code> da la fecha en segundos; restando a <code>date +%s</code> y dividiendo entre 86400 obtienes los días de antigüedad.</li>
-<li><code>date -d 2025-11-03 +%u</code> da el día de la semana: <code>7</code> es domingo.</li>
-<li>Prueba primero tu script con <code>echo "Borraría $carpeta"</code> en lugar de borrar.</li>
-<li>¿Por qué se pueden borrar carpetas antiguas sin perder los ficheros de las nuevas? Piensa en los enlaces duros.</li>
+<li><code>restic</code> está en el repositorio <strong>EPEL</strong> de AlmaLinux: <code>sudo dnf install -y epel-release</code> y después <code>sudo dnf install -y restic</code>.</li>
+<li>Una contraseña larga y aleatoria: <code>head -c 32 /dev/urandom | base64 &gt; ~/.restic-pass</code> (32 bytes al azar escritos como texto). Quita los permisos a los demás con <code>chmod 600</code>.</li>
+<li><code>source ~/restic.env</code> carga la configuración en la terminal. Así no hace falta escribir el repositorio ni la contraseña en cada comando. Tu script también tiene que cargarla: <code>cron</code> no lee lo que hayas cargado tú en la terminal.</li>
+<li>
+<p>Comandos que necesitas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Comando</th>
+<th style="text-align: left;">Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>restic init</code></td>
+<td style="text-align: left;">Crea el repositorio (solo una vez).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>restic backup /srv/clinica</code></td>
+<td style="text-align: left;">Hace una copia.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>restic snapshots</code></td>
+<td style="text-align: left;">Lista las copias con su ID, fecha, equipo y ruta.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>restic forget --keep-... --prune</code></td>
+<td style="text-align: left;">Aplica la rotación y libera el espacio de las copias borradas. Prueba antes con <code>--dry-run</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>restic check</code></td>
+<td style="text-align: left;">Comprueba que el repositorio está bien.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>restic find informe_1.txt</code></td>
+<td style="text-align: left;">Dice en qué copias está un fichero.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>restic restore ID --target /tmp/r --include /srv/clinica/documentos/informe_1.txt</code></td>
+<td style="text-align: left;">Restaura en <code>/tmp/r</code> un fichero de la copia <code>ID</code>.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Si interrumpes un comando de <code>restic</code> (con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>, por ejemplo), puede dejar el repositorio <strong>bloqueado</strong> y la siguiente rotación falla con <code>repository is already locked</code>. <code>restic unlock</code> quita los bloqueos de procesos que ya no existen: conviene ponerlo al principio del script.</p>
+</li>
+<li>En un script, <code>comando1 &amp;&amp; comando2 &amp;&amp; comando3</code> solo sigue mientras cada comando funcione. Con un <code>if</code> alrededor, como en <code>copia.sh</code>, puedes escribir <code>OK</code> o <code>ERROR</code>.</li>
+<li>Copia siempre la misma ruta, <code>/srv/clinica</code> (sin barra final). La rotación trata por separado las copias de cada equipo y cada ruta: si cambias la ruta, las copias antiguas forman otro grupo y no se borran.</li>
+<li>Para ver cuánto cambia el repositorio, <code>restic stats --mode raw-data</code> da lo que ocupan los datos guardados, y <code>ssh copias@IP "du -sh /mnt/datos/copias/restic"</code> lo que ocupa la carpeta en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>.</li>
 </ul>
 </details>
 <details class="tip">
@@ -1128,7 +1269,12 @@
 <li><strong>Pregunta 6</strong>: con lo que has montado, ¿cumple la clínica la regla <strong>3-2-1</strong>? ¿Qué le falta y qué propondrías para cumplir la <strong>3-2-1-1-0</strong>?</li>
 <li><strong>Pregunta 7</strong>: en el apartado 3.7, ¿pudiste recuperar <code>informe_1.txt</code>? ¿Qué te enseña sobre la diferencia entre la copia espejo y la versionada?</li>
 </ol>
-<p>Para cada reto que hayas hecho, una <strong>ficha</strong> con: qué has hecho (5-10 líneas), fuentes consultadas y problemas encontrados. En el reto A, incluye tu <code>limpieza.sh</code> (también aparecerá en las evidencias).</p>
+<p>Para cada reto que hayas hecho, una <strong>ficha</strong> con: qué has hecho (5-10 líneas), fuentes consultadas y problemas encontrados. En el reto A, añade:</p>
+<ul>
+<li>Una tabla con lo que ocupó en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> la copia después de cambiar <code>citas.db</code>, con <code>rsync</code> y con <code>restic</code>, y por qué son tan distintas.</li>
+<li>La salida de <code>forget --dry-run</code> y, para cada copia que se conserva, por qué se conserva.</li>
+<li>Si un ransomware toma el control del servidor, ¿le impide el cifrado de <code>restic</code> leer o borrar las copias? Entonces, ¿de qué protege el cifrado?</li>
+</ul>
 <h2 id="6-entrega-y-evaluacion">6. Entrega y evaluación<a class="headerlink" href="#6-entrega-y-evaluacion" title="Permanent link">¶</a></h2>
 <h3 id="61-que-entregar">6.1. Qué entregar<a class="headerlink" href="#61-que-entregar" title="Permanent link">¶</a></h3>
 <p>Un <strong>zip</strong> llamado <code>Apellido_Nombre_rsync.zip</code> con:</p>
@@ -1200,11 +1346,11 @@
 <td style="text-align: left;">No entregado</td>
 </tr>
 <tr>
-<td style="text-align: left;">Reto A: rotación</td>
+<td style="text-align: left;">Reto A: restic</td>
 <td style="text-align: center;">1,5</td>
-<td style="text-align: left;">Evidencias: <code>SCRIPTS</code> y <code>COPIAS EN EL NAS</code> + ficha</td>
-<td style="text-align: left;">Quedan exactamente las copias del esquema y nunca se borra <code>ultima</code></td>
-<td style="text-align: left;">El script borra, pero no respeta el esquema</td>
+<td style="text-align: left;">Evidencias: <code>SCRIPTS</code>, <code>PROGRAMACIÓN</code>, <code>RESTIC</code> y <code>CIFRADO</code> + ficha</td>
+<td style="text-align: left;">Repositorio cifrado con copias automáticas, quedan exactamente las copias de la rotación, <code>check</code> sin errores y la comparación con <code>rsync</code> explicada</td>
+<td style="text-align: left;">Repositorio con copias, pero sin programar, sin rotación o sin la comparación</td>
 <td style="text-align: left;">No realizado</td>
 </tr>
 <tr>
@@ -1231,6 +1377,7 @@
 <li><a href="https://wiki.archlinux.org/title/Rsync">rsync en la wiki de Arch Linux</a>: incluye copias con enlaces duros (en inglés).</li>
 <li>Red Hat. <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/securing_networks/using-secure-communications-between-two-systems-with-openssh">Uso de claves <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> en RHEL 10</a> (válido para AlmaLinux 10, en inglés).</li>
 <li><a href="https://crontab.guru/">crontab.guru</a>: comprobar expresiones de <code>cron</code>.</li>
+<li>restic. Documentación: <a href="https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html">crear un repositorio por SFTP</a>, <a href="https://restic.readthedocs.io/en/stable/050_restore.html">restaurar</a> y <a href="https://restic.readthedocs.io/en/stable/060_forget.html">políticas de rotación con <code>forget</code></a> (en inglés).</li>
 <li>TrueNAS. <a href="https://www.truenas.com/docs/scale/25.10/scaletutorials/credentials/manageusers/">Gestión de usuarios</a> y <a href="https://www.truenas.com/docs/scale/25.10/scaletutorials/systemsettings/services/sshservicescale/">servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></a> (en inglés).</li>
 </ul>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página

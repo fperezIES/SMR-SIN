@@ -710,3 +710,62 @@
   border-bottom-width: 3px;
   background: #ffffff;
 }
+
+/* ---------- Lista de herramientas con logo ---------- */
+
+.reveal .tools { display: flex; flex-direction: column; gap: 10px; }
+.reveal .tool { display: flex; align-items: center; gap: 12px; line-height: 1.25; }
+.reveal .card .tool img {
+  flex: none;
+  width: 64px;
+  height: 40px;
+  margin: 0;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.reveal .tool .tool-icon {
+  flex: none;
+  width: 64px;
+  font-size: 1.9em;
+  text-align: center;
+  color: var(--blue);
+}
+.reveal .card img.tool-hero {
+  width: 70%;
+  height: 90px;
+  margin: 12px auto 16px;
+  object-fit: contain;
+  border-radius: 0;
+}
+.reveal .callout.tools-tip { display: flex; align-items: center; gap: 16px; }
+.reveal .callout.tools-tip img { flex: none; height: 44px; width: auto; margin: 0; }
+
+/* ---------- Deduplicación: trozos ---------- */
+
+.reveal .dedup { display: flex; flex-direction: column; gap: 10px; font-size: 0.75em; }
+.reveal .dedup-row { display: flex; align-items: center; gap: 8px; }
+.reveal .dedup-row.repo {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--card-border);
+}
+.reveal .dedup-label { flex: none; width: 210px; font-weight: 500; }
+.reveal .dedup-label .ms { vertical-align: -4px; color: var(--blue); }
+.reveal .chunk {
+  display: inline-block;
+  width: 52px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  font-weight: 700;
+  color: #ffffff;
+  border-radius: 6px;
+  background: var(--blue);
+}
+.reveal .chunk.new { background: var(--orange); }
+.reveal .chunk.ghost {
+  color: var(--text-2);
+  background: #ffffff;
+  border: 2px dashed var(--card-border);
+  box-sizing: border-box;
+}
