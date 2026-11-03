@@ -766,8 +766,7 @@
 <h3 id="24-como-se-evalua">2.4. Cómo se evalúa<a class="headerlink" href="#24-como-se-evalua" title="Permanent link">¶</a></h3>
 <p>Como en la tarea 2.T3, las pruebas salen de los propios equipos:</p>
 <ol>
-<li>Al final ejecutas en el servidor el script <a href="assets/rsync/evidencias_copias.sh"><code>evidencias_copias.sh</code></a>, que guarda en un fichero tu <code>crontab</code>, tus scripts, el registro de copias y el estado de las copias en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Si haces el reto A, añade también el estado del repositorio de <code>restic</code>.</li>
-<li>Si haces el reto B, ejecutas también el <code>evidencias.sh</code> de la tarea 2.T3 en TrueNAS, que muestra las instantáneas.</li>
+<li>Al final ejecutas en el servidor el script <a href="assets/rsync/evidencias_copias.sh"><code>evidencias_copias.sh</code></a>, que guarda en un fichero tu <code>crontab</code>, tus scripts, el registro de copias y el estado de las copias en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Si haces los retos, añade también el estado del repositorio de <code>restic</code> (reto A) y las instantáneas del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> (reto B).</li>
 <li>Entregas una hoja de respuestas corta con las preguntas y las fichas del reto.</li>
 </ol>
 <h2 id="3-parte-1-montaje-guiado">3. Parte 1: montaje guiado<a class="headerlink" href="#3-parte-1-montaje-guiado" title="Permanent link">¶</a></h2>
@@ -1097,11 +1096,21 @@
 </span><span id="__span-19-63"><a id="__codelineno-19-63" name="__codelineno-19-63" href="#__codelineno-19-63"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Repositorio restic: </span><span class="k">$(</span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"grep -rl Informe '</span><span class="nv">$REPO</span><span class="s2">' | wc -l"</span><span class="k">)</span><span class="s2">"</span>
 </span><span id="__span-19-64"><a id="__codelineno-19-64" name="__codelineno-19-64" href="#__codelineno-19-64"></a><span class="w">    </span><span class="k">fi</span>
 </span><span id="__span-19-65"><a id="__codelineno-19-65" name="__codelineno-19-65" href="#__codelineno-19-65"></a>
-</span><span id="__span-19-66"><a id="__codelineno-19-66" name="__codelineno-19-66" href="#__codelineno-19-66"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"ORIGEN"</span>
-</span><span id="__span-19-67"><a id="__codelineno-19-67" name="__codelineno-19-67" href="#__codelineno-19-67"></a><span class="w">    </span>ls<span class="w"> </span>-lR<span class="w"> </span><span class="s2">"</span><span class="nv">$ORIGEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">60</span>
-</span><span id="__span-19-68"><a id="__codelineno-19-68" name="__codelineno-19-68" href="#__codelineno-19-68"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
-</span><span id="__span-19-69"><a id="__codelineno-19-69" name="__codelineno-19-69" href="#__codelineno-19-69"></a>
-</span><span id="__span-19-70"><a id="__codelineno-19-70" name="__codelineno-19-70" href="#__codelineno-19-70"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
+</span><span id="__span-19-66"><a id="__codelineno-19-66" name="__codelineno-19-66" href="#__codelineno-19-66"></a><span class="w">    </span><span class="c1"># Reto B: instantáneas de ZFS del dataset de copias, vistas desde el servidor.</span>
+</span><span id="__span-19-67"><a id="__codelineno-19-67" name="__codelineno-19-67" href="#__codelineno-19-67"></a><span class="w">    </span><span class="c1"># La carpeta .zfs está oculta, pero se puede entrar en ella (solo lectura).</span>
+</span><span id="__span-19-68"><a id="__codelineno-19-68" name="__codelineno-19-68" href="#__codelineno-19-68"></a><span class="w">    </span><span class="nv">SNAPDIR</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span><span class="k">)</span><span class="s2">/.zfs/snapshot"</span>
+</span><span id="__span-19-69"><a id="__codelineno-19-69" name="__codelineno-19-69" href="#__codelineno-19-69"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"INSTANTÁNEAS ZFS DEL DATASET DE COPIAS (reto B)"</span>
+</span><span id="__span-19-70"><a id="__codelineno-19-70" name="__codelineno-19-70" href="#__codelineno-19-70"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"test -d '</span><span class="nv">$SNAPDIR</span><span class="s2">'"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-19-71"><a id="__codelineno-19-71" name="__codelineno-19-71" href="#__codelineno-19-71"></a><span class="w">        </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$NAS</span><span class="s2">"</span><span class="w"> </span><span class="s2">"ls -l '</span><span class="nv">$SNAPDIR</span><span class="s2">'"</span>
+</span><span id="__span-19-72"><a id="__codelineno-19-72" name="__codelineno-19-72" href="#__codelineno-19-72"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-19-73"><a id="__codelineno-19-73" name="__codelineno-19-73" href="#__codelineno-19-73"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No hay instantáneas: el destino no es un dataset ZFS o no se ha hecho el reto B."</span>
+</span><span id="__span-19-74"><a id="__codelineno-19-74" name="__codelineno-19-74" href="#__codelineno-19-74"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-19-75"><a id="__codelineno-19-75" name="__codelineno-19-75" href="#__codelineno-19-75"></a>
+</span><span id="__span-19-76"><a id="__codelineno-19-76" name="__codelineno-19-76" href="#__codelineno-19-76"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"ORIGEN"</span>
+</span><span id="__span-19-77"><a id="__codelineno-19-77" name="__codelineno-19-77" href="#__codelineno-19-77"></a><span class="w">    </span>ls<span class="w"> </span>-lR<span class="w"> </span><span class="s2">"</span><span class="nv">$ORIGEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">60</span>
+</span><span id="__span-19-78"><a id="__codelineno-19-78" name="__codelineno-19-78" href="#__codelineno-19-78"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-19-79"><a id="__codelineno-19-79" name="__codelineno-19-79" href="#__codelineno-19-79"></a>
+</span><span id="__span-19-80"><a id="__codelineno-19-80" name="__codelineno-19-80" href="#__codelineno-19-80"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
 </span></code></pre></div>
 </details>
 <h2 id="4-parte-2-reto">4. Parte 2: reto<a class="headerlink" href="#4-parte-2-reto" title="Permanent link">¶</a></h2>
@@ -1197,7 +1206,11 @@
 </ul>
 <div class="language-bash highlight"><span class="filename">Simulación del ataque (solo en el laboratorio)</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"rm -rf /mnt/datos/copias/srv-tuapellido/*"</span>
 </span></code></pre></div>
-<p><strong>Cómo comprobarlo</strong>: tras la recuperación, la carpeta <code>srv-tuapellido</code> vuelve a tener sus copias y <code>ultima</code>. Ejecuta el <code>evidencias.sh</code> de la tarea 2.T3 en TrueNAS: debe mostrar la tarea de instantáneas de <code>datos/copias</code> y las instantáneas.</p>
+<p><strong>Cómo comprobarlo</strong>: tras la recuperación, la carpeta <code>srv-tuapellido</code> vuelve a tener sus copias y <code>ultima</code>. Al ejecutar <code>evidencias_copias.sh</code>, la sección <code>INSTANTÁNEAS ZFS</code> muestra las instantáneas de <code>datos/copias</code>. En la ficha añade:</p>
+<ul>
+<li>Una captura de la tarea en <strong>Data Protection &gt; Periodic Snapshot Tasks</strong>, donde se vean el dataset, la duración y la programación.</li>
+<li>La salida del ataque, un <code>ls</code> de <code>srv-tuapellido</code> vacía y otro después de recuperarla.</li>
+</ul>
 <h3 id="43-pistas">4.3. Pistas<a class="headerlink" href="#43-pistas" title="Permanent link">¶</a></h3>
 <details class="tip">
 <summary>Pistas del reto A</summary>
@@ -1291,10 +1304,6 @@
 <td style="text-align: left;">Generado por <code>evidencias_copias.sh</code>. <strong>No lo edites.</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>evidencias_nas-tuapellido.txt</code></td>
-<td style="text-align: left;">Solo si haces el reto B: generado por el script de la tarea 2.T3.</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>respuestas.pdf</code></td>
 <td style="text-align: left;">Preguntas 1 a 7 y fichas del reto. Dos o tres páginas.</td>
 </tr>
@@ -1356,7 +1365,7 @@
 <tr>
 <td style="text-align: left;">Reto B: protección</td>
 <td style="text-align: center;">1,5</td>
-<td style="text-align: left;">Evidencias del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>: <code>INSTANTÁNEAS</code> y <code>TAREAS</code> + ficha</td>
+<td style="text-align: left;">Evidencias: <code>INSTANTÁNEAS ZFS</code> + ficha con la captura y el ataque</td>
 <td style="text-align: left;">Instantáneas diarias de 30 días y recuperación tras el ataque</td>
 <td style="text-align: left;">Instantáneas configuradas sin probar el ataque</td>
 <td style="text-align: left;">No realizado</td>

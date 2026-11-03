@@ -63,6 +63,16 @@ seccion() {
         echo "Repositorio restic: $(ssh "$NAS" "grep -rl Informe '$REPO' | wc -l")"
     fi
 
+    # Reto B: instantáneas de ZFS del dataset de copias, vistas desde el servidor.
+    # La carpeta .zfs está oculta, pero se puede entrar en ella (solo lectura).
+    SNAPDIR="$(dirname "$DESTINO")/.zfs/snapshot"
+    seccion "INSTANTÁNEAS ZFS DEL DATASET DE COPIAS (reto B)"
+    if ssh "$NAS" "test -d '$SNAPDIR'"; then
+        ssh "$NAS" "ls -l '$SNAPDIR'"
+    else
+        echo "No hay instantáneas: el destino no es un dataset ZFS o no se ha hecho el reto B."
+    fi
+
     seccion "ORIGEN"
     ls -lR "$ORIGEN" | head -n 60
 } > "$SALIDA" 2>&1
