@@ -41,6 +41,12 @@
     text-justify: inter-word;
 }
 
+/* Bloques centrados (<div class="center" markdown>), por ejemplo varios logos
+   en una línea. Hace falta porque la regla anterior justifica los párrafos */
+.md-typeset div.center p {
+    text-align: center;
+}
+
 /* Títulos en negrita */
 h1, h2, h3, h4, h5, h6 {
     font-weight: bold !important;
