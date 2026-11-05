@@ -883,7 +883,7 @@
 <tr>
 <td style="text-align: left;">Quién gestiona el sistema de ficheros</td>
 <td style="text-align: left;"><strong>TrueNAS</strong> (<abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr>)</td>
-<td style="text-align: left;">El <strong>cliente</strong> (XFS en AlmaLinux, NTFS en Windows)</td>
+<td style="text-align: left;">El <strong>cliente</strong> (XFS en AlmaLinux, <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr> en Windows)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Clientes a la vez</td>
@@ -909,11 +909,11 @@
 <li><strong>Discos</strong>: 4 discos <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> de tecnología <abbr title="Conventional Magnetic Recording: grabación magnética convencional">CMR</abbr></strong> (por ejemplo, gamas WD Red Plus o Seagate IronWolf) de 4 TB. Los discos <strong>SMR</strong> son lentos al reconstruir un <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> y pueden hacer que la reconstrucción falle.</li>
 <li><strong>Redundancia</strong>: <strong><abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z2</strong> con los 4 discos (unos 8 TB útiles, aguanta 2 fallos), o <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z1 de 3 discos más un <strong>hot spare</strong>. <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr>-Z2 es más seguro: durante la reconstrucción el pool sigue teniendo redundancia.</li>
 <li><strong>Equipo</strong>: <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con 8-16 GB de RAM (mejor con memoria <strong><abbr title="Elliptic Curve Cryptography: criptografía de curva elíptica">ECC</abbr></strong>, que corrige errores de RAM).</li>
-<li><strong><abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr></strong>: un <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> conectado al <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> por USB. TrueNAS lo vigila con el servicio <strong><abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr></strong> y apaga el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> de forma ordenada antes de que se agote la batería. Así se evitan cortes en mitad de una escritura.</li>
+<li><strong><abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr></strong>: un <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> conectado al <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> por <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>. TrueNAS lo vigila con el servicio <strong><abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr></strong> y apaga el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> de forma ordenada antes de que se agote la batería. Así se evitan cortes en mitad de una escritura.</li>
 <li><strong>Copias de seguridad</strong> (regla 3-2-1):<ol>
 <li><strong>Instantáneas</strong> cada hora durante 2 semanas y diarias durante 1-3 meses: protegen de borrados y ransomware.</li>
 <li>Copia <strong>fuera</strong> de la clínica: <em>Cloud Sync</em> o <em>TrueCloud Backup</em> a la nube, mejor con almacenamiento <strong>inmutable</strong>, o replicación a un segundo <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> en otra sede.</li>
-<li>Opcionalmente, un disco USB que se rota cada semana y se guarda en otro sitio.</li>
+<li>Opcionalmente, un disco <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> que se rota cada semana y se guarda en otro sitio.</li>
 </ol>
 </li>
 <li><strong>Revisión mensual</strong>:<ul>

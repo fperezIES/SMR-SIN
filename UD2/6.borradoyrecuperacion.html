@@ -824,7 +824,7 @@
 <p>Si un fichero se ha borrado por error y no hay copia de seguridad (apartado 5), todavía se puede intentar recuperarlo.</p>
 <div class="admonition tip">
 <p class="admonition-title">Lo primero: dejar de usar el disco</p>
-<p>Cada fichero nuevo que se guarda puede ocupar el espacio del fichero borrado y destruirlo para siempre. Hay que <strong>dejar de usar</strong> esa unidad. Si es el disco del sistema, lo mejor es apagar el equipo y trabajar desde otro: arrancando desde un USB o conectando el disco a otro equipo.</p>
+<p>Cada fichero nuevo que se guarda puede ocupar el espacio del fichero borrado y destruirlo para siempre. Hay que <strong>dejar de usar</strong> esa unidad. Si es el disco del sistema, lo mejor es apagar el equipo y trabajar desde otro: arrancando desde un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> o conectando el disco a otro equipo.</p>
 </div>
 <p>Herramientas habituales:</p>
 <table>
@@ -839,7 +839,7 @@
 <tr>
 <td style="text-align: left;"><a href="https://www.ccleaner.com/recuva">Recuva</a></td>
 <td style="text-align: left;">Windows</td>
-<td style="text-align: left;">Recuperar ficheros borrados de discos, memorias USB y tarjetas, con asistente gráfico.</td>
+<td style="text-align: left;">Recuperar ficheros borrados de discos, memorias <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> y tarjetas, con asistente gráfico.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="https://www.cgsecurity.org/">PhotoRec y TestDisk</a></td>
@@ -853,7 +853,7 @@
 </tr>
 </tbody>
 </table>
-<p>Si el disco tiene una <strong>avería física</strong> (no gira, hace ruidos, no lo detecta la BIOS), no hay que insistir: cada intento puede empeorarlo. Se envía a un <strong>laboratorio de recuperación</strong>, que lo abre en una <strong>sala limpia</strong> (sin polvo) y cambia las piezas dañadas. Es caro: cientos o miles de euros. Lo que se recupera <strong>depende de la suerte</strong>; una copia de seguridad es mucho más barata.</p>
+<p>Si el disco tiene una <strong>avería física</strong> (no gira, hace ruidos, no lo detecta la <abbr title="Basic Input/Output System: firmware antiguo de la placa base, sustituido por UEFI">BIOS</abbr>), no hay que insistir: cada intento puede empeorarlo. Se envía a un <strong>laboratorio de recuperación</strong>, que lo abre en una <strong>sala limpia</strong> (sin polvo) y cambia las piezas dañadas. Es caro: cientos o miles de euros. Lo que se recupera <strong>depende de la suerte</strong>; una copia de seguridad es mucho más barata.</p>
 <div class="admonition question">
 <p class="admonition-title">Ejercicio 1: Recuperar un fichero</p>
 <p>Una administrativa ha vaciado la papelera y ha borrado un Excel con las facturas del mes. El fichero estaba en el <strong>disco duro (<abbr title="Hard Disk Drive: disco duro">HDD</abbr>)</strong> de su PC. No hay copia de seguridad de ese equipo.</p>
@@ -868,7 +868,7 @@
 <summary>Solución: Ejercicio 1</summary>
 <ol>
 <li>Que <strong>deje de usar el equipo</strong> y no guarde ni instale nada: cualquier escritura puede sobrescribir el fichero.</li>
-<li>Lo ideal es no tocar el disco: apagar, sacar el disco y conectarlo a otro equipo (o arrancar desde un USB), y usar <strong>Recuva</strong> o <strong>PhotoRec</strong>, guardando lo recuperado en <strong>otra unidad</strong>. Si no se puede, instalar la versión portátil de Recuva desde un USB, nunca en ese disco.</li>
+<li>Lo ideal es no tocar el disco: apagar, sacar el disco y conectarlo a otro equipo (o arrancar desde un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>), y usar <strong>Recuva</strong> o <strong>PhotoRec</strong>, guardando lo recuperado en <strong>otra unidad</strong>. Si no se puede, instalar la versión portátil de Recuva desde un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>, nunca en ese disco.</li>
 <li>En un <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> con TRIM activado, lo más probable es que el fichero ya <strong>no se pueda recuperar</strong>: el disco vacía los bloques borrados al poco tiempo.</li>
 <li>Guardar los documentos en el <strong>servidor o <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong> de la empresa, que tiene copia de seguridad, o activar el <strong>Historial de archivos</strong> de Windows hacia un disco o carpeta de red. También sirven las instantáneas del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> (apartado 5.1).</li>
 </ol>
@@ -925,7 +925,7 @@
 <h2 id="64-metodos-segun-el-soporte">6.4. Métodos según el soporte<a class="headerlink" href="#64-metodos-segun-el-soporte" title="Permanent link">¶</a></h2>
 <h3 id="discos-duros-hdd">Discos duros (<abbr title="Hard Disk Drive: disco duro">HDD</abbr>)<a class="headerlink" href="#discos-duros-hdd" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Sobrescribir</strong> todo el disco una vez con ceros o datos aleatorios (nivel <em>limpiar</em>). Con el disco arrancado desde un USB, por ejemplo con <code>nwipe</code> o <code>shred</code>.</li>
+<li><strong>Sobrescribir</strong> todo el disco una vez con ceros o datos aleatorios (nivel <em>limpiar</em>). Con el disco arrancado desde un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>, por ejemplo con <code>nwipe</code> o <code>shred</code>.</li>
 <li><strong>Secure Erase</strong> del propio disco (nivel <em>purgar</em>): el firmware borra también los sectores reasignados (apartado 3.9), a los que el sistema operativo no puede llegar.</li>
 <li><strong>Desmagnetizar</strong> (<em>degausser</em>): un campo magnético muy fuerte borra los platos. Solo sirve para soportes <strong>magnéticos</strong> (<abbr title="Hard Disk Drive: disco duro">HDD</abbr> y cintas) y el disco queda inservible.</li>
 <li><strong>Destrucción física</strong>: trituradora de discos o perforación de los <strong>platos</strong>. Romper solo la carcasa no basta.</li>
@@ -951,7 +951,7 @@
 </figcaption>
 </figure>
 <ul>
-<li><strong>Secure Erase / Sanitize</strong> (nivel <em>purgar</em>): orden al firmware del <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> para que borre <strong>todas</strong> sus celdas, incluidas las de reserva. Se lanza con la herramienta del fabricante (por ejemplo, Samsung Magician), desde la BIOS de algunos equipos o en Linux con <code>hdparm</code> (<abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>) o <code>nvme sanitize</code> (<abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>).</li>
+<li><strong>Secure Erase / Sanitize</strong> (nivel <em>purgar</em>): orden al firmware del <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> para que borre <strong>todas</strong> sus celdas, incluidas las de reserva. Se lanza con la herramienta del fabricante (por ejemplo, Samsung Magician), desde la <abbr title="Basic Input/Output System: firmware antiguo de la placa base, sustituido por UEFI">BIOS</abbr> de algunos equipos o en Linux con <code>hdparm</code> (<abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr>) o <code>nvme sanitize</code> (<abbr title="Non-Volatile Memory Express: protocolo de los SSD sobre PCIe">NVMe</abbr>).</li>
 <li><strong>Borrado criptográfico</strong> (<em>crypto erase</em>): si el disco estaba <strong>cifrado</strong> (BitLocker, <abbr title="Linux Unified Key Setup: cifrado de discos en Linux">LUKS</abbr> o el cifrado propio del disco), basta con destruir la <strong>clave</strong>. Sin ella, los datos son ruido. Es el método más rápido y el que usan los móviles al restablecerlos de fábrica.</li>
 <li><strong>Destrucción física</strong>: trituración en trozos pequeños, porque los datos están en chips diminutos. La desmagnetización <strong>no</strong> sirve.</li>
 </ul>
@@ -973,7 +973,7 @@
 <td style="text-align: left;">Están cifrados por defecto: cerrar la sesión de la cuenta (Google, Apple) y <strong>restablecer de fábrica</strong>, que destruye la clave.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Memorias USB y tarjetas</strong></td>
+<td style="text-align: left;"><strong>Memorias <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> y tarjetas</strong></td>
 <td style="text-align: left;">Son baratas: destrucción física si tuvieron datos sensibles.</td>
 </tr>
 <tr>
@@ -1020,7 +1020,7 @@
 <td style="text-align: left;">Destruir</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>USB y tarjetas</strong></td>
+<td style="text-align: left;"><strong><abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> y tarjetas</strong></td>
 <td style="text-align: left;">Sobrescribir entera</td>
 <td style="text-align: left;">Destruir</td>
 <td style="text-align: left;">Destruir</td>
@@ -1054,7 +1054,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><a href="https://github.com/PartialVolume/shredos.x86_64">ShredOS / nwipe</a></td>
-<td style="text-align: left;">Arranque desde USB</td>
+<td style="text-align: left;">Arranque desde <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr></td>
 <td style="text-align: left;">Borrar discos completos con informe del resultado. Es el sucesor libre de DBAN, que ya no se mantiene.</td>
 </tr>
 <tr>
@@ -1098,7 +1098,7 @@
 <details class="success">
 <summary>Solución: Ejercicio 2</summary>
 <ol>
-<li>Se queda dentro de la empresa: basta con <strong>limpiar</strong>. Una pasada de sobrescritura de todo el disco (por ejemplo, con <code>nwipe</code> arrancando desde un USB) y reinstalar el sistema.</li>
+<li>Se queda dentro de la empresa: basta con <strong>limpiar</strong>. Una pasada de sobrescritura de todo el disco (por ejemplo, con <code>nwipe</code> arrancando desde un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>) y reinstalar el sistema.</li>
 <li><strong>Borrado criptográfico</strong>: destruir las claves de BitLocker y restablecer el equipo, o lanzar el <em>Sanitize</em> del <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>. Registrar el número de serie de cada uno y pedir a la empresa de renting su certificado de borrado.</li>
 <li>No se puede sobrescribir: <strong>destrucción física</strong> de los platos (o desmagnetización y destrucción), por una empresa certificada, con certificado de destrucción. Datos de nóminas: no puede salir sin destruir.</li>
 <li>Cerrar las cuentas (Google, Apple) y <strong>restablecer de fábrica</strong>, que en un móvil cifrado es un borrado criptográfico. Comprobar después que no quedan tarjetas de memoria dentro.</li>
@@ -1117,7 +1117,7 @@
 </div>
 <h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
 <ul>
-<li>INCIBE. <a href="https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_ciberseguridad_borrado_seguro_metad_0.pdf">Guía sobre borrado seguro de la información: una aproximación para el empresario</a> (PDF, 2016).</li>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_ciberseguridad_borrado_seguro_metad_0.pdf">Guía sobre borrado seguro de la información: una aproximación para el empresario</a> (PDF, 2016).</li>
 <li><abbr title="National Institute of Standards and Technology (EE. UU.)">NIST</abbr>. <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final">SP 800-88 Rev. 2: Guidelines for Media Sanitization</a> (2025, en inglés).</li>
 <li>CGSecurity. <a href="https://www.cgsecurity.org/">PhotoRec y TestDisk</a>: documentación de las herramientas de recuperación.</li>
 <li>SEC. <a href="https://www.sec.gov/newsroom/press-releases/2022-168">Nota de prensa 2022-168 sobre la multa a Morgan Stanley</a> (2022, en inglés).</li>

@@ -1097,7 +1097,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Disco externo USB</strong></td>
+<td style="text-align: left;"><strong>Disco externo <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr></strong></td>
 <td style="text-align: left;">Hasta 20-24 TB</td>
 <td style="text-align: left;">Barato y rápido; se puede desconectar y llevar fuera</td>
 <td style="text-align: left;">Se pierde o se golpea fácilmente; hay que acordarse de rotarlo</td>
@@ -1125,7 +1125,7 @@
 <td style="text-align: left;">Copia fuera de las instalaciones</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Memoria USB</strong></td>
+<td style="text-align: left;"><strong>Memoria <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr></strong></td>
 <td style="text-align: left;">Hasta 1-2 TB</td>
 <td style="text-align: left;">Pequeña y cómoda</td>
 <td style="text-align: left;">Fácil de perder; poco fiable</td>
@@ -1147,7 +1147,7 @@
 <p>Copiar los <strong>datos</strong> no basta para volver a trabajar rápido. Si se estropea un servidor, reinstalar el sistema operativo, las aplicaciones y su configuración puede llevar días. Una <strong>imagen del sistema</strong> es una copia de <strong>todo el disco</strong>: sistema operativo, aplicaciones, configuración y datos. Restaurándola en un equipo nuevo, este queda igual que el original. Esto se llama <strong>recuperación desde cero</strong> (<em>bare-metal recovery</em>).</p>
 <p>Hay dos formas de crear la imagen:</p>
 <ul>
-<li><strong>En frío</strong>: se apaga el equipo, se arranca desde un USB con la herramienta de clonado (por ejemplo, <strong>Clonezilla</strong>) y se copia el disco. Es fiable, pero el equipo no da servicio mientras tanto.</li>
+<li><strong>En frío</strong>: se apaga el equipo, se arranca desde un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> con la herramienta de clonado (por ejemplo, <strong>Clonezilla</strong>) y se copia el disco. Es fiable, pero el equipo no da servicio mientras tanto.</li>
 <li><strong>En caliente</strong>: se copia con el sistema en marcha. Para que la copia sea coherente, el sistema "congela" un instante del disco mientras se copia: el <strong>Servicio de instantáneas de volumen</strong> (<strong><abbr title="Volume Shadow Copy Service: instantáneas de volumen de Windows">VSS</abbr></strong>) en Windows, o las instantáneas de <strong><abbr title="Logical Volume Manager: gestor de volúmenes lógicos de Linux">LVM</abbr></strong> o <strong><abbr title="Sistema de ficheros y gestor de volúmenes con integridad de datos">ZFS</abbr></strong> en Linux. Es lo que hacen herramientas como Veeam Agent o Windows Server Backup.</li>
 </ul>
 <div class="admonition note">
@@ -1236,7 +1236,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><a href="https://clonezilla.org/">Clonezilla</a></td>
-<td style="text-align: left;">Arranque desde USB</td>
+<td style="text-align: left;">Arranque desde <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr></td>
 <td style="text-align: left;">Libre</td>
 <td style="text-align: left;">Imágenes y clonado de discos completos, en frío.</td>
 </tr>
@@ -1263,7 +1263,7 @@
 <li>Original en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> (con <abbr title="Redundant Array of Independent Disks: conjunto redundante de discos">RAID</abbr> e instantáneas, que no cuentan como copia).</li>
 <li>Copia 1: un segundo disco o <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> pequeño en otra sala, o el mismo <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con copias versionadas.</li>
 <li>Copia 2: en la <strong>nube</strong>, cifrada y con <strong>inmutabilidad</strong> de 30 días (cubre la copia fuera y la inmutable).</li>
-<li>Opcional: un disco USB semanal que se desconecta y se guarda fuera.</li>
+<li>Opcional: un disco <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> semanal que se desconecta y se guarda fuera.</li>
 </ul>
 </li>
 <li><strong>Datos personales</strong>: todas las copias cifradas; contrato de encargado del tratamiento con el proveedor de la nube y datos alojados en la UE.</li>
@@ -1282,8 +1282,8 @@
 </div>
 <h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
 <ul>
-<li>INCIBE. <a href="https://www.incibe.es/empresas/blog/copias-seguridad-guia-aproximacion-el-empresario">Copias de seguridad: una guía de aproximación para el empresario</a>.</li>
-<li>INCIBE. <a href="https://www.incibe.es/sites/default/files/contenidos/politicas/documentos/copias-seguridad.pdf">Políticas de seguridad para la pyme: copias de seguridad</a> (PDF).</li>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/empresas/blog/copias-seguridad-guia-aproximacion-el-empresario">Copias de seguridad: una guía de aproximación para el empresario</a>.</li>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/sites/default/files/contenidos/politicas/documentos/copias-seguridad.pdf">Políticas de seguridad para la pyme: copias de seguridad</a> (PDF).</li>
 <li>Backblaze. <a href="https://www.backblaze.com/blog/the-3-2-1-backup-strategy/">The 3-2-1 Backup Strategy</a> (en inglés).</li>
 <li>GitLab. <a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/">Postmortem of database outage of January 31</a> (en inglés).</li>
 <li><a href="../incidentes/2021.incendio.ovh.html">Incendio del <abbr title="Centro de Procesamiento de Datos">CPD</abbr> de OVHcloud en Estrasburgo (2021)</a>.</li>

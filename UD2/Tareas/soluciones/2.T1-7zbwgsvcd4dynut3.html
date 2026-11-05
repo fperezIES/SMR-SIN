@@ -734,9 +734,9 @@
 </tr>
 <tr>
 <td style="text-align: left;">Comunicaciones</td>
-<td style="text-align: center;">USB</td>
-<td style="text-align: center;">Serie, USB, SmartConnect (Ethernet) y ranura de expansión</td>
-<td style="text-align: center;">Serie, USB y ranura SmartSlot</td>
+<td style="text-align: center;"><abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr></td>
+<td style="text-align: center;">Serie, <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>, SmartConnect (Ethernet) y ranura de expansión</td>
+<td style="text-align: center;">Serie, <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> y ranura SmartSlot</td>
 </tr>
 <tr>
 <td style="text-align: left;">¿Baterías reemplazables?</td>
@@ -864,7 +864,7 @@
 <li>Line-interactive con onda <strong>senoidal</strong>: corrige subtensiones y sobretensiones moderadas, y no da problemas con las fuentes de servidor con PFC activo.</li>
 <li>1000 W: trabaja al 29 % de carga, con margen para crecer.</li>
 <li>Formato <strong>rack 2U</strong> con raíles y tomas <strong><abbr title="International Electrotechnical Commission: Comisión Electrotécnica Internacional, organismo de normas eléctricas">IEC</abbr> C13</strong>, como los equipos del armario.</li>
-<li>USB y serie para el apagado automático, y Ethernet para la monitorización.</li>
+<li><abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> y serie para el apagado automático, y Ethernet para la monitorización.</li>
 <li>Baterías <strong>reemplazables</strong> por el usuario, 3 h de recarga y 3 años de garantía.</li>
 </ul>
 <p>Descartes:</p>
@@ -884,15 +884,15 @@
 <p>Las fichas no dicen a qué carga se mide el calor. Probablemente es a plena carga, así que con el 29 % de carga la diferencia real será menor. Se acepta cualquier cálculo coherente con los datos de la ficha.</p>
 </div>
 <p>c) El online se recomendaría si la clínica tuviera <strong>mala calidad eléctrica</strong> (caídas frecuentes, ruido, un generador con frecuencia inestable) o si protegiera <strong>equipos médicos</strong> que no admiten ni un milisegundo de corte. También cuando el coste de una parada es muy alto.</p>
-<h3 id="pregunta-9-un-usb-para-dos-equipos">Pregunta 9: un USB para dos equipos<a class="headerlink" href="#pregunta-9-un-usb-para-dos-equipos" title="Permanent link">¶</a></h3>
+<h3 id="pregunta-9-un-usb-para-dos-equipos">Pregunta 9: un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> para dos equipos<a class="headerlink" href="#pregunta-9-un-usb-para-dos-equipos" title="Permanent link">¶</a></h3>
 <p>NUT apaga primero los equipos <strong>secondary</strong> y el <strong>primary</strong> espera a que se desconecten antes de apagarse (es el que apaga el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> al final). Como el servidor debe apagarse <strong>antes</strong> que el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>:</p>
 <ul>
-<li>El USB del <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> se conecta al <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong>, que hace de <strong>primary</strong>. En TrueNAS: servicio <strong><abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr></strong> en modo <em>Master</em>, con <em>Remote Monitor</em> activado (escucha en la red, puerto 3493) y una contraseña distinta de la que viene por defecto.</li>
+<li>El <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> del <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> se conecta al <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong>, que hace de <strong>primary</strong>. En TrueNAS: servicio <strong><abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr></strong> en modo <em>Master</em>, con <em>Remote Monitor</em> activado (escucha en la red, puerto 3493) y una contraseña distinta de la que viene por defecto.</li>
 <li>El <strong>servidor Linux</strong> es <strong>secondary</strong>: en <code>upsmon.conf</code>, <code>MONITOR sai@IP_del_NAS 1 usuario contraseña secondary</code>.</li>
 <li>Para la espera del apartado 6a, en TrueNAS: <em>Shutdown Mode</em> = <em><abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> goes on battery</em> y <em>Shutdown Timer</em> = 120 segundos. Si vuelve la luz antes, se cancela.</li>
 <li>Si no se usa temporizador, el apagado lo dispara el estado <strong><code>OB LB</code></strong> (en batería y batería baja).</li>
 </ul>
-<p>Si el alumno pone el USB en el servidor (primary) y el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como secondary, el orden queda <strong>al revés</strong>: el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> se apagaría antes que el servidor que usa sus discos. Es el error más habitual en esta pregunta.</p>
+<p>Si el alumno pone el <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> en el servidor (primary) y el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> como secondary, el orden queda <strong>al revés</strong>: el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> se apagaría antes que el servidor que usa sus discos. Es el error más habitual en esta pregunta.</p>
 <div class="admonition note">
 <p class="admonition-title">Matiz para el profesor</p>
 <p>Un secondary se desconecta al <strong>empezar</strong> a apagarse, no al terminar. Si el servidor tarda 3 minutos, conviene que pare la base de datos lo primero en su apagado, o retrasar el apagado del primary (parámetro <code>HOSTSYNC</code>, <em>Host Sync</em> en TrueNAS, y <code>FINALDELAY</code> en NUT). No se exige al alumnado, pero es buena pregunta para debatir.</p>

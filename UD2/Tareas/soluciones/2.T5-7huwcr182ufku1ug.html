@@ -802,7 +802,7 @@
 <li><strong>Apartado 3.3</strong>: con TRIM activado, el sistema avisaría al <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de los bloques borrados y el disco los vaciaría poco después. Lo más probable es que el script encontrara menos marcas o ninguna, y PhotoRec no recuperaría casi nada. Pero no se puede <strong>garantizar</strong>: depende de cuándo actúe el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr>.</li>
 <li><strong>Apartado 3.6</strong>: <code>dd</code> escribiría en todas las direcciones lógicas del disco, pero el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> reparte las escrituras entre sus celdas y tiene celdas de reserva que el sistema no ve. Datos antiguos podrían seguir en celdas que <code>dd</code> no alcanza. No es un método fiable.</li>
 </ul>
-<p>Para el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de un portátil: <strong>Sanitize / Secure Erase</strong> con la herramienta del fabricante, la BIOS o <code>nvme sanitize</code> / <code>hdparm</code>, o <strong>borrado criptográfico</strong> si el disco estaba cifrado con BitLocker o <abbr title="Linux Unified Key Setup: cifrado de discos en Linux">LUKS</abbr>. Si no se puede garantizar, destrucción física y donar el portátil con otro disco.</p>
+<p>Para el <abbr title="Solid State Drive: unidad de estado sólido">SSD</abbr> de un portátil: <strong>Sanitize / Secure Erase</strong> con la herramienta del fabricante, la <abbr title="Basic Input/Output System: firmware antiguo de la placa base, sustituido por UEFI">BIOS</abbr> o <code>nvme sanitize</code> / <code>hdparm</code>, o <strong>borrado criptográfico</strong> si el disco estaba cifrado con BitLocker o <abbr title="Linux Unified Key Setup: cifrado de discos en Linux">LUKS</abbr>. Si no se puede garantizar, destrucción física y donar el portátil con otro disco.</p>
 <h3 id="pregunta-7">Pregunta 7<a class="headerlink" href="#pregunta-7" title="Permanent link">¶</a></h3>
 <p>Ejemplo de procedimiento:</p>
 <table>
@@ -830,7 +830,7 @@
 <td style="text-align: left;">Empresa externa</td>
 </tr>
 <tr>
-<td style="text-align: left;">Memorias USB, tarjetas, CD/DVD</td>
+<td style="text-align: left;">Memorias <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>, tarjetas, CD/DVD</td>
 <td style="text-align: left;">Destrucción física</td>
 <td style="text-align: left;">Técnico o empresa externa</td>
 </tr>

@@ -668,7 +668,7 @@
 
 <h1 id="tarea-2t5-recuperacion-de-ficheros-y-borrado-seguro">Tarea 2.T5: Recuperación de ficheros y borrado seguro<a class="headerlink" href="#tarea-2t5-recuperacion-de-ficheros-y-borrado-seguro" title="Permanent link">¶</a></h1>
 <h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
-<p>La clínica dental va a donar tres ordenadores viejos a una ONG y a tirar varias memorias USB. Antes, el responsable quiere saber si basta con <strong>borrar los ficheros</strong> o <strong>formatear</strong>, porque en esos equipos hubo historias clínicas. Tu trabajo es <strong>demostrarle con pruebas</strong> qué deja rastro y qué no, y proponerle un procedimiento.</p>
+<p>La clínica dental va a donar tres ordenadores viejos a una ONG y a tirar varias memorias <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>. Antes, el responsable quiere saber si basta con <strong>borrar los ficheros</strong> o <strong>formatear</strong>, porque en esos equipos hubo historias clínicas. Tu trabajo es <strong>demostrarle con pruebas</strong> qué deja rastro y qué no, y proponerle un procedimiento.</p>
 <p>Para que la demostración sea objetiva, cada fichero llevará una <strong>marca</strong> de texto única. Después de cada paso, un script buscará esa marca en el disco <strong>en bruto</strong>: byte a byte, sin pasar por el sistema de ficheros. Si la marca aparece, los datos se pueden recuperar.</p>
 <p>La práctica tiene dos partes:</p>
 <ul>
@@ -696,7 +696,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">2h (RA2). Características de los medios extraíbles</td>
-<td style="text-align: left;">El disco de prácticas simula una memoria USB (FAT32)</td>
+<td style="text-align: left;">El disco de prácticas simula una memoria <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> (FAT32)</td>
 </tr>
 </tbody>
 </table>
@@ -725,7 +725,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>FAT32</strong></td>
-<td style="text-align: left;">Sistema de ficheros de las memorias USB y tarjetas. Al borrar un fichero solo marca su entrada como borrada y su espacio como libre.</td>
+<td style="text-align: left;">Sistema de ficheros de las memorias <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> y tarjetas. Al borrar un fichero solo marca su entrada como borrada y su espacio como libre.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>PhotoRec</strong></td>
@@ -807,10 +807,10 @@
 <p>Descarga <a href="assets/borrado/comprobar.sh"><code>comprobar.sh</code></a> en tu carpeta personal (con <code>curl -O</code> y la dirección del enlace, o copiando el contenido con <code>nano</code>).</p>
 </li>
 </ol>
-<h3 id="32-crear-una-memoria-usb-con-datos">3.2. Crear una "memoria USB" con datos<a class="headerlink" href="#32-crear-una-memoria-usb-con-datos" title="Permanent link">¶</a></h3>
+<h3 id="32-crear-una-memoria-usb-con-datos">3.2. Crear una "memoria <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>" con datos<a class="headerlink" href="#32-crear-una-memoria-usb-con-datos" title="Permanent link">¶</a></h3>
 <ol>
 <li>
-<p>Formatea el disco de prácticas en <strong>FAT32</strong>, como una memoria USB, y móntalo:</p>
+<p>Formatea el disco de prácticas en <strong>FAT32</strong>, como una memoria <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>, y móntalo:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>mkfs.vfat<span class="w"> </span>-F<span class="w"> </span><span class="m">32</span><span class="w"> </span>-n<span class="w"> </span>PRUEBA<span class="w"> </span>/dev/sdb
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/prueba
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>sudo<span class="w"> </span>mount<span class="w"> </span>-o<span class="w"> </span><span class="nv">uid</span><span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>,gid<span class="o">=</span><span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="w"> </span>/dev/sdb<span class="w"> </span>/mnt/prueba
@@ -866,7 +866,7 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/borrado/photorec_particion.png" data-desc-position="bottom"><img alt="PhotoRec: elegir la partición FAT32 y Search" class="center" src="img/borrado/photorec_particion.png" style="width: 80%;"></a></p>
 </li>
 <li>
-<p>En el tipo de sistema de ficheros, elige <strong>Other</strong> (FAT, NTFS...).</p>
+<p>En el tipo de sistema de ficheros, elige <strong>Other</strong> (FAT, <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr>...).</p>
 </li>
 <li>Baja con la flecha hasta <strong>Whole</strong>, para analizar todo el disco (por defecto está marcado <em>Free</em>), y pulsa <strong>Intro</strong>.</li>
 <li>Navega hasta tu carpeta <code>recuperados</code>, entra en ella y pulsa <strong>C</strong> para confirmar.</li>
@@ -884,7 +884,7 @@
 <p>¿Cuántos ficheros has recuperado? ¿Conservan su nombre original? ¿Por qué PhotoRec no necesita la tabla de ficheros para encontrarlos?</p>
 </div>
 <h3 id="35-formateo-rapido">3.5. Formateo rápido<a class="headerlink" href="#35-formateo-rapido" title="Permanent link">¶</a></h3>
-<p>Ahora formatea el disco, como haría alguien antes de regalar una memoria USB:</p>
+<p>Ahora formatea el disco, como haría alguien antes de regalar una memoria <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>mkfs.vfat<span class="w"> </span>-F<span class="w"> </span><span class="m">32</span><span class="w"> </span>-n<span class="w"> </span>PRUEBA<span class="w"> </span>/dev/sdb
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo<span class="w"> </span>bash<span class="w"> </span>comprobar.sh<span class="w"> </span><span class="s2">"3. Formateo rápido"</span>
 </span></code></pre></div>
@@ -972,7 +972,7 @@
 </ul>
 </details>
 <h3 id="42-reto-b-opcional-la-misma-prueba-en-windows">4.2. Reto B (opcional): la misma prueba en Windows<a class="headerlink" href="#42-reto-b-opcional-la-misma-prueba-en-windows" title="Permanent link">¶</a></h3>
-<p>Repite los apartados 3.2 a 3.6 en una máquina virtual <strong>Windows</strong>, con un segundo disco virtual formateado en FAT32 o NTFS:</p>
+<p>Repite los apartados 3.2 a 3.6 en una máquina virtual <strong>Windows</strong>, con un segundo disco virtual formateado en FAT32 o <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr>:</p>
 <ul>
 <li>Recupera los ficheros borrados con <strong>Recuva</strong>.</li>
 <li>Haz el borrado seguro con <strong>Eraser</strong> o con <code>cipher /w</code>.</li>
@@ -1094,7 +1094,7 @@
 <ul>
 <li>CGSecurity. <a href="https://www.cgsecurity.org/wiki/PhotoRec_Step_By_Step">Guía paso a paso de PhotoRec</a> (en inglés).</li>
 <li><a href="https://man7.org/linux/man-pages/man8/cryptsetup.8.html">Manual de cryptsetup</a> (en inglés).</li>
-<li>INCIBE. <a href="https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_ciberseguridad_borrado_seguro_metad_0.pdf">Guía sobre borrado seguro de la información</a> (PDF).</li>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_ciberseguridad_borrado_seguro_metad_0.pdf">Guía sobre borrado seguro de la información</a> (PDF).</li>
 <li><abbr title="National Institute of Standards and Technology (EE. UU.)">NIST</abbr>. <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final">SP 800-88 Rev. 2: Guidelines for Media Sanitization</a> (en inglés).</li>
 <li><a href="https://www.ccleaner.com/recuva">Recuva</a> y <a href="https://eraser.heidi.ie/">Eraser</a>, para el reto B.</li>
 </ul>

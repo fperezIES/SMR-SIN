@@ -900,7 +900,7 @@
 <ul>
 <li><strong>Entrada de red</strong>: se conecta al enchufe de la pared.</li>
 <li><strong>Salidas protegidas</strong>: tomas para los equipos. En muchos modelos hay dos grupos: unas con batería y protección (<em>Battery backup</em>), y otras solo con protección contra picos y sin batería (<em>Surge only</em>). Allí se conectan equipos que no necesitan seguir encendidos durante un corte, como una impresora.</li>
-<li><strong>Puerto de comunicación</strong> (USB, RS-232 o tarjeta de red): permite que un ordenador supervise el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> y se apague solo cuando la batería se agota.</li>
+<li><strong>Puerto de comunicación</strong> (<abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>, RS-232 o tarjeta de red): permite que un ordenador supervise el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> y se apague solo cuando la batería se agota.</li>
 <li><strong>Protección de línea telefónica / de datos</strong> (RJ-11, RJ-45): protege contra picos que entran por el cable de comunicaciones. El cable que viene de la red se conecta a <em>IN</em> y el equipo, a <em>OUT</em>.</li>
 <li><strong>Protector de sobrecarga</strong>: corta la corriente si los equipos conectados consumen más de lo que el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> soporta. Tras quitar la carga sobrante, se rearma pulsando el botón.</li>
 </ul>
@@ -1068,7 +1068,7 @@
 <li><strong>Autonomía</strong>: tiempo que aguanta con batería. Depende de la carga: a media carga dura bastante más que a plena carga. Los fabricantes dan una <strong>tabla o curva de autonomía</strong>.</li>
 <li><strong>Número y tipo de tomas</strong>: Schuko (enchufe doméstico) o <abbr title="International Electrotechnical Commission: Comisión Electrotécnica Internacional, organismo de normas eléctricas">IEC</abbr> C13/C19 (las habituales en servidores y racks).</li>
 <li><strong>Formato</strong>: torre o rack (se mide en U, unidades de altura de un rack: 1U = 4,45 cm).</li>
-<li><strong>Comunicaciones</strong>: USB, RS-232 o tarjeta de red con <strong><abbr title="Simple Network Management Protocol: protocolo de gestión de red">SNMP</abbr></strong> (protocolo para gestionar equipos por red).</li>
+<li><strong>Comunicaciones</strong>: <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>, RS-232 o tarjeta de red con <strong><abbr title="Simple Network Management Protocol: protocolo de gestión de red">SNMP</abbr></strong> (protocolo para gestionar equipos por red).</li>
 <li><strong>Baterías intercambiables en caliente (<em>hot-swap</em>)</strong>: se cambian sin apagar el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr>.</li>
 </ul>
 <div class="admonition warning">
@@ -1224,7 +1224,7 @@
 <ol>
 <li>Se protegen el <strong>servidor y la electrónica de red</strong> (switch, router y punto de acceso). Son los equipos de los que depende toda el aula y el servidor puede perder datos con un apagado brusco. Los 20 ordenadores de alumnos suman 1800 W: protegerlos multiplicaría el coste y su pérdida es menor (trabajo no guardado; se mitiga con autoguardado o guardando en el servidor). La <strong>impresora láser nunca</strong> se conecta al <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> por sus picos de consumo.</li>
 <li>Consumo: 150 + 30 + 15 + 10 = <strong>205 W</strong>. Con margen: 205 × 1,25 ≈ <strong>256 W</strong>. En VA: 256 / 0,6 ≈ <strong>427 VA</strong>.</li>
-<li><strong>650 VA</strong> (650 × 0,6 = 390 W ≥ 256 W). El de 1000 VA daría más autonomía si el presupuesto lo permite. Además, conviene conectar el servidor al <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> por USB para que se apague solo.</li>
+<li><strong>650 VA</strong> (650 × 0,6 = 390 W ≥ 256 W). El de 1000 VA daría más autonomía si el presupuesto lo permite. Además, conviene conectar el servidor al <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> por <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> para que se apague solo.</li>
 </ol>
 </details>
 <h2 id="28-verificacion-y-mantenimiento">2.8. Verificación y mantenimiento<a class="headerlink" href="#28-verificacion-y-mantenimiento" title="Permanent link">¶</a></h2>
@@ -1248,11 +1248,11 @@
 <p>Un error muy común es instalar un <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> y olvidarse de él. Años después llega un corte, las baterías están agotadas y el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> apaga los equipos al instante. El resultado es el mismo que no tener <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr>.</p>
 </div>
 <h2 id="29-monitorizacion-y-apagado-automatico">2.9. Monitorización y apagado automático<a class="headerlink" href="#29-monitorizacion-y-apagado-automatico" title="Permanent link">¶</a></h2>
-<p>Para que el apagado ordenado funcione sin nadie delante, el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> se conecta a un equipo por USB, serie o red. Un <strong>software de monitorización</strong> vigila el estado y, cuando la batería baja de un nivel, apaga los equipos.</p>
+<p>Para que el apagado ordenado funcione sin nadie delante, el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> se conecta a un equipo por <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>, serie o red. Un <strong>software de monitorización</strong> vigila el estado y, cuando la batería baja de un nivel, apaga los equipos.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>En Linux se usa <strong>NUT</strong> (<em>Network <abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> Tools</em>), compatible con cientos de modelos. Un servidor conectado al <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> por USB puede, además, avisar por red a otros equipos para que también se apaguen.</p>
+<p>En Linux se usa <strong>NUT</strong> (<em>Network <abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> Tools</em>), compatible con cientos de modelos. Un servidor conectado al <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> por <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> puede, además, avisar por red a otros equipos para que también se apaguen.</p>
 <div class="language-bash highlight"><span class="filename">Instalación en Debian/Ubuntu</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nut
 </span></code></pre></div>
 <div class="language-ini highlight"><span class="filename">/etc/nut/nut.conf</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">MODE</span><span class="o">=</span><span class="s">standalone</span>
@@ -1280,7 +1280,7 @@
 <p>El campo <code>ups.status</code> indica el estado: <strong>OL</strong> (<em>online</em>, con red), <strong>OB</strong> (<em>on battery</em>, en batería) y <strong>LB</strong> (<em>low battery</em>, batería baja). Cuando el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> está en <code>OB LB</code>, <code>upsmon</code> apaga el equipo. <code>battery.runtime</code> es la autonomía estimada en segundos.</p>
 </div>
 <div class="tabbed-block">
-<p>Si el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> se conecta por USB, Windows lo reconoce como una <strong>batería</strong>, igual que en un portátil. Se configura en <em>Panel de control → Opciones de energía → Cambiar la configuración del plan → Cambiar la configuración avanzada de energía → Batería</em>:</p>
+<p>Si el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> se conecta por <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>, Windows lo reconoce como una <strong>batería</strong>, igual que en un portátil. Se configura en <em>Panel de control → Opciones de energía → Cambiar la configuración del plan → Cambiar la configuración avanzada de energía → Batería</em>:</p>
 <ul>
 <li><strong>Nivel de batería crítica</strong>: porcentaje en el que actúa (p. ej. 20 %).</li>
 <li><strong>Acción de batería crítica</strong>: <em>Apagar</em> o <em>Hibernar</em>.</li>
