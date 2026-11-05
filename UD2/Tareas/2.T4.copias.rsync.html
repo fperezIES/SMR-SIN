@@ -1454,16 +1454,20 @@
 </div>
 </div>
 </div>
-<p>Cambia la IP de la línea <code>RESTIC_REPOSITORY</code> con <code>nano ~/restic.env</code> y compruébalo con <code>cat ~/restic.env</code>. Debe ser la misma IP que pusiste en <code>copias.conf</code>.
-2. <strong>Copia programada</strong>: escribe un script <code>copia_restic.sh</code> que se ejecute <strong>cada noche a las 23:30</strong> y:
-- Copie <code>/srv/clinica</code>.
-- Aplique la rotación <strong>abuelo-padre-hijo</strong> completa (apartado 5.3): conservar una copia por día de los <strong>últimos 7 días</strong>, una por semana de las <strong>últimas 4 semanas</strong> y una por mes de los <strong>últimos 12 meses</strong>, y liberar el espacio de las demás.
-- Compruebe la <strong>integridad</strong> del repositorio (el "0 errores" de la regla 3-2-1-1-0).
-- Escriba en <code>~/copias.log</code> una línea <code>OK restic</code> si todo ha ido bien, o <code>ERROR restic</code> si ha fallado algún paso.
-3. <strong>Deduplicación</strong>: demuestra con números que <code>restic</code> guarda menos que <code>rsync</code> cuando cambia una parte de <code>citas.db</code>.
-4. <strong>Cifrado</strong>: demuestra que en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> se pueden leer los informes de las copias de <code>rsync</code>, pero no los del repositorio de <code>restic</code>.
-5. <strong>Restauración</strong>: recupera de <code>restic</code> la versión de un informe de una copia <strong>anterior</strong> a la última.</p>
+<p>Cambia la IP de la línea <code>RESTIC_REPOSITORY</code> con <code>nano ~/restic.env</code> y compruébalo con <code>cat ~/restic.env</code>. Debe ser la misma IP que pusiste en <code>copias.conf</code>.</p>
 </li>
+<li>
+<p><strong>Copia programada</strong>: escribe un script <code>copia_restic.sh</code> que se ejecute <strong>cada noche a las 23:30</strong> y:</p>
+<ul>
+<li>Copie <code>/srv/clinica</code>.</li>
+<li>Aplique la rotación <strong>abuelo-padre-hijo</strong> completa (apartado 5.3): conservar una copia por día de los <strong>últimos 7 días</strong>, una por semana de las <strong>últimas 4 semanas</strong> y una por mes de los <strong>últimos 12 meses</strong>, y liberar el espacio de las demás.</li>
+<li>Compruebe la <strong>integridad</strong> del repositorio (el "0 errores" de la regla 3-2-1-1-0).</li>
+<li>Escriba en <code>~/copias.log</code> una línea <code>OK restic</code> si todo ha ido bien, o <code>ERROR restic</code> si ha fallado algún paso.</li>
+</ul>
+</li>
+<li><strong>Deduplicación</strong>: demuestra con números que <code>restic</code> guarda menos que <code>rsync</code> cuando cambia una parte de <code>citas.db</code>.</li>
+<li><strong>Cifrado</strong>: demuestra que en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> se pueden leer los informes de las copias de <code>rsync</code>, pero no los del repositorio de <code>restic</code>.</li>
+<li><strong>Restauración</strong>: recupera de <code>restic</code> la versión de un informe de una copia <strong>anterior</strong> a la última.</li>
 </ol>
 <p><strong>Cómo comprobarlo</strong>:</p>
 <ul>
