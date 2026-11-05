@@ -902,11 +902,11 @@
 <li>Disco duro: crea un disco <strong>VDI</strong> de <strong>20 GB</strong> para el sistema.</li>
 <li>Antes de arrancar, abre <strong>Configuración &gt; Almacenamiento</strong> y, en el controlador <strong><abbr title="Serial ATA: interfaz de discos de PC y NAS">SATA</abbr></strong>, añade <strong>4 discos nuevos de 10 GB</strong> llamados <code>datos1</code> a <code>datos4</code>. El cuarto lo usarás en el reto.</li>
 <li>Selecciona cada disco de datos y marca <strong>Conectable en caliente</strong> (<em>Hot-pluggable</em>). Así podrás "arrancar" un disco con la máquina encendida, como si se averiara de verdad.</li>
-<li>En <strong>Red</strong>, elige <strong>Adaptador puente</strong> para que TrueNAS tenga una IP de tu red.</li>
+<li>En <strong>Red</strong>, elige <strong>Adaptador puente</strong> para que TrueNAS tenga una <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> de tu red.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Si el adaptador puente no funciona en el aula</p>
-<p>Algunas redes no dan IP a las máquinas virtuales en modo puente. En ese caso, usa <strong>Adaptador solo-anfitrión</strong>: tu equipo y TrueNAS quedan en una red privada y siguen viéndose.</p>
+<p>Algunas redes no dan <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> a las máquinas virtuales en modo puente. En ese caso, usa <strong>Adaptador solo-anfitrión</strong>: tu equipo y TrueNAS quedan en una red privada y siguen viéndose.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">¿Por qué 10 GB por disco?</p>
@@ -920,7 +920,7 @@
 <li>En el método de autenticación, elige <strong>Administrative user (truenas_admin)</strong> y pon una contraseña segura. Apúntala: la necesitarás.</li>
 <li>Si pregunta por el modo de arranque (<abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr> o <em>legacy</em>), deja la opción que propone por defecto.</li>
 <li>Cuando termine, quita la ISO (<strong>Dispositivos &gt; Unidades ópticas</strong>) y reinicia.</li>
-<li>Al arrancar aparece el <strong>Console Setup</strong>. En la parte superior verás la <strong>dirección IP</strong> de la interfaz web, por ejemplo <code>http://192.168.1.50</code>.</li>
+<li>Al arrancar aparece el <strong>Console Setup</strong>. En la parte superior verás la <strong>dirección <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr></strong> de la interfaz web, por ejemplo <code>http://192.168.1.50</code>.</li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">No hay usuario root</p>
@@ -928,7 +928,7 @@
 </div>
 <h3 id="33-primer-acceso-y-nombre-del-nas">3.3. Primer acceso y nombre del <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr><a class="headerlink" href="#33-primer-acceso-y-nombre-del-nas" title="Permanent link">¶</a></h3>
 <ol>
-<li>Desde el navegador de tu equipo, abre la IP que muestra la consola.</li>
+<li>Desde el navegador de tu equipo, abre la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> que muestra la consola.</li>
 <li>Inicia sesión con <code>truenas_admin</code> y la contraseña que pusiste. La pantalla de inicio sale en el idioma de tu navegador, pero dentro los menús están en inglés, como en esta práctica.</li>
 <li>Echa un vistazo al <strong>Dashboard</strong>: CPU, memoria, red y versión de TrueNAS.</li>
 <li>Ve a <strong>System &gt; Network</strong>, pulsa <strong>Settings</strong> en <strong>Network Configuration</strong> y cambia el <strong>Hostname</strong> a <code>nas-tuapellido</code> (en minúsculas, sin tildes ni eñes). Guarda.</li>
@@ -1375,7 +1375,7 @@
 <ul>
 <li>Ofrece desde TrueNAS un disco de <strong>5 GiB</strong> por <strong><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong>, creado dentro del pool <code>datos</code>.</li>
 <li>Conecta la <strong>máquina virtual cliente</strong> a ese disco, dale formato y móntalo en <code>/mnt/radiografias</code>. Copia algún fichero dentro.</li>
-<li>La máquina virtual cliente debe estar en la <strong>misma red</strong> que TrueNAS: el mismo tipo de adaptador (puente o solo-anfitrión). Con solo-anfitrión, el cliente no tiene Internet para instalar paquetes: añádele un segundo adaptador <strong>NAT</strong>.</li>
+<li>La máquina virtual cliente debe estar en la <strong>misma red</strong> que TrueNAS: el mismo tipo de adaptador (puente o solo-anfitrión). Con solo-anfitrión, el cliente no tiene Internet para instalar paquetes: añádele un segundo adaptador <strong><abbr title="Network Address Translation: el router comparte una IP pública entre varios equipos">NAT</abbr></strong>.</li>
 </ul>
 <p><strong>Cómo comprobarlo</strong>: el disco aparece en la máquina cliente como un disco más (por ejemplo, <code>/dev/sdb</code>) y montado en <code>/mnt/radiografias</code>. <strong>Captura 2</strong>: la terminal de la máquina cliente con la salida de <code>lsblk</code> y <code>df -h /mnt/radiografias</code>.</p>
 <div class="admonition warning">
@@ -1399,7 +1399,7 @@
 <details class="tip">
 <summary>Pistas del reto B</summary>
 <ul>
-<li>Vocabulario: el servidor es el <strong>target</strong>, el cliente es el <strong>initiator</strong>, el disco que se ofrece es un <strong>extent</strong> respaldado por un <strong>zvol</strong>, y el <strong>portal</strong> es la IP y el puerto (3260) donde escucha el target.</li>
+<li>Vocabulario: el servidor es el <strong>target</strong>, el cliente es el <strong>initiator</strong>, el disco que se ofrece es un <strong>extent</strong> respaldado por un <strong>zvol</strong>, y el <strong>portal</strong> es la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> y el puerto (3260) donde escucha el target.</li>
 <li>TrueNAS tiene un asistente (<em>wizard</em>) en <strong>Shares</strong>. No olvides arrancar el servicio.</li>
 <li>En AlmaLinux, el cliente <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr> está en el paquete <code>iscsi-initiator-utils</code> y el comando es <code>iscsiadm</code>. Primero se <strong>descubren</strong> los targets del portal y después se inicia sesión (<em>login</em>) en el target.</li>
 <li>El disco nuevo aparece en <code>lsblk</code>. Se le da formato y se monta igual que un disco local: <code>mkfs.xfs</code> y <code>mount</code>.</li>

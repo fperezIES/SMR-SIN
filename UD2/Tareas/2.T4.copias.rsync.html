@@ -733,7 +733,7 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/datos/copias
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>sudo<span class="w"> </span>chown<span class="w"> </span>copias:<span class="w"> </span>/mnt/datos/copias<span class="w">       </span><span class="c1"># sin esto, copias no puede escribir en la carpeta</span>
 </span></code></pre></div>
-<p>El servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> y el cortafuegos de AlmaLinux ya permiten <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> por defecto. Desde el <strong>servidor</strong>, copia la clave pública al destino (cambia la IP). Te pedirá la contraseña temporal de <code>copias</code> por última vez:</p>
+<p>El servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> y el cortafuegos de AlmaLinux ya permiten <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> por defecto. Desde el <strong>servidor</strong>, copia la clave pública al destino (cambia la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr>). Te pedirá la contraseña temporal de <code>copias</code> por última vez:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssh-copy-id<span class="w"> </span>copias@192.168.1.50
 </span></code></pre></div>
 <p><code>ssh-copy-id</code> añade tu clave pública a <code>/home/copias/.ssh/authorized_keys</code> en el destino y le pone los permisos correctos. Después, en el destino, bloquea la contraseña para que <code>copias</code> solo pueda entrar con la clave:</p>
@@ -859,7 +859,7 @@
 <p><strong>Servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong>: en <strong>System &gt; Services</strong>, arranca <strong><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong> y activa <strong>Start Automatically</strong>.</p>
 </li>
 <li>
-<p>Desde el servidor, comprueba que entras <strong>sin contraseña</strong> y que <code>copias</code> puede escribir en el dataset (cambia la IP por la de tu <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>). La primera vez te pedirá confirmar la huella del servidor: escribe <code>yes</code>.</p>
+<p>Desde el servidor, comprueba que entras <strong>sin contraseña</strong> y que <code>copias</code> puede escribir en el dataset (cambia la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> por la de tu <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>). La primera vez te pedirá confirmar la huella del servidor: escribe <code>yes</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ssh<span class="w"> </span>copias@192.168.1.50<span class="w"> </span><span class="s2">"hostname; pwd; mkdir /mnt/datos/copias/prueba &amp;&amp; rmdir /mnt/datos/copias/prueba &amp;&amp; echo Permisos OK"</span>
 </span></code></pre></div>
 <p>Debe mostrar <code>nas-tuapellido</code>, la carpeta personal <code>/mnt/datos/copias/copias</code> y <code>Permisos OK</code>. Si sale <code>Permission denied</code>, revisa el paso 3.</p>
@@ -964,9 +964,9 @@
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Si el fichero ya existe</p>
-<p>Si descargas otra vez un fichero que ya tienes, <code>curl -O</code> lo <strong>sobrescribe</strong> (perderías la IP que hayas cambiado) y <code>wget</code> crea uno nuevo llamado <code>copia.sh.1</code>. Bórralo con <code>rm</code> antes de volver a descargarlo.</p>
+<p>Si descargas otra vez un fichero que ya tienes, <code>curl -O</code> lo <strong>sobrescribe</strong> (perderías la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> que hayas cambiado) y <code>wget</code> crea uno nuevo llamado <code>copia.sh.1</code>. Bórralo con <code>rm</code> antes de volver a descargarlo.</p>
 </div>
-<p>Cambia la IP de <code>copias.conf</code> por la de tu <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Ábrelo con <code>nano</code>, edita la línea <code>NAS="copias@192.168.1.50"</code> y guarda con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-o">O</kbd></span>, <span class="keys"><kbd class="key-enter">Enter</kbd></span> y sal con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-x">X</kbd></span>:</p>
+<p>Cambia la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> de <code>copias.conf</code> por la de tu <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Ábrelo con <code>nano</code>, edita la línea <code>NAS="copias@192.168.1.50"</code> y guarda con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-o">O</kbd></span>, <span class="keys"><kbd class="key-enter">Enter</kbd></span> y sal con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-x">X</kbd></span>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>nano<span class="w"> </span>~/copias.conf
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>cat<span class="w"> </span>~/copias.conf<span class="w">             </span><span class="c1"># comprueba que aparece la IP de tu NAS</span>
 </span></code></pre></div>
@@ -1118,7 +1118,7 @@
 </span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>[OK]    Dos copias versionadas o más en el NAS
 </span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>[FALTA] crontab: copia.sh todos los días a las 23:00
 </span></code></pre></div>
-<p>Para entregarlo, descárgalo del servidor a tu equipo con <code>scp</code>, que copia ficheros por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> y viene instalado en Windows, Linux y macOS. Abre una terminal en tu equipo y cambia <code>usuario</code> y la IP por los de tu servidor (la IP la ves con <code>ip a</code> en el servidor):</p>
+<p>Para entregarlo, descárgalo del servidor a tu equipo con <code>scp</code>, que copia ficheros por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> y viene instalado en Windows, Linux y macOS. Abre una terminal en tu equipo y cambia <code>usuario</code> y la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> por los de tu servidor (la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> la ves con <code>ip a</code> en el servidor):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>scp<span class="w"> </span>usuario@192.168.1.40:evidencias_srv-tuapellido.txt<span class="w"> </span>.
 </span></code></pre></div>
 <p>Te pedirá la contraseña de tu usuario del servidor. La ruta después de <code>:</code> es relativa a tu carpeta personal del servidor, y el punto final indica la carpeta actual de tu equipo.</p>
@@ -1408,7 +1408,7 @@
 <li>Los enlaces duros funcionan con <strong>ficheros enteros</strong>: si cambia un solo registro de <code>citas.db</code>, esa noche se guardan otra vez sus 50 MB.</li>
 <li>Nada <strong>rota</strong> las copias ni <strong>comprueba</strong> que se pueden leer: si no se borra ninguna, el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> acabará lleno.</li>
 </ul>
-<p><a href="https://restic.net/">restic</a> resuelve los tres problemas. Es libre, funciona en Linux, Windows y macOS, y puede guardar las copias en un disco, en un servidor por SFTP o en la nube.</p>
+<p><a href="https://restic.net/">restic</a> resuelve los tres problemas. Es libre, funciona en Linux, Windows y macOS, y puede guardar las copias en un disco, en un servidor por <abbr title="SSH File Transfer Protocol: transferencia de ficheros por SSH">SFTP</abbr> o en la nube.</p>
 <table>
 <thead>
 <tr>
@@ -1430,7 +1430,7 @@
 <td style="text-align: left;"><code>restic</code> divide los ficheros en <strong>trozos</strong> de alrededor de 1 MB y guarda cada trozo <strong>una sola vez</strong> (apartado 5.2 de los apuntes). Si cambia una parte de un fichero, solo se guardan los trozos nuevos.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>SFTP</strong></td>
+<td style="text-align: left;"><strong><abbr title="SSH File Transfer Protocol: transferencia de ficheros por SSH">SFTP</abbr></strong></td>
 <td style="text-align: left;">Transferencia de ficheros por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>. <code>restic</code> lo usa para llegar al <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> con el mismo usuario <code>copias</code> y la misma clave que <code>rsync</code>.</td>
 </tr>
 </tbody>
@@ -1438,7 +1438,7 @@
 <p><strong>Requisitos</strong>:</p>
 <ol>
 <li>
-<p><strong>Repositorio</strong>: instala <code>restic</code> en el servidor y crea un repositorio <strong>cifrado</strong> en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, en <code>/mnt/datos/copias/restic</code>, accediendo por SFTP con el usuario <code>copias</code>. Pon la configuración en <code>~/restic.env</code> (descarga <a href="assets/rsync/restic.env"><code>restic.env</code></a> y cambia la IP). La contraseña del repositorio va en <code>~/.restic-pass</code>, que <strong>solo</strong> puede leer tu usuario.</p>
+<p><strong>Repositorio</strong>: instala <code>restic</code> en el servidor y crea un repositorio <strong>cifrado</strong> en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>, en <code>/mnt/datos/copias/restic</code>, accediendo por <abbr title="SSH File Transfer Protocol: transferencia de ficheros por SSH">SFTP</abbr> con el usuario <code>copias</code>. Pon la configuración en <code>~/restic.env</code> (descarga <a href="assets/rsync/restic.env"><code>restic.env</code></a> y cambia la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr>). La contraseña del repositorio va en <code>~/.restic-pass</code>, que <strong>solo</strong> puede leer tu usuario.</p>
 <p>Descarga <code>restic.env</code> igual que los scripts del apartado 3.5:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">curl</label><label for="__tabbed_3_2">wget</label></div>
 <div class="tabbed-content">
@@ -1454,7 +1454,7 @@
 </div>
 </div>
 </div>
-<p>Cambia la IP de la línea <code>RESTIC_REPOSITORY</code> con <code>nano ~/restic.env</code> y compruébalo con <code>cat ~/restic.env</code>. Debe ser la misma IP que pusiste en <code>copias.conf</code>.</p>
+<p>Cambia la <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> de la línea <code>RESTIC_REPOSITORY</code> con <code>nano ~/restic.env</code> y compruébalo con <code>cat ~/restic.env</code>. Debe ser la misma <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> que pusiste en <code>copias.conf</code>.</p>
 </li>
 <li>
 <p><strong>Copia programada</strong>: escribe un script <code>copia_restic.sh</code> que se ejecute <strong>cada noche a las 23:30</strong> y:</p>
@@ -1696,7 +1696,7 @@
 <li><a href="https://wiki.archlinux.org/title/Rsync">rsync en la wiki de Arch Linux</a>: incluye copias con enlaces duros (en inglés).</li>
 <li>Red Hat. <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/securing_networks/using-secure-communications-between-two-systems-with-openssh">Uso de claves <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> en RHEL 10</a> (válido para AlmaLinux 10, en inglés).</li>
 <li><a href="https://crontab.guru/">crontab.guru</a>: comprobar expresiones de <code>cron</code>.</li>
-<li>restic. Documentación: <a href="https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html">crear un repositorio por SFTP</a>, <a href="https://restic.readthedocs.io/en/stable/050_restore.html">restaurar</a> y <a href="https://restic.readthedocs.io/en/stable/060_forget.html">políticas de rotación con <code>forget</code></a> (en inglés).</li>
+<li>restic. Documentación: <a href="https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html">crear un repositorio por <abbr title="SSH File Transfer Protocol: transferencia de ficheros por SSH">SFTP</abbr></a>, <a href="https://restic.readthedocs.io/en/stable/050_restore.html">restaurar</a> y <a href="https://restic.readthedocs.io/en/stable/060_forget.html">políticas de rotación con <code>forget</code></a> (en inglés).</li>
 <li>TrueNAS. <a href="https://www.truenas.com/docs/scale/25.10/scaletutorials/credentials/manageusers/">Gestión de usuarios</a> y <a href="https://www.truenas.com/docs/scale/25.10/scaletutorials/systemsettings/services/sshservicescale/">servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></a> (en inglés).</li>
 </ul>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página

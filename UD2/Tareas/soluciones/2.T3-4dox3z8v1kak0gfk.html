@@ -795,7 +795,7 @@
 <tr>
 <td style="text-align: left;">Protocol Options</td>
 <td style="text-align: left;">Portal</td>
-<td style="text-align: left;"><strong>Create New</strong> &gt; <strong>Add</strong> &gt; IP Address <code>0.0.0.0</code></td>
+<td style="text-align: left;"><strong>Create New</strong> &gt; <strong>Add</strong> &gt; <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr> Address <code>0.0.0.0</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>
@@ -844,7 +844,7 @@
 <ul>
 <li>Olvidar arrancar el servicio <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>: <code>iscsiadm</code> da <em>connection refused</em> en el descubrimiento.</li>
 <li>Cliente y TrueNAS en redes distintas (uno en puente y otro en solo-anfitrión).</li>
-<li>Con un solo adaptador <strong>solo-anfitrión</strong>, el cliente no tiene Internet y <code>dnf install</code> falla. Hay que añadirle un segundo adaptador <strong>NAT</strong> para instalar paquetes.</li>
+<li>Con un solo adaptador <strong>solo-anfitrión</strong>, el cliente no tiene Internet y <code>dnf install</code> falla. Hay que añadirle un segundo adaptador <strong><abbr title="Network Address Translation: el router comparte una IP pública entre varios equipos">NAT</abbr></strong> para instalar paquetes.</li>
 <li>Formatear <code>/dev/sda</code> (el disco del sistema) en lugar del disco <abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>. <code>lsblk -o NAME,SIZE,TRAN</code> muestra <code>iscsi</code> en la columna <code>TRAN</code>.</li>
 </ul>
 <h2 id="reto-c-versiones-anteriores-en-windows">Reto C: versiones anteriores en Windows<a class="headerlink" href="#reto-c-versiones-anteriores-en-windows" title="Permanent link">¶</a></h2>

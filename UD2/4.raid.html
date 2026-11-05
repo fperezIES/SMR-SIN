@@ -1428,9 +1428,9 @@
 <p>Una <strong><abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr></strong> (<em>Logical Unit Number</em>) es un disco virtual que la cabina de una <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr> presenta a un servidor. El servidor la formatea y la usa como si fuera un disco interno.</p>
 </div>
 <h3 id="iscsi-un-disco-por-la-red-ethernet"><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr>: un disco por la red Ethernet<a class="headerlink" href="#iscsi-un-disco-por-la-red-ethernet" title="Permanent link">¶</a></h3>
-<p><strong><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong> (<em>Internet <abbr title="Small Computer System Interface: estándar de órdenes para leer y escribir en discos">SCSI</abbr></em>) mete las órdenes de lectura y escritura de un disco (las órdenes <strong><abbr title="Small Computer System Interface: estándar de órdenes para leer y escribir en discos">SCSI</abbr></strong>, el estándar de los discos de servidor) dentro de paquetes TCP/IP. Así se monta una <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr> con switches Ethernet normales, mucho más baratos que los de Fibre Channel. Por eso es la opción habitual en pymes, y muchos <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> la ofrecen.</p>
+<p><strong><abbr title="Internet SCSI: protocolo para acceder a discos por la red">iSCSI</abbr></strong> (<em>Internet <abbr title="Small Computer System Interface: estándar de órdenes para leer y escribir en discos">SCSI</abbr></em>) mete las órdenes de lectura y escritura de un disco (las órdenes <strong><abbr title="Small Computer System Interface: estándar de órdenes para leer y escribir en discos">SCSI</abbr></strong>, el estándar de los discos de servidor) dentro de paquetes <abbr title="Transmission Control Protocol: protocolo de transporte con conexión">TCP</abbr>/<abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr>. Así se monta una <abbr title="Storage Area Network: red de almacenamiento">SAN</abbr> con switches Ethernet normales, mucho más baratos que los de Fibre Channel. Por eso es la opción habitual en pymes, y muchos <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> la ofrecen.</p>
 <ul>
-<li><strong>Target</strong> (destino): el equipo que ofrece los discos, sea una cabina o un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Escucha en el puerto TCP <strong>3260</strong>.</li>
+<li><strong>Target</strong> (destino): el equipo que ofrece los discos, sea una cabina o un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>. Escucha en el puerto <abbr title="Transmission Control Protocol: protocolo de transporte con conexión">TCP</abbr> <strong>3260</strong>.</li>
 <li><strong>Initiator</strong> (iniciador): el cliente que se conecta a la <abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr>. Windows y Linux lo traen incluido.</li>
 </ul>
 <p>El cliente ve la <abbr title="Logical Unit Number: disco virtual de una SAN">LUN</abbr> como un disco nuevo sin formatear: él crea las particiones y el sistema de ficheros. En un <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> es al revés: el servidor gestiona el sistema de ficheros y el cliente solo ve carpetas.</p>
@@ -1473,7 +1473,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Objetos</strong></td>
-<td style="text-align: left;">Ficheros con metadatos, accesibles por URL o API. Capacidad casi ilimitada.</td>
+<td style="text-align: left;">Ficheros con metadatos, accesibles por <abbr title="Uniform Resource Locator: dirección de una página o recurso web">URL</abbr> o API. Capacidad casi ilimitada.</td>
 <td style="text-align: left;">Amazon S3, Azure Blob Storage, Google Cloud Storage</td>
 </tr>
 <tr>
