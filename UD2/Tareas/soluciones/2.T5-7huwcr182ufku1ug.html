@@ -318,7 +318,7 @@
   
   
   <span class="md-ellipsis">
-    UD1
+    UD1. Introducción
     
   </span>
   
@@ -335,7 +335,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            UD1
+            UD1. Introducción
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -482,7 +482,7 @@
   
   
   <span class="md-ellipsis">
-    UD2
+    UD2. Seguridad pasiva
     
   </span>
   
@@ -499,7 +499,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
-            UD2
+            UD2. Seguridad pasiva
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -842,6 +842,55 @@
 </tbody>
 </table>
 <p>Registro de cada soporte: tipo, marca, modelo y <strong>número de serie</strong>, equipo del que sale, qué datos tenía, método aplicado, herramienta, fecha, responsable, resultado de la verificación y destino (reutilización, donación, destrucción). Los certificados de las empresas externas se guardan con el registro. Prevención: cifrar desde el principio todos los portátiles y discos con datos personales.</p>
+<h2 id="reto-b-la-misma-prueba-en-windows">Reto B: la misma prueba en Windows<a class="headerlink" href="#reto-b-la-misma-prueba-en-windows" title="Permanent link">¶</a></h2>
+<p>Probado el 07/11/2026 en Windows 11 Pro 25H2 con un disco virtual de 1 GB en FAT32, Recuva 1.55 y Eraser 6.2. Las marcas se contaron leyendo el disco en bruto (<code>\\.\PhysicalDrive1</code>) con un script equivalente a <code>comprobar.sh</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paso</th>
+<th style="text-align: center;">Marcas en el disco</th>
+<th style="text-align: left;">Qué muestra Recuva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ficheros creados</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Borrados (<code>Remove-Item</code>)</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;">Los 20, <strong>con su nombre</strong> y en verde. Recupera 20 de 20 con la marca</td>
+</tr>
+<tr>
+<td style="text-align: left;">Formateo rápido</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;">Nada, ni con <em>Deep Scan</em>: no reconoce los <code>.txt</code> por su contenido (PhotoRec sí)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cipher /w:E:\</code> (sin formatear)</td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: left;">Los 20 nombres, casi todos en verde. Dice <em>Fully recovered 15 files</em>, pero <strong>ninguno</strong> tiene la marca: el contenido son bytes aleatorios</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eraser, <em>Unused disk space</em></td>
+<td style="text-align: center;">0 de los borrados</td>
+<td style="text-align: left;">Igual que con <code>cipher</code>: siguen los nombres y el contenido está sobrescrito</td>
+</tr>
+</tbody>
+</table>
+<p>Captura 1 esperada (pestaña <strong>Header</strong> con la marca):</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/borrado/recuva_tras_borrar.png" data-desc-position="bottom"><img alt="Recuva encuentra los ficheros borrados y muestra su contenido" class="center" src="../img/borrado/recuva_tras_borrar.png" style="width: 80%;"></a></p>
+<p>Captura 2 esperada (mismos nombres, contenido sobrescrito):</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/borrado/recuva_tras_cipher.png" data-desc-position="bottom"><img alt="Recuva tras cipher /w: los nombres siguen, el contenido es aleatorio" class="center" src="../img/borrado/recuva_tras_cipher.png" style="width: 80%;"></a></p>
+<p>Explicación que se pide: en FAT32, borrar un fichero solo marca su entrada del directorio como libre (cambia el primer carácter del nombre) y libera sus clústeres. <code>cipher /w</code> y Eraser sobrescriben los <strong>clústeres libres</strong>, pero no reescriben las entradas del directorio. Recuva lee esas entradas y por eso enseña los nombres, con un estado calculado a partir de si los clústeres están ocupados, no de su contenido. Lo que importa, los datos, ya no está. Si hiciera falta borrar también los nombres, habría que formatear después o usar una herramienta que limpie las entradas del directorio.</p>
+<p>Otras comprobaciones:</p>
+<ul>
+<li><code>cipher /w</code> funciona en FAT32 (no solo en <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr>): hace tres pasadas (0x00, 0xFF y aleatoria) y tarda unos 30 s por GB.</li>
+<li>La pista del <strong>reto A</strong> también vale en Windows: borrando <code>paciente_1</code> a <code>paciente_10</code> y pasando <code>cipher /w:E:\</code> (o Eraser) quedan <strong>10 marcas</strong> y los 10 ficheros restantes se abren bien.</li>
+<li>Eraser puede terminar con el estado <em>Completed with errors</em> y aun así haber borrado el espacio libre. Hay que comprobarlo con Recuva, no fiarse del estado.</li>
+</ul>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.

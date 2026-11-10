@@ -318,7 +318,7 @@
   
   
   <span class="md-ellipsis">
-    UD1
+    UD1. Introducción
     
   </span>
   
@@ -335,7 +335,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            UD1
+            UD1. Introducción
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -482,7 +482,7 @@
   
   
   <span class="md-ellipsis">
-    UD2
+    UD2. Seguridad pasiva
     
   </span>
   
@@ -499,7 +499,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
-            UD2
+            UD2. Seguridad pasiva
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -670,7 +670,7 @@
 <div class="admonition note">
 <p class="admonition-title">Para el profesor</p>
 <p>Esta página se publica con una dirección aleatoria que no aparece en la navegación, el buscador ni el <code>sitemap.xml</code>. Solo llega a ella quien tenga el enlace: compártelo cuando quieras dar la solución.</p>
-<p>Los datos salen de las hojas de características de Schneider Electric descargadas el 13/10/2026 y de las páginas de producto. Las fichas <strong>no</strong> publican la autonomía del Smart-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> ni del On-Line: solo la gráfica interactiva de la web. El valor de la pregunta 6d hay que <strong>comprobarlo en la gráfica</strong> antes de corregir.</p>
+<p>Los datos salen de las hojas de características de Schneider Electric descargadas el 13/10/2026 y de las páginas de producto. Las fichas en PDF <strong>no</strong> publican la autonomía del Smart-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> ni del On-Line: está en la calculadora y en la gráfica de la página web. Datos revisados de nuevo el 07/11/2026: la Back-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> ya figura como descatalogada (pregunta 2b) y el valor de la pregunta 6d sale de la calculadora web.</p>
 </div>
 <h2 id="1-nivel-1">1. Nivel 1<a class="headerlink" href="#1-nivel-1" title="Permanent link">¶</a></h2>
 <h3 id="pregunta-1-tabla-comparativa">Pregunta 1: tabla comparativa<a class="headerlink" href="#pregunta-1-tabla-comparativa" title="Permanent link">¶</a></h3>
@@ -772,7 +772,7 @@
 </table>
 <h3 id="pregunta-2-lo-que-dicen-las-fichas">Pregunta 2: lo que dicen las fichas<a class="headerlink" href="#pregunta-2-lo-que-dicen-las-fichas" title="Permanent link">¶</a></h3>
 <p>a) El que da más vatios es el <strong>On-Line</strong> (1500 W). La Back-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> tiene más VA (1600) pero solo da <strong>900 W</strong>, porque su factor de potencia es 0,56. Es el error típico del apartado 2.5: hay que mirar los vatios, no el número del nombre.</p>
-<p>b) Se <strong>descatalogará el 31 de diciembre de 2026</strong> y quedará <strong>fuera de servicio el 31 de diciembre de 2028</strong>. Comprar un modelo así supone quedarse pronto sin repuestos, soporte ni actualizaciones de firmware. En una empresa hay que revisar el <strong>ciclo de vida</strong> del producto antes de comprar.</p>
+<p>b) Está <strong>descatalogada desde el 21 de octubre de 2026</strong> («No se fabrica») y quedará <strong>fuera de servicio el 31 de diciembre de 2028</strong>. (Hasta octubre de 2026 la ficha anunciaba el fin de fabricación para el 31/12/2026: si algún alumno da esa fecha con una ficha antigua, es válida.) Comprar un modelo así supone quedarse pronto sin repuestos, soporte ni actualizaciones de firmware. En una empresa hay que revisar el <strong>ciclo de vida</strong> del producto antes de comprar.</p>
 <p>c) La <strong>Back-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr></strong> (<em>Batería extraíble: No</em>). Cuando se agoten sus baterías, dentro de 3 a 5 años, habrá que cambiar el <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> entero: más coste y más residuos.</p>
 <p>d) El <strong>Smart-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> 1500</strong>: formato rack 2U con raíles incluidos y tomas <abbr title="International Electrotechnical Commission: Comisión Electrotécnica Internacional, organismo de normas eléctricas">IEC</abbr> C13 como las de los equipos del rack. El On-Line tiene las tomas correctas, pero es de torre y el kit de rack se compra aparte. La Back-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> es de torre y tiene tomas Schuko.</p>
 <h2 id="2-nivel-2">2. Nivel 2<a class="headerlink" href="#2-nivel-2" title="Permanent link">¶</a></h2>
@@ -856,7 +856,7 @@
 <p>a) Si apaga en cuanto falla la red, <strong>cada microcorte apagaría el servidor y el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong>: la clínica se quedaría sin sistema varios minutos por un corte de un segundo. Lo razonable es <strong>esperar unos 2 minutos</strong> en batería: más que la mayoría de cortes de la zona, y si la luz vuelve antes, no se apaga nada.</p>
 <p>b) Primero el <strong>servidor</strong> y después el <strong><abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr></strong>. El servidor guarda la base de datos en el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>: si el <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> se apaga antes, el servidor pierde el disco con la base de datos abierta, que es justo lo que se quiere evitar.</p>
 <p>c) Tiempo total: 2 min de espera + 3 min (servidor) + 2 min (<abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>) = <strong>7 min</strong>. Con margen: 7 × 1,3 ≈ <strong>9 min</strong> de autonomía mínima con 290 W.</p>
-<p>d) Respuesta a comprobar en la gráfica del fabricante. Con una carga del 29 %, el Smart-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> 1500 debe dar <strong>bastante más</strong> de los 9 minutos necesarios. Se valora que el alumno lea la gráfica con la carga correcta (290 W, no 1000 W) y compare con su autonomía mínima.</p>
+<p>d) Calculadora de la web (07/11/2026): con <strong>290 W</strong>, el Smart-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> 1500 da <strong>43 min</strong>. Cumple de sobra los 9 minutos necesarios. A plena carga (1000 W) serían solo 7 min 14 s: es el error típico, leer la autonomía con la potencia del <abbr title="Sistema de Alimentación Ininterrumpida">SAI</abbr> en lugar de con la carga real. Se aceptan valores cercanos leídos en la gráfica.</p>
 <h2 id="3-nivel-3">3. Nivel 3<a class="headerlink" href="#3-nivel-3" title="Permanent link">¶</a></h2>
 <h3 id="pregunta-7-la-eleccion">Pregunta 7: la elección<a class="headerlink" href="#pregunta-7-la-eleccion" title="Permanent link">¶</a></h3>
 <p><strong>Smart-<abbr title="Uninterruptible Power Supply: SAI en inglés">UPS</abbr> 1500 (<code>SMT1500RMI2UC</code>)</strong>:</p>

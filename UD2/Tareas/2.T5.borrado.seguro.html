@@ -318,7 +318,7 @@
   
   
   <span class="md-ellipsis">
-    UD1
+    UD1. Introducción
     
   </span>
   
@@ -335,7 +335,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            UD1
+            UD1. Introducción
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -482,7 +482,7 @@
   
   
   <span class="md-ellipsis">
-    UD2
+    UD2. Seguridad pasiva
     
   </span>
   
@@ -499,7 +499,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
-            UD2
+            UD2. Seguridad pasiva
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -667,6 +667,7 @@
 
 
 <h1 id="tarea-2t5-recuperacion-de-ficheros-y-borrado-seguro">Tarea 2.T5: Recuperación de ficheros y borrado seguro<a class="headerlink" href="#tarea-2t5-recuperacion-de-ficheros-y-borrado-seguro" title="Permanent link">¶</a></h1>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/photorec/photorec_logo.svg" data-desc-position="bottom"><img alt="Logo de PhotoRec" class="center" src="img/photorec/photorec_logo.svg" style="width: 15%;"></a></p>
 <h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
 <p>La clínica dental va a donar tres ordenadores viejos a una ONG y a tirar varias memorias <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr>. Antes, el responsable quiere saber si basta con <strong>borrar los ficheros</strong> o <strong>formatear</strong>, porque en esos equipos hubo historias clínicas. Tu trabajo es <strong>demostrarle con pruebas</strong> qué deja rastro y qué no, y proponerle un procedimiento.</p>
 <p>Para que la demostración sea objetiva, cada fichero llevará una <strong>marca</strong> de texto única. Después de cada paso, un script buscará esa marca en el disco <strong>en bruto</strong>: byte a byte, sin pasar por el sistema de ficheros. Si la marca aparece, los datos se pueden recuperar.</p>
@@ -972,12 +973,29 @@
 </ul>
 </details>
 <h3 id="42-reto-b-opcional-la-misma-prueba-en-windows">4.2. Reto B (opcional): la misma prueba en Windows<a class="headerlink" href="#42-reto-b-opcional-la-misma-prueba-en-windows" title="Permanent link">¶</a></h3>
-<p>Repite los apartados 3.2 a 3.6 en una máquina virtual <strong>Windows</strong>, con un segundo disco virtual formateado en FAT32 o <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr>:</p>
-<ul>
-<li>Recupera los ficheros borrados con <strong>Recuva</strong>.</li>
-<li>Haz el borrado seguro con <strong>Eraser</strong> o con <code>cipher /w</code>.</li>
-<li>Como no tienes <code>comprobar.sh</code>, demuestra el resultado con <strong>dos capturas</strong>: Recuva encontrando los ficheros después de borrarlos y Recuva sin encontrarlos después del borrado seguro.</li>
-</ul>
+<p>Repite la prueba en una máquina virtual <strong>Windows</strong> con un segundo disco virtual de 1 GB. En <strong>Administración de discos</strong>, inicialízalo como MBR y crea un volumen FAT32 con la letra <code>E:</code>.</p>
+<ol>
+<li>
+<p>Crea las 20 historias clínicas desde PowerShell y bórralas sin pasar por la Papelera:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">1</span><span class="p">..</span><span class="n">20</span> <span class="p">|</span> <span class="p">%</span> <span class="p">{</span> <span class="nb">Set-Content</span> <span class="s2">"E:\paciente_$_.txt"</span> <span class="s2">"Historia clínica $_. MARCA-$env:COMPUTERNAME</span><span class="se">`n</span><span class="s2">Paciente: paciente de prueba $_</span><span class="se">`n</span><span class="s2">Tratamiento: revisión y limpieza dental</span><span class="se">`n</span><span class="s2">Observaciones: datos inventados para la práctica"</span> <span class="p">}</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nb">Remove-Item</span> <span class="n">E</span><span class="p">:\</span><span class="n">paciente_</span><span class="p">*.</span><span class="n">txt</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Instala <strong>Recuva</strong> (<code>winget install Piriform.Recuva</code>). Al abrirlo, pulsa <strong>Cancel</strong> en el asistente para ir al modo avanzado, elige la unidad <code>E:</code> y pulsa <strong>Scan</strong>. Selecciona <code>paciente_1.txt</code> y abre la pestaña <strong>Header</strong>: se ve su contenido con tu marca. Es la <strong>captura 1</strong>.</p>
+</li>
+<li><strong>Sin formatear</strong>, borra de forma segura el <strong>espacio libre</strong> de <code>E:</code> con <code>cipher /w:E:\</code> en un Símbolo del sistema, o con <strong>Eraser</strong> (<code>winget install Eraser.Eraser</code>): <em>Erase Schedule &gt; New Task &gt; Add Data &gt; Unused disk space</em>, unidad <code>E:</code>.</li>
+<li>Vuelve a escanear con Recuva, selecciona otra vez <code>paciente_1.txt</code> y abre <strong>Header</strong>. Es la <strong>captura 2</strong>.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Recuva sigue «encontrando» los ficheros</p>
+<p>En FAT32, <code>cipher /w</code> y Eraser sobrescriben los clústeres libres, pero no las entradas borradas del directorio. Por eso Recuva sigue mostrando los nombres, a veces en verde, y al recuperarlos puede decir <em>Fully recovered</em>. Lo que cuenta es el <strong>contenido</strong>: en <strong>Header</strong> ya no aparece la historia clínica, solo bytes sin sentido. Explica en la hoja de respuestas por qué Recuva conserva los nombres y qué se ha borrado de verdad.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">No formatees antes de la captura 2</p>
+<p>Recuva no reconoce un <code>.txt</code> por su contenido, como hace PhotoRec. Tras un formateo rápido no encuentra los ficheros ni con el escaneo profundo (<em>Deep Scan</em>), <strong>aunque los datos sigan en el disco</strong>. Si formateas, la captura 2 saldría vacía sin haber hecho ningún borrado seguro y no demostraría nada.</p>
+</div>
+<p>Al terminar, Recuva enseña un anuncio de la versión Professional: no hace falta, la gratuita basta.</p>
 <h2 id="5-preguntas">5. Preguntas<a class="headerlink" href="#5-preguntas" title="Permanent link">¶</a></h2>
 <p>Responde en la hoja de respuestas. Respuestas cortas: de tres a seis líneas cada una.</p>
 <ol>
@@ -1007,7 +1025,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>captura1.png</code>, <code>captura2.png</code></td>
-<td style="text-align: left;">Solo si haces el reto B.</td>
+<td style="text-align: left;">Solo si haces el reto B: Recuva con la pestaña <strong>Header</strong> antes y después del borrado seguro.</td>
 </tr>
 </tbody>
 </table>
@@ -1083,8 +1101,8 @@
 <tr>
 <td style="text-align: left;">Reto B (opcional)</td>
 <td style="text-align: center;">+0,5</td>
-<td style="text-align: left;">Capturas</td>
-<td style="text-align: left;">Recuperación y borrado seguro demostrados en Windows</td>
+<td style="text-align: left;">Capturas y explicación</td>
+<td style="text-align: left;">Contenido visible antes y sobrescrito después, con la explicación de por qué siguen los nombres</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">—</td>
 </tr>
