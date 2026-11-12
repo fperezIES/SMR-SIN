@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Cadena de confianza">
+<title>Cadena de confianza</title>
+<defs><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker><marker id="mef6c00" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker></defs>
+<rect x="1" y="1" width="958" height="468" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Cadena de confianza</text>
+<rect x="80" y="70" width="260" height="80" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<rect x="80" y="70" width="14" height="80" rx="6" fill="#ef6c00"/>
+<text x="220" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#ef6c00">CA raíz</text>
+<text x="220" y="124" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">ISRG Root X1</text>
+<rect x="80" y="210" width="260" height="80" rx="10" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
+<rect x="80" y="210" width="14" height="80" rx="6" fill="#0288d1"/>
+<text x="220" y="242" text-anchor="middle" font-size="15" font-weight="700" fill="#0288d1">CA intermedia</text>
+<text x="220" y="264" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">Let's Encrypt R11</text>
+<rect x="80" y="350" width="260" height="80" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<rect x="80" y="350" width="14" height="80" rx="6" fill="#43a047"/>
+<text x="220" y="382" text-anchor="middle" font-size="15" font-weight="700" fill="#43a047">Certificado del servidor</text>
+<text x="220" y="404" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">www.banco.es</text>
+<path d="M210,154 L210,204" fill="none" stroke="#90a4ae" stroke-width="3" marker-end="url(#m90a4ae)"/>
+<text x="224" y="184" text-anchor="start" font-size="12" font-weight="700" fill="#546e7a">firma a</text>
+<path d="M210,294 L210,344" fill="none" stroke="#90a4ae" stroke-width="3" marker-end="url(#m90a4ae)"/>
+<text x="224" y="324" text-anchor="start" font-size="12" font-weight="700" fill="#546e7a">firma a</text>
+<text x="364" y="142" text-anchor="start" font-size="11" font-weight="600" fill="#ef6c00">se firma a sí misma</text>
+<path d="M340,90 a16,16 0 1 1 0,26" fill="none" stroke="#ef6c00" stroke-width="2.5" marker-end="url(#mef6c00)"/>
+<rect x="615.0" y="90" width="170" height="105.4" rx="6" fill="#263238"/>
+<rect x="621.0" y="96" width="158" height="93.4" rx="2" fill="#ffffff"/>
+<path d="M603.0,197.4 h194 l-8,10 h-178 Z" fill="#546e7a"/>
+<text x="700" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#546e7a">Almacén de certificados</text>
+<text x="700" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#546e7a">raíz del sistema</text>
+<rect x="640" y="136" width="34" height="28" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<rect x="682" y="136" width="34" height="28" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<rect x="724" y="136" width="34" height="28" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="700" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Navegador / sistema operativo</text>
+<path d="M346,76 C460,40 560,120 630,148" fill="none" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#mef6c00)"/>
+<text x="470" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#ef6c00">viene instalada de fábrica</text>
+<rect x="560" y="250" width="360" height="190" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="740" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">El navegador comprueba hacia arriba:</text>
+<text x="580" y="304" text-anchor="start" font-size="13" font-weight="500" fill="#263238">1. El servidor está firmado por la intermedia</text>
+<text x="580" y="328" text-anchor="start" font-size="13" font-weight="500" fill="#263238">2. La intermedia está firmada por la raíz</text>
+<text x="580" y="352" text-anchor="start" font-size="13" font-weight="500" fill="#263238">3. La raíz está en mi almacén</text>
+<text x="580" y="376" text-anchor="start" font-size="13" font-weight="500" fill="#263238">4. Ninguno ha caducado ni está revocado</text>
+<circle cx="600" cy="410" r="13" fill="#43a047"/>
+<path d="M594,410 l4,5 l8,-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="622" y="415" text-anchor="start" font-size="13" font-weight="700" fill="#43a047">Me fío del certificado del servidor</text>
+</svg>

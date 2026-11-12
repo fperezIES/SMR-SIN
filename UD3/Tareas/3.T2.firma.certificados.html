@@ -1,0 +1,1805 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD3/Tareas/3.T2.firma.certificados.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Tarea 3.T2: Firma digital y certificados - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tarea-3t2-firma-digital-y-certificados" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tarea 3.T2: Firma digital y certificados
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Dark Mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad Informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"></path></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD1. Introducción
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD1. Introducción
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción a la seguridad informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Conceptos Fundamentales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. SGSI y Análisis de Riesgos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Cumplimiento Legal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD2/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD2. Seguridad pasiva
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD2. Seguridad pasiva
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Almacenamiento de la información
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Almacenamiento redundante y en red
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Copias de seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. Borrado seguro y recuperación de datos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD3. Criptografía
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD3. Criptografía
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Introducción a la criptografía
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.c_simetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Cifrado simétrico
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Funciones hash
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.c_asimetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Cifrado asimétrico y firma digital
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.PKI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Certificados digitales y PKI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.c_aplicaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. La criptografía en el día a día
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7.c_cuantica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    7. Criptografía y ordenadores cuánticos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tarea-3t2-firma-digital-y-certificados">Tarea 3.T2: Firma digital y certificados<a class="headerlink" href="#tarea-3t2-firma-digital-y-certificados" title="Permanent link">¶</a></h1>
+<div class="center">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/gnupg_logo.png" data-desc-position="bottom"><img alt="Logo de GnuPG" src="../img/gnupg_logo.png" style="width: 28%; vertical-align: middle;"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/OpenSSL_logo.png" data-desc-position="bottom"><img alt="Logo de OpenSSL" src="../img/OpenSSL_logo.png" style="width: 28%; vertical-align: middle; margin-left: 2rem;"></a></p>
+</div>
+<h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
+<p>En la tarea 3.T1 descubriste que alguien había cambiado el <abbr title="International Bank Account Number: código internacional de una cuenta bancaria">IBAN</abbr> de un presupuesto, y que un atacante podría cambiar también el fichero de hashes. La clínica y el laboratorio deciden que, a partir de ahora:</p>
+<ul>
+<li>Los documentos importantes irán <strong>firmados</strong>: así se sabe <strong>quién</strong> los ha enviado y que nadie los ha cambiado.</li>
+<li>Los informes con datos de pacientes irán <strong>cifrados con la clave pública</strong> del destinatario, sin tener que compartir ninguna contraseña.</li>
+<li>La clínica usará un <strong>certificado digital</strong> para firmar documentos PDF, como se hace con el certificado de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr>.</li>
+</ul>
+<p>La práctica tiene dos partes:</p>
+<ul>
+<li><strong>Parte 1 (guiada)</strong>:<ul>
+<li><strong>GnuPG</strong>: compruebas quién firmó la ISO de AlmaLinux, creas tu par de claves, lo intercambias con un compañero o compañera, cifráis y firmáis mensajes, y entregas al profesor un mensaje cifrado y firmado.</li>
+<li><strong>Certificados X.509</strong>: miras el certificado de una web y los avisos del navegador, creas un certificado personal de pruebas y firmas un PDF con AutoFirma.</li>
+</ul>
+</li>
+<li><strong>Parte 2 (retos)</strong>: compruebas la firma del instalador de VeraCrypt y, si quieres, analizas la seguridad <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr> de una web.</li>
+</ul>
+<p>Al terminar serás capaz de:</p>
+<ul>
+<li>Explicar qué clave se usa para <strong>cifrar</strong> y cuál para <strong>firmar</strong>.</li>
+<li>Crear un par de claves, <strong>intercambiarlo</strong> de forma segura comprobando la <strong>huella</strong> y usarlo para cifrar y firmar.</li>
+<li><strong>Verificar</strong> la firma de un fichero y del software que descargas.</li>
+<li>Leer un <strong>certificado digital</strong>: a quién pertenece, quién lo emite, cuánto dura y su cadena de confianza.</li>
+<li>Instalar un certificado personal (<code>.p12</code>) y <strong>firmar un PDF</strong> con AutoFirma.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio de evaluación</th>
+<th style="text-align: left;">Dónde se trabaja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">4f (RA4). Describir sistemas de identificación: firma electrónica, certificado digital...</td>
+<td style="text-align: left;">Preguntas sobre claves, huellas, certificados, cadena de confianza y avisos del navegador</td>
+</tr>
+<tr>
+<td style="text-align: left;">4g (RA4). Utilizar sistemas de identificación: firma electrónica, certificado digital...</td>
+<td style="text-align: left;">Firma con GnuPG, certificado personal <code>.p12</code> y firma de un PDF con AutoFirma</td>
+</tr>
+<tr>
+<td style="text-align: left;">3d (RA3). Verificar el origen y la autenticidad de las aplicaciones</td>
+<td style="text-align: left;">Firma del fichero de hashes de AlmaLinux; firma del instalador de VeraCrypt (reto A)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-punto-de-partida">2. Punto de partida<a class="headerlink" href="#2-punto-de-partida" title="Permanent link">¶</a></h2>
+<h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">¶</a></h3>
+<ul>
+<li>La máquina virtual <strong>AlmaLinux 10</strong> de la tarea 3.T1, con la carpeta <code>~/cripto</code>.</li>
+<li>Un compañero o compañera para la parte de GnuPG. Si trabajas solo, sigue la nota del apartado 3.1.</li>
+<li>Tu equipo con <strong>Windows</strong> y un navegador, para los certificados y AutoFirma.</li>
+<li>Haber leído los apartados <a href="../4.c_asimetrica.html#46-firma-digital">4.6 a 4.8 de cifrado asimétrico y firma</a> y <a href="../5.PKI.html">5. Certificados digitales y <abbr title="Public Key Infrastructure: infraestructura de clave pública">PKI</abbr></a> de los apuntes.</li>
+</ul>
+<h3 id="22-conceptos-previos">2.2. Conceptos previos<a class="headerlink" href="#22-conceptos-previos" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Término</th>
+<th style="text-align: left;">Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Par de claves</strong></td>
+<td style="text-align: left;">Una clave <strong>pública</strong>, que repartes a todo el mundo, y una <strong>privada</strong>, que nunca sale de tu equipo y se protege con una frase de paso.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Huella</strong> (<em>fingerprint</em>)</td>
+<td style="text-align: left;">El hash de una clave pública: 40 caracteres que la identifican. Si la huella que te dicta tu compañero coincide con la de la clave que tienes, la clave es suya.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Llavero</strong> (<em>keyring</em>)</td>
+<td style="text-align: left;">Donde <code>gpg</code> guarda tus claves y las públicas que importas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Certificado digital (X.509)</strong></td>
+<td style="text-align: left;">Una clave pública <strong>más</strong> los datos de su dueño, <strong>firmados por una autoridad de certificación</strong> (<abbr title="Certification Authority: autoridad de certificación">CA</abbr>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fichero <code>.p12</code></strong> (o <code>.pfx</code>)</td>
+<td style="text-align: left;">Tu certificado <strong>y tu clave privada</strong> juntos, protegidos con contraseña. Es lo que se exporta como copia del certificado de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr>. Es <strong>secreto</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AutoFirma</strong></td>
+<td style="text-align: left;">Programa del Gobierno de España para firmar documentos con un certificado.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-esquema-de-la-parte-de-gnupg">2.3. Esquema de la parte de GnuPG<a class="headerlink" href="#23-esquema-de-la-parte-de-gnupg" title="Permanent link">¶</a></h3>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/esquema_3T2.svg" data-desc-position="bottom"><img alt="Esquema de la tarea 3.T2" class="center" src="img/esquema_3T2.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Cada persona tiene su par de claves. Para cifrar se usa la pública <strong>del otro</strong>; para firmar, la privada <strong>propia</strong></p>
+</figcaption>
+</figure>
+<h3 id="24-como-se-evalua">2.4. Cómo se evalúa<a class="headerlink" href="#24-como-se-evalua" title="Permanent link">¶</a></h3>
+<p>Casi todo lo que entregas se puede comprobar con criptografía. El profesor:</p>
+<ul>
+<li><strong>Descifra</strong> tu entrega con su clave privada. Si puede, es que la cifraste bien.</li>
+<li><strong>Verifica tu firma</strong> con tu clave pública. Si sale <em>Firma correcta</em>, es que la firmaste tú y no ha cambiado.</li>
+<li>Abre tu <strong>PDF firmado</strong> y comprueba la firma y tu certificado.</li>
+</ul>
+<p>Además entregas una hoja de respuestas con las preguntas y algunas capturas.</p>
+<h2 id="3-parte-1-practica-guiada">3. Parte 1: práctica guiada<a class="headerlink" href="#3-parte-1-practica-guiada" title="Permanent link">¶</a></h2>
+<h3 id="31-preparar-el-trabajo">3.1. Preparar el trabajo<a class="headerlink" href="#31-preparar-el-trabajo" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Conéctate por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> a la máquina virtual y entra en la carpeta de trabajo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span></code></pre></div>
+</li>
+<li>
+<p>Poneos de acuerdo en la pareja. Cada uno trabaja en <strong>su</strong> máquina virtual y os pasáis ficheros de texto por el chat de Aules, por correo o como os diga el profesor.</p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Si trabajas sin pareja</p>
+<p>Crea un segundo usuario en tu máquina virtual, que hará de compañero, y entra con él por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> en <strong>otra</strong> terminal:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>companero
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>passwd<span class="w"> </span>companero
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ssh<span class="w"> </span>companero@localhost
+</span></code></pre></div>
+<p>Para pasarle un fichero, cópialo a <code>/tmp</code> (<code>cp fichero /tmp/</code>) y el otro usuario lo copia desde ahí.</p>
+<div class="admonition warning">
+<p class="admonition-title">No uses <code>su - companero</code></p>
+<p>Con <code>su</code>, la terminal sigue siendo de tu usuario y <code>gpg</code> falla al pedir la contraseña con <code>problem with the agent: Permission denied</code>. Entra siempre con <code>ssh companero@localhost</code>.</p>
+</div>
+</div>
+<h3 id="32-quien-ha-publicado-la-iso">3.2. ¿Quién ha publicado la ISO?<a class="headerlink" href="#32-quien-ha-publicado-la-iso" title="Permanent link">¶</a></h3>
+<p>En la tarea 3.T1 viste que el fichero <code>CHECKSUM</code> de AlmaLinux tenía unas líneas raras al principio y al final: es una <strong>firma digital</strong>. Con ella puedes comprobar que el fichero lo publicó AlmaLinux y no alguien que ha entrado en su servidor.</p>
+<ol>
+<li>
+<p>Descarga el fichero de hashes y la <strong>clave pública</strong> de AlmaLinux 10:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://repo.almalinux.org/almalinux/10/isos/x86_64/CHECKSUM
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://repo.almalinux.org/almalinux/RPM-GPG-KEY-AlmaLinux-10
+</span></code></pre></div>
+</li>
+<li>
+<p>Mira la <strong>huella</strong> de la clave antes de importarla:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>gpg<span class="w"> </span>--show-keys<span class="w"> </span>RPM-GPG-KEY-AlmaLinux-10
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Resultado</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pub   rsa4096 2024-07-11 [SC]
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>      EE6DB7B98F5BF5EDD9DA0DE5DEE5C11CC2A1E572
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>uid                      AlmaLinux OS 10 &lt;packager@almalinux.org&gt;
+</span></code></pre></div>
+<p>Compárala con la que publica AlmaLinux en su página de seguridad, <a href="https://almalinux.org/security/">https://almalinux.org/security/</a> (allí aparece en grupos de cuatro: <code>EE6D B7B9 8F5B ...</code>). Compárala también con la copia que se instaló <strong>desde la ISO</strong> en tu máquina:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>gpg<span class="w"> </span>--show-keys<span class="w"> </span>/etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10
+</span></code></pre></div>
+</li>
+<li>
+<p>Si las huellas coinciden, impórtala y verifica la firma del fichero de hashes:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>gpg<span class="w"> </span>--import<span class="w"> </span>RPM-GPG-KEY-AlmaLinux-10
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>gpg<span class="w"> </span>--verify<span class="w"> </span>CHECKSUM
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Resultado</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>gpg: Firmado el sáb 23 may 2026 21:45:56 UTC
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>gpg:                usando RSA clave EE6DB7B98F5BF5EDD9DA0DE5DEE5C11CC2A1E572
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>gpg: Firma correcta de "AlmaLinux OS 10 &lt;packager@almalinux.org&gt;" [desconocido]
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>gpg: ATENCIÓN: ¡Esta clave no está certificada por una firma de confianza!
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>gpg:          No hay indicios de que la firma pertenezca al propietario.
+</span></code></pre></div>
+<p><code>gpg</code> te da dos noticias distintas:</p>
+<ul>
+<li><strong>Firma correcta</strong>: el fichero no ha cambiado y lo firmó la clave privada que hace pareja con esta pública.</li>
+<li><strong>ATENCIÓN</strong>: <code>gpg</code> no sabe si esa clave es de verdad de AlmaLinux. Eso lo has comprobado tú con la huella, y <code>gpg</code> no lo sabe (en el apartado 3.4 verás cómo decírselo).</li>
+</ul>
+</li>
+<li>
+<p>Haz de atacante: crea una copia del fichero cambiando <code>dvd</code> por <code>DVD</code> en el nombre de una ISO y verifica otra vez:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sed<span class="w"> </span><span class="s1">'s/x86_64-dvd/x86_64-DVD/'</span><span class="w"> </span>CHECKSUM<span class="w"> </span>&gt;<span class="w"> </span>CHECKSUM.falso
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>diff<span class="w"> </span>CHECKSUM<span class="w"> </span>CHECKSUM.falso
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>gpg<span class="w"> </span>--verify<span class="w"> </span>CHECKSUM.falso
+</span></code></pre></div>
+<p><code>diff</code> muestra las líneas que cambian: solo unas letras. Aun así, ahora sale <code>Firma INCORRECTA</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Si tu sistema está en inglés</p>
+<p>Los mensajes salen en inglés: <code>Good signature</code> (firma correcta), <code>BAD signature</code> (firma incorrecta) y <code>WARNING: This key is not certified with a trusted signature!</code>.</p>
+</div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 1</p>
+<p>a) Vuelve a la pregunta 2b de la tarea 3.T1: un atacante cambia el presupuesto <strong>y</strong> el fichero de hashes. Si el fichero de hashes va firmado, ¿puede el atacante poner una firma correcta? ¿Por qué?</p>
+<p>b) ¿Por qué no basta con comparar la huella con la de la página web de AlmaLinux si el atacante controla esa web? ¿Qué aporta comparar con la copia que vino en la ISO?</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Esto lo hace <code>dnf</code> cada vez que instalas algo</p>
+<p>Cada paquete de AlmaLinux va firmado con esa misma clave, y <code>dnf</code> comprueba la firma antes de instalarlo. Lo verás en la UD4.</p>
+</div>
+<h3 id="33-crear-tu-par-de-claves">3.3. Crear tu par de claves<a class="headerlink" href="#33-crear-tu-par-de-claves" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Genera el par de claves:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>gpg<span class="w"> </span>--full-generate-key
+</span></code></pre></div>
+<p>Responde así a las preguntas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pregunta</th>
+<th style="text-align: left;">Qué responder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Por favor seleccione tipo de clave deseado</code></td>
+<td style="text-align: left;"><strong>Intro</strong>: <code>(1) RSA and RSA</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>¿De qué tamaño quiere la clave? (3072)</code></td>
+<td style="text-align: left;"><strong>Intro</strong>: 3072 bits</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>¿Validez de la clave (0)?</code></td>
+<td style="text-align: left;"><code>1y</code>: caduca en un año</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>¿Es correcto? (s/n)</code></td>
+<td style="text-align: left;"><code>s</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Nombre y apellidos</code></td>
+<td style="text-align: left;">Tu nombre real</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Dirección de correo electrónico</code></td>
+<td style="text-align: left;">Tu correo de clase</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Comentario</code></td>
+<td style="text-align: left;"><code>SMR 3.T2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>¿Cambia (N)ombre, (C)omentario, (D)irección o (V)ale/(S)alir?</code></td>
+<td style="text-align: left;"><code>V</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ventana de la frase de paso</td>
+<td style="text-align: left;">Una frase larga. Como en la 3.T1: escríbela, <strong>Tab</strong>, repítela e <strong>Intro</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Al final, <code>gpg</code> muestra tu clave y avisa de que ha guardado un <strong>certificado de revocación</strong> en <code>~/.gnupg/openpgp-revocs.d/</code>. Sirve para anular la clave si un día la pierdes o te la roban.</p>
+<div class="admonition note">
+<p class="admonition-title">En Windows la clave sale distinta</p>
+<p>Si usas Gpg4win (Kleopatra) en Windows, la clave por defecto es de tipo <strong><abbr title="Elliptic Curve Cryptography: criptografía de curva elíptica">ECC</abbr></strong> (<code>ed25519</code>), más corta que <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> y con la misma seguridad. AlmaLinux propone <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> 3072. Las dos funcionan juntas sin problemas.</p>
+</div>
+</li>
+<li>
+<p>Mira tus claves y la huella de la tuya:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>gpg<span class="w"> </span>--list-secret-keys
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>gpg<span class="w"> </span>--fingerprint<span class="w"> </span>tu@correo
+</span></code></pre></div>
+</li>
+<li>
+<p>Exporta tu clave <strong>pública</strong> a un fichero de texto. Cambia <code>tuapellido</code> y el correo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>gpg<span class="w"> </span>--export<span class="w"> </span>--armor<span class="w"> </span>tu@correo<span class="w"> </span>&gt;<span class="w"> </span>tuapellido.pub.asc
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>cat<span class="w"> </span>tuapellido.pub.asc
+</span></code></pre></div>
+<p><code>--armor</code> la guarda como texto (empieza por <code>-----BEGIN PGP PUBLIC KEY BLOCK-----</code>): se puede pegar en un correo o en un chat.</p>
+</li>
+</ol>
+<h3 id="34-intercambiar-las-claves-y-comprobar-la-huella">3.4. Intercambiar las claves y comprobar la huella<a class="headerlink" href="#34-intercambiar-las-claves-y-comprobar-la-huella" title="Permanent link">¶</a></h3>
+<ol>
+<li>Envía a tu compañero tu fichero <code>tuapellido.pub.asc</code> (o pega su contenido en el chat). Él te envía el suyo.</li>
+<li>Guarda el suyo en <code>~/cripto</code>. Si te lo ha pegado como texto, crea el fichero con <code>nano compa.pub.asc</code>, pega y guarda con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-o">O</kbd></span>, <span class="keys"><kbd class="key-enter">Enter</kbd></span> y <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-x">X</kbd></span>.</li>
+<li>
+<p>Impórtalo y mira su huella:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>gpg<span class="w"> </span>--import<span class="w"> </span>compa.pub.asc
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>gpg<span class="w"> </span>--fingerprint<span class="w"> </span>su@correo
+</span></code></pre></div>
+<p>Sale como <code>[desconocida]</code>: todavía no sabes si es de verdad suya.</p>
+</li>
+<li>
+<p><strong>Comprobad las huellas en persona</strong>: tu compañero lee en voz alta la huella de <strong>su</strong> clave (en su máquina, con <code>gpg --fingerprint</code>) y tú la comparas con la que tienes. Después, al revés.</p>
+</li>
+<li>
+<p>Si coinciden, <strong>firma</strong> su clave. Es la forma de decirle a <code>gpg</code> «he comprobado que esta clave es suya»:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>gpg<span class="w"> </span>--sign-key<span class="w"> </span>su@correo
+</span></code></pre></div>
+<p>Responde <code>s</code> a <code>¿Firmar de verdad?</code> y escribe tu frase de paso.</p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">¿Qué pasa si no compruebas la huella?</p>
+<p>Si no firmas la clave, al cifrar para ella <code>gpg</code> avisa: <code>No hay seguridad de que esta clave pertenezca realmente al usuario que se nombra</code> y pregunta si quieres usarla de todas formas. Es justo el ataque del apartado 5.1 de los apuntes: alguien te pasa <strong>su</strong> clave diciendo que es la de tu compañero.</p>
+</div>
+<h3 id="35-cifrar-y-firmar-con-tu-companero">3.5. Cifrar y firmar con tu compañero<a class="headerlink" href="#35-cifrar-y-firmar-con-tu-companero" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Escribe un mensaje para tu compañero:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'Hola, soy %s.\nEl presupuesto bueno es el que acaba en 7890.\n'</span><span class="w"> </span><span class="s2">"tu nombre"</span><span class="w"> </span>&gt;<span class="w"> </span>mensaje.txt
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Cífralo</strong> con la clave pública de tu compañero:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>gpg<span class="w"> </span>-e<span class="w"> </span>-a<span class="w"> </span>-r<span class="w"> </span>su@correo<span class="w"> </span>-o<span class="w"> </span>para_compa.asc<span class="w"> </span>mensaje.txt
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>cat<span class="w"> </span>para_compa.asc
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Opción</th>
+<th style="text-align: left;">Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-e</code></td>
+<td style="text-align: left;">Cifrar (<em>encrypt</em>) con clave pública.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-a</code></td>
+<td style="text-align: left;">Resultado en texto (<code>--armor</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-r su@correo</code></td>
+<td style="text-align: left;">Destinatario (<em>recipient</em>): se usa <strong>su</strong> clave pública.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-o para_compa.asc</code></td>
+<td style="text-align: left;">Nombre del fichero que se crea.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Envíale <code>para_compa.asc</code>. Él lo descifra con <strong>su</strong> clave privada (le pide <strong>su</strong> frase de paso):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>gpg<span class="w"> </span>-d<span class="w"> </span>para_compa.asc
+</span></code></pre></div>
+</li>
+<li>
+<p>Ahora <strong>firma</strong> el mismo mensaje. Con <code>--clearsign</code> el texto se sigue leyendo y la firma va debajo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>gpg<span class="w"> </span>--clearsign<span class="w"> </span>-o<span class="w"> </span>firmado.asc<span class="w"> </span>mensaje.txt
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>cat<span class="w"> </span>firmado.asc
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Pon siempre <code>-o</code> con un nombre distinto</p>
+<p>Sin <code>-o</code>, tanto <code>gpg -e -a</code> como <code>gpg --clearsign</code> crean un fichero <code>mensaje.txt.asc</code>. El segundo comando se encuentra el fichero del primero y pregunta si quieres sobrescribirlo (o falla con <code>El fichero ya existe</code>).</p>
+</div>
+</li>
+<li>
+<p>Envíale <code>firmado.asc</code>. Él comprueba la firma:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>gpg<span class="w"> </span>--verify<span class="w"> </span>firmado.asc
+</span></code></pre></div>
+<p>Debe salir <code>Firma correcta de "Tu Nombre..." [total]</code> y, como ha firmado tu clave, sin el aviso de <em>ATENCIÓN</em>. Antes pueden aparecer unas líneas como <code>comprobando base de datos de confianza</code> y <code>marginals needed: 3</code>: <code>gpg</code> está recalculando en qué claves confía y se pueden ignorar.</p>
+</li>
+<li>
+<p>Que tu compañero cambie <strong>un solo carácter</strong> del mensaje dentro de <code>firmado.asc</code> (con <code>nano</code>; por ejemplo, el <code>7890</code> por <code>7891</code>) y vuelva a verificar. Debe salir <code>Firma INCORRECTA</code>.</p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 2</p>
+<p>a) Indica qué clave (pública o privada, tuya o de tu compañero) se ha usado en cada paso: cifrar, descifrar, firmar y verificar.</p>
+<p>b) Tu compañero ha podido leer <code>firmado.asc</code> sin usar ninguna clave. Entonces, ¿para qué sirve la firma? ¿Qué tendrías que hacer para que el mensaje fuera secreto <strong>y</strong> estuviera firmado?</p>
+<p>c) ¿Qué pasaría si, por error, enviaras a tu compañero tu clave <strong>privada</strong>?</p>
+</div>
+<h3 id="36-entrega-cifrada-y-firmada-para-el-profesor">3.6. Entrega cifrada y firmada para el profesor<a class="headerlink" href="#36-entrega-cifrada-y-firmada-para-el-profesor" title="Permanent link">¶</a></h3>
+<p>Tu entrega de esta parte será un mensaje <strong>cifrado</strong> para el profesor y <strong>firmado</strong> por ti.</p>
+<ol>
+<li>
+<p>Importa la <a href="fperez.asc">clave pública del profesor</a> y comprueba su huella. Debe ser exactamente esta (el profesor también la dirá en clase):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://fperezies.github.io/SMR-SIN/UD3/Tareas/fperez.asc
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>gpg<span class="w"> </span>--import<span class="w"> </span>fperez.asc
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>gpg<span class="w"> </span>--fingerprint<span class="w"> </span>fperez@iessanvicente.com
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Huella de la clave del profesor</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>C27B 0B95 2352 0CA2 537A  5AC9 909C EC67 9C7A 3BD7
+</span></code></pre></div>
+</li>
+<li>
+<p>Si coincide, fírmala:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>gpg<span class="w"> </span>--sign-key<span class="w"> </span>fperez@iessanvicente.com
+</span></code></pre></div>
+</li>
+<li>
+<p>Escribe el mensaje de entrega. Cambia los datos por los tuyos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>gpg<span class="w"> </span>--fingerprint<span class="w"> </span>tu@correo
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>gpg<span class="w"> </span>--fingerprint<span class="w"> </span>su@correo
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>nano<span class="w"> </span>entrega.txt
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">entrega.txt</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Entrega de la tarea 3.T2
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>Nombre: Tu nombre y apellidos
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>Huella de mi clave: (copia la tuya)
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>Compañero/a: su nombre
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>Huella de su clave, comprobada en persona: (copia la suya)
+</span></code></pre></div>
+</li>
+<li>
+<p>Cífralo para el profesor <strong>y para ti</strong> (así tú también puedes abrirlo) y fírmalo, todo en un solo comando:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>gpg<span class="w"> </span>-e<span class="w"> </span>-s<span class="w"> </span>-a<span class="w"> </span>-r<span class="w"> </span>fperez@iessanvicente.com<span class="w"> </span>-r<span class="w"> </span>tu@correo<span class="w"> </span>-o<span class="w"> </span>entrega_3T2_tuapellido.asc<span class="w"> </span>entrega.txt
+</span></code></pre></div>
+<p><code>-s</code> añade la firma (<em>sign</em>). Te pide tu frase de paso, porque firmar usa tu clave privada.</p>
+</li>
+<li>
+<p>Comprueba lo que has creado. Como también va cifrado para ti, puedes abrirlo con tu clave privada:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>gpg<span class="w"> </span>-d<span class="w"> </span>entrega_3T2_tuapellido.asc
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Resultado</span><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>gpg: encrypted with rsa3072 key, ID 851ACE5038225C49, created 2026-11-04
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>      "Tu Nombre (SMR 3.T2) &lt;tu@correo&gt;"
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>gpg: encrypted with rsa3072 key, ID 4A3DA60A4C1EA767, created 2026-11-04
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>      "Francisco Pérez (Entregas SMR) &lt;fperez@iessanvicente.com&gt;"
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>Entrega de la tarea 3.T2
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>...
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>gpg: Firma correcta de "Tu Nombre (SMR 3.T2) &lt;tu@correo&gt;" [absoluta]
+</span></code></pre></div>
+<p>Salen <strong>dos</strong> líneas <code>encrypted with ... key</code>, una por destinatario, y al final la firma.</p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 3</p>
+<p>El mensaje va cifrado para dos personas (las dos líneas <code>encrypted with</code>), pero el texto cifrado está <strong>una sola vez</strong> dentro del fichero. Entonces, ¿qué se ha cifrado con la clave pública de cada destinatario? Relaciónalo con el <strong>cifrado híbrido</strong> (apartado 4.5 de los apuntes).</p>
+</div>
+<h3 id="37-los-certificados-de-las-webs">3.7. Los certificados de las webs<a class="headerlink" href="#37-los-certificados-de-las-webs" title="Permanent link">¶</a></h3>
+<p>Este apartado se hace en el <strong>navegador de tu equipo</strong>.</p>
+<ol>
+<li>
+<p>Abre <a href="https://www.fnmt.es">https://www.fnmt.es</a>, pulsa el icono de la izquierda de la dirección y entra en el certificado (<em>La conexión es segura → El certificado es válido</em>). Completa la tabla:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Campo</th>
+<th style="text-align: left;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Emitido para (nombre común, CN)</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Emitido por (<abbr title="Certification Authority: autoridad de certificación">CA</abbr> que lo firma)</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Certification Authority: autoridad de certificación">CA</abbr> raíz de la cadena (pestaña <em>Jerarquía</em> o <em>Ruta de certificación</em>)</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Válido desde / hasta</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tipo y tamaño de la clave pública</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>Puedes comprobar los mismos datos desde la máquina virtual con OpenSSL:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>www.fnmt.es:443<span class="w"> </span>-servername<span class="w"> </span>www.fnmt.es<span class="w"> </span>&lt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-nameopt<span class="w"> </span>utf8,sep_comma_plus_space<span class="w"> </span>-subject<span class="w"> </span>-issuer<span class="w"> </span>-dates
+</span></code></pre></div>
+</li>
+<li>
+<p>La web <strong>badssl.com</strong> tiene certificados rotos a propósito para practicar. Abre estas cuatro direcciones, <strong>no</strong> continúes cuando salga el aviso y completa la tabla con lo que dice el navegador:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dirección</th>
+<th style="text-align: left;">Qué aviso sale</th>
+<th style="text-align: left;">Qué le pasa al certificado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="https://expired.badssl.com">https://expired.badssl.com</a></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://wrong.host.badssl.com">https://wrong.host.badssl.com</a></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://self-signed.badssl.com">https://self-signed.badssl.com</a></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://untrusted-root.badssl.com">https://untrusted-root.badssl.com</a></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>Haz una captura de uno de los avisos (<code>captura_aviso.png</code>).</p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 4</p>
+<p>a) El certificado de <code>wrong.host.badssl.com</code> es para <code>*.badssl.com</code>. ¿Por qué no vale para <code>wrong.host.badssl.com</code>? (El asterisco solo sustituye a <strong>una</strong> palabra).</p>
+<p>b) En el trabajo, un usuario te dice que en la Wi-Fi de una cafetería le sale el aviso de <abbr title="Certification Authority: autoridad de certificación">CA</abbr> desconocida al entrar en su banco y pregunta si puede pulsar «Continuar». ¿Qué le respondes?</p>
+</div>
+<h3 id="38-tu-certificado-personal-de-pruebas">3.8. Tu certificado personal de pruebas<a class="headerlink" href="#38-tu-certificado-personal-de-pruebas" title="Permanent link">¶</a></h3>
+<p>Un certificado de verdad (<abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr>, <abbr title="Agencia de Tecnología y Certificación Electrónica (Comunitat Valenciana)">ACCV</abbr>, <abbr title="Documento Nacional de Identidad electrónico">DNIe</abbr>) exige ir a una oficina a identificarse. Para practicar, vas a crear una <strong><abbr title="Certification Authority: autoridad de certificación">CA</abbr> de pruebas</strong> en tu máquina virtual y un certificado personal firmado por ella. El script <a href="assets/certificados/crear_certificado.sh"><code>crear_certificado.sh</code></a> hace los pasos y te enseña cada comando de OpenSSL que ejecuta.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/certificado_p12.svg" data-desc-position="bottom"><img alt="Del script al PDF firmado" class="center" src="img/certificado_p12.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> de pruebas firma tu certificado. Te lo llevas a Windows en un <code>.p12</code> junto con tu clave privada</p>
+</figcaption>
+</figure>
+<details class="example">
+<summary>Contenido del script</summary>
+<div class="language-bash highlight"><span class="filename">crear_certificado.sh</span><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="c1"># Tarea 3.T2: crea una CA de pruebas y tu certificado personal (.p12) firmado por ella.</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="c1"># Uso (con tu usuario, no con sudo):  bash crear_certificado.sh "Nombre Apellido1 Apellido2" correo@ejemplo.com</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="c1">#</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="c1"># Los certificados de verdad los emite una CA reconocida (FNMT, ACCV, Policía Nacional...)</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="c1"># después de comprobar tu identidad. Aquí la CA es de mentira y vive en tu máquina:</span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="c1"># sirve para ver qué hay dentro de un certificado y cómo funciona la cadena de confianza.</span>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="nb">set</span><span class="w"> </span>-e
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a>
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="nv">NOMBRE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="nv">CORREO</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$NOMBRE</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$CORREO</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Uso: bash </span><span class="nv">$0</span><span class="s2"> \"Nombre Apellido1 Apellido2\" correo@ejemplo.com"</span>
+</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-28-16"><a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a><span class="k">fi</span>
+</span><span id="__span-28-17"><a id="__codelineno-28-17" name="__codelineno-28-17" href="#__codelineno-28-17"></a>
+</span><span id="__span-28-18"><a id="__codelineno-28-18" name="__codelineno-28-18" href="#__codelineno-28-18"></a><span class="nv">EQUIPO</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-28-19"><a id="__codelineno-28-19" name="__codelineno-28-19" href="#__codelineno-28-19"></a><span class="nv">DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/certificado"</span>
+</span><span id="__span-28-20"><a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$DIR</span><span class="s2">"</span>
+</span><span id="__span-28-21"><a id="__codelineno-28-21" name="__codelineno-28-21" href="#__codelineno-28-21"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DIR</span><span class="s2">"</span>
+</span><span id="__span-28-22"><a id="__codelineno-28-22" name="__codelineno-28-22" href="#__codelineno-28-22"></a><span class="nb">umask</span><span class="w"> </span><span class="m">077</span><span class="w">    </span><span class="c1"># los ficheros que se crean solo los puede leer tu usuario</span>
+</span><span id="__span-28-23"><a id="__codelineno-28-23" name="__codelineno-28-23" href="#__codelineno-28-23"></a>
+</span><span id="__span-28-24"><a id="__codelineno-28-24" name="__codelineno-28-24" href="#__codelineno-28-24"></a>paso<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-28-25"><a id="__codelineno-28-25" name="__codelineno-28-25" href="#__codelineno-28-25"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\n\033[1;34m==&gt; %s\033[0m\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+</span><span id="__span-28-26"><a id="__codelineno-28-26" name="__codelineno-28-26" href="#__codelineno-28-26"></a><span class="o">}</span>
+</span><span id="__span-28-27"><a id="__codelineno-28-27" name="__codelineno-28-27" href="#__codelineno-28-27"></a>ejecuta<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-28-28"><a id="__codelineno-28-28" name="__codelineno-28-28" href="#__codelineno-28-28"></a><span class="w">    </span><span class="c1"># Muestra el comando (con comillas en los argumentos que tienen espacios) y lo ejecuta</span>
+</span><span id="__span-28-29"><a id="__codelineno-28-29" name="__codelineno-28-29" href="#__codelineno-28-29"></a><span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">linea</span><span class="o">=</span><span class="s2">""</span><span class="w"> </span>a
+</span><span id="__span-28-30"><a id="__codelineno-28-30" name="__codelineno-28-30" href="#__codelineno-28-30"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span>a<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-28-31"><a id="__codelineno-28-31" name="__codelineno-28-31" href="#__codelineno-28-31"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="s2">"</span><span class="nv">$a</span><span class="s2">"</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>*<span class="s2">" "</span>*<span class="o">)</span><span class="w"> </span><span class="nv">linea</span><span class="o">+=</span><span class="s2">" \"</span><span class="nv">$a</span><span class="s2">\""</span><span class="w"> </span><span class="p">;;</span><span class="w"> </span>*<span class="o">)</span><span class="w"> </span><span class="nv">linea</span><span class="o">+=</span><span class="s2">" </span><span class="nv">$a</span><span class="s2">"</span><span class="w"> </span><span class="p">;;</span><span class="w"> </span><span class="k">esac</span>
+</span><span id="__span-28-32"><a id="__codelineno-28-32" name="__codelineno-28-32" href="#__codelineno-28-32"></a><span class="w">    </span><span class="k">done</span>
+</span><span id="__span-28-33"><a id="__codelineno-28-33" name="__codelineno-28-33" href="#__codelineno-28-33"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\033[0;32m$%s\033[0m\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$linea</span><span class="s2">"</span>
+</span><span id="__span-28-34"><a id="__codelineno-28-34" name="__codelineno-28-34" href="#__codelineno-28-34"></a><span class="w">    </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
+</span><span id="__span-28-35"><a id="__codelineno-28-35" name="__codelineno-28-35" href="#__codelineno-28-35"></a><span class="o">}</span>
+</span><span id="__span-28-36"><a id="__codelineno-28-36" name="__codelineno-28-36" href="#__codelineno-28-36"></a>
+</span><span id="__span-28-37"><a id="__codelineno-28-37" name="__codelineno-28-37" href="#__codelineno-28-37"></a><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="__span-28-38"><a id="__codelineno-28-38" name="__codelineno-28-38" href="#__codelineno-28-38"></a>paso<span class="w"> </span><span class="s2">"1. La CA de pruebas crea su par de claves y su certificado raíz (autofirmado)"</span>
+</span><span id="__span-28-39"><a id="__codelineno-28-39" name="__codelineno-28-39" href="#__codelineno-28-39"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>ca_pruebas.crt<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-28-40"><a id="__codelineno-28-40" name="__codelineno-28-40" href="#__codelineno-28-40"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Ya existe ca_pruebas.crt: se reutiliza."</span>
+</span><span id="__span-28-41"><a id="__codelineno-28-41" name="__codelineno-28-41" href="#__codelineno-28-41"></a><span class="k">else</span>
+</span><span id="__span-28-42"><a id="__codelineno-28-42" name="__codelineno-28-42" href="#__codelineno-28-42"></a><span class="w">    </span>ejecuta<span class="w"> </span>openssl<span class="w"> </span>req<span class="w"> </span>-x509<span class="w"> </span>-utf8<span class="w"> </span>-quiet<span class="w"> </span>-newkey<span class="w"> </span>rsa:3072<span class="w"> </span>-noenc<span class="w"> </span>-days<span class="w"> </span><span class="m">730</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-43"><a id="__codelineno-28-43" name="__codelineno-28-43" href="#__codelineno-28-43"></a><span class="w">        </span>-keyout<span class="w"> </span>ca_pruebas.key<span class="w"> </span>-out<span class="w"> </span>ca_pruebas.crt<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-44"><a id="__codelineno-28-44" name="__codelineno-28-44" href="#__codelineno-28-44"></a><span class="w">        </span>-subj<span class="w"> </span><span class="s2">"/C=ES/O=IES - Pruebas SMR/CN=CA de pruebas SMR (</span><span class="nv">$EQUIPO</span><span class="s2">)"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-45"><a id="__codelineno-28-45" name="__codelineno-28-45" href="#__codelineno-28-45"></a><span class="w">        </span>-addext<span class="w"> </span><span class="s2">"basicConstraints=critical,CA:TRUE"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-46"><a id="__codelineno-28-46" name="__codelineno-28-46" href="#__codelineno-28-46"></a><span class="w">        </span>-addext<span class="w"> </span><span class="s2">"keyUsage=critical,keyCertSign,cRLSign"</span>
+</span><span id="__span-28-47"><a id="__codelineno-28-47" name="__codelineno-28-47" href="#__codelineno-28-47"></a><span class="k">fi</span>
+</span><span id="__span-28-48"><a id="__codelineno-28-48" name="__codelineno-28-48" href="#__codelineno-28-48"></a>
+</span><span id="__span-28-49"><a id="__codelineno-28-49" name="__codelineno-28-49" href="#__codelineno-28-49"></a><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="__span-28-50"><a id="__codelineno-28-50" name="__codelineno-28-50" href="#__codelineno-28-50"></a>paso<span class="w"> </span><span class="s2">"2. Tú creas tu par de claves y una solicitud de certificado (CSR)"</span>
+</span><span id="__span-28-51"><a id="__codelineno-28-51" name="__codelineno-28-51" href="#__codelineno-28-51"></a>ejecuta<span class="w"> </span>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-utf8<span class="w"> </span>-quiet<span class="w"> </span>-newkey<span class="w"> </span>rsa:3072<span class="w"> </span>-noenc<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-52"><a id="__codelineno-28-52" name="__codelineno-28-52" href="#__codelineno-28-52"></a><span class="w">    </span>-keyout<span class="w"> </span>usuario.key<span class="w"> </span>-out<span class="w"> </span>usuario.csr<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-53"><a id="__codelineno-28-53" name="__codelineno-28-53" href="#__codelineno-28-53"></a><span class="w">    </span>-subj<span class="w"> </span><span class="s2">"/C=ES/O=IES - Pruebas SMR/CN=</span><span class="nv">$NOMBRE</span><span class="s2"> - PRUEBAS/emailAddress=</span><span class="nv">$CORREO</span><span class="s2">"</span>
+</span><span id="__span-28-54"><a id="__codelineno-28-54" name="__codelineno-28-54" href="#__codelineno-28-54"></a>
+</span><span id="__span-28-55"><a id="__codelineno-28-55" name="__codelineno-28-55" href="#__codelineno-28-55"></a><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="__span-28-56"><a id="__codelineno-28-56" name="__codelineno-28-56" href="#__codelineno-28-56"></a>paso<span class="w"> </span><span class="s2">"3. La CA comprueba la solicitud y firma tu certificado (válido 1 año)"</span>
+</span><span id="__span-28-57"><a id="__codelineno-28-57" name="__codelineno-28-57" href="#__codelineno-28-57"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>usuario.ext<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+</span><span id="__span-28-58"><a id="__codelineno-28-58" name="__codelineno-28-58" href="#__codelineno-28-58"></a><span class="s">basicConstraints = critical, CA:FALSE</span>
+</span><span id="__span-28-59"><a id="__codelineno-28-59" name="__codelineno-28-59" href="#__codelineno-28-59"></a><span class="s">keyUsage = critical, digitalSignature, nonRepudiation, keyEncipherment</span>
+</span><span id="__span-28-60"><a id="__codelineno-28-60" name="__codelineno-28-60" href="#__codelineno-28-60"></a><span class="s">extendedKeyUsage = clientAuth, emailProtection</span>
+</span><span id="__span-28-61"><a id="__codelineno-28-61" name="__codelineno-28-61" href="#__codelineno-28-61"></a><span class="s">subjectAltName = email:$CORREO</span>
+</span><span id="__span-28-62"><a id="__codelineno-28-62" name="__codelineno-28-62" href="#__codelineno-28-62"></a><span class="s">EOF</span>
+</span><span id="__span-28-63"><a id="__codelineno-28-63" name="__codelineno-28-63" href="#__codelineno-28-63"></a>ejecuta<span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>usuario.csr<span class="w"> </span>-days<span class="w"> </span><span class="m">365</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-64"><a id="__codelineno-28-64" name="__codelineno-28-64" href="#__codelineno-28-64"></a><span class="w">    </span>-CA<span class="w"> </span>ca_pruebas.crt<span class="w"> </span>-CAkey<span class="w"> </span>ca_pruebas.key<span class="w"> </span>-CAcreateserial<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-65"><a id="__codelineno-28-65" name="__codelineno-28-65" href="#__codelineno-28-65"></a><span class="w">    </span>-extfile<span class="w"> </span>usuario.ext<span class="w"> </span>-out<span class="w"> </span>usuario.crt
+</span><span id="__span-28-66"><a id="__codelineno-28-66" name="__codelineno-28-66" href="#__codelineno-28-66"></a>
+</span><span id="__span-28-67"><a id="__codelineno-28-67" name="__codelineno-28-67" href="#__codelineno-28-67"></a><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="__span-28-68"><a id="__codelineno-28-68" name="__codelineno-28-68" href="#__codelineno-28-68"></a>paso<span class="w"> </span><span class="s2">"4. Se empaquetan tu certificado y tu clave privada en un .p12 protegido con contraseña"</span>
+</span><span id="__span-28-69"><a id="__codelineno-28-69" name="__codelineno-28-69" href="#__codelineno-28-69"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Elige una contraseña para el .p12 (te la pedirá dos veces; no se ve al escribir)."</span>
+</span><span id="__span-28-70"><a id="__codelineno-28-70" name="__codelineno-28-70" href="#__codelineno-28-70"></a>ejecuta<span class="w"> </span>openssl<span class="w"> </span>pkcs12<span class="w"> </span>-export<span class="w"> </span>-inkey<span class="w"> </span>usuario.key<span class="w"> </span>-in<span class="w"> </span>usuario.crt<span class="w"> </span>-certfile<span class="w"> </span>ca_pruebas.crt<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-71"><a id="__codelineno-28-71" name="__codelineno-28-71" href="#__codelineno-28-71"></a><span class="w">    </span>-name<span class="w"> </span><span class="s2">"</span><span class="nv">$NOMBRE</span><span class="s2"> - PRUEBAS"</span><span class="w"> </span>-out<span class="w"> </span><span class="s2">"certificado_</span><span class="nv">$EQUIPO</span><span class="s2">.p12"</span>
+</span><span id="__span-28-72"><a id="__codelineno-28-72" name="__codelineno-28-72" href="#__codelineno-28-72"></a>
+</span><span id="__span-28-73"><a id="__codelineno-28-73" name="__codelineno-28-73" href="#__codelineno-28-73"></a><span class="c1"># La clave privada suelta ya no hace falta: está dentro del .p12</span>
+</span><span id="__span-28-74"><a id="__codelineno-28-74" name="__codelineno-28-74" href="#__codelineno-28-74"></a>rm<span class="w"> </span>-f<span class="w"> </span>usuario.key<span class="w"> </span>usuario.csr<span class="w"> </span>usuario.ext<span class="w"> </span>ca_pruebas.srl
+</span><span id="__span-28-75"><a id="__codelineno-28-75" name="__codelineno-28-75" href="#__codelineno-28-75"></a>
+</span><span id="__span-28-76"><a id="__codelineno-28-76" name="__codelineno-28-76" href="#__codelineno-28-76"></a><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="__span-28-77"><a id="__codelineno-28-77" name="__codelineno-28-77" href="#__codelineno-28-77"></a>paso<span class="w"> </span><span class="s2">"5. Resultado"</span>
+</span><span id="__span-28-78"><a id="__codelineno-28-78" name="__codelineno-28-78" href="#__codelineno-28-78"></a>ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$DIR</span><span class="s2">"</span>
+</span><span id="__span-28-79"><a id="__codelineno-28-79" name="__codelineno-28-79" href="#__codelineno-28-79"></a><span class="nb">echo</span>
+</span><span id="__span-28-80"><a id="__codelineno-28-80" name="__codelineno-28-80" href="#__codelineno-28-80"></a>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>usuario.crt<span class="w"> </span>-noout<span class="w"> </span>-nameopt<span class="w"> </span>utf8,sep_comma_plus_space<span class="w"> </span>-subject<span class="w"> </span>-issuer<span class="w"> </span>-dates<span class="w"> </span>-fingerprint<span class="w"> </span>-sha256
+</span><span id="__span-28-81"><a id="__codelineno-28-81" name="__codelineno-28-81" href="#__codelineno-28-81"></a><span class="nb">echo</span>
+</span><span id="__span-28-82"><a id="__codelineno-28-82" name="__codelineno-28-82" href="#__codelineno-28-82"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Ficheros para llevar a tu equipo (con scp):"</span>
+</span><span id="__span-28-83"><a id="__codelineno-28-83" name="__codelineno-28-83" href="#__codelineno-28-83"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"  - </span><span class="nv">$DIR</span><span class="s2">/certificado_</span><span class="nv">$EQUIPO</span><span class="s2">.p12   -&gt; tu certificado y tu clave privada (¡secreto!)"</span>
+</span><span id="__span-28-84"><a id="__codelineno-28-84" name="__codelineno-28-84" href="#__codelineno-28-84"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"  - </span><span class="nv">$DIR</span><span class="s2">/ca_pruebas.crt              -&gt; el certificado raíz de la CA (público)"</span>
+</span></code></pre></div>
+</details>
+<ol>
+<li>
+<p>Descarga el script y ejecútalo con tu nombre y tu correo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="nb">cd</span><span class="w"> </span>~
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://fperezies.github.io/SMR-SIN/UD3/Tareas/assets/certificados/crear_certificado.sh
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>bash<span class="w"> </span>crear_certificado.sh<span class="w"> </span><span class="s2">"Nombre Apellido1 Apellido2"</span><span class="w"> </span>tu@correo
+</span></code></pre></div>
+<p>Al final te pide <strong>dos veces</strong> una contraseña para el <code>.p12</code> (<code>Enter Export Password</code>). No se ve nada al escribirla; es normal. Apúntala: la necesitarás en Windows.</p>
+</li>
+<li>
+<p>Mira tu certificado por dentro:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>~/certificado/usuario.crt<span class="w"> </span>-noout<span class="w"> </span>-text<span class="w"> </span>-nameopt<span class="w"> </span>utf8,sep_comma_plus_space<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
+</span></code></pre></div>
+<p>Busca y anota: <code>Issuer</code> (emisor), <code>Validity</code> (validez), <code>Subject</code> (sujeto), <code>Public Key Algorithm</code> y <code>X509v3 Key Usage</code> (para qué se puede usar la clave). Sal de <code>less</code> con <span class="keys"><kbd class="key-q">Q</kbd></span>.</p>
+</li>
+<li>
+<p>Copia a tu equipo Windows el <code>.p12</code> y el certificado de la <abbr title="Certification Authority: autoridad de certificación">CA</abbr>. En PowerShell:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">certificado</span><span class="p">/</span><span class="n">certificado_</span><span class="p">*.</span><span class="n">p12</span> <span class="nv">$HOME</span><span class="p">\</span><span class="n">Desktop</span><span class="p">\</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">certificado</span><span class="p">/</span><span class="n">ca_pruebas</span><span class="p">.</span><span class="n">crt</span> <span class="nv">$HOME</span><span class="p">\</span><span class="n">Desktop</span><span class="p">\</span>
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Importa tu certificado en Windows</strong>: doble clic en el <code>.p12</code> → <em>Usuario actual</em> → <em>Siguiente</em> → escribe la contraseña del <code>.p12</code> → <em>Seleccionar automáticamente el almacén</em> → <em>Finalizar</em>.</p>
+</li>
+<li>
+<p>Comprueba que está: pulsa <span class="keys"><kbd class="key-windows">Win</kbd><span>+</span><kbd class="key-r">R</kbd></span>, escribe <code>certmgr.msc</code> y abre <strong>Personal → Certificados</strong>. Haz doble clic en tu certificado y mira la pestaña <strong>General</strong> y la pestaña <strong>Ruta de certificación</strong>. Haz una captura (<code>captura_cert_antes.png</code>): Windows avisa de que no puede comprobar el certificado hasta una entidad de confianza, porque no conoce tu <abbr title="Certification Authority: autoridad de certificación">CA</abbr> de pruebas.</p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 5</p>
+<p>a) ¿Por qué el <code>.p12</code> es secreto y el <code>ca_pruebas.crt</code> no?</p>
+<p>b) Un compañero te pide tu <code>.p12</code> de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr> y su contraseña para hacerte un trámite. ¿Qué podría hacer con ellos?</p>
+</div>
+<h3 id="39-firmar-un-pdf-con-autofirma">3.9. Firmar un PDF con AutoFirma<a class="headerlink" href="#39-firmar-un-pdf-con-autofirma" title="Permanent link">¶</a></h3>
+<ol>
+<li>Descarga <strong>AutoFirma</strong> para Windows de <a href="https://firmaelectronica.gob.es/Home/Descargas.html">https://firmaelectronica.gob.es/Home/Descargas.html</a>, descomprime el zip e instálalo.</li>
+<li>Prepara un PDF: guarda como PDF tu hoja de respuestas de esta tarea (desde Word, LibreOffice o Google Docs). Llámalo <code>respuestas.pdf</code>.</li>
+<li>Abre AutoFirma → <strong>Seleccionar ficheros a firmar</strong> → elige <code>respuestas.pdf</code> → <strong>Firmar</strong> → elige tu certificado (<code>Nombre... - PRUEBAS</code>) → guarda el resultado como <code>respuestas_signed.pdf</code>.</li>
+<li>Ahora haz que Windows <strong>confíe</strong> en tu <abbr title="Certification Authority: autoridad de certificación">CA</abbr> de pruebas: doble clic en <code>ca_pruebas.crt</code> → <strong>Instalar certificado</strong> → <em>Usuario actual</em> → <em>Colocar todos los certificados en el siguiente almacén</em> → <strong>Examinar</strong> → <strong>Entidades de certificación raíz de confianza</strong> → <em>Finalizar</em>. Windows muestra una advertencia de seguridad: léela y pulsa <strong>Sí</strong>.</li>
+<li>Vuelve a abrir tu certificado en <code>certmgr.msc</code> y mira la <strong>Ruta de certificación</strong>. Haz otra captura (<code>captura_cert_despues.png</code>): ahora la cadena llega hasta una raíz de confianza.</li>
+<li><strong>Muy importante</strong>: cuando termines, <strong>borra</strong> la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> de pruebas de la lista de confianza. En <code>certmgr.msc</code>, abre <strong>Entidades de certificación raíz de confianza → Certificados</strong>, busca <code>CA de pruebas SMR (...)</code>, botón derecho → <strong>Eliminar</strong>.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">¿Por qué hay que borrarla?</p>
+<p>Una <abbr title="Certification Authority: autoridad de certificación">CA</abbr> raíz de confianza puede emitir certificados para <strong>cualquier</strong> web, y tu equipo los aceptaría sin avisar. Quien tenga la clave privada de tu <abbr title="Certification Authority: autoridad de certificación">CA</abbr> de pruebas (está en la máquina virtual) podría suplantar a tu banco ante tu equipo. Por eso los programas que instalan su propia <abbr title="Certification Authority: autoridad de certificación">CA</abbr> raíz son tan peligrosos (busca el caso <em>Superfish</em>).</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 6</p>
+<p>a) AutoFirma dice que la firma es válida aunque Windows todavía no confiara en tu <abbr title="Certification Authority: autoridad de certificación">CA</abbr>. ¿Qué comprueba cada uno? Compáralo con los dos mensajes de <code>gpg</code> del apartado 3.2 (<em>Firma correcta</em> y <em>ATENCIÓN</em>).</p>
+<p>b) ¿Por qué el certificado de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr> no necesita que instales ninguna <abbr title="Certification Authority: autoridad de certificación">CA</abbr> a mano?</p>
+<p>c) Tu certificado de pruebas no tiene dirección de revocación (<abbr title="Certificate Revocation List: lista de certificados revocados">CRL</abbr> u <abbr title="Online Certificate Status Protocol: consulta del estado de un certificado">OCSP</abbr>). ¿Qué problema habría si te robaran el <code>.p12</code>?</p>
+</div>
+<h2 id="4-parte-2-retos">4. Parte 2: retos<a class="headerlink" href="#4-parte-2-retos" title="Permanent link">¶</a></h2>
+<h3 id="41-reto-a-es-autentico-el-instalador">4.1. Reto A: ¿es auténtico el instalador?<a class="headerlink" href="#41-reto-a-es-autentico-el-instalador" title="Permanent link">¶</a></h3>
+<p>En la tarea 3.T1 comprobaste el <strong>hash</strong> del paquete de VeraCrypt. Pero si alguien manipula la web de descargas, puede cambiar el paquete <strong>y</strong> el fichero de hashes. VeraCrypt también <strong>firma</strong> cada descarga con GnuPG: cada fichero tiene al lado otro acabado en <code>.sig</code>.</p>
+<p><strong>Requisitos</strong>:</p>
+<ul>
+<li>Descarga el fichero <code>.sig</code> del paquete que instalaste y la clave pública de VeraCrypt.</li>
+<li>Comprueba que la <strong>huella</strong> de la clave coincide con la que publica VeraCrypt en su página <a href="https://veracrypt.io/en/Digital%20Signatures.html">Digital Signatures</a>.</li>
+<li>Verifica la firma del paquete con <code>gpg --verify</code>.</li>
+</ul>
+<p><strong>Cómo comprobarlo</strong>: en la hoja de respuestas, pega los comandos, la salida de <code>gpg --verify</code> y explica qué has comparado para fiarte de la clave.</p>
+<details class="tip">
+<summary>Pistas del reto A</summary>
+<ul>
+<li>El <code>.sig</code> está en la misma dirección que el <code>.rpm</code>, añadiendo <code>.sig</code> al final.</li>
+<li>La página <em>Digital Signatures</em> tiene un enlace a la clave pública (<em>VeraCrypt_PGP_public_key.asc</em>).</li>
+<li>Con <code>gpg --verify</code> hay que indicar dos ficheros: primero la firma y después el fichero firmado.</li>
+</ul>
+</details>
+<h3 id="42-reto-b-opcional-analiza-una-web-con-ssl-labs">4.2. Reto B (opcional): analiza una web con <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr> Labs<a class="headerlink" href="#42-reto-b-opcional-analiza-una-web-con-ssl-labs" title="Permanent link">¶</a></h3>
+<p>Analiza la web de tu instituto o de una empresa de tu localidad en <a href="https://www.ssllabs.com/ssltest/">https://www.ssllabs.com/ssltest/</a>. Anota la nota (de A+ a F), qué versiones de <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> acepta y, si la nota no es A, el motivo que da <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr> Labs. Explica en tres líneas qué le recomendarías al administrador.</p>
+<div class="admonition tip">
+<p class="admonition-title">Si la web tiene varios servidores</p>
+<p>Las webs grandes (y las que usan una CDN) responden desde varias direcciones <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr>. <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr> Labs las analiza una a una, casi un minuto cada una, y al final muestra una <strong>lista</strong>: entra en cualquiera para ver su informe. Marca <strong>Do not show the results on the boards</strong> para que tu análisis no salga en la lista pública de <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr> Labs.</p>
+</div>
+<h2 id="5-preguntas">5. Preguntas<a class="headerlink" href="#5-preguntas" title="Permanent link">¶</a></h2>
+<p>Responde en la hoja de respuestas. Respuestas cortas: de tres a seis líneas cada una.</p>
+<ol>
+<li><strong>Preguntas 1 a 6</strong> de la parte guiada, con las tablas de los apartados 3.7 y 3.8.</li>
+<li><strong>Pregunta 7</strong>: ¿en qué se parecen y en qué se diferencian la clave GnuPG de tu compañero y tu certificado de pruebas? Piensa en quién garantiza que la clave pertenece a una persona en cada caso.</li>
+<li><strong>Pregunta 8</strong>: una empresa recibe por correo una factura en PDF firmada digitalmente. Explica qué tres cosas garantiza una firma válida (apartado 4.6) y qué <strong>no</strong> garantiza.</li>
+</ol>
+<h2 id="6-entrega-y-evaluacion">6. Entrega y evaluación<a class="headerlink" href="#6-entrega-y-evaluacion" title="Permanent link">¶</a></h2>
+<h3 id="61-que-entregar">6.1. Qué entregar<a class="headerlink" href="#61-que-entregar" title="Permanent link">¶</a></h3>
+<p>Un <strong>zip</strong> llamado <code>Apellido_Nombre_3T2.zip</code> con:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fichero</th>
+<th style="text-align: left;">Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>tuapellido.pub.asc</code></td>
+<td style="text-align: left;">Tu clave pública.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>entrega_3T2_tuapellido.asc</code></td>
+<td style="text-align: left;">El mensaje cifrado para el profesor y firmado por ti (apartado 3.6).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>respuestas_signed.pdf</code></td>
+<td style="text-align: left;">La hoja de respuestas (preguntas 1 a 8 y retos), <strong>firmada con AutoFirma</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ca_pruebas.crt</code></td>
+<td style="text-align: left;">El certificado de tu <abbr title="Certification Authority: autoridad de certificación">CA</abbr> de pruebas, para que el profesor pueda comprobar la cadena.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>captura_aviso.png</code>, <code>captura_cert_antes.png</code>, <code>captura_cert_despues.png</code></td>
+<td style="text-align: left;">Capturas de los apartados 3.7 y 3.8.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Nunca entregues el <code>.p12</code> ni ningún fichero de <code>~/.gnupg</code></p>
+<p>Llevan tu clave privada. El profesor no los necesita para comprobar nada.</p>
+</div>
+<h3 id="62-rubrica">6.2. Rúbrica<a class="headerlink" href="#62-rubrica" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: center;">Puntos</th>
+<th style="text-align: left;">Dónde se comprueba</th>
+<th style="text-align: left;">Completo</th>
+<th style="text-align: left;">Parcial</th>
+<th style="text-align: left;">No conseguido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Verificar la firma de AlmaLinux</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Pregunta 1</td>
+<td style="text-align: left;">Explica por qué la firma detecta el cambio y qué aporta comprobar la huella</td>
+<td style="text-align: left;">Respuesta incompleta</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Par de claves e intercambio</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;"><code>tuapellido.pub.asc</code> y <code>entrega_3T2</code></td>
+<td style="text-align: left;">Clave válida y huella del compañero incluida y correcta</td>
+<td style="text-align: left;">Clave sin huella del compañero</td>
+<td style="text-align: left;">No entregada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Entrega cifrada y firmada</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">El profesor descifra y verifica <code>entrega_3T2</code></td>
+<td style="text-align: left;">Se descifra y la firma es correcta</td>
+<td style="text-align: left;">Cifrada pero sin firmar, o firmada sin cifrar</td>
+<td style="text-align: left;">No se puede descifrar</td>
+</tr>
+<tr>
+<td style="text-align: left;">Certificados de webs</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Tablas y captura del apartado 3.7, pregunta 4</td>
+<td style="text-align: left;">Tablas completas y correctas</td>
+<td style="text-align: left;">Algún dato incorrecto</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Certificado personal y firma del PDF</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><code>respuestas_signed.pdf</code>, <code>ca_pruebas.crt</code> y capturas</td>
+<td style="text-align: left;">PDF con firma válida de tu certificado y capturas antes/después</td>
+<td style="text-align: left;">PDF firmado sin capturas, o capturas sin PDF firmado</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preguntas 2, 3, 5 a 8</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Hoja de respuestas</td>
+<td style="text-align: left;">Respuestas correctas y razonadas</td>
+<td style="text-align: left;">Respuestas incompletas</td>
+<td style="text-align: left;">No entregado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reto A</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Hoja de respuestas</td>
+<td style="text-align: left;">Huella comparada con la web oficial y firma verificada</td>
+<td style="text-align: left;">Firma verificada sin comprobar la huella</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reto B (opcional)</td>
+<td style="text-align: center;">+0,5</td>
+<td style="text-align: left;">Hoja de respuestas</td>
+<td style="text-align: left;">Análisis interpretado y recomendaciones razonables</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li>GnuPG. <a href="https://www.gnupg.org/gph/es/manual.html">The GNU Privacy Handbook</a> (en español).</li>
+<li><a href="https://www.gpg4win.org/">Gpg4win</a>: GnuPG y Kleopatra para Windows.</li>
+<li>AlmaLinux. <a href="https://almalinux.org/security/">Security</a> (en inglés): claves con las que se firman las descargas.</li>
+<li>VeraCrypt. <a href="https://veracrypt.io/en/Digital%20Signatures.html">Digital Signatures</a> (en inglés).</li>
+<li>Gobierno de España. <a href="https://firmaelectronica.gob.es/Home/Descargas.html">AutoFirma</a> y <a href="https://valide.redsara.es/">VALIDe</a>.</li>
+<li><a href="https://badssl.com/">badssl.com</a>: ejemplos de certificados con errores.</li>
+<li>Qualys. <a href="https://www.ssllabs.com/ssltest/"><abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr> Labs Server Test</a> (en inglés).</li>
+<li>OpenSSL. <a href="https://docs.openssl.org/3.5/man1/openssl-x509/">Documentación de <code>x509</code></a> (en inglés).</li>
+</ul>
+<!-- Glosario de siglas. Se añade automáticamente al final de cada página
+     (pymdownx.snippets, auto_append) y la extensión abbr muestra el
+     significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "search.highlight", "search.suggest", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="../../UD2/js/raid_sim.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

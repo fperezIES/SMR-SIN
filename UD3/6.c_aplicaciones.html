@@ -1,0 +1,1514 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD3/6.c_aplicaciones.html">
+      
+      
+        <link rel="prev" href="5.PKI.html">
+      
+      
+        <link rel="next" href="7.c_cuantica.html">
+      
+      
+      <link rel="icon" href="../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>6. La criptografía en el día a día - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-la-criptografia-en-el-dia-a-dia" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. La criptografía en el día a día
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Dark Mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad Informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"></path></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD1. Introducción
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD1. Introducción
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción a la seguridad informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Conceptos Fundamentales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. SGSI y Análisis de Riesgos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Cumplimiento Legal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD2/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD2. Seguridad pasiva
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD2. Seguridad pasiva
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Almacenamiento de la información
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Almacenamiento redundante y en red
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Copias de seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. Borrado seguro y recuperación de datos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD3. Criptografía
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD3. Criptografía
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Introducción a la criptografía
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.c_simetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Cifrado simétrico
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Funciones hash
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.c_asimetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Cifrado asimétrico y firma digital
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.PKI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Certificados digitales y PKI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    6. La criptografía en el día a día
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="6.c_aplicaciones.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. La criptografía en el día a día
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#61-https-navegar-de-forma-segura" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1. HTTPS: navegar de forma segura
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-mensajeria-cifrado-de-extremo-a-extremo" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2. Mensajería: cifrado de extremo a extremo
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-correo-electronico" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3. Correo electrónico
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-redes-wi-fi-vpn-y-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4. Redes: Wi-Fi, VPN y SSH
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-almacenamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5. Almacenamiento
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-la-criptografia-usada-para-atacar-el-ransomware" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6. La criptografía usada para atacar: el ransomware
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.7. Resumen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      Referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="7.c_cuantica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    7. Criptografía y ordenadores cuánticos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="6-la-criptografia-en-el-dia-a-dia">6. La criptografía en el día a día<a class="headerlink" href="#6-la-criptografia-en-el-dia-a-dia" title="Permanent link">¶</a></h1>
+<p>En los apartados anteriores hemos visto las piezas por separado: cifrado simétrico, hash, cifrado asimétrico, firmas y certificados. En la práctica siempre aparecen <strong>combinadas</strong>. Este apartado repasa dónde las encontrarás como técnico.</p>
+<h2 id="61-https-navegar-de-forma-segura">6.1. <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>: navegar de forma segura<a class="headerlink" href="#61-https-navegar-de-forma-segura" title="Permanent link">¶</a></h2>
+<p><strong><abbr title="Hypertext Transfer Protocol: protocolo de la web, sin cifrar">HTTP</abbr></strong> es el protocolo de las webs. Envía todo <strong>en claro</strong>: cualquiera que esté en la misma red puede leer lo que envías, incluidas las contraseñas. <strong><abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr></strong> es <abbr title="Hypertext Transfer Protocol: protocolo de la web, sin cifrar">HTTP</abbr> dentro de una conexión cifrada con <strong><abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr></strong>.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/http_vs_https.svg" data-desc-position="bottom"><img alt="HTTP frente a HTTPS en una Wi-Fi pública" class="center" src="img/http_vs_https.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>En una Wi-Fi pública, un intruso puede capturar el tráfico. Con <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr> solo ve datos cifrados</p>
+</figcaption>
+</figure>
+<h3 id="la-negociacion-tls">La negociación <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr><a class="headerlink" href="#la-negociacion-tls" title="Permanent link">¶</a></h3>
+<p>Al abrir una web con <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>, el navegador y el servidor hacen una "negociación" (<em>handshake</em>) de unos milisegundos en la que se usan todas las piezas de la unidad:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/tls_pasos.svg" data-desc-position="bottom"><img alt="Pasos de TLS" class="center" src="img/tls_pasos.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Negociación de <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.3 simplificada: Diffie-Hellman para acordar la clave, certificado y firma para saber con quién hablas, y <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> para cifrar los datos</p>
+</figcaption>
+</figure>
+<ol>
+<li>El navegador saluda: indica las versiones de <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> y los algoritmos que conoce y envía ya su <strong>mezcla de Diffie-Hellman</strong>, es decir, su clave pública efímera (apartado 4.4).</li>
+<li>El servidor responde con su propia mezcla, su <strong>certificado</strong> y una <strong>firma</strong> de la negociación hecha con la clave privada del certificado.</li>
+<li>Con las dos mezclas, cada lado calcula <strong>la misma clave de sesión</strong>. La clave no ha viajado por la red.</li>
+<li>El navegador comprueba el certificado (cadena de confianza, nombre del sitio y fechas, apartado 5) y la firma. Si algo falla, muestra un aviso y no sigue.</li>
+<li>A partir de aquí, la web viaja cifrada con la clave de sesión.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paso</th>
+<th style="text-align: left;">Qué se usa</th>
+<th style="text-align: left;">Apartado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Acordar una clave de sesión</td>
+<td style="text-align: left;">Diffie-Hellman con curva elíptica (<abbr title="Elliptic Curve Diffie-Hellman Ephemeral: Diffie-Hellman con curva elíptica y claves de un solo uso">ECDHE</abbr>)</td>
+<td style="text-align: left;">4.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Comprobar que el certificado es del sitio</td>
+<td style="text-align: left;">Certificado y cadena de confianza</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Comprobar que el servidor es el dueño del certificado</td>
+<td style="text-align: left;">Firma digital con su clave privada</td>
+<td style="text-align: left;">4.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cifrar los datos</td>
+<td style="text-align: left;"><abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>-<abbr title="Galois/Counter Mode: modo de cifrado que también detecta modificaciones">GCM</abbr> o ChaCha20</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Detectar cambios en los datos</td>
+<td style="text-align: left;">El código de control de <abbr title="Galois/Counter Mode: modo de cifrado que también detecta modificaciones">GCM</abbr></td>
+<td style="text-align: left;">2.4</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">El certificado es público; la prueba es la firma</p>
+<p>Cualquiera puede descargar el certificado de un servidor y presentarlo como suyo: es público. Lo que demuestra que hablas con el servidor legítimo es la <strong>firma</strong> del paso 2, porque solo puede hacerla quien tiene la <strong>clave privada</strong> del certificado. Esa firma también evita el ataque de intermediario contra Diffie-Hellman (apartado 4.4): un intruso puede enviar su propia mezcla, pero no puede firmarla en nombre del servidor.</p>
+</div>
+<h3 id="antes-de-tls-13-la-clave-viajaba-cifrada">Antes de <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.3: la clave viajaba cifrada<a class="headerlink" href="#antes-de-tls-13-la-clave-viajaba-cifrada" title="Permanent link">¶</a></h3>
+<p>Hasta <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2 había otra forma de obtener la clave de sesión, y durante años fue la más usada. Era el <strong>cifrado híbrido</strong> del apartado 4.5:</p>
+<ol>
+<li>El navegador inventaba la clave de sesión.</li>
+<li>La cerraba con la <strong>clave pública del certificado</strong> del servidor y se la enviaba.</li>
+<li>El servidor la abría con su <strong>clave privada</strong>. Si podía abrirla, además demostraba que era el dueño del certificado.</li>
+</ol>
+<p>Funcionaba, pero tenía un problema grave: la clave de sesión <strong>viajaba por la red</strong>, aunque fuera cerrada. Un atacante podía <strong>grabar</strong> hoy el tráfico cifrado de una web, sin entenderlo, y esperar. Si años después conseguía la clave privada del servidor (porque la roba, por un fallo como <a href="../incidentes/heartbleed.html">Heartbleed</a> o por una orden judicial), abría las claves de sesión grabadas y <strong>descifraba todo el tráfico antiguo</strong> de golpe. Una sola clave, que dura años, protegía todas las conversaciones del pasado.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/tls_antes.svg" data-desc-position="bottom"><img alt="TLS 1.2 con RSA frente a TLS 1.3 con Diffie-Hellman" class="center" src="img/tls_antes.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Con <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr>, robar la clave del servidor abre todo lo grabado. Con Diffie-Hellman efímero, solo serviría para suplantarlo a partir de ese momento</p>
+</figcaption>
+</figure>
+<p>Con Diffie-Hellman <strong>efímero</strong> esto no pasa. La clave de sesión no viaja nunca y los números secretos con los que se calculó se borran al cerrar la conexión. La clave privada del certificado solo se usa para <strong>firmar</strong>, no para proteger la clave de sesión. Si alguien la roba, podrá hacerse pasar por el servidor desde ese día (hasta que se revoque el certificado), pero <strong>no podrá descifrar lo que grabó antes</strong>. Esta propiedad se llama <strong>secreto hacia adelante</strong> (<em>forward secrecy</em>).</p>
+<div class="admonition note">
+<p class="admonition-title">Secreto hacia adelante no es protección cuántica</p>
+<p>El secreto hacia adelante protege el tráfico grabado si un día roban la clave del servidor. No lo protege de un ordenador cuántico futuro, que podría romper el propio Diffie-Hellman a partir de las mezclas grabadas (apartado 7.3). Para eso se le añade un algoritmo poscuántico, como se ve en el truco siguiente.</p>
+</div>
+<p><strong><abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.3</strong> (2018) eliminó el método <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr>: solo permite Diffie-Hellman efímero. Además es más rápido: en <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2 el navegador tenía que esperar dos respuestas del servidor antes de pedir la web; en <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.3, como envía su mezcla en el primer mensaje, le basta con una.</p>
+<p><abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2 sigue siendo válida si se configura solo con Diffie-Hellman efímero. Se ve en el nombre del <strong>conjunto de cifrado</strong> (<em>cipher suite</em>), que indica los algoritmos usados en cada parte:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Conjunto de cifrado</th>
+<th style="text-align: left;">Acordar la clave</th>
+<th style="text-align: left;">Firma del servidor</th>
+<th style="text-align: left;">Cifrado</th>
+<th style="text-align: center;">¿Secreto hacia adelante?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>TLS_RSA_WITH_AES_128_GCM_SHA256</code> (<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2)</td>
+<td style="text-align: left;"><abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr>: la clave viaja</td>
+<td style="text-align: left;">No firma: lo demuestra al abrir la clave</td>
+<td style="text-align: left;"><abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>-128-<abbr title="Galois/Counter Mode: modo de cifrado que también detecta modificaciones">GCM</abbr></td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> (<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2)</td>
+<td style="text-align: left;"><abbr title="Elliptic Curve Diffie-Hellman Ephemeral: Diffie-Hellman con curva elíptica y claves de un solo uso">ECDHE</abbr></td>
+<td style="text-align: left;"><abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr></td>
+<td style="text-align: left;"><abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>-128-<abbr title="Galois/Counter Mode: modo de cifrado que también detecta modificaciones">GCM</abbr></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TLS_AES_128_GCM_SHA256</code> (<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.3)</td>
+<td style="text-align: left;">Siempre <abbr title="Elliptic Curve Diffie-Hellman Ephemeral: Diffie-Hellman con curva elíptica y claves de un solo uso">ECDHE</abbr> (no hace falta decirlo)</td>
+<td style="text-align: left;">Se negocia aparte</td>
+<td style="text-align: left;"><abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>-128-<abbr title="Galois/Counter Mode: modo de cifrado que también detecta modificaciones">GCM</abbr></td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>E</strong> final de <strong><abbr title="Diffie-Hellman Ephemeral: Diffie-Hellman con claves de un solo uso">DHE</abbr></strong> y <strong><abbr title="Elliptic Curve Diffie-Hellman Ephemeral: Diffie-Hellman con curva elíptica y claves de un solo uso">ECDHE</abbr></strong> significa <em>ephemeral</em>: efímero.</p>
+<div class="admonition tip">
+<p class="admonition-title">Ver qué ha negociado una web</p>
+<p>En Chrome o Edge: <span class="keys"><kbd class="key-f12">F12</kbd></span> → pestaña <strong>Security</strong> (o <strong>Privacidad y seguridad</strong>). En Firefox: candado → <strong>Conexión segura</strong> → <strong>Más información</strong>. Desde la terminal, con OpenSSL:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>www.google.com:443<span class="w"> </span>&lt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"group|^New"</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Negotiated TLS1.3 group: X25519MLKEM768
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+</span></code></pre></div>
+<p><code>X25519MLKEM768</code> es Diffie-Hellman con curva elíptica (X25519) combinado con un algoritmo poscuántico (apartado 7.4). Los resultados cambian según la web y la versión de OpenSSL.</p>
+</div>
+<h3 id="versiones">Versiones<a class="headerlink" href="#versiones" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Versión</th>
+<th style="text-align: left;">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr> 2.0 y 3.0</td>
+<td style="text-align: left;">❌ Rotas. Desactivadas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.0 y 1.1</td>
+<td style="text-align: left;">❌ Obsoletas. Los navegadores ya no las admiten</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2</td>
+<td style="text-align: left;">✅ Válida, solo con conjuntos de cifrado <abbr title="Elliptic Curve Diffie-Hellman Ephemeral: Diffie-Hellman con curva elíptica y claves de un solo uso">ECDHE</abbr> o <abbr title="Diffie-Hellman Ephemeral: Diffie-Hellman con claves de un solo uso">DHE</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.3</td>
+<td style="text-align: left;">✅ La recomendada: más rápida, siempre con secreto hacia adelante y sin algoritmos antiguos</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr> o <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr></p>
+<p><strong><abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr></strong> es el nombre antiguo del protocolo. Hoy siempre se usa <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>, pero por costumbre se sigue hablando de "certificados <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>".</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title"><abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr> no oculta qué webs visitas</p>
+<p><abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr> cifra las páginas que lees y lo que envías, pero no <strong>a qué sitio</strong> te conectas. El nombre del sitio se ve en la consulta <abbr title="Domain Name System: traduce nombres de dominio a direcciones IP">DNS</abbr> y en el primer mensaje de <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>, que va sin cifrar (campo <strong><abbr title="Server Name Indication: nombre del sitio que el navegador envía sin cifrar al empezar TLS">SNI</abbr></strong>, <em>Server Name Indication</em>, para que el servidor sepa qué certificado enviar). Por eso el administrador de la red de una empresa o un instituto puede saber y bloquear a qué webs se conecta cada equipo, aunque no vea su contenido.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Analiza la seguridad de una web</p>
+<p>Analiza dos webs (por ejemplo, la de tu instituto y la de un banco) con <a href="https://www.ssllabs.com/ssltest/"><abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr> Labs</a>.</p>
+<ol>
+<li>¿Qué nota obtiene cada una (de A+ a F)?</li>
+<li>¿Qué versiones de <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> admite?</li>
+<li>¿Tiene secreto hacia adelante (línea <em>Forward Secrecy</em> del informe)? ¿Admite algún conjunto de cifrado que empiece por <code>TLS_RSA_WITH</code>?</li>
+<li>¿Quién emite el certificado y cuándo caduca?</li>
+<li>Si alguna no tiene una A, ¿qué problemas señala el informe?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<p>Los resultados dependen de la web y del momento. Una web bien configurada obtiene <strong>A</strong> o <strong>A+</strong>, solo admite <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2 y 1.3, tiene secreto hacia adelante (<em>Forward Secrecy: Yes</em>) y usa cifrados con <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>-<abbr title="Galois/Counter Mode: modo de cifrado que también detecta modificaciones">GCM</abbr> o ChaCha20. Algunas grandes webs todavía admiten conjuntos <code>TLS_RSA_WITH...</code> en <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2 para clientes muy antiguos; los navegadores actuales no los usan porque prefieren <abbr title="Elliptic Curve Diffie-Hellman Ephemeral: Diffie-Hellman con curva elíptica y claves de un solo uso">ECDHE</abbr>. Las notas bajas suelen deberse a admitir <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.0 o 1.1, a no tener secreto hacia adelante, a cifrados antiguos (<abbr title="Triple DES: DES aplicado tres veces">3DES</abbr>, RC4, <abbr title="Cipher Block Chaining: modo de cifrado que encadena cada bloque con el anterior">CBC</abbr>) o a una cadena de certificados incompleta.</p>
+</details>
+<h2 id="62-mensajeria-cifrado-de-extremo-a-extremo">6.2. Mensajería: cifrado de extremo a extremo<a class="headerlink" href="#62-mensajeria-cifrado-de-extremo-a-extremo" title="Permanent link">¶</a></h2>
+<p>No es lo mismo que un mensaje vaya cifrado <strong>hasta el servidor</strong> que <strong>hasta el destinatario</strong>.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/e2e.svg" data-desc-position="bottom"><img alt="Cifrado en tránsito y de extremo a extremo" class="center" src="img/e2e.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Con cifrado de extremo a extremo, ni la empresa que gestiona el servidor puede leer los mensajes</p>
+</figcaption>
+</figure>
+<ul>
+<li><strong>Cifrado en tránsito</strong>: el mensaje va cifrado con <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> desde el móvil al servidor y del servidor al destinatario. Pero en el servidor está <strong>en claro</strong>. Es lo habitual en el correo web y en muchas redes sociales.</li>
+<li><strong>Cifrado de extremo a extremo</strong>: el mensaje se cifra en el móvil con la clave del destinatario y solo se descifra en su móvil. El servidor solo reenvía datos cifrados. Lo usan WhatsApp y Signal.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">El código de seguridad de WhatsApp</p>
+<p>En WhatsApp, en la información de un contacto → <em>Cifrado</em>, aparece un <strong>código de seguridad</strong> o un QR. Es la <strong>huella de las claves públicas</strong> de los dos. Si lo comparáis en persona y coincide, nadie se ha colado en medio (apartado 5.1).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Las copias en la nube</p>
+<p>Si las copias de seguridad de los chats se guardan en Google Drive o iCloud <strong>sin cifrar</strong>, el cifrado de extremo a extremo no protege esa copia. WhatsApp permite activar el cifrado de las copias en <em>Ajustes</em> → <em>Chats</em> → <em>Copia de seguridad</em>.</p>
+</div>
+<h2 id="63-correo-electronico">6.3. Correo electrónico<a class="headerlink" href="#63-correo-electronico" title="Permanent link">¶</a></h2>
+<p>El correo se diseñó sin seguridad. Hoy se protege en dos niveles:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nivel</th>
+<th style="text-align: left;">Qué protege</th>
+<th style="text-align: left;">Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Entre servidores</strong></td>
+<td style="text-align: left;">Que nadie lea el correo mientras viaja de un servidor a otro</td>
+<td style="text-align: left;"><abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> entre servidores (casi todos lo usan hoy)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>De extremo a extremo</strong></td>
+<td style="text-align: left;">Que solo lo lea el destinatario y que se sepa quién lo envió</td>
+<td style="text-align: left;"><strong>S/MIME</strong> (correo seguro con certificados de una <abbr title="Certification Authority: autoridad de certificación">CA</abbr>, habitual en empresas) o <strong>OpenPGP</strong> (con claves <abbr title="GNU Privacy Guard: programa libre de cifrado y firma">GPG</abbr>, apartado 4.8)</td>
+</tr>
+</tbody>
+</table>
+<p>Con S/MIME y OpenPGP se puede <strong>firmar</strong> un correo (el destinatario comprueba que es tuyo y que nadie lo ha cambiado) y <strong>cifrarlo</strong> (solo lo lee el destinatario). Outlook y Thunderbird los admiten.</p>
+<h2 id="64-redes-wi-fi-vpn-y-ssh">6.4. Redes: Wi-Fi, <abbr title="Virtual Private Network: red privada virtual, túnel cifrado">VPN</abbr> y <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr><a class="headerlink" href="#64-redes-wi-fi-vpn-y-ssh" title="Permanent link">¶</a></h2>
+<p>Estos protocolos se verán en detalle en la UD5. Todos usan las mismas piezas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Protocolo</th>
+<th style="text-align: left;">Para qué</th>
+<th style="text-align: left;">Criptografía que usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Wi-Fi <abbr title="Wi-Fi Protected Access 2: seguridad Wi-Fi con AES (2004)">WPA2</abbr></strong></td>
+<td style="text-align: left;">Cifrar la red inalámbrica</td>
+<td style="text-align: left;"><abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>. La clave sale de la contraseña de la Wi-Fi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Wi-Fi <abbr title="Wi-Fi Protected Access 3: seguridad Wi-Fi actual (2018)">WPA3</abbr></strong></td>
+<td style="text-align: left;">Igual, más seguro</td>
+<td style="text-align: left;"><abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> y un acuerdo de claves tipo Diffie-Hellman: capturar el tráfico ya no permite probar contraseñas sin conexión</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Virtual Private Network: red privada virtual, túnel cifrado">VPN</abbr></strong> (WireGuard, OpenVPN, IPsec)</td>
+<td style="text-align: left;">Crear un túnel cifrado por Internet</td>
+<td style="text-align: left;">Diffie-Hellman, <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> o ChaCha20, certificados o claves públicas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong></td>
+<td style="text-align: left;">Administrar servidores a distancia</td>
+<td style="text-align: left;">Diffie-Hellman, <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> o ChaCha20, y claves públicas para entrar sin contraseña</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><span class="filename">Entrar en un servidor SSH con clave en lugar de contraseña</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w">            </span><span class="c1"># crea ~/.ssh/id_ed25519 (privada) e id_ed25519.pub (pública)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ssh-copy-id<span class="w"> </span>usuario@servidor<span class="w">     </span><span class="c1"># copia la pública al servidor</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ssh<span class="w"> </span>usuario@servidor<span class="w">             </span><span class="c1"># ya no pide la contraseña del servidor</span>
+</span></code></pre></div>
+<h2 id="65-almacenamiento">6.5. Almacenamiento<a class="headerlink" href="#65-almacenamiento" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dónde</th>
+<th style="text-align: left;">Cómo se protege</th>
+<th style="text-align: left;">Apartado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Discos de portátiles y servidores</td>
+<td style="text-align: left;">BitLocker, FileVault, <abbr title="Linux Unified Key Setup: cifrado de discos en Linux">LUKS</abbr></td>
+<td style="text-align: left;">2.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pendrives y discos externos</td>
+<td style="text-align: left;">BitLocker To Go, VeraCrypt</td>
+<td style="text-align: left;">2.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Copias de seguridad</td>
+<td style="text-align: left;">Cifrado <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> en el programa de copias</td>
+<td style="text-align: left;">2.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nube</td>
+<td style="text-align: left;">El proveedor cifra sus discos, pero <strong>tiene las claves</strong>. Para que no pueda leer los datos, hay que cifrar antes de subir (Cryptomator, rclone con cifrado) o usar servicios con cifrado del lado del cliente (MEGA, Proton Drive)</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Contraseñas</td>
+<td style="text-align: left;">Hash con sal (bcrypt, Argon2)</td>
+<td style="text-align: left;">3.4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="66-la-criptografia-usada-para-atacar-el-ransomware">6.6. La criptografía usada para atacar: el ransomware<a class="headerlink" href="#66-la-criptografia-usada-para-atacar-el-ransomware" title="Permanent link">¶</a></h2>
+<p>El <strong>ransomware</strong> es malware que cifra los ficheros de la víctima y pide un rescate por la clave. Usa exactamente el <strong>cifrado híbrido</strong> del apartado 4.5:</p>
+<ol>
+<li>El atacante genera un par de claves y guarda la <strong>privada</strong> en su servidor. La <strong>pública</strong> va dentro del malware.</li>
+<li>En el equipo infectado, el malware cifra cada fichero con una clave <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> aleatoria, muy rápido.</li>
+<li>Cifra cada clave <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> con la clave <strong>pública</strong> del atacante y borra la original.</li>
+<li>Para recuperar las claves <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> hace falta la clave <strong>privada</strong>, que solo tiene el atacante.</li>
+</ol>
+<p>Como <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> y <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> están bien usados, <strong>no hay forma de descifrar los ficheros sin pagar</strong>... salvo que el malware tenga algún fallo. La única defensa real es tener <strong>copias de seguridad desconectadas</strong> (<a href="../UD2/5.backup.html">UD2, apartado 5</a>). Ejemplos: <a href="../incidentes/2017.wannacry.html">WannaCry</a> y el <a href="../incidentes/2019.ramsomware.jerez.html">ataque al Ayuntamiento de Jerez</a>.</p>
+<h2 id="67-resumen">6.7. Resumen<a class="headerlink" href="#67-resumen" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Servicio</th>
+<th style="text-align: center;">Simétrico</th>
+<th style="text-align: center;">Hash</th>
+<th style="text-align: center;">Asimétrico</th>
+<th style="text-align: center;">Certificados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: left;">WhatsApp, Signal</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Correo S/MIME</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="GNU Privacy Guard: programa libre de cifrado y firma">GPG</abbr></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Wi-Fi <abbr title="Wi-Fi Protected Access 2: seguridad Wi-Fi con AES (2004)">WPA2</abbr>/<abbr title="Wi-Fi Protected Access 3: seguridad Wi-Fi actual (2018)">WPA3</abbr></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;"><abbr title="Wi-Fi Protected Access 3: seguridad Wi-Fi actual (2018)">WPA3</abbr></td>
+<td style="text-align: center;">Wi-Fi de empresa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Disco cifrado</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">DNI electrónico</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: ¿Qué piezas intervienen?</p>
+<p>Para cada situación, explica qué tipos de criptografía intervienen y para qué:</p>
+<ol>
+<li>Haces la declaración de la renta con tu certificado de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr>.</li>
+<li>Un técnico entra por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> con su clave Ed25519 a un servidor y copia una copia de seguridad cifrada.</li>
+<li>Descargas una actualización de Firefox en Linux con <code>apt</code>.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2</summary>
+<ol>
+<li><strong><abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr></strong> con la web de la Agencia Tributaria (certificado del servidor, Diffie-Hellman y <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>). Además, tu certificado sirve para <strong>identificarte</strong> y <strong>firmar</strong> la declaración con tu clave privada; la firma se calcula sobre el <strong>hash</strong> del documento.</li>
+<li><strong><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></strong>: el servidor comprueba tu identidad con tu clave pública (asimétrico), acordáis una clave de sesión (Diffie-Hellman) y la copia viaja cifrada con <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> o ChaCha20. La copia, además, ya estaba cifrada con <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> en el disco.</li>
+<li><code>apt</code> comprueba la <strong>firma</strong> de la lista de paquetes con la clave pública de Debian o Ubuntu, y que el <strong>hash</strong> de cada paquete descargado coincide con el de esa lista firmada.</li>
+</ol>
+</details>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://www.ssllabs.com/ssltest/"><abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr> Labs Server Test</a>: analiza la configuración <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> de una web.</li>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/ciudadania/tematicas/conexiones">Conexiones seguras</a>: consejos sobre redes Wi-Fi públicas.</li>
+<li>WhatsApp. <a href="https://faq.whatsapp.com/820124435853543/?locale=es_LA">Acerca del cifrado de extremo a extremo</a>.</li>
+<li>Mozilla. <a href="https://ssl-config.mozilla.org/">Configuración recomendada de <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> para servidores</a> (en inglés).</li>
+<li>IETF. <a href="https://www.rfc-editor.org/info/rfc8446/">RFC 8446: <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.3</a> (en inglés): la norma; su introducción resume qué cambia respecto a <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2.</li>
+<li><a href="../incidentes/heartbleed.html">Informe sobre Heartbleed</a>.</li>
+<li><a href="../incidentes/2017.wannacry.html">Informe de WannaCry</a>.</li>
+</ul>
+<!-- Glosario de siglas. Se añade automáticamente al final de cada página
+     (pymdownx.snippets, auto_append) y la extensión abbr muestra el
+     significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "search.highlight", "search.suggest", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../js/katex.js"></script>
+      
+        <script src="../UD2/js/raid_sim.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

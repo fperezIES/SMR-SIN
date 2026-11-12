@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Cómo se consigue un certificado">
+<title>Cómo se consigue un certificado</title>
+<defs><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker></defs>
+<rect x="1" y="1" width="958" height="338" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Cómo se consigue un certificado</text>
+<circle cx="100" cy="76" r="14" fill="#0288d1"/>
+<text x="100" y="81.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text>
+<rect x="68.0" y="100" width="64" height="80" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<rect x="76.0" y="108" width="48" height="18" rx="2" fill="#263238"/>
+<circle cx="116.0" cy="117" r="2.5" fill="#43a047"/>
+<rect x="76.0" y="132" width="48" height="18" rx="2" fill="#263238"/>
+<circle cx="116.0" cy="141" r="2.5" fill="#43a047"/>
+<rect x="76.0" y="156" width="48" height="18" rx="2" fill="#263238"/>
+<circle cx="116.0" cy="165" r="2.5" fill="#43a047"/>
+<g transform="translate(130,196) rotate(0) scale(0.55)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<g transform="translate(50,196) rotate(0) scale(0.55)"><circle cx="0" cy="0" r="11" fill="#c62828"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#c62828"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#c62828"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#c62828"/></g>
+<text x="100" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Genera su par</text>
+<text x="100" y="254" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">de claves</text>
+<path d="M158,140 L228,140" fill="none" stroke="#90a4ae" stroke-width="3" marker-end="url(#m90a4ae)"/>
+<circle cx="290" cy="76" r="14" fill="#0288d1"/>
+<text x="290" y="81.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text>
+<path d="M260,104 h46 l14,14 v62 h-60 Z" fill="#ffffff" stroke="#0288d1" stroke-width="2" stroke-linejoin="round"/>
+<path d="M306,104 v14 h14" fill="none" stroke="#0288d1" stroke-width="2" stroke-linejoin="round"/>
+<text x="284" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#0288d1">CSR</text>
+<g transform="translate(272,156) rotate(0) scale(0.5)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="290" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#546e7a">pública + datos</text>
+<text x="290" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Envía una solicitud</text>
+<text x="290" y="254" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">(CSR) a la CA</text>
+<path d="M348,140 L418,140" fill="none" stroke="#90a4ae" stroke-width="3" marker-end="url(#m90a4ae)"/>
+<circle cx="480" cy="76" r="14" fill="#0288d1"/>
+<text x="480" y="81.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text>
+<rect x="434" y="106" width="92" height="70" rx="8" fill="#f7f9fa" stroke="#546e7a" stroke-width="2"/>
+<text x="480" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#546e7a">CA</text>
+<circle cx="480" cy="154" r="13" fill="#43a047"/>
+<path d="M474,154 l4,5 l8,-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#546e7a">¿controlas el dominio?</text>
+<text x="480" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">La CA comprueba</text>
+<text x="480" y="254" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">la identidad</text>
+<path d="M538,140 L608,140" fill="none" stroke="#90a4ae" stroke-width="3" marker-end="url(#m90a4ae)"/>
+<circle cx="670" cy="76" r="14" fill="#0288d1"/>
+<text x="670" y="81.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text>
+<path d="M640,104 h46 l14,14 v62 h-60 Z" fill="#ffffff" stroke="#43a047" stroke-width="2" stroke-linejoin="round"/>
+<path d="M686,104 v14 h14" fill="none" stroke="#43a047" stroke-width="2" stroke-linejoin="round"/>
+<line x1="649" y1="120.0" x2="677" y2="120.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="649" y1="131.55555555555554" x2="691" y2="131.55555555555554" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="649" y1="143.11111111111111" x2="681" y2="143.11111111111111" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="649" y1="154.66666666666666" x2="691" y2="154.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="649" y1="166.22222222222223" x2="691" y2="166.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<rect x="662" y="150" width="48" height="28" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="686" y="169" text-anchor="middle" font-size="10" font-weight="700" fill="#c62828">firma</text>
+<text x="670" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">La CA firma</text>
+<text x="670" y="254" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">el certificado</text>
+<path d="M728,140 L798,140" fill="none" stroke="#90a4ae" stroke-width="3" marker-end="url(#m90a4ae)"/>
+<circle cx="860" cy="76" r="14" fill="#0288d1"/>
+<text x="860" y="81.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text>
+<rect x="828.0" y="100" width="64" height="80" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<rect x="836.0" y="108" width="48" height="18" rx="2" fill="#263238"/>
+<circle cx="876.0" cy="117" r="2.5" fill="#43a047"/>
+<rect x="836.0" y="132" width="48" height="18" rx="2" fill="#263238"/>
+<circle cx="876.0" cy="141" r="2.5" fill="#43a047"/>
+<rect x="836.0" y="156" width="48" height="18" rx="2" fill="#263238"/>
+<circle cx="876.0" cy="165" r="2.5" fill="#43a047"/>
+<rect x="872" y="150" width="34" height="38" rx="4" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+<path d="M885.0,165.4 v-3.2 a4.0,4.0 0 0 1 8.0,0 v3.2" fill="none" stroke="#43a047" stroke-width="1.8"/>
+<rect x="882.2" y="164.4" width="13.600000000000001" height="11.200000000000001" rx="2.0" fill="#43a047"/>
+<circle cx="889" cy="169.2" r="1.4400000000000002" fill="#ffffff"/>
+<rect x="888.4" y="169.6" width="1.2000000000000002" height="3.2" rx="1" fill="#fff"/>
+<text x="860" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Se instala</text>
+<text x="860" y="254" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">en el servidor</text>
+<rect x="60" y="280" width="840" height="40" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="480" y="305" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">La clave privada nunca sale del servidor: a la CA solo le llega la pública.</text>
+</svg>

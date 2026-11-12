@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Qué clave se usa en cada caso">
+<title>Qué clave se usa en cada caso</title>
+<defs></defs>
+<rect x="1" y="1" width="958" height="298" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Qué clave se usa en cada caso</text>
+<rect x="20" y="62" width="450" height="218" rx="14" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
+<text x="245" y="92" text-anchor="middle" font-size="17" font-weight="700" fill="#0288d1">Cifrar un mensaje para Bea</text>
+<g transform="translate(50,136) rotate(0) scale(1.0)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="112" y="141" text-anchor="start" font-size="14" font-weight="600" fill="#263238">Ana usa la pública de Bea</text>
+<g transform="translate(50,190) rotate(0) scale(1.0)"><circle cx="0" cy="0" r="11" fill="#c62828"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#c62828"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#c62828"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#c62828"/></g>
+<text x="112" y="195" text-anchor="start" font-size="14" font-weight="600" fill="#263238">Bea descifra con su privada</text>
+<rect x="40" y="226" width="410" height="36" rx="8" fill="#ffffff" stroke="#0288d1" stroke-width="1.5"/>
+<text x="245" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#0288d1">Confidencialidad: solo Bea lo lee</text>
+<rect x="490" y="62" width="450" height="218" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<text x="715" y="92" text-anchor="middle" font-size="17" font-weight="700" fill="#ef6c00">Firmar un documento</text>
+<g transform="translate(520,136) rotate(0) scale(1.0)"><circle cx="0" cy="0" r="11" fill="#c62828"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#c62828"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#c62828"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#c62828"/></g>
+<text x="582" y="141" text-anchor="start" font-size="14" font-weight="600" fill="#263238">Ana firma con su privada</text>
+<g transform="translate(520,190) rotate(0) scale(1.0)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="582" y="195" text-anchor="start" font-size="14" font-weight="600" fill="#263238">Cualquiera comprueba con la pública de Ana</text>
+<rect x="510" y="226" width="410" height="36" rx="8" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="715" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#ef6c00">Autenticidad, integridad y no repudio</text>
+</svg>

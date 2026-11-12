@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="La escítala espartana">
+<title>La escítala espartana</title>
+<defs></defs>
+<rect x="1" y="1" width="958" height="358" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">La escítala espartana</text>
+<rect x="20" y="62" width="520" height="276" rx="12" fill="#e1f5fe80" stroke="#0288d1" stroke-width="2"/>
+<text x="36" y="86" text-anchor="start" font-size="15" font-weight="700" fill="#0288d1">Enrollada en la vara: se lee</text>
+<rect x="50" y="150" width="460" height="70" rx="10" fill="#a1887f"/>
+<ellipse cx="50" cy="185" rx="14" ry="35" fill="#6d4c41"/>
+<ellipse cx="510" cy="185" rx="14" ry="35" fill="#8d6e63"/>
+<path d="M90,150 h70 l20,70 h-70 Z" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="135" y="194" text-anchor="middle" font-size="26" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">A</text>
+<path d="M190,150 h70 l20,70 h-70 Z" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="235" y="194" text-anchor="middle" font-size="26" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">T</text>
+<path d="M290,150 h70 l20,70 h-70 Z" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="335" y="194" text-anchor="middle" font-size="26" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">A</text>
+<path d="M390,150 h70 l20,70 h-70 Z" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="435" y="194" text-anchor="middle" font-size="26" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">Q</text>
+<text x="280" y="252.0" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Se escribe a lo largo de la vara: ATAQ...</text>
+<text x="280" y="269.55" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Al girarla aparecen las otras filas: UEAL, AMAN, ECER</text>
+<text x="280" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#0288d1">Mensaje: ATAQUE AL AMANECER</text>
+<rect x="560" y="62" width="380" height="276" rx="12" fill="#fff3e080" stroke="#ef6c00" stroke-width="2"/>
+<text x="576" y="86" text-anchor="start" font-size="15" font-weight="700" fill="#ef6c00">Desenrollada: no se lee</text>
+<rect x="600" y="110" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="617" y="141" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">A</text>
+<rect x="638" y="110" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="655" y="141" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">U</text>
+<rect x="676" y="110" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="693" y="141" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">A</text>
+<rect x="714" y="110" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="731" y="141" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">E</text>
+<rect x="752" y="110" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="769" y="141" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">T</text>
+<rect x="790" y="110" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="807" y="141" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">E</text>
+<rect x="828" y="110" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="845" y="141" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">M</text>
+<rect x="866" y="110" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="883" y="141" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">C</text>
+<rect x="600" y="174" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="617" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">A</text>
+<rect x="638" y="174" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="655" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">A</text>
+<rect x="676" y="174" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="693" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">A</text>
+<rect x="714" y="174" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="731" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">E</text>
+<rect x="752" y="174" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="769" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">Q</text>
+<rect x="790" y="174" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="807" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">L</text>
+<rect x="828" y="174" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="845" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">N</text>
+<rect x="866" y="174" width="34" height="46" rx="3" fill="#fff8e1" stroke="#bcaaa4" stroke-width="1.5"/>
+<text x="883" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">R</text>
+<text x="750" y="270.0" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Solo quien tiene una vara del</text>
+<text x="750" y="287.55" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">mismo grosor (la clave) puede leerlo</text>
+</svg>

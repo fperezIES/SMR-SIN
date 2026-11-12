@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>UD3 diapositivas (2/2): Cifrado asimétrico, certificados y aplicaciones</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #01579b 100%)" -->
+
+<div class="box-title">
+<div class="unit">Seguridad informática · UD3 · Diapositivas 2/2</div>
+<h1>Buzones, firmas y certificados</h1>
+<p class="subtitle">Acordar una clave a la vista de todos, demostrar quién firmó, saber de quién es cada clave y dónde aparece la criptografía en el trabajo de un técnico. Y lo que viene: los ordenadores cuánticos.</p>
+<div class="lo">
+<div><b>RA 4 · Privacidad</b>Describir y utilizar sistemas de identificación como la firma electrónica y el certificado digital.</div>
+</div>
+</div>
+<img class="cover" src="img/cadena_confianza.svg" alt="Cadena de confianza: certificado de la web, CA intermedia y CA raíz instalada en el navegador">
+
+--
+
+## Hoja de ruta
+
+<div class="cols c4">
+<div class="card orange">
+<h4><span class="ms">vpn_key</span> 4. Cifrado asimétrico y firma</h4>
+<ul>
+<li>Clave pública y privada
+<ul>
+<li>RSA</li>
+<li>Curvas elípticas</li>
+</ul>
+</li>
+<li>Diffie-Hellman con pintura y con un reloj</li>
+<li>Cifrado híbrido</li>
+<li>Firma digital</li>
+<li>Proteger la clave privada. GnuPG</li>
+</ul>
+</div>
+<div class="card blue">
+<h4><span class="ms">workspace_premium</span> 5. Certificados y PKI</h4>
+<ul>
+<li>Qué es un certificado. CA y PKI</li>
+<li>Cadena de confianza y avisos del navegador</li>
+<li>Revocación y formatos</li>
+<li>Certificados en España</li>
+<li>OpenSSL</li>
+</ul>
+</div>
+<div class="card green">
+<h4><span class="ms">public</span> 6. En el día a día</h4>
+<ul>
+<li>HTTPS y TLS, secreto hacia adelante</li>
+<li>Mensajería de extremo a extremo</li>
+<li>Correo, Wi-Fi, VPN, SSH</li>
+<li>Almacenamiento</li>
+<li>Ransomware</li>
+</ul>
+</div>
+<div class="card grey">
+<h4><span class="ms">blur_on</span> 7. Ordenadores cuánticos</h4>
+<ul>
+<li>Qué algoritmos caerían</li>
+<li>Guardar ahora, descifrar después</li>
+<li>Criptografía post-cuántica</li>
+</ul>
+</div>
+</div>
+
+<div class="callout">La UD3 tiene dos presentaciones: <a href="intro_simetrico_hash.slides.html">1 · Introducción, cifrado simétrico y hash</a> y <a href="asimetrico_pki.slides.html">2 · Cifrado asimétrico, certificados y aplicaciones</a>.</div>
+
+--
+
+## Cómo usar estas diapositivas
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> diapositiva siguiente / anterior
+- <kbd>↓</kbd> / <kbd>↑</kbd> dentro de una sección
+- <kbd>Esc</kbd> vista general de todas
+- <kbd>F</kbd> pantalla completa
+- <kbd>Alt</kbd> + clic para ampliar
+
+</div>
+<div>
+
+<div class="callout tip">Cada sección es una <b>columna</b> de diapositivas. Pulsa <kbd>Esc</kbd> para ver todas las columnas y saltar a cualquiera.</div>
+
+<div class="callout">Las diapositivas son un resumen. Los detalles, los ejercicios y sus soluciones están en los <a href="index.html">apuntes de la unidad</a>. El enlace <span class="ms">menu_book</span> del pie abre la parte de los apuntes que resume cada diapositiva.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="4 · Cifrado asimétrico" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--orange-dark);">4</div>
+<h2>Cifrado asimétrico y firma digital</h2>
+<p class="lead">Dos claves: una que se reparte a todo el mundo y otra que no sale nunca de su dueño.</p>
+<div class="chips"><span>Clave pública y privada</span><span>RSA y ECC</span><span>Diffie-Hellman</span><span>Cifrado híbrido</span><span>Firma digital</span><span>No repudio</span><span>Proteger la privada</span><span>GnuPG</span></div>
+<a class="notes-link" href="4.c_asimetrica.html" style="color: var(--orange-dark);"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#41-dos-claves-en-lugar-de-una" data-ref-title="4.1 Dos claves en lugar de una" -->
+
+## 4.1 La idea del buzón
+
+<img class="fig" style="max-height: 420px;" src="img/buzon.svg" alt="Cualquiera echa cartas por la ranura, pero solo la dueña abre el buzón">
+
+<div class="callout key">En 1976 <b>Diffie y Hellman</b> propusieron usar <b>dos claves distintas</b>: una para cerrar y otra para abrir. Es el cifrado <b>asimétrico</b> o de <b>clave pública</b>.</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#41-dos-claves-en-lugar-de-una" data-ref-title="4.1 Par de claves" -->
+
+## Un par de claves por persona
+
+<img class="fig" style="max-height: 340px;" src="img/par_claves.svg" alt="La clave pública se reparte y la privada no sale nunca de su dueña">
+
+<div class="cols">
+<div class="card green"><h4><span class="ms">public</span> Clave pública</h4>Para <b>todo el mundo</b>: en una web, por correo, en la firma de los mensajes.</div>
+<div class="card red"><h4><span class="ms">lock_person</span> Clave privada</h4>Solo su dueño. <b>Nunca</b> se envía. Quien la tenga lee sus mensajes y <b>firma en su nombre</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#42-enviar-un-mensaje-cifrado" data-ref-title="4.2 Enviar un mensaje cifrado" -->
+
+## 4.2 Enviar un mensaje que solo lea Bea
+
+<img class="fig" style="max-height: 380px;" src="img/candados.svg" alt="La clave pública de Bea es un candado abierto que cualquiera puede cerrar">
+
+<div class="cols">
+<div class="callout" style="margin-top: 0;">Ana cifra con la <b>pública de Bea</b>. Una vez cifrado, <b>ni Ana</b> puede abrirlo: solo Bea, con su privada.</div>
+<div class="callout tip" style="margin-top: 0;">La pública viaja <b>a la vista de todos</b>. Y en un grupo de 1.000 personas bastan <b>1.000 pares</b>, no 499.500 claves.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#43-algoritmos" data-ref-title="4.3 Algoritmos" -->
+
+## 4.3 Fácil en un sentido, imposible al revés
+
+<div class="cols">
+<div class="card blue"><h4>RSA · 1977</h4>
+<div class="formula" style="margin: 6px 0;">p × q = n &nbsp;<span class="ok">fácil</span><br>n → p, q &nbsp;<span class="bad">imposible</span></div>
+Multiplicar dos primos enormes es fácil; averiguar cuáles eran a partir del resultado, no.</div>
+<div class="card orange"><h4>Curvas elípticas (ECC)</h4>
+Un problema parecido sobre los puntos de una curva. <b>Misma seguridad con claves mucho más cortas</b>: más rápidas, mejores en móviles y tarjetas.</div>
+</div>
+
+<table class="compact" style="margin-top: 18px;">
+<thead><tr><th>Nombre que verás</th><th>Qué es</th><th>Dónde</th></tr></thead>
+<tbody>
+<tr><td><code>rsa2048</code>, <code>rsa4096</code></td><td>Claves RSA (mínimo hoy 2048, recomendado 3072)</td><td>Certificados, GPG, SSH antiguo</td></tr>
+<tr><td><code>Ed25519</code></td><td>Firma con curva elíptica (equivale a RSA 3072 con 256 bits)</td><td>Claves SSH, GPG moderno</td></tr>
+<tr><td><code>X25519</code>, <code>ECDHE</code></td><td>Acuerdo de claves con curva elíptica</td><td>HTTPS, WireGuard, Signal</td></tr>
+</tbody>
+</table>
+
+<div class="callout warning">RSA es <b>cientos o miles de veces más lento</b> que AES: nunca cifra ficheros grandes directamente.</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#la-idea-con-pintura" data-ref-title="4.4 Diffie-Hellman con pintura" -->
+
+## 4.4 Diffie-Hellman: acordar una clave a la vista de todos
+
+<img class="fig" style="max-height: 450px;" src="img/diffie_hellman.svg" alt="Ana y Bea mezclan pintura: comparten amarillo, añaden su color secreto y obtienen el mismo marrón">
+
+<div class="callout key">La clave <b>no viaja nunca</b>: cada una la calcula por su cuenta. El espía ve el amarillo, el naranja y el verde, pero no los colores secretos.</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#la-idea-con-pintura" data-ref-title="4.4 Las dos propiedades" -->
+
+## ¿Por qué funciona? Dos propiedades
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">swap_horiz</span> El orden no importa</h4>
+<p>Ana: <b>amarillo + azul</b> + rojo</p>
+<p>Bea: <b>amarillo + rojo</b> + azul</p>
+Son los mismos tres colores: <b>el mismo marrón</b>.</div>
+<div class="card orange"><h4><span class="ms">blender</span> Mezclar es fácil, separar no</h4>
+El espía ve el <b>naranja</b> (amarillo + rojo), pero <b>no puede sacar el rojo</b> de él.</div>
+</div>
+
+<div class="callout" style="margin-top: 30px;">Para hacerlo con un ordenador hace falta una <b>operación con números</b> que cumpla lo mismo. La construimos en dos pasos: <b>potencias</b> y <b>reloj</b>.</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#primer-paso-las-potencias" data-ref-title="4.4 Primer paso: las potencias" -->
+
+## Primer paso: potencias
+
+| | Ana | Bea |
+| :--- | :---: | :---: |
+| Número común (público) | 2 | 2 |
+| Número secreto | **3** | **4** |
+| Envía 2<sup>secreto</sup> | 2<sup>3</sup> = **8** | 2<sup>4</sup> = **16** |
+| Recibido<sup>secreto propio</sup> | 16<sup>3</sup> = **4096** | 8<sup>4</sup> = **4096** |
+
+<div class="cols">
+<div class="callout tip">El orden no importa: las dos multiplican el 2 por sí mismo <b>3 × 4 = 12</b> veces.</div>
+<div class="callout danger">Pero el espía ve el <b>8</b> y cuenta: 2, 4, <b>8</b>... el secreto es 3. Las potencias <b>crecen en orden</b> y se deshacen fácil.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#segundo-paso-el-reloj" data-ref-title="4.4 Segundo paso: el reloj" -->
+
+## Segundo paso: hacer las cuentas en un reloj
+
+<img class="fig" style="max-height: 380px;" src="img/dh_reloj.svg" alt="Las potencias normales crecen en orden; en el reloj saltan sin orden">
+
+<div class="cols">
+<div class="callout">En un reloj de 12 horas, 5 h después de las 10 son las <b>3</b>: <b>15 mod 12 = 3</b> (el resto de dividir).</div>
+<div class="callout key">Con un reloj de <b>p</b> posiciones (un número primo), los resultados <b>saltan sin orden</b>: para saber de dónde sale el 8, hay que probar una a una.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#segundo-paso-el-reloj" data-ref-title="4.4 Diffie-Hellman con números" -->
+
+## Diffie-Hellman con p = 23 y g = 5
+
+<div class="demo" data-demo="dh"></div>
+
+<div class="cols">
+<div class="callout tip">Por parejas: cada uno elige un secreto entre 2 y 21 y dice <b>solo su mezcla</b> en voz alta. El resto de la clase hace de espía.</div>
+<div class="callout">En la realidad <b>p</b> tiene <b>más de 600 cifras</b> (2048 bits) o se usan curvas elípticas (<code>X25519</code>): probarlas todas es imposible.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#segundo-paso-el-reloj" data-ref-title="4.4 Correspondencia de nombres" -->
+
+## Pintura, números y nombres técnicos
+
+| Pintura | Números | Nombre técnico |
+| :--- | :--- | :--- |
+| <span class="pill" style="background: #fbc02d;">Amarillo</span> color común | p = 23 y g = 5 | Parámetros públicos |
+| <span class="pill red">Rojo</span> color secreto | 6 | **Clave privada** |
+| <span class="pill">Naranja</span> mezcla que se envía | 8 | **Clave pública** |
+| <span class="pill" style="background: #6d4c41;">Marrón</span> | 2 | **Secreto compartido** → clave de sesión |
+
+<div class="cols">
+<div class="callout">Diffie-Hellman <b>solo acuerda una clave</b>: no cifra ni firma. Después se usa con <b>AES</b>. Lo usan HTTPS, VPN y Wi-Fi WPA3, con números nuevos en cada conexión: claves <b>efímeras</b>.</div>
+<div class="callout warning"><b>No dice con quién hablas.</b> Un intruso en medio podría acordar una clave con cada una (<i>man in the middle</i>). Lo evitan las <b>firmas</b> y los <b>certificados</b>.</div>
+</div>
+
+--
+
+## Pregunta rápida
+
+<div class="quiz">
+
+Reloj de **p = 23**, número común **g = 5**. El secreto de Ana es **3** y el de Bea, **7**.
+
+1. ¿Qué mezcla envía cada una?
+2. ¿Qué secreto compartido obtienen?
+3. ¿Cómo lo averiguaría el espía? ¿Por qué en la realidad no puede?
+
+</div>
+
+<div class="answer fragment"><b>1.</b> Ana envía 5<sup>3</sup> mod 23 = <b>10</b>; Bea, 5<sup>7</sup> mod 23 = <b>17</b>. <b>2.</b> 17<sup>3</sup> mod 23 = 10<sup>7</sup> mod 23 = <b>14</b>. <b>3.</b> Buscando en qué posición del reloj sale el 10 (la 3) o el 17 (la 7). Con un reloj de 600 cifras no hay forma de recorrerlo. Compruébalo con la demo anterior.</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#45-cifrado-hibrido-lo-mejor-de-los-dos" data-ref-title="4.5 Cifrado híbrido" -->
+
+## 4.5 Cifrado híbrido: lo mejor de los dos
+
+<img class="fig" style="max-height: 320px;" src="img/hibrido.svg" alt="El mensaje viaja cifrado con AES; la clave de AES viaja cifrada con la pública de Bea">
+
+<div class="steps">
+<div><b>1</b>Ana genera una <b>clave de sesión</b> aleatoria.</div>
+<div><b>2</b>Cifra el mensaje con <b>AES</b>: rápido aunque sea enorme.</div>
+<div><b>3</b>Cifra la clave de sesión con la <b>pública de Bea</b>: pocos bytes.</div>
+<div><b>4</b>Bea abre la clave con su <b>privada</b> y, con ella, el mensaje.</div>
+</div>
+
+<div class="callout">Así funcionan GPG, S/MIME y, por desgracia, el <b>ransomware</b>.</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#46-firma-digital" data-ref-title="4.6 Firma digital" -->
+
+## 4.6 Firma digital: las claves al revés
+
+<img class="fig" style="max-height: 390px;" src="img/firma_digital.svg" alt="Ana cifra el hash con su privada; Bea recalcula el hash y lo compara con el de la firma">
+
+<div class="steps">
+<div><b>1 · Hash</b>Ana calcula el hash del documento.</div>
+<div><b>2 · Firma</b>Lo cifra con <b>su privada</b>.</div>
+<div><b>3 · Envía</b>El documento y la firma.</div>
+<div><b>4 · Comprueba</b>Bea abre la firma con la <b>pública de Ana</b> y compara hashes.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#46-firma-digital" data-ref-title="4.6 Qué garantiza una firma" -->
+
+## Qué garantiza una firma válida
+
+<div class="cols c3">
+<div class="card blue center"><span class="ms big-icon">badge</span><b>Autenticidad</b><br>Lo firmó Ana: solo ella tiene su privada.</div>
+<div class="card green center"><span class="ms big-icon">fingerprint</span><b>Integridad</b><br>Nadie lo ha cambiado: el hash coincide.</div>
+<div class="card orange center"><span class="ms big-icon">gavel</span><b>No repudio</b><br>Ana no puede negar que lo firmó.</div>
+</div>
+
+<img class="fig" style="max-height: 260px; margin-top: 18px;" src="img/cifrar_vs_firmar.svg" alt="Para cifrar se usa la pública del destinatario; para firmar, la privada propia">
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#46-firma-digital" data-ref-title="4.6 Firmar no es cifrar" -->
+
+## Firmar no es cifrar
+
+<div class="cols">
+<div class="callout warning" style="margin-top: 0;">Un documento firmado <b>se puede leer</b> igual que antes: la firma va <b>al lado</b>. Si además debe ser secreto, hay que firmarlo <b>y</b> cifrarlo.</div>
+<div class="callout danger" style="margin-top: 0;">Una <b>firma escaneada</b> pegada en un PDF no es una firma digital: cualquiera la copia. La digital depende del <b>contenido exacto</b>: si cambia una coma, deja de valer.</div>
+</div>
+
+### Dónde se usa
+
+<div class="cols c4">
+<div class="card grey center"><span class="ms big-icon">system_update</span><b>Actualizaciones</b><br><code>apt</code>, Windows Update, controladores</div>
+<div class="card grey center"><span class="ms big-icon">contract</span><b>Documentos</b><br>Contratos, facturas, trámites</div>
+<div class="card grey center"><span class="ms big-icon">mail</span><b>Correo</b><br>Demuestra que es tuyo</div>
+<div class="card grey center"><span class="ms big-icon">workspace_premium</span><b>Certificados</b><br>Una pública firmada por una CA</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#47-proteger-la-clave-privada" data-ref-title="4.7 Proteger la clave privada" -->
+
+## 4.7 Todo depende de la clave privada
+
+<div class="cols middle wide-left">
+<div>
+<img class="fig" src="img/custodia.svg" alt="De menos a más seguro: fichero con contraseña, tarjeta, llave USB y HSM">
+</div>
+<div>
+<img class="fig photo" style="max-height: 220px;" src="img/foto_yubikey.jpg" alt="Llave de seguridad YubiKey">
+<p class="credit">YubiKey 5 NFC. Foto: FelixLadd, CC BY-SA 4.0</p>
+</div>
+</div>
+
+<div class="callout key">En una <b>tarjeta</b> (como el DNIe) o una <b>llave de seguridad</b>, la privada se genera dentro del chip y <b>nunca sale</b>. El equipo le pasa lo que hay que firmar y el chip devuelve el resultado: aunque haya malware, no se puede copiar.</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#47-proteger-la-clave-privada" data-ref-title="4.7 Buenas prácticas" -->
+
+## Buenas prácticas con la clave privada
+
+<div class="cols">
+<div>
+
+- <span class="ms" style="color: var(--green);">password</span> Protégela con una **frase de paso** larga.
+- <span class="ms" style="color: var(--red);">block</span> **Nunca** por correo ni en un repositorio: si pasa, se da por **robada**.
+- <span class="ms" style="color: var(--green);">backup</span> **Copia cifrada** fuera del equipo: si se pierde, se pierde todo lo cifrado para ella.
+- <span class="ms" style="color: var(--green);">event</span> **Fecha de caducidad** y renovación.
+- <span class="ms" style="color: var(--green);">cancel</span> Prepara un **certificado de revocación** por si la pierdes.
+
+</div>
+<div class="callout case" style="margin-top: 0;">
+<b>Heartbleed (2014)</b>: un fallo en <b>OpenSSL</b>, la biblioteca de casi todos los servidores HTTPS, permitía leer trozos de su memoria, incluidas las <b>claves privadas</b>. Hubo que corregirlo, generar claves nuevas y revocar <b>millones de certificados</b>.
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#48-practica-con-gnupg" data-ref-title="4.8 Práctica con GnuPG" -->
+
+## 4.8 GnuPG en la práctica
+
+<div class="cols">
+<div>
+
+```bash
+# Crear el par de claves
+gpg --full-generate-key
+gpg --list-keys ; gpg --list-secret-keys
+
+# Compartir la pública
+gpg --export --armor ana@ejemplo.com > ana.pub.asc
+gpg --import bea.pub.asc
+gpg --fingerprint bea@ejemplo.com
+```
+
+</div>
+<div>
+
+```bash
+# Cifrar para Bea / Bea lo descifra
+gpg -e -r bea@ejemplo.com informe.pdf
+gpg -d informe.pdf.gpg > informe.pdf
+
+# Firmar / comprobar la firma
+gpg --detach-sign --armor contrato.pdf
+gpg --verify contrato.pdf.asc contrato.pdf
+```
+
+</div>
+</div>
+
+<div class="cols middle" style="grid-template-columns: 1fr 5fr;">
+<img class="fig" style="max-height: 80px;" src="img/gnupg_logo.png" alt="Logo de GnuPG">
+<div class="callout tip" style="margin-top: 0;">Antes de confiar en una pública, compara su <b>huella</b> (<i>fingerprint</i>) con su dueño <b>por otro medio</b>. En Windows: <b>Gpg4win</b> con la interfaz <b>Kleopatra</b>.</div>
+</div>
+
+--
+
+## Pregunta rápida: ¿qué clave uso?
+
+<div class="quiz">
+
+Ana y Bea tienen cada una su par de claves.
+
+1. Ana envía a Bea un fichero que solo pueda leer Bea.
+2. Bea lo recibe y quiere leerlo.
+3. Ana quiere que Bea compruebe que lo envió ella.
+4. Bea comprueba la firma.
+5. Un intruso tiene las dos claves públicas. ¿Qué puede hacer?
+
+</div>
+
+<div class="answer fragment"><b>1.</b> Pública de Bea. <b>2.</b> Privada de Bea. <b>3.</b> Privada de Ana. <b>4.</b> Pública de Ana. <b>5.</b> Cifrar para ellas y comprobar sus firmas. <b>No</b> puede leer sus mensajes ni firmar en su nombre.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="5 · Certificados y PKI" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #0277bd 100%)" -->
+
+<div class="box-divider">
+<div class="num">5</div>
+<h2>Certificados digitales y PKI</h2>
+<p class="lead">Alguien de confianza garantiza a quién pertenece cada clave pública.</p>
+<div class="chips"><span>Suplantación</span><span>X.509</span><span>Autoridad de certificación</span><span>CSR</span><span>DV, OV, EV</span><span>Cadena de confianza</span><span>Avisos del navegador</span><span>CRL y OCSP</span><span>.pem, .p12</span><span>FNMT y DNIe</span><span>OpenSSL</span></div>
+<a class="notes-link" href="5.PKI.html"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#51-el-problema-de-quien-es-esta-clave" data-ref-title="5.1 ¿De quién es esta clave?" -->
+
+## 5.1 El problema: ¿de quién es esta clave?
+
+<img class="fig" style="max-height: 400px;" src="img/suplantacion.svg" alt="El intruso consigue que Ana use su clave creyendo que es la de Bea">
+
+<div class="cols">
+<div class="callout danger">Si Ana usa la clave del intruso creyendo que es la de Bea, el intruso <b>lee todo</b> lo que Ana le envía.</div>
+<div class="callout">Con un amigo se comprueba la huella en persona. Con un banco o Hacienda no se puede: hace falta <b>alguien de confianza</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#52-que-es-un-certificado-digital" data-ref-title="5.2 Qué es un certificado digital" -->
+
+## 5.2 Un certificado es como un DNI digital
+
+<img class="fig" style="max-height: 380px;" src="img/certificado.svg" alt="El DNI es creíble porque lo emite la Policía; el certificado, porque lo firma una CA">
+
+<div class="formula">Certificado = <b>identidad</b> + <b>clave pública</b> + <b>firma de una autoridad de certificación (CA)</b></div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#52-que-es-un-certificado-digital" data-ref-title="5.2 Campos de un certificado X.509" -->
+
+## Por dentro: el formato X.509
+
+<div class="cols middle wide-right">
+<div>
+
+<div class="callout warning" style="margin-top: 0;">Si alguien cambia <b>cualquier dato</b> (por ejemplo, el nombre), la <b>firma de la CA</b> deja de ser válida y el navegador lo detecta.</div>
+
+<div class="callout tip">Pruébalo: pulsa el icono a la izquierda de la dirección de cualquier web → <i>La conexión es segura</i> → <i>El certificado es válido</i>.</div>
+
+</div>
+<div class="card blue" style="font-size: 0.8em;">
+<h4><span class="ms">workspace_premium</span> Certificado de www.banco.es</h4>
+<table style="margin: 0; font-size: 0.9em;">
+<tbody>
+<tr><td><b>Sujeto</b></td><td><code>CN=www.banco.es</code></td></tr>
+<tr><td><b>Nombres alternativos</b></td><td><code>banco.es</code>, <code>www.banco.es</code></td></tr>
+<tr><td><b>Emisor</b></td><td><code>CN=R11, O=Let's Encrypt</code></td></tr>
+<tr><td><b>Validez</b></td><td>01-09-2026 → 30-11-2026</td></tr>
+<tr><td><b>Clave pública</b></td><td>ECC P-256 o RSA 2048</td></tr>
+<tr><td><b>Número de serie</b></td><td><code>04:a1:9f:...</code></td></tr>
+<tr><td><b>Usos</b></td><td>Autenticar un servidor</td></tr>
+<tr><td><b>Firma de la CA</b></td><td><span class="ms" style="color: var(--green);">verified</span> sobre todo lo anterior</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#53-autoridades-de-certificacion-y-pki" data-ref-title="5.3 Autoridades de certificación y PKI" -->
+
+## 5.3 La PKI: las piezas del sistema
+
+<div class="cols c4">
+<div class="card blue center"><span class="ms big-icon">verified_user</span><b>Autoridad de certificación</b><br>Firma los certificados y los revoca.</div>
+<div class="card blue center"><span class="ms big-icon">how_to_reg</span><b>Autoridad de registro</b><br>Comprueba la identidad. P. ej., la oficina donde vas con el DNI para la FNMT.</div>
+<div class="card blue center"><span class="ms big-icon">rule</span><b>Servicio de validación</b><br>Responde si un certificado sigue siendo válido.</div>
+<div class="card blue center"><span class="ms big-icon">inventory_2</span><b>Repositorio</b><br>Publica los certificados de la CA y los revocados.</div>
+</div>
+
+<div class="callout" style="margin-top: 28px;"><b>PKI</b> (infraestructura de clave pública): todo lo necesario para que podamos fiarnos de las claves públicas de desconocidos.</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#como-se-consigue-un-certificado-para-una-web" data-ref-title="5.3 Cómo se consigue un certificado" -->
+
+## Cómo se consigue un certificado para una web
+
+<img class="fig" style="max-height: 300px;" src="img/emision.svg" alt="El servidor genera sus claves, envía una CSR, la CA comprueba y firma, y se instala el certificado">
+
+<div class="steps">
+<div><b>1</b>El servidor genera su <b>par de claves</b>.</div>
+<div><b>2</b>Envía una <b>CSR</b> (solicitud) con su pública y sus datos.</div>
+<div><b>3</b>La CA <b>comprueba</b> la identidad.</div>
+<div><b>4</b>La CA <b>firma</b> con su privada.</div>
+<div><b>5</b>Se <b>instala</b> en el servidor web.</div>
+</div>
+
+<div class="callout key">La CA <b>nunca ve la clave privada</b> del servidor: firma la pública que le llega.</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#como-se-consigue-un-certificado-para-una-web" data-ref-title="5.3 Niveles de validación y duración" -->
+
+## Qué comprueba la CA y cuánto dura
+
+<div class="cols">
+<div>
+
+| Nivel | Qué comprueba | Uso |
+| :--- | :--- | :--- |
+| <span class="pill green">DV</span> | Que controlas el **dominio** | Casi todas las webs. Gratis con **Let's Encrypt** |
+| <span class="pill blue">OV</span> | Además, que la **empresa existe** | Webs de empresas |
+| <span class="pill">EV</span> | Comprobación **exhaustiva** | Bancos, grandes empresas |
+
+</div>
+<div>
+
+### Duración máxima de un certificado web
+
+<div class="bars mid" style="font-size: 0.7em;">
+<div class="bar-row"><span>Hasta 2026</span><div class="bar" style="width: 100%;">398 días</div></div>
+<div class="bar-row"><span>Marzo de 2026</span><div class="bar blue" style="width: 50%;">200 días</div></div>
+<div class="bar-row"><span>Marzo de 2027</span><div class="bar blue" style="width: 25%;">100</div></div>
+<div class="bar-row"><span>Marzo de 2029</span><div class="bar green" style="width: 12%;">47</div></div>
+</div>
+
+<div class="callout tip">Si roban la clave, sirve menos tiempo. Por eso se renuevan <b>solos</b> (<code>certbot</code>).</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#54-la-cadena-de-confianza" data-ref-title="5.4 La cadena de confianza" -->
+
+## 5.4 La cadena de confianza
+
+<div class="cols middle wide-left">
+<div>
+<img class="fig" src="img/cadena_confianza.svg" alt="El navegador sube por la cadena: certificado de la web, CA intermedia y CA raíz">
+</div>
+<div>
+
+- El sistema y el navegador traen unas **150 CA raíz** de confianza.
+- La raíz firma a las **intermedias**, y estas a las webs.
+- La privada de la raíz está **desconectada**, en un HSM en una cámara acorazada.
+
+<div class="callout tip">Míralas: <code>certmgr.msc</code> en Windows, <code>/etc/ssl/certs/</code> en Linux, o en Firefox → Ajustes → Certificados.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#54-la-cadena-de-confianza" data-ref-title="5.4 Certificados raíz" -->
+
+## Instalar una raíz es confiar en todo lo que firme
+
+<div class="cols">
+<div class="callout case" style="margin-top: 0;">
+<b>Superfish (2015)</b>: portátiles Lenovo venían con un programa que instalaba <b>su propio certificado raíz</b> para meter publicidad en webs HTTPS. La clave privada era <b>la misma en todos</b> y se publicó: cualquiera podía <b>suplantar cualquier web</b> ante esos equipos.
+</div>
+<div class="callout" style="margin-top: 0;">
+<b>En las empresas</b> es habitual instalar una raíz <b>propia</b>: para la CA interna (servidores, Wi-Fi, VPN) o para que el cortafuegos inspeccione el HTTPS en busca de malware. Es legítimo si está en la <b>política de seguridad</b> y los usuarios lo saben.
+</div>
+</div>
+
+<div class="callout danger" style="margin-top: 30px;">No instales certificados raíz de <b>origen desconocido</b>: quien lo controle puede fabricar certificados falsos de <b>cualquier web</b> sin que el navegador avise.</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#55-lo-que-muestra-el-navegador" data-ref-title="5.5 Lo que muestra el navegador" -->
+
+## 5.5 Lo que dice el navegador
+
+<div class="cols middle">
+<div>
+<img class="fig" src="img/navegador.svg" alt="El icono de la izquierda muestra el certificado; si falla, aparece un aviso a pantalla completa">
+</div>
+<div>
+
+| Aviso | Qué significa |
+| :--- | :--- |
+| <span class="meh">Caducado</span> | Descuido del administrador (o fecha mal) |
+| <span class="bad">El nombre no coincide</span> | Error de configuración... o suplantación |
+| <span class="meh">CA desconocida / autofirmado</span> | Normal en routers y pruebas; sospechoso en una web pública |
+| <span class="bad">Revocado</span> | La CA lo anuló: robaron la clave |
+
+</div>
+</div>
+
+<div class="callout warning">El candado <b>no significa que la web sea honrada</b>: solo que la conexión está cifrada y hablas con el dueño de <b>ese</b> dominio. <code>bancosantandr-seguro.com</code> puede tener un certificado perfecto. <b>Lee bien el dominio</b>.</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#56-revocacion" data-ref-title="5.6 Revocación" -->
+
+## 5.6 Revocación: anular antes de tiempo
+
+<img class="fig" style="max-height: 300px;" src="img/revocacion.svg" alt="El navegador pregunta a la CA si el certificado sigue siendo válido">
+
+<div class="cols c3">
+<div class="card orange"><h4><span class="ms">list_alt</span> CRL</h4>La CA publica cada cierto tiempo la <b>lista</b> de números de serie anulados.</div>
+<div class="card orange"><h4><span class="ms">contact_support</span> OCSP</h4>El navegador <b>pregunta en el momento</b> por un certificado concreto.</div>
+<div class="card green"><h4><span class="ms">timer</span> Vida corta</h4>La tendencia: si caducan en semanas, revocar importa menos.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#57-formatos-de-fichero" data-ref-title="5.7 Formatos de fichero" -->
+
+## 5.7 Formatos de fichero
+
+<div class="cols c5">
+<div class="card green center"><span class="ms big-icon">description</span><code>.pem</code> <code>.crt</code><br>Certificado en <b>texto</b> (<code>BEGIN CERTIFICATE</code>). Linux, Apache, Nginx.</div>
+<div class="card green center"><span class="ms big-icon">data_object</span><code>.der</code> <code>.cer</code><br>Certificado en <b>binario</b>. Windows, Java.</div>
+<div class="card blue center"><span class="ms big-icon">outgoing_mail</span><code>.csr</code><br><b>Solicitud</b> que se envía a la CA.</div>
+<div class="card red center"><span class="ms big-icon">key</span><code>.key</code><br><b>Clave privada</b>. Secreta: permisos solo para el servicio.</div>
+<div class="card red center"><span class="ms big-icon">enhanced_encryption</span><code>.pfx</code> <code>.p12</code><br>Certificado <b>y clave privada</b> juntos, con contraseña.</div>
+</div>
+
+<div class="callout danger" style="margin-top: 28px;">El <code>.p12</code> es lo que exportas al hacer copia de tu certificado de la FNMT. Quien lo tenga y sepa la contraseña <b>firma como tú</b>.</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#58-certificados-personales-en-espana" data-ref-title="5.8 Certificados personales en España" -->
+
+## 5.8 Certificados personales en España
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">account_balance</span> FNMT</h4>Persona física. Se guarda en el navegador o como <code>.p12</code>. Hay que acreditarse una vez en una oficina o con el DNIe.</div>
+<div class="card blue"><h4><span class="ms">badge</span> DNI electrónico</h4>La privada está en el <b>chip</b>. Lector o NFC del móvil, y el PIN.</div>
+<div class="card blue"><h4><span class="ms">location_city</span> ACCV</h4>Generalitat Valenciana. En fichero o tarjeta. Habitual en la Comunitat.</div>
+</div>
+
+<div class="cols">
+<div class="callout tip"><b>AutoFirma</b> firma PDF y otros ficheros con tu certificado. <b>VALIDe</b> comprueba firmas y certificados.</div>
+<div class="callout"><b>Cl@ve no es un certificado</b>: te identifica con un PIN o una app, y la firma se hace con un certificado guardado en los servidores de la Administración.</div>
+</div>
+
+<div class="callout warning">Exporta tu certificado a un <code>.p12</code> con <b>contraseña robusta</b> y guárdalo en lugar seguro: si formateas sin copia, hay que pedirlo otra vez.</div>
+
+--
+
+<!-- .slide: data-ref="5.PKI.html#59-practica-con-openssl" data-ref-title="5.9 Práctica con OpenSSL" -->
+
+## 5.9 OpenSSL en la práctica
+
+<div class="cols middle" style="grid-template-columns: 1fr 4fr;">
+<img class="fig" style="max-height: 90px;" src="img/OpenSSL_logo.png" alt="Logo de OpenSSL">
+<p>La herramienta de línea de comandos más usada para trabajar con certificados. Viene en Linux y en Git para Windows.</p>
+</div>
+
+```bash
+# Ver el certificado de una web: a quién, quién lo firma y fechas
+openssl s_client -connect www.google.com:443 -servername www.google.com < /dev/null \
+  | openssl x509 -noout -subject -issuer -dates
+
+# Certificado autofirmado para pruebas (clave + certificado, 365 días)
+openssl req -x509 -newkey rsa:2048 -nodes -keyout servidor.key -out servidor.crt \
+  -days 365 -subj "/CN=intranet.local"
+
+# Ver su contenido
+openssl x509 -in servidor.crt -text -noout
+```
+
+--
+
+## Pregunta rápida: diagnostica el aviso
+
+<div class="quiz">
+
+1. Al entrar en `https://192.168.1.1` para configurar el router: «La conexión no es privada».
+2. La intranet funcionaba ayer y hoy dice «certificado caducado».
+3. En la Wi-Fi de un hotel, `https://www.gmail.com` muestra un certificado de «Hotel Firewall CA».
+4. Un compañero te pide el `.p12` de tu certificado para hacerte un trámite.
+
+</div>
+
+<div class="answer fragment"><b>1.</b> Certificado <b>autofirmado</b>: normal en un router; si es el tuyo, sigue. <b>2.</b> Se olvidó renovarlo: renovar y <b>automatizar</b>. <b>3.</b> <span class="bad">Peligro</span>: alguien intercepta el HTTPS. No sigas; usa datos móviles o una VPN. <b>4.</b> <b>No</b>: firmaría en tu nombre. Existen los apoderamientos.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="6 · En el día a día" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--orange-dark);">6</div>
+<h2>La criptografía en el día a día</h2>
+<p class="lead">En la práctica, las piezas siempre aparecen combinadas.</p>
+<div class="chips"><span>HTTPS y TLS 1.3</span><span>Secreto hacia adelante</span><span>Conjuntos de cifrado</span><span>Extremo a extremo</span><span>S/MIME y OpenPGP</span><span>Wi-Fi, VPN, SSH</span><span>Almacenamiento</span><span>Ransomware</span></div>
+<a class="notes-link" href="6.c_aplicaciones.html" style="color: var(--orange-dark);"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#61-https-navegar-de-forma-segura" data-ref-title="6.1 HTTPS" -->
+
+## 6.1 HTTP frente a HTTPS en una Wi-Fi pública
+
+<img class="fig" style="max-height: 440px;" src="img/http_vs_https.svg" alt="Con HTTP el intruso ve la contraseña; con HTTPS solo ve datos cifrados">
+
+<div class="callout"><b>HTTPS</b> = HTTP dentro de una conexión cifrada con <b>TLS</b>. Por costumbre se sigue diciendo «certificado <b>SSL</b>», el nombre antiguo.</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#la-negociacion-tls" data-ref-title="6.1 La negociación TLS" -->
+
+## La negociación TLS 1.3: toda la unidad en milisegundos
+
+<div class="cols middle" style="grid-template-columns: 1.6fr 1fr; gap: 18px;">
+<div>
+<img class="fig" style="max-height: 470px;" src="img/tls_pasos.svg" alt="Pasos de TLS 1.3: saludo con mezcla DH, respuesta con mezcla, certificado y firma, y datos cifrados">
+</div>
+<div>
+
+| Paso | Pieza |
+| :--- | :--- |
+| Acordar la clave | **ECDHE** (4.4) |
+| ¿Certificado del sitio? | **Cadena de confianza** (5) |
+| ¿Es su dueño? | **Firma** (4.6) |
+| Cifrar los datos | **AES-GCM** (2) |
+| Detectar cambios | Código de **GCM** (2.4) |
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#la-negociacion-tls" data-ref-title="6.1 El certificado es público; la prueba es la firma" -->
+
+## El certificado es público; la prueba es la firma
+
+<div class="chain">
+<div class="orange"><span class="ms">download</span>Cualquiera puede <b>descargar</b> el certificado de un servidor</div>
+<div class="arrow">→</div>
+<div class="orange"><span class="ms">theater_comedy</span>y <b>presentarlo</b> como suyo</div>
+<div class="arrow">→</div>
+<div class="green"><span class="ms">draw</span>pero no puede <b>firmar</b> la negociación sin la <b>privada</b></div>
+</div>
+
+<div class="callout key">La firma del servidor también frena el ataque de <b>intermediario</b> contra Diffie-Hellman: un intruso puede enviar su propia mezcla, pero no puede firmarla en nombre del servidor.</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#antes-de-tls-13-la-clave-viajaba-cifrada" data-ref-title="6.1 Secreto hacia adelante" -->
+
+## Antes de TLS 1.3: grabar hoy, abrir mañana
+
+<img class="fig" style="max-height: 420px;" src="img/tls_antes.svg" alt="Con RSA, robar la clave del servidor abre todo lo grabado; con DH efímero, no">
+
+<div class="cols">
+<div class="callout danger" style="margin-top: 0;"><b>TLS 1.2 con RSA</b>: la clave de sesión <b>viajaba</b> cerrada con la pública del servidor. Quien robe la privada años después abre <b>todo lo grabado</b>.</div>
+<div class="callout tip" style="margin-top: 0;"><b>Diffie-Hellman efímero</b>: la clave no viaja y los secretos se borran. Robar la privada no descifra el pasado: <b>secreto hacia adelante</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#antes-de-tls-13-la-clave-viajaba-cifrada" data-ref-title="6.1 Conjuntos de cifrado" -->
+
+## Cómo leer un conjunto de cifrado
+
+<div class="anatomy" style="font-size: 0.95em;">
+<span class="grey"><code>TLS</code><small>Protocolo</small></span>
+<span class="sep"><code>_</code></span>
+<span class="blue"><code>ECDHE</code><small>Acordar la clave (la E: <b>efímero</b>)</small></span>
+<span class="sep"><code>_</code></span>
+<span class="orange"><code>RSA</code><small>Firma del servidor</small></span>
+<span class="sep"><code>_WITH_</code></span>
+<span class="green"><code>AES_128_GCM</code><small>Cifrado de los datos</small></span>
+<span class="sep"><code>_</code></span>
+<span class="grey"><code>SHA256</code><small>Hash para derivar las claves</small></span>
+</div>
+
+| Conjunto | ¿Secreto hacia adelante? |
+| :--- | :---: |
+| `TLS_RSA_WITH_AES_128_GCM_SHA256` (TLS 1.2): la clave viaja | <span class="bad">No</span> |
+| `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256` (TLS 1.2) | <span class="ok">Sí</span> |
+| `TLS_AES_128_GCM_SHA256` (TLS 1.3): siempre ECDHE | <span class="ok">Sí</span> |
+
+<div class="callout tip">Configuración recomendada en un servidor: <b>TLS 1.3</b>, y TLS 1.2 solo con conjuntos <b>ECDHE</b>. Compruébalo con <b>SSL Labs</b>: una web bien configurada saca una <b>A</b>.</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#versiones" data-ref-title="6.1 Versiones de TLS" -->
+
+## Versiones de TLS
+
+<div class="cols c4">
+<div class="card red center"><span class="ms big-icon">cancel</span><b>SSL 2.0 y 3.0</b><br>Rotas</div>
+<div class="card red center"><span class="ms big-icon">cancel</span><b>TLS 1.0 y 1.1</b><br>Obsoletas: los navegadores ya no las admiten</div>
+<div class="card orange center"><span class="ms big-icon">check_circle</span><b>TLS 1.2</b><br>Válida solo con ECDHE o DHE</div>
+<div class="card green center"><span class="ms big-icon">verified</span><b>TLS 1.3</b><br>La recomendada: más rápida y siempre con secreto hacia adelante</div>
+</div>
+
+```bash
+openssl s_client -connect www.google.com:443 </dev/null 2>/dev/null | grep -E "group|^New"
+Negotiated TLS1.3 group: X25519MLKEM768
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+```
+
+<div class="callout warning"><b>HTTPS no oculta qué webs visitas</b>: el nombre del sitio se ve en el DNS y en el primer mensaje de TLS (<b>SNI</b>). El administrador de la red sabe a qué webs te conectas, aunque no vea el contenido.</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#62-mensajeria-cifrado-de-extremo-a-extremo" data-ref-title="6.2 Cifrado de extremo a extremo" -->
+
+## 6.2 Mensajería: ¿hasta el servidor o hasta el destinatario?
+
+<img class="fig" style="max-height: 400px;" src="img/e2e.svg" alt="En tránsito el servidor ve el mensaje en claro; de extremo a extremo solo reenvía datos cifrados">
+
+<div class="cols">
+<div class="callout tip" style="margin-top: 0;"><b>Código de seguridad de WhatsApp</b> (contacto → <i>Cifrado</i>): es la huella de las dos claves públicas. Si coincide en persona, nadie se ha colado en medio.</div>
+<div class="callout warning" style="margin-top: 0;">Las <b>copias de los chats</b> en Google Drive o iCloud sin cifrar no están protegidas. Actívalo en <i>Ajustes → Chats → Copia de seguridad</i>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#63-correo-electronico" data-ref-title="6.3 y 6.4 Correo y redes" -->
+
+## 6.3 Correo y 6.4 redes: las mismas piezas
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">mail</span> Correo</h4>
+
+- **Entre servidores**: TLS (casi todos).
+- **De extremo a extremo**: **S/MIME** (certificados de una CA, empresas) u **OpenPGP** (claves GPG). Para **firmar** y **cifrar**. Outlook y Thunderbird.
+
+</div>
+<div class="card orange"><h4><span class="ms">lan</span> Redes (UD5)</h4>
+
+- **WPA2**: AES; la clave sale de la contraseña.
+- **WPA3**: AES + acuerdo tipo Diffie-Hellman.
+- **VPN**: Diffie-Hellman, AES o ChaCha20, certificados.
+- **SSH**: lo mismo + claves públicas para entrar.
+
+</div>
+</div>
+
+```bash
+ssh-keygen -t ed25519           # ~/.ssh/id_ed25519 (privada) e id_ed25519.pub (pública)
+ssh-copy-id usuario@servidor    # copia la pública al servidor: ya no pide contraseña
+```
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#65-almacenamiento" data-ref-title="6.5 Almacenamiento" -->
+
+## 6.5 Los datos guardados
+
+<div class="cols c5">
+<div class="card blue center"><span class="ms big-icon">laptop</span><b>Discos</b><br>BitLocker, FileVault, LUKS</div>
+<div class="card blue center"><span class="ms big-icon">usb</span><b>Pendrives</b><br>BitLocker To Go, VeraCrypt</div>
+<div class="card blue center"><span class="ms big-icon">backup</span><b>Copias</b><br>AES en el programa de copias</div>
+<div class="card orange center"><span class="ms big-icon">cloud</span><b>Nube</b><br>El proveedor <b>tiene las claves</b></div>
+<div class="card green center"><span class="ms big-icon">password</span><b>Contraseñas</b><br>Hash con sal (bcrypt, Argon2)</div>
+</div>
+
+<div class="callout warning" style="margin-top: 28px;">En la nube, el proveedor cifra sus discos pero <b>puede leer los datos</b>. Para impedirlo: <b>cifrar antes de subir</b> (Cryptomator, rclone con cifrado) o servicios con cifrado del lado del cliente (MEGA, Proton Drive).</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#66-la-criptografia-usada-para-atacar-el-ransomware" data-ref-title="6.6 Ransomware" -->
+
+## 6.6 La criptografía usada para atacar: ransomware
+
+<div class="chain">
+<div class="orange"><span class="ms">vpn_key</span>El atacante guarda su <b>privada</b>; la <b>pública</b> va en el malware</div>
+<div class="arrow">→</div>
+<div class="orange"><span class="ms">lock</span>Cifra cada fichero con una clave <b>AES</b> aleatoria</div>
+<div class="arrow">→</div>
+<div class="orange"><span class="ms">enhanced_encryption</span>Cierra cada clave AES con la <b>pública</b> y borra la original</div>
+<div class="arrow">→</div>
+<div class="orange"><span class="ms">payments</span>Solo la <b>privada</b> del atacante las abre: rescate</div>
+</div>
+
+<div class="cols">
+<div class="callout danger">Es el <b>cifrado híbrido</b> (4.5) bien usado: <b>no hay forma de descifrar sin pagar</b>, salvo que el malware tenga un fallo.</div>
+<div class="callout tip">La defensa real: <b>copias de seguridad desconectadas</b> (UD2). Casos: WannaCry y el Ayuntamiento de Jerez.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.c_aplicaciones.html#67-resumen" data-ref-title="6.7 Resumen" -->
+
+## 6.7 ¿Qué piezas usa cada servicio?
+
+| Servicio | Simétrico | Hash | Asimétrico | Certificados |
+| :--- | :---: | :---: | :---: | :---: |
+| HTTPS | <span class="ok">✔</span> | <span class="ok">✔</span> | <span class="ok">✔</span> | <span class="ok">✔</span> |
+| WhatsApp, Signal | <span class="ok">✔</span> | <span class="ok">✔</span> | <span class="ok">✔</span> | |
+| Correo S/MIME | <span class="ok">✔</span> | <span class="ok">✔</span> | <span class="ok">✔</span> | <span class="ok">✔</span> |
+| GPG, SSH | <span class="ok">✔</span> | <span class="ok">✔</span> | <span class="ok">✔</span> | |
+| Wi-Fi WPA2/WPA3 | <span class="ok">✔</span> | <span class="ok">✔</span> | WPA3 | Wi-Fi de empresa |
+| Disco cifrado | <span class="ok">✔</span> | <span class="ok">✔</span> | | |
+| DNI electrónico | | <span class="ok">✔</span> | <span class="ok">✔</span> | <span class="ok">✔</span> |
+
+--
+
+## Pregunta rápida
+
+<div class="quiz">
+
+¿Qué piezas intervienen y para qué?
+
+1. Haces la declaración de la renta con tu certificado de la FNMT.
+2. Descargas una actualización de Firefox en Linux con `apt`.
+
+</div>
+
+<div class="answer fragment"><b>1.</b> <b>HTTPS</b> con la Agencia Tributaria (certificado del servidor, Diffie-Hellman y AES). Tu certificado te <b>identifica</b> y <b>firma</b> la declaración con tu privada, sobre el <b>hash</b> del documento. <b>2.</b> <code>apt</code> comprueba la <b>firma</b> de la lista de paquetes con la pública de la distribución, y que el <b>hash</b> de cada paquete coincide con esa lista.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="7 · Ordenadores cuánticos" data-background-gradient="linear-gradient(135deg, #546e7a 0%, #37474f 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #37474f;">7</div>
+<h2>Criptografía y ordenadores cuánticos</h2>
+<p class="lead">Un reto que ya hay que tener en cuenta hoy.</p>
+<div class="chips"><span>Cúbits</span><span>Shor y Grover</span><span>Guardar ahora, descifrar después</span><span>ML-KEM</span><span>ML-DSA</span><span>Modo híbrido</span></div>
+<a class="notes-link" href="7.c_cuantica.html" style="color: #37474f;"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="7.c_cuantica.html#71-que-es-un-ordenador-cuantico" data-ref-title="7.1 Qué es un ordenador cuántico" -->
+
+## 7.1 Qué es un ordenador cuántico
+
+<div class="cols middle">
+<div>
+<img class="fig photo" style="max-height: 400px;" src="img/foto_ordenador_cuantico.jpg" alt="IBM Quantum System One">
+<p class="credit">IBM Quantum System One, enfriado casi al cero absoluto. Foto: IBM Research, CC BY 2.0</p>
+</div>
+<div>
+
+- Trabaja con **cúbits**: combinaciones de 0 y 1 a la vez. Explora muchas posibilidades a la vez.
+- **No es más rápido para todo**: solo para ciertos problemas... y uno es justo el del cifrado asimétrico.
+
+<div class="big-nums">
+<div class="green"><b>≈ 1.000</b>cúbits hoy, con muchos errores</div>
+<div class="orange"><b>≈ 1 M</b>cúbits buenos para romper RSA-2048</div>
+</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="7.c_cuantica.html#72-que-algoritmos-estan-en-peligro" data-ref-title="7.2 Qué algoritmos están en peligro" -->
+
+## 7.2 ¿Qué caería?
+
+<img class="fig" style="max-height: 340px;" src="img/cuantica.svg" alt="El cifrado asimétrico caería; el simétrico y los hash aguantan con claves más largas">
+
+<div class="cols c3">
+<div class="card red"><h4>RSA, ECC, Diffie-Hellman</h4>Se rompen (algoritmo de <b>Shor</b>). Hay que sustituirlos.</div>
+<div class="card orange"><h4>AES-128</h4>Pierde la mitad de su fuerza (<b>Grover</b>). Usar AES-256.</div>
+<div class="card green"><h4>AES-256, SHA-256, SHA-3</h4>Siguen siendo seguros.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="7.c_cuantica.html#73-guardar-ahora-descifrar-despues" data-ref-title="7.3 Guardar ahora, descifrar después" -->
+
+## 7.3 Guardar ahora, descifrar después
+
+<img class="fig" style="max-height: 340px;" src="img/harvest.svg" alt="Lo que se captura hoy cifrado con RSA o ECC se podrá descifrar en el futuro">
+
+<div class="callout danger">Un servicio de espionaje puede <b>grabar hoy</b> comunicaciones cifradas y guardarlas hasta tener un ordenador cuántico. Historiales médicos, secretos industriales o de defensa deben protegerse <b>ya</b>.</div>
+
+<div class="callout">El <b>secreto hacia adelante</b> no basta: un ordenador cuántico rompería el propio Diffie-Hellman a partir de las mezclas grabadas.</div>
+
+--
+
+<!-- .slide: data-ref="7.c_cuantica.html#74-criptografia-post-cuantica" data-ref-title="7.4 Criptografía post-cuántica" -->
+
+## 7.4 Criptografía post-cuántica
+
+<div class="cols">
+<div>
+
+Algoritmos nuevos, en ordenadores normales, que **resisten** a los cuánticos. Estándares del **NIST** (agosto de 2024):
+
+| Estándar | Sustituye a |
+| :--- | :--- |
+| **ML-KEM** (Kyber) | Diffie-Hellman y cifrado RSA |
+| **ML-DSA** (Dilithium) | Firmas RSA y ECC |
+| **SLH-DSA** (SPHINCS+) | Firmas, solo con hash |
+
+</div>
+<div>
+
+### Ya se usan, en modo **híbrido**
+
+- <span class="ms" style="color: var(--green);">language</span> Chrome, Firefox, Cloudflare: `X25519MLKEM768`
+- <span class="ms" style="color: var(--green);">chat</span> Signal (2023) e iMessage (2024)
+- <span class="ms" style="color: var(--green);">terminal</span> OpenSSH 10 (2025), por defecto
+
+<div class="callout tip">Qué hacer hoy: <b>AES-256</b> para datos que duran, <b>actualizar</b> todo e <b>inventariar</b> dónde se usa RSA y ECC.</div>
+
+</div>
+</div>
+
+<div class="callout"><b>Criptografía cuántica</b> no es lo mismo: envía la clave en fotones por fibra dedicada. Solo en enlaces concretos; Internet se protegerá con la <b>post-cuántica</b>.</div>
+
+--
+
+<!-- .slide: data-ref="7.c_cuantica.html#74-criptografia-post-cuantica" data-ref-title="Ejercicio 1: ¿Hay que preocuparse?" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+¿Qué riesgo hay frente a un futuro ordenador cuántico?
+
+1. Un pendrive con BitLocker (AES-128) con fotos de las vacaciones.
+2. Un hospital envía historiales a otro por una VPN antigua con RSA.
+3. Un contrato firmado hoy con RSA que debe valer 30 años.
+
+</div>
+
+<div class="answer fragment"><b>1.</b> <b>Bajo</b>: AES-128 resiste razonablemente y las fotos no son secretas a tan largo plazo. <b>2.</b> <b>Alto</b>: se puede grabar hoy y descifrar mañana, y los historiales son sensibles toda la vida. Hace falta una VPN post-cuántica o híbrida. <b>3.</b> <b>Medio</b>: la firma se podría falsificar en el futuro; habrá que renovarla con algoritmos post-cuánticos.</div>
+
+--
+
+## Ideas clave de la unidad
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">key</span> Simétrico</h4>Una clave, rápido: AES-256-GCM para discos, ficheros y conexiones.</div>
+<div class="card green"><h4><span class="ms">fingerprint</span> Hash</h4>La huella: integridad y contraseñas (con sal y lento).</div>
+<div class="card orange"><h4><span class="ms">vpn_key</span> Asimétrico</h4>Pública y privada: acordar claves y firmar.</div>
+<div class="card blue"><h4><span class="ms">workspace_premium</span> Certificados</h4>Una CA garantiza de quién es cada clave pública.</div>
+<div class="card orange"><h4><span class="ms">lock</span> HTTPS</h4>Todo junto. El candado no garantiza que la web sea honrada.</div>
+<div class="card grey"><h4><span class="ms">blur_on</span> Cuántica</h4>RSA y ECC caerán: post-cuántica y AES-256.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Fin" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--orange-dark);"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Fin de la UD3</h2>
+<p class="lead">Cifrar, resumir, firmar y certificar: con estas cuatro piezas se protege casi todo lo que viaja o se guarda.</p>
+<a class="notes-link" href="index.html" style="color: var(--orange-dark);"><span class="ms">menu_book</span> Volver a los apuntes</a>
+<a class="notes-link" href="intro_simetrico_hash.slides.html" style="color: var(--orange-dark);"><span class="ms">replay</span> Parte 1</a>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/slides.js"></script>
+<script src="js/cripto_demos.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Cifrar y descifrar un mensaje">
+<title>Cifrar y descifrar un mensaje</title>
+<defs><marker id="m0288d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker><marker id="m43a047" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#43a047"/></marker><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker></defs>
+<rect x="1" y="1" width="958" height="398" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Cifrar y descifrar un mensaje</text>
+<circle cx="80" cy="93.0" r="13.0" fill="#0288d1"/>
+<path d="M56.0,140.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#0288d1"/>
+<text x="80" y="158.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Ana</text>
+<text x="80" y="174.0" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">emisora</text>
+<path d="M160,96 h42 l14,14 v56 h-56 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M202,96 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="169" y1="112.0" x2="193" y2="112.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="169" y1="122.22222222222223" x2="207" y2="122.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="169" y1="132.44444444444446" x2="197" y2="132.44444444444446" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="169" y1="142.66666666666666" x2="207" y2="142.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="169" y1="152.88888888888889" x2="207" y2="152.88888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<text x="188.0" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Texto en claro</text>
+<text x="188.0" y="202" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">"Nos vemos a las 5"</text>
+<path d="M222,131 L300,131" fill="none" stroke="#0288d1" stroke-width="3.5" marker-end="url(#m0288d1)"/>
+<rect x="306" y="86" width="120" height="90" rx="12" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
+<text x="366" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#0288d1">Cifrar</text>
+<g transform="translate(336,146) rotate(0) scale(0.9)"><circle cx="0" cy="0" r="11" fill="#0288d1"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#0288d1"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#0288d1"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#0288d1"/></g>
+<text x="366" y="196" text-anchor="middle" font-size="12" font-weight="600" fill="#0288d1">algoritmo + clave</text>
+<path d="M430,131 L470,131" fill="none" stroke="#0288d1" stroke-width="3.5" marker-end="url(#m0288d1)"/>
+<path d="M476,96 h42 l14,14 v56 h-56 Z" fill="#ffffff" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<path d="M518,96 v14 h14" fill="none" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<line x1="485" y1="112.0" x2="492" y2="112.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="495" y1="112.0" x2="502" y2="112.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="485" y1="122.22222222222223" x2="488" y2="122.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="494" y1="122.22222222222223" x2="497" y2="122.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="500" y1="122.22222222222223" x2="505" y2="122.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="509" y1="122.22222222222223" x2="515" y2="122.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="485" y1="132.44444444444446" x2="490" y2="132.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="496" y1="132.44444444444446" x2="503" y2="132.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="509" y1="132.44444444444446" x2="512" y2="132.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="518" y1="132.44444444444446" x2="523" y2="132.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="485" y1="142.66666666666666" x2="493" y2="142.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="496" y1="142.66666666666666" x2="499" y2="142.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="505" y1="142.66666666666666" x2="508" y2="142.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="511" y1="142.66666666666666" x2="520" y2="142.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="485" y1="152.88888888888889" x2="488" y2="152.88888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="491" y1="152.88888888888889" x2="494" y2="152.88888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="498" y1="152.88888888888889" x2="506" y2="152.88888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="509" y1="152.88888888888889" x2="517" y2="152.88888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<text x="504.0" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Texto cifrado</text>
+<text x="504.0" y="202" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">"Xq7#Lp9!aZ..."</text>
+<path d="M538,131 L616,131" fill="none" stroke="#43a047" stroke-width="3.5" marker-end="url(#m43a047)"/>
+<rect x="622" y="86" width="120" height="90" rx="12" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<text x="682" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#43a047">Descifrar</text>
+<g transform="translate(652,146) rotate(0) scale(0.9)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="682" y="196" text-anchor="middle" font-size="12" font-weight="600" fill="#43a047">algoritmo + clave</text>
+<path d="M746,131 L786,131" fill="none" stroke="#43a047" stroke-width="3.5" marker-end="url(#m43a047)"/>
+<path d="M792,96 h42 l14,14 v56 h-56 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M834,96 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="801" y1="112.0" x2="825" y2="112.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="801" y1="122.22222222222223" x2="839" y2="122.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="801" y1="132.44444444444446" x2="829" y2="132.44444444444446" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="801" y1="142.66666666666666" x2="839" y2="142.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="801" y1="152.88888888888889" x2="839" y2="152.88888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<text x="820.0" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Texto en claro</text>
+<text x="820.0" y="202" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">"Nos vemos a las 5"</text>
+<circle cx="900" cy="93.0" r="13.0" fill="#43a047"/>
+<path d="M876.0,140.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#43a047"/>
+<text x="900" y="158.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Bea</text>
+<text x="900" y="174.0" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">receptora</text>
+<rect x="380" y="262" width="340" height="110" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5"/>
+<circle cx="430" cy="293.0" r="13.0" fill="#263238"/>
+<path d="M406.0,340.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#263238"/>
+<text x="430" y="358.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Intruso</text>
+<rect x="409.2" y="284.55" width="41.6" height="4.55" rx="2" fill="#263238"/>
+<rect x="417.65" y="272.85" width="24.7" height="13.0" rx="3.9" fill="#263238"/>
+<rect x="418.95" y="292.35" width="9.75" height="5.8500000000000005" rx="2" fill="#ffffff"/>
+<rect x="431.3" y="292.35" width="9.75" height="5.8500000000000005" rx="2" fill="#ffffff"/>
+<path d="M506,252 C500,270 480,270 470,282" fill="none" stroke="#90a4ae" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#m90a4ae)"/>
+<text x="590" y="302.0" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Ve el texto cifrado,</text>
+<text x="590" y="319.55" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">pero sin la clave</text>
+<text x="590" y="337.1" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">no entiende nada</text>
+</svg>

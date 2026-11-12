@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Un certificado digital es como un DNI">
+<title>Un certificado digital es como un DNI</title>
+<defs></defs>
+<rect x="1" y="1" width="958" height="378" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Un certificado digital es como un DNI</text>
+<text x="240" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#546e7a">DNI</text>
+<rect x="70" y="96" width="340" height="210" rx="14" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
+<rect x="70" y="96" width="340" height="34" rx="14" fill="#0288d1"/><rect x="70" y="116" width="340" height="14" fill="#0288d1"/>
+<text x="240" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">DOCUMENTO NACIONAL DE IDENTIDAD</text>
+<rect x="88" y="146" width="80" height="100" rx="6" fill="#ffffff" stroke="#546e7a" stroke-width="1.5"/>
+<circle cx="128" cy="180" r="18" fill="#90a4ae"/>
+<path d="M98,242 a30,24 0 0 1 60,0 Z" fill="#90a4ae"/>
+<text x="186" y="160" text-anchor="start" font-size="10" font-weight="600" fill="#546e7a">Nombre</text>
+<text x="186" y="176" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Bea García</text>
+<text x="186" y="194" text-anchor="start" font-size="10" font-weight="600" fill="#546e7a">Expedido por</text>
+<text x="186" y="210" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Policía Nacional</text>
+<text x="186" y="228" text-anchor="start" font-size="10" font-weight="600" fill="#546e7a">Válido hasta</text>
+<text x="186" y="244" text-anchor="start" font-size="13" font-weight="700" fill="#263238">12-03-2031</text>
+<path d="M100,282 c10,-16 18,8 28,-6 s14,12 24,-2" fill="none" stroke="#0288d1" stroke-width="2.5"/>
+<circle cx="360" cy="268" r="24" fill="none" stroke="#0288d1" stroke-width="2"/>
+<text x="360" y="273" text-anchor="middle" font-size="10" font-weight="700" fill="#0288d1">sello</text>
+<text x="240" y="334" text-anchor="middle" font-size="13" font-weight="600" fill="#0288d1">Lo hace creíble: lo firma la Policía</text>
+<text x="720" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#546e7a">Certificado digital (X.509)</text>
+<rect x="550" y="96" width="340" height="210" rx="14" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<rect x="550" y="96" width="340" height="34" rx="14" fill="#43a047"/><rect x="550" y="116" width="340" height="14" fill="#43a047"/>
+<text x="720" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">CERTIFICADO</text>
+<text x="568" y="150" text-anchor="start" font-size="10" font-weight="600" fill="#546e7a">Titular</text>
+<text x="568" y="166" text-anchor="start" font-size="13" font-weight="700" fill="#263238">www.banco.es</text>
+<text x="568" y="184" text-anchor="start" font-size="10" font-weight="600" fill="#546e7a">Emitido por (CA)</text>
+<text x="568" y="200" text-anchor="start" font-size="13" font-weight="700" fill="#263238">Let's Encrypt</text>
+<text x="568" y="218" text-anchor="start" font-size="10" font-weight="600" fill="#546e7a">Válido</text>
+<text x="568" y="234" text-anchor="start" font-size="13" font-weight="700" fill="#263238">01-09-2026 a 30-11-2026</text>
+<text x="568" y="254" text-anchor="start" font-size="10" font-weight="600" fill="#546e7a">Clave pública del titular</text>
+<g transform="translate(586,276) rotate(0) scale(0.8)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<rect x="760" y="232" width="112" height="56" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="816" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#c62828">Firma de</text>
+<text x="816" y="272" text-anchor="middle" font-size="11" font-weight="700" fill="#c62828">la CA</text>
+<text x="720" y="334" text-anchor="middle" font-size="13" font-weight="600" fill="#43a047">Lo hace creíble: lo firma una autoridad de certificación</text>
+<text x="480" y="364" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">Los dos unen una identidad (persona, web) con algo que la demuestra (foto, clave pública)</text>
+</svg>

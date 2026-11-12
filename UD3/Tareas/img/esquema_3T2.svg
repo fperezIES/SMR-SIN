@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Tarea 3.T2: intercambio de claves, cifrado y firma con GnuPG">
+<title>Tarea 3.T2: intercambio de claves, cifrado y firma con GnuPG</title>
+<defs><marker id="m0288d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker><marker id="mef6c00" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker></defs>
+<rect x="1" y="1" width="998" height="558" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="500.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Tarea 3.T2: intercambio de claves, cifrado y firma con GnuPG</text>
+<circle cx="120" cy="89.0" r="13.0" fill="#0288d1"/>
+<path d="M96.0,136.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#0288d1"/>
+<text x="120" y="154.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Tú</text>
+<text x="120" y="170.0" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">pc-tuapellido</text>
+<circle cx="880" cy="89.0" r="13.0" fill="#43a047"/>
+<path d="M856.0,136.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#43a047"/>
+<text x="880" y="154.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Tu compañero/a</text>
+<text x="880" y="170.0" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">o el profesor</text>
+<rect x="40" y="186" width="170" height="108" rx="10" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="125" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#0288d1">Tu llavero</text>
+<g transform="translate(60,234) rotate(0) scale(0.8)"><circle cx="0" cy="0" r="11" fill="#0288d1"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#0288d1"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#0288d1"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#0288d1"/></g>
+<text x="110" y="238" text-anchor="start" font-size="12" font-weight="600" fill="#263238">tu privada</text>
+<g transform="translate(60,270) rotate(0) scale(0.8)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="110" y="274" text-anchor="start" font-size="12" font-weight="600" fill="#263238">su pública</text>
+<rect x="790" y="186" width="170" height="108" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+<text x="875" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#43a047">Su llavero</text>
+<g transform="translate(810,234) rotate(0) scale(0.8)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="860" y="238" text-anchor="start" font-size="12" font-weight="600" fill="#263238">su privada</text>
+<g transform="translate(810,270) rotate(0) scale(0.8)"><circle cx="0" cy="0" r="11" fill="#0288d1"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#0288d1"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#0288d1"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#0288d1"/></g>
+<text x="860" y="274" text-anchor="start" font-size="12" font-weight="600" fill="#263238">tu pública</text>
+<circle cx="500" cy="92" r="14" fill="#546e7a"/>
+<text x="500" y="97.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text>
+<text x="500" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Os pasáis las claves públicas (.asc)</text>
+<text x="500" y="142" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">por correo, chat o USB: no son secretas</text>
+<path d="M250,160 L750,160" fill="none" stroke="#90a4ae" stroke-width="3" marker-end="url(#m90a4ae)"/>
+<path d="M750,172 L250,172" fill="none" stroke="#90a4ae" stroke-width="3" marker-end="url(#m90a4ae)"/>
+<circle cx="500" cy="208" r="14" fill="#546e7a"/>
+<text x="500" y="213.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text>
+<text x="500" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Comprobáis la huella en persona</text>
+<path d="M435.2,263.68 a4.800000000000001,5.5200000000000005 0 1 1 9.600000000000001,0" fill="none" stroke="#546e7a" stroke-width="1.92" stroke-linecap="round" stroke-dasharray="10.560000000000002 1.9200000000000004"/>
+<path d="M431.2,265.08 a8.8,10.12 0 1 1 17.6,0" fill="none" stroke="#546e7a" stroke-width="1.92" stroke-linecap="round" stroke-dasharray="19.360000000000003 7.920000000000001"/>
+<path d="M427.2,266.48 a12.8,14.719999999999999 0 1 1 25.6,0" fill="none" stroke="#546e7a" stroke-width="1.92" stroke-linecap="round" stroke-dasharray="28.160000000000004 5.120000000000001"/>
+<path d="M423.2,267.88 a16.8,19.32 0 1 1 33.6,0" fill="none" stroke="#546e7a" stroke-width="1.92" stroke-linecap="round" stroke-dasharray="36.96000000000001 15.120000000000001"/>
+<rect x="462" y="252" width="140" height="26" rx="6" fill="#ffffff" stroke="#546e7a" stroke-width="1.2"/>
+<text x="532" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">BC3E 1C5B 5B66 ...</text>
+<text x="500" y="296" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">y firmáis la clave del otro (--sign-key)</text>
+<rect x="40" y="330" width="450" height="200" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<circle cx="66" cy="356" r="14" fill="#ef6c00"/>
+<text x="66" y="361.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text>
+<text x="88" y="361" text-anchor="start" font-size="15" font-weight="700" fill="#ef6c00">Cifrar para tu compañero/a</text>
+<path d="M70,392 h36 l14,14 v48 h-50 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M106,392 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="79" y1="408.0" x2="97" y2="408.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="79" y1="416.44444444444446" x2="111" y2="416.44444444444446" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="79" y1="424.8888888888889" x2="101" y2="424.8888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="79" y1="433.3333333333333" x2="111" y2="433.3333333333333" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="79" y1="441.77777777777777" x2="111" y2="441.77777777777777" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(140,420) rotate(0) scale(0.7)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="156" y="448" text-anchor="middle" font-size="11" font-weight="600" fill="#43a047">su pública</text>
+<path d="M190,422 L240,422" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#mef6c00)"/>
+<path d="M252,392 h36 l14,14 v48 h-50 Z" fill="#ffffff" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<path d="M288,392 v14 h14" fill="none" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<line x1="261" y1="408.0" x2="264" y2="408.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="269" y1="408.0" x2="274" y2="408.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="261" y1="416.44444444444446" x2="265" y2="416.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="268" y1="416.44444444444446" x2="272" y2="416.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="275" y1="416.44444444444446" x2="281" y2="416.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="284" y1="416.44444444444446" x2="288" y2="416.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="261" y1="424.8888888888889" x2="267" y2="424.8888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="272" y1="424.8888888888889" x2="281" y2="424.8888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="286" y1="424.8888888888889" x2="293" y2="424.8888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="261" y1="433.3333333333333" x2="265" y2="433.3333333333333" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="271" y1="433.3333333333333" x2="277" y2="433.3333333333333" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="283" y1="433.3333333333333" x2="287" y2="433.3333333333333" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="261" y1="441.77777777777777" x2="268" y2="441.77777777777777" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="273" y1="441.77777777777777" x2="277" y2="441.77777777777777" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="281" y1="441.77777777777777" x2="288" y2="441.77777777777777" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<path d="M314,422 L364,422" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#mef6c00)"/>
+<g transform="translate(376,420) rotate(0) scale(0.7)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="392" y="448" text-anchor="middle" font-size="11" font-weight="600" fill="#43a047">su privada</text>
+<text x="265" y="492" text-anchor="middle" font-size="11.5" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">gpg -e -a -r su@correo -o para_el.asc fichero</text>
+<text x="265" y="512" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">Solo puede leerlo quien tiene la privada que hace pareja</text>
+<rect x="510" y="330" width="450" height="200" rx="12" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
+<circle cx="536" cy="356" r="14" fill="#0288d1"/>
+<text x="536" y="361.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text>
+<text x="558" y="361" text-anchor="start" font-size="15" font-weight="700" fill="#0288d1">Firmar para que sepa que eres tú</text>
+<path d="M540,392 h36 l14,14 v48 h-50 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M576,392 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="549" y1="408.0" x2="567" y2="408.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="549" y1="416.44444444444446" x2="581" y2="416.44444444444446" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="549" y1="424.8888888888889" x2="571" y2="424.8888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="549" y1="433.3333333333333" x2="581" y2="433.3333333333333" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="549" y1="441.77777777777777" x2="581" y2="441.77777777777777" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(610,420) rotate(0) scale(0.7)"><circle cx="0" cy="0" r="11" fill="#0288d1"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#0288d1"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#0288d1"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#0288d1"/></g>
+<text x="626" y="448" text-anchor="middle" font-size="11" font-weight="600" fill="#0288d1">tu privada</text>
+<path d="M660,422 L710,422" fill="none" stroke="#0288d1" stroke-width="3" marker-end="url(#m0288d1)"/>
+<path d="M722,392 h36 l14,14 v48 h-50 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M758,392 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="731" y1="408.0" x2="749" y2="408.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="731" y1="416.44444444444446" x2="763" y2="416.44444444444446" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="731" y1="424.8888888888889" x2="753" y2="424.8888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="731" y1="433.3333333333333" x2="763" y2="433.3333333333333" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="731" y1="441.77777777777777" x2="763" y2="441.77777777777777" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<path d="M754,440 q8,-14 14,0 q6,12 12,-4" fill="none" stroke="#0288d1" stroke-width="3" stroke-linecap="round"/>
+<path d="M784,422 L834,422" fill="none" stroke="#0288d1" stroke-width="3" marker-end="url(#m0288d1)"/>
+<g transform="translate(846,420) rotate(0) scale(0.7)"><circle cx="0" cy="0" r="11" fill="#0288d1"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#0288d1"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#0288d1"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#0288d1"/></g>
+<text x="862" y="448" text-anchor="middle" font-size="11" font-weight="600" fill="#0288d1">tu pública</text>
+<text x="735" y="492" text-anchor="middle" font-size="11.5" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">gpg --clearsign -o firmado.asc fichero</text>
+<text x="735" y="512" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">Se lee igual; si cambia una letra: Firma INCORRECTA</text>
+</svg>

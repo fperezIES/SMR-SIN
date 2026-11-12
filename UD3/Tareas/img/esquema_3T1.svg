@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Tarea 3.T1: tres problemas de la clínica y su herramienta">
+<title>Tarea 3.T1: tres problemas de la clínica y su herramienta</title>
+<defs><marker id="m43a047" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#43a047"/></marker><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker><marker id="mef6c00" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker></defs>
+<rect x="1" y="1" width="998" height="558" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="500.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Tarea 3.T1: tres problemas de la clínica y su herramienta</text>
+<rect x="20" y="62" width="300" height="470" rx="12" fill="#f7f9fa" stroke="#0288d1" stroke-width="2"/>
+<circle cx="46" cy="90" r="14" fill="#0288d1"/>
+<text x="46" y="95.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="88" text-anchor="start" font-size="15" font-weight="700" fill="#0288d1">Integridad</text>
+<text x="68" y="106" text-anchor="start" font-size="12" font-weight="500" fill="#546e7a">¿Han cambiado los ficheros?</text>
+<rect x="350" y="62" width="300" height="470" rx="12" fill="#f7f9fa" stroke="#ef6c00" stroke-width="2"/>
+<circle cx="376" cy="90" r="14" fill="#ef6c00"/>
+<text x="376" y="95.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text>
+<text x="398" y="88" text-anchor="start" font-size="15" font-weight="700" fill="#ef6c00">Confidencialidad al enviar</text>
+<text x="398" y="106" text-anchor="start" font-size="12" font-weight="500" fill="#546e7a">Un informe por correo</text>
+<rect x="680" y="62" width="300" height="470" rx="12" fill="#f7f9fa" stroke="#43a047" stroke-width="2"/>
+<circle cx="706" cy="90" r="14" fill="#43a047"/>
+<text x="706" y="95.4" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text>
+<text x="728" y="88" text-anchor="start" font-size="15" font-weight="700" fill="#43a047">Confidencialidad al guardar</text>
+<text x="728" y="106" text-anchor="start" font-size="12" font-weight="500" fill="#546e7a">Historias en un pendrive</text>
+<path d="M42,134 h32 l14,14 v44 h-46 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M74,134 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="51" y1="150.0" x2="65" y2="150.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="51" y1="157.55555555555554" x2="79" y2="157.55555555555554" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="51" y1="165.11111111111111" x2="69" y2="165.11111111111111" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="51" y1="172.66666666666666" x2="79" y2="172.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="51" y1="180.22222222222223" x2="79" y2="180.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<path d="M76,140 h32 l14,14 v44 h-46 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M108,140 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="85" y1="156.0" x2="99" y2="156.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="85" y1="163.55555555555554" x2="113" y2="163.55555555555554" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="85" y1="171.11111111111111" x2="103" y2="171.11111111111111" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="85" y1="178.66666666666666" x2="113" y2="178.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="85" y1="186.22222222222223" x2="113" y2="186.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<path d="M110,146 h32 l14,14 v44 h-46 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M142,146 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="119" y1="162.0" x2="133" y2="162.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="119" y1="169.55555555555554" x2="147" y2="169.55555555555554" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="119" y1="177.11111111111111" x2="137" y2="177.11111111111111" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="119" y1="184.66666666666666" x2="147" y2="184.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="119" y1="192.22222222222223" x2="147" y2="192.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<text x="100" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">presupuestos</text>
+<path d="M206,134 h48 l14,14 v60 h-62 Z" fill="#e1f5fe" stroke="#0288d1" stroke-width="2" stroke-linejoin="round"/>
+<path d="M254,134 v14 h14" fill="none" stroke="#0288d1" stroke-width="2" stroke-linejoin="round"/>
+<text x="237.0" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">SHA256</text>
+<text x="237.0" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">SUMS</text>
+<text x="237" y="226" text-anchor="middle" font-size="11" font-weight="500" fill="#0288d1">hashes publicados</text>
+<path d="M170,250 v26" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<rect x="36" y="284" width="268" height="120" rx="6" fill="#263238" stroke="#263238" stroke-width="1"/>
+<text x="46" y="304" text-anchor="start" font-size="11.5" font-weight="600" fill="#ffffff" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">$ sha256sum -c SHA256SUMS</text>
+<text x="46" y="321" text-anchor="start" font-size="11.5" font-weight="600" fill="#81c784" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">presupuesto_01.txt: OK</text>
+<text x="46" y="338" text-anchor="start" font-size="11.5" font-weight="600" fill="#81c784" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">presupuesto_02.txt: OK</text>
+<text x="46" y="355" text-anchor="start" font-size="11.5" font-weight="600" fill="#81c784" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">presupuesto_03.txt: OK</text>
+<text x="46" y="372" text-anchor="start" font-size="11.5" font-weight="600" fill="#ef9a9a" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">presupuesto_04.txt: FAILED</text>
+<text x="46" y="389" text-anchor="start" font-size="11.5" font-weight="600" fill="#81c784" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">presupuesto_05.txt: OK</text>
+<circle cx="284" cy="365" r="11" fill="#c62828"/>
+<path d="M279,360 l10,10 M289,360 l-10,10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+<text x="170" y="428.0" text-anchor="middle" font-size="12" font-weight="600" fill="#263238">Si un solo byte cambia,</text>
+<text x="170" y="444.2" text-anchor="middle" font-size="12" font-weight="600" fill="#263238">el hash ya no coincide</text>
+<path d="M164.0,494.1 a6.0,6.8999999999999995 0 1 1 12.0,0" fill="none" stroke="#0288d1" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="13.200000000000001 2.4000000000000004"/>
+<path d="M159.0,495.85 a11.0,12.649999999999999 0 1 1 22.0,0" fill="none" stroke="#0288d1" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="24.200000000000003 9.9"/>
+<path d="M154.0,497.6 a16.0,18.4 0 1 1 32.0,0" fill="none" stroke="#0288d1" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="35.2 6.4"/>
+<path d="M149.0,499.35 a21.0,24.15 0 1 1 42.0,0" fill="none" stroke="#0288d1" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="46.2 18.900000000000002"/>
+<text x="170" y="520" text-anchor="middle" font-size="11" font-weight="600" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">sha256sum / Get-FileHash</text>
+<path d="M372,140 h42 l14,14 v56 h-56 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M414,140 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="381" y1="156.0" x2="405" y2="156.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="381" y1="166.22222222222223" x2="419" y2="166.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="381" y1="176.44444444444446" x2="409" y2="176.44444444444446" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="381" y1="186.66666666666666" x2="419" y2="186.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="381" y1="196.88888888888889" x2="419" y2="196.88888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<text x="400.0" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">informe.txt</text>
+<path d="M440,175 L500,175" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#mef6c00)"/>
+<path d="M463.0,141.2 v-5.6 a7.0,7.0 0 0 1 14.0,0 v5.6" fill="none" stroke="#ef6c00" stroke-width="3.15"/>
+<rect x="458.1" y="140.2" width="23.799999999999997" height="19.599999999999998" rx="3.5" fill="#ef6c00"/>
+<circle cx="470" cy="148.6" r="2.52" fill="#ffffff"/>
+<rect x="468.95" y="149.3" width="2.0999999999999996" height="5.6" rx="1" fill="#fff"/>
+<text x="470" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">gpg -c</text>
+<path d="M512,140 h42 l14,14 v56 h-56 Z" fill="#ffffff" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<path d="M554,140 v14 h14" fill="none" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<line x1="521" y1="156.0" x2="524" y2="156.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="527" y1="156.0" x2="536" y2="156.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="521" y1="166.22222222222223" x2="526" y2="166.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="529" y1="166.22222222222223" x2="534" y2="166.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="540" y1="166.22222222222223" x2="547" y2="166.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="553" y1="166.22222222222223" x2="559" y2="166.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="521" y1="176.44444444444446" x2="530" y2="176.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="535" y1="176.44444444444446" x2="542" y2="176.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="548" y1="176.44444444444446" x2="555" y2="176.44444444444446" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="521" y1="186.66666666666666" x2="525" y2="186.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="528" y1="186.66666666666666" x2="532" y2="186.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="536" y1="186.66666666666666" x2="543" y2="186.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="546" y1="186.66666666666666" x2="551" y2="186.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="521" y1="196.88888888888889" x2="530" y2="196.88888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="534" y1="196.88888888888889" x2="539" y2="196.88888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="542" y1="196.88888888888889" x2="551" y2="196.88888888888889" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<text x="540.0" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">informe.txt.gpg</text>
+<rect x="505.0" y="267.0" width="70" height="46" rx="4" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<path d="M507.0,270.0 L540,294 L573.0,270.0" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M540,236 V262" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="540" y="336" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">por correo</text>
+<rect x="401.8" y="255" width="36.4" height="70" rx="7" fill="#263238"/>
+<rect x="405.8" y="264" width="28.4" height="50" rx="2" fill="#e1f5fe"/>
+<circle cx="420" cy="319.5" r="2.5" fill="#546e7a"/>
+<g transform="translate(398,296) rotate(0) scale(0.55)"><circle cx="0" cy="0" r="11" fill="#ef6c00"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#ef6c00"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#ef6c00"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#ef6c00"/></g>
+<text x="420" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">la contraseña,</text>
+<text x="420" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">por teléfono</text>
+<rect x="370" y="390" width="264" height="122" rx="8" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="502" y="414" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">La misma contraseña cifra</text>
+<text x="502" y="432" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">y descifra (simétrico).</text>
+<text x="502" y="450" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">Nunca va en el mismo</text>
+<text x="502" y="468" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">mensaje que el fichero.</text>
+<text x="502" y="494" text-anchor="middle" font-size="12" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">AES-256</text>
+<path d="M708,132 h26 l14,14 v36 h-40 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M734,132 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="717" y1="148.0" x2="725" y2="148.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="717" y1="153.77777777777777" x2="739" y2="153.77777777777777" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="717" y1="159.55555555555554" x2="729" y2="159.55555555555554" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="717" y1="165.33333333333334" x2="739" y2="165.33333333333334" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="717" y1="171.11111111111111" x2="739" y2="171.11111111111111" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<path d="M736,137 h26 l14,14 v36 h-40 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M762,137 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="745" y1="153.0" x2="753" y2="153.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="745" y1="158.77777777777777" x2="767" y2="158.77777777777777" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="745" y1="164.55555555555554" x2="757" y2="164.55555555555554" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="745" y1="170.33333333333334" x2="767" y2="170.33333333333334" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="745" y1="176.11111111111111" x2="767" y2="176.11111111111111" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<path d="M764,142 h26 l14,14 v36 h-40 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M790,142 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="773" y1="158.0" x2="781" y2="158.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="773" y1="163.77777777777777" x2="795" y2="163.77777777777777" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="773" y1="169.55555555555554" x2="785" y2="169.55555555555554" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="773" y1="175.33333333333334" x2="795" y2="175.33333333333334" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="773" y1="181.11111111111111" x2="795" y2="181.11111111111111" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<text x="758" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">historias clínicas</text>
+<path d="M826,165 L852,165" fill="none" stroke="#43a047" stroke-width="3" marker-end="url(#m43a047)"/>
+<rect x="857.0" y="134.0" width="90" height="62" rx="6" fill="#43a047"/>
+<rect x="857.0" y="134.0" width="90" height="19.84" rx="6" fill="#263238" opacity="0.35"/>
+<rect x="865.0" y="134.0" width="8" height="62" fill="#263238" opacity="0.35"/>
+<rect x="931.0" y="134.0" width="8" height="62" fill="#263238" opacity="0.35"/>
+<path d="M894.0,160.8 v-6.4 a8.0,8.0 0 0 1 16.0,0 v6.4" fill="none" stroke="#263238" stroke-width="3.6"/>
+<rect x="888.4" y="159.8" width="27.200000000000003" height="22.400000000000002" rx="4.0" fill="#263238"/>
+<circle cx="902" cy="169.4" r="2.8800000000000003" fill="#ffffff"/>
+<rect x="900.8" y="170.2" width="2.4000000000000004" height="6.4" rx="1" fill="#fff"/>
+<text x="902" y="218.0" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">historias.hc</text>
+<text x="902" y="234.0" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">contenedor de 20 MB</text>
+<rect x="744" y="270" width="32" height="52" rx="6" fill="#263238"/>
+<rect x="749" y="322" width="22" height="16" rx="1" fill="#90a4ae"/>
+<rect x="754" y="327" width="4" height="5" fill="#263238"/><rect x="762" y="327" width="4" height="5" fill="#263238"/>
+<path d="M880,236 C860,290 820,300 790,300" fill="none" stroke="#90a4ae" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#m90a4ae)"/>
+<text x="830" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#546e7a">se copia</text>
+<rect x="690" y="360" width="280" height="152" rx="8" fill="#ffffff" stroke="#43a047" stroke-width="1.5"/>
+<circle cx="714" cy="388" r="11" fill="#43a047"/>
+<path d="M708,388 l4,5 l8,-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="732" y="392" text-anchor="start" font-size="12" font-weight="700" fill="#263238">Montado: X: o ~/historias</text>
+<text x="732" y="410.0" text-anchor="start" font-size="12" font-weight="500" fill="#546e7a">se usa como una carpeta</text>
+<circle cx="714" cy="444" r="11" fill="#c62828"/>
+<path d="M709,439 l10,10 M719,439 l-10,10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+<text x="732" y="448" text-anchor="start" font-size="12" font-weight="700" fill="#263238">Desmontado o sin contraseña:</text>
+<text x="732" y="466.0" text-anchor="start" font-size="12" font-weight="500" fill="#546e7a">solo bytes aleatorios</text>
+<text x="830" y="500" text-anchor="middle" font-size="11" font-weight="600" fill="#43a047">VeraCrypt (Windows y Linux)</text>
+</svg>

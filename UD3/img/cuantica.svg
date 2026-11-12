@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Qué pasaría con un ordenador cuántico potente">
+<title>Qué pasaría con un ordenador cuántico potente</title>
+<defs></defs>
+<rect x="1" y="1" width="958" height="358" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Qué pasaría con un ordenador cuántico potente</text>
+<rect x="20" y="62" width="296" height="274" rx="14" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+<path d="M148.0,109.0 v-16.0 a20.0,20.0 0 0 1 40.0,0 v16.0" fill="none" stroke="#c62828" stroke-width="9.0"/>
+<rect x="134.0" y="108.0" width="68.0" height="56.0" rx="10.0" fill="#c62828"/>
+<circle cx="168" cy="132.0" r="7.2" fill="#ffffff"/>
+<rect x="165.0" y="134.0" width="6.0" height="16.0" rx="1" fill="#fff"/>
+<path d="M160,100 l12,18 l-10,10 l14,22 l-8,16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+<text x="168" y="210" text-anchor="middle" font-size="17" font-weight="700" fill="#263238">RSA, ECC, Diffie-Hellman</text>
+<text x="168" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#c62828">Se podrían romper</text>
+<text x="168" y="276" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Todo lo asimétrico de hoy:</text>
+<text x="168" y="296" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">HTTPS, firmas, certificados</text>
+<rect x="332" y="62" width="296" height="274" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<path d="M460.0,109.0 v-16.0 a20.0,20.0 0 0 1 40.0,0 v16.0" fill="none" stroke="#ef6c00" stroke-width="9.0"/>
+<rect x="446.0" y="108.0" width="68.0" height="56.0" rx="10.0" fill="#ef6c00"/>
+<circle cx="480" cy="132.0" r="7.2" fill="#ffffff"/>
+<rect x="477.0" y="134.0" width="6.0" height="16.0" rx="1" fill="#fff"/>
+<text x="480" y="210" text-anchor="middle" font-size="17" font-weight="700" fill="#263238">AES y SHA-256</text>
+<text x="480" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#ef6c00">Aguantan</text>
+<text x="480" y="276" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Basta con usar claves</text>
+<text x="480" y="296" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">más largas (AES-256)</text>
+<rect x="644" y="62" width="296" height="274" rx="14" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<path d="M772.0,109.0 v-16.0 a20.0,20.0 0 0 1 40.0,0 v16.0" fill="none" stroke="#43a047" stroke-width="9.0"/>
+<rect x="758.0" y="108.0" width="68.0" height="56.0" rx="10.0" fill="#43a047"/>
+<circle cx="792" cy="132.0" r="7.2" fill="#ffffff"/>
+<rect x="789.0" y="134.0" width="6.0" height="16.0" rx="1" fill="#fff"/>
+<circle cx="832" cy="104" r="16" fill="#ffffff" stroke="#43a047" stroke-width="3"/>
+<text x="832" y="110" text-anchor="middle" font-size="20" font-weight="900" fill="#43a047">+</text>
+<text x="792" y="210" text-anchor="middle" font-size="17" font-weight="700" fill="#263238">Post-cuánticos</text>
+<text x="792" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#43a047">La solución</text>
+<text x="792" y="276" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Nuevos algoritmos:</text>
+<text x="792" y="296" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">ML-KEM y ML-DSA (NIST 2024)</text>
+</svg>

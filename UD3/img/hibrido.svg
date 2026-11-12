@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Cifrado híbrido: lo mejor de los dos">
+<title>Cifrado híbrido: lo mejor de los dos</title>
+<defs><marker id="m43a047" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#43a047"/></marker><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker><marker id="mc62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#c62828"/></marker><marker id="mef6c00" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker></defs>
+<rect x="1" y="1" width="958" height="398" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Cifrado híbrido: lo mejor de los dos</text>
+<circle cx="70" cy="103.0" r="13.0" fill="#0288d1"/>
+<path d="M46.0,150.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#0288d1"/>
+<text x="70" y="168.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Ana</text>
+<path d="M150,70 h46 l14,14 v62 h-60 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M196,70 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="159" y1="86.0" x2="187" y2="86.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="159" y1="97.55555555555556" x2="201" y2="97.55555555555556" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="159" y1="109.11111111111111" x2="191" y2="109.11111111111111" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="159" y1="120.66666666666666" x2="201" y2="120.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="159" y1="132.22222222222223" x2="201" y2="132.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<text x="180.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Mensaje</text>
+<text x="180.0" y="182" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">(puede ser enorme)</text>
+<g transform="translate(170,230) rotate(0) scale(0.9)"><circle cx="0" cy="0" r="11" fill="#ef6c00"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#ef6c00"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#ef6c00"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#ef6c00"/></g>
+<text x="184.4" y="258" text-anchor="middle" font-size="12" font-weight="600" fill="#ef6c00">clave de sesión</text>
+<text x="190" y="280" text-anchor="middle" font-size="11" font-weight="500" fill="#546e7a">aleatoria, de un solo uso</text>
+<path d="M222,108 L330,108" fill="none" stroke="#ef6c00" stroke-width="3.5" marker-end="url(#mef6c00)"/>
+<text x="276.0" y="96.0" text-anchor="middle" font-size="12" font-weight="600" fill="#ef6c00">AES (rápido)</text>
+<path d="M222,230 L330,230" fill="none" stroke="#43a047" stroke-width="3.5" marker-end="url(#m43a047)"/>
+<text x="276.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#43a047">pública de Bea</text>
+<path d="M340,70 h46 l14,14 v62 h-60 Z" fill="#ffffff" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<path d="M386,70 v14 h14" fill="none" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<line x1="349" y1="86.0" x2="355" y2="86.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="361" y1="86.0" x2="365" y2="86.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="368" y1="86.0" x2="377" y2="86.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="349" y1="97.55555555555556" x2="354" y2="97.55555555555556" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="358" y1="97.55555555555556" x2="362" y2="97.55555555555556" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="366" y1="97.55555555555556" x2="375" y2="97.55555555555556" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="380" y1="97.55555555555556" x2="383" y2="97.55555555555556" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="349" y1="109.11111111111111" x2="355" y2="109.11111111111111" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="359" y1="109.11111111111111" x2="365" y2="109.11111111111111" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="368" y1="109.11111111111111" x2="376" y2="109.11111111111111" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="381" y1="109.11111111111111" x2="386" y2="109.11111111111111" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="349" y1="120.66666666666666" x2="356" y2="120.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="361" y1="120.66666666666666" x2="370" y2="120.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="376" y1="120.66666666666666" x2="382" y2="120.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="385" y1="120.66666666666666" x2="390" y2="120.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="349" y1="132.22222222222223" x2="353" y2="132.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="359" y1="132.22222222222223" x2="363" y2="132.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="368" y1="132.22222222222223" x2="377" y2="132.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="381" y1="132.22222222222223" x2="386" y2="132.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<rect x="335.0" y="207.0" width="70" height="46" rx="4" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<path d="M337.0,210.0 L370,234 L403.0,210.0" fill="none" stroke="#43a047" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(352,232) rotate(0) scale(0.5)"><circle cx="0" cy="0" r="11" fill="#ef6c00"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#ef6c00"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#ef6c00"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#ef6c00"/></g>
+<path d="M393.0,234.0 v-4.0 a5.0,5.0 0 0 1 10.0,0 v4.0" fill="none" stroke="#43a047" stroke-width="2.25"/>
+<rect x="389.5" y="233.0" width="17.0" height="14.0" rx="2.5" fill="#43a047"/>
+<circle cx="398" cy="239.0" r="1.8" fill="#ffffff"/>
+<rect x="397.25" y="239.5" width="1.5" height="4.0" rx="1" fill="#fff"/>
+<rect x="440" y="60" width="160" height="230" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5" stroke-dasharray="8 5"/>
+<text x="520" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#546e7a">Internet</text>
+<path d="M410,108 L640,108" fill="none" stroke="#90a4ae" stroke-width="3.5" marker-end="url(#m90a4ae)"/>
+<path d="M410,230 L640,230" fill="none" stroke="#90a4ae" stroke-width="3.5" marker-end="url(#m90a4ae)"/>
+<text x="520" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="#546e7a">viajan juntos</text>
+<rect x="645.0" y="207.0" width="70" height="46" rx="4" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<path d="M647.0,210.0 L680,234 L713.0,210.0" fill="none" stroke="#43a047" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(740,268) rotate(0) scale(0.7)"><circle cx="0" cy="0" r="11" fill="#c62828"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#c62828"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#c62828"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#c62828"/></g>
+<text x="760" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#c62828">privada</text>
+<path d="M720,230 L790,230" fill="none" stroke="#c62828" stroke-width="3.5" marker-end="url(#mc62828)"/>
+<g transform="translate(800,230) rotate(0) scale(0.8)"><circle cx="0" cy="0" r="11" fill="#ef6c00"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#ef6c00"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#ef6c00"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#ef6c00"/></g>
+<path d="M816,212 C816,170 790,150 760,140" fill="none" stroke="#ef6c00" stroke-width="2.5" marker-end="url(#mef6c00)"/>
+<path d="M650,70 h46 l14,14 v62 h-60 Z" fill="#ffffff" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<path d="M696,70 v14 h14" fill="none" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<line x1="659" y1="86.0" x2="666" y2="86.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="670" y1="86.0" x2="678" y2="86.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="682" y1="86.0" x2="687" y2="86.0" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="659" y1="97.55555555555556" x2="663" y2="97.55555555555556" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="666" y1="97.55555555555556" x2="674" y2="97.55555555555556" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="680" y1="97.55555555555556" x2="688" y2="97.55555555555556" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="694" y1="97.55555555555556" x2="701" y2="97.55555555555556" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="659" y1="109.11111111111111" x2="665" y2="109.11111111111111" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="669" y1="109.11111111111111" x2="676" y2="109.11111111111111" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="682" y1="109.11111111111111" x2="685" y2="109.11111111111111" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="691" y1="109.11111111111111" x2="696" y2="109.11111111111111" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="659" y1="120.66666666666666" x2="662" y2="120.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="666" y1="120.66666666666666" x2="675" y2="120.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="680" y1="120.66666666666666" x2="685" y2="120.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="690" y1="120.66666666666666" x2="694" y2="120.66666666666666" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="659" y1="132.22222222222223" x2="667" y2="132.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="673" y1="132.22222222222223" x2="677" y2="132.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="682" y1="132.22222222222223" x2="687" y2="132.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<line x1="693" y1="132.22222222222223" x2="700" y2="132.22222222222223" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/>
+<path d="M716,108 L760,108" fill="none" stroke="#ef6c00" stroke-width="3.5" marker-end="url(#mef6c00)"/>
+<path d="M770,70 h38 l14,14 v54 h-52 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M808,70 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="779" y1="86.0" x2="799" y2="86.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="779" y1="95.77777777777777" x2="813" y2="95.77777777777777" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="779" y1="105.55555555555556" x2="803" y2="105.55555555555556" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="779" y1="115.33333333333334" x2="813" y2="115.33333333333334" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="779" y1="125.11111111111111" x2="813" y2="125.11111111111111" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<circle cx="890" cy="103.0" r="13.0" fill="#43a047"/>
+<path d="M866.0,150.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#43a047"/>
+<text x="890" y="168.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Bea</text>
+<rect x="20" y="320" width="920" height="64" rx="12" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="480" y="344" text-anchor="middle" font-size="13" font-weight="600" fill="#263238">El mensaje se cifra con AES, que es rápido. Solo la clave de sesión (unos bytes) se cifra con la clave pública.</text>
+<text x="480" y="364" text-anchor="middle" font-size="13" font-weight="600" fill="#263238">Así funcionan HTTPS, el correo cifrado y WhatsApp.</text>
+</svg>

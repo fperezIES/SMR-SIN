@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Comprobar que una descarga no está manipulada">
+<title>Comprobar que una descarga no está manipulada</title>
+<defs><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker></defs>
+<rect x="1" y="1" width="958" height="418" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Comprobar que una descarga no está manipulada</text>
+<rect x="30" y="66" width="400" height="190" rx="8" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<path d="M30,74 a8,8 0 0 1 8,-8 h384 a8,8 0 0 1 8,8 v26 h-400 Z" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<circle cx="46" cy="83" r="5" fill="#ef5350"/>
+<circle cx="62" cy="83" r="5" fill="#ffca28"/>
+<circle cx="78" cy="83" r="5" fill="#66bb6a"/>
+<rect x="100" y="73" width="316" height="20" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.2"/>
+<path d="M112.4,79.96 v-2.88 a3.5999999999999996,3.5999999999999996 0 0 1 7.199999999999999,0 v2.88" fill="none" stroke="#43a047" stroke-width="1.6199999999999999"/>
+<rect x="109.88" y="78.96" width="12.24" height="10.08" rx="1.7999999999999998" fill="#43a047"/>
+<circle cx="116" cy="83.28" r="1.296" fill="#ffffff"/>
+<rect x="115.46" y="83.64" width="1.08" height="2.88" rx="1" fill="#fff"/>
+<text x="128" y="88" text-anchor="start" font-size="12" font-weight="500" fill="#263238">https://www.debian.org/download</text>
+<path d="M60,118 h32 l14,14 v44 h-46 Z" fill="#ffffff" stroke="#0288d1" stroke-width="2" stroke-linejoin="round"/>
+<path d="M92,118 v14 h14" fill="none" stroke="#0288d1" stroke-width="2" stroke-linejoin="round"/>
+<text x="83" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#0288d1">ISO</text>
+<text x="126" y="138" text-anchor="start" font-size="14" font-weight="700" fill="#263238">debian-13.iso</text>
+<text x="126" y="158" text-anchor="start" font-size="12" font-weight="600" fill="#0288d1">Descargar (750 MB)</text>
+<rect x="54" y="194" width="352" height="46" rx="6" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="66" y="212" text-anchor="start" font-size="11" font-weight="600" fill="#546e7a">SHA-256 publicado por la web:</text>
+<text x="66" y="231" text-anchor="start" font-size="14" font-weight="700" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">6e9d...41b2</text>
+<path d="M440,150 L530,150" fill="none" stroke="#90a4ae" stroke-width="3.5" marker-end="url(#m90a4ae)"/>
+<text x="485.0" y="138.0" text-anchor="middle" font-size="12" font-weight="600" fill="#90a4ae">descargo</text>
+<rect x="555.0" y="100" width="130" height="80.6" rx="6" fill="#263238"/>
+<rect x="561.0" y="106" width="118" height="68.6" rx="2" fill="#1e2a30"/>
+<path d="M543.0,182.6 h154 l-8,10 h-138 Z" fill="#546e7a"/>
+<text x="620" y="212.6" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Mi equipo</text>
+<text x="560" y="136" text-anchor="start" font-size="10" font-weight="700" fill="#a5d6a7" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">$ sha256sum</text>
+<text x="560" y="152" text-anchor="start" font-size="10" font-weight="700" fill="#a5d6a7" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">  debian-13.iso</text>
+<text x="560" y="172" text-anchor="start" font-size="11" font-weight="700" fill="#ffffff" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">6e9d...41b2</text>
+<text x="830" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Calculo la huella</text>
+<text x="830" y="150" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">del fichero que</text>
+<text x="830" y="166" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">he descargado</text>
+<rect x="30" y="284" width="440" height="112" rx="12" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<circle cx="66" cy="320" r="16" fill="#43a047"/>
+<path d="M60,320 l4,5 l8,-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="318" text-anchor="start" font-size="15" font-weight="700" fill="#43a047">Coinciden</text>
+<text x="96" y="340" text-anchor="start" font-size="13" font-weight="500" fill="#263238">El fichero es idéntico al publicado.</text>
+<text x="96" y="359" text-anchor="start" font-size="13" font-weight="500" fill="#263238">Se puede usar.</text>
+<rect x="490" y="284" width="440" height="112" rx="12" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+<circle cx="526" cy="320" r="16" fill="#c62828"/>
+<path d="M521,315 l10,10 M531,315 l-10,10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+<text x="556" y="318" text-anchor="start" font-size="15" font-weight="700" fill="#c62828">No coinciden</text>
+<text x="556" y="340" text-anchor="start" font-size="13" font-weight="500" fill="#263238">El fichero está dañado o lo han cambiado</text>
+<text x="556" y="359" text-anchor="start" font-size="13" font-weight="500" fill="#263238">(por ejemplo, con malware). Se borra.</text>
+</svg>

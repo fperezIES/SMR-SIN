@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Firma digital: firmar y comprobar">
+<title>Firma digital: firmar y comprobar</title>
+<defs><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker></defs>
+<rect x="1" y="1" width="958" height="478" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Firma digital: firmar y comprobar</text>
+<rect x="20" y="60" width="920" height="170" rx="12" fill="#e1f5fe80" stroke="#0288d1" stroke-width="2"/>
+<text x="36" y="84" text-anchor="start" font-size="15" font-weight="700" fill="#0288d1">Ana firma</text>
+<path d="M50,96 h42 l14,14 v56 h-56 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M92,96 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="59" y1="112.0" x2="83" y2="112.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="59" y1="122.22222222222223" x2="97" y2="122.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="59" y1="132.44444444444446" x2="87" y2="132.44444444444446" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="59" y1="142.66666666666666" x2="97" y2="142.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="59" y1="152.88888888888889" x2="97" y2="152.88888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<text x="78.0" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">contrato.pdf</text>
+<path d="M116,131 L176,131" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="146.0" y="121.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0288d1">hash</text>
+<rect x="186" y="112" width="130" height="38" rx="6" fill="#ffffff" stroke="#0288d1" stroke-width="1.5"/>
+<text x="251" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">7a3f...c901</text>
+<path d="M324,131 L410,131" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<g transform="translate(352,160) rotate(0) scale(0.8)"><circle cx="0" cy="0" r="11" fill="#c62828"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#c62828"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#c62828"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#c62828"/></g>
+<text x="372" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#c62828">privada de Ana</text>
+<rect x="420" y="106" width="140" height="50" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+<text x="490" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#c62828">FIRMA</text>
+<text x="490" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#c62828" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">k9Xm...2Pq=</text>
+<path d="M570,131 L640,131" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="605.0" y="121.0" text-anchor="middle" font-size="12" font-weight="600" fill="#90a4ae">envía los dos</text>
+<path d="M660,96 h42 l14,14 v56 h-56 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M702,96 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="669" y1="112.0" x2="693" y2="112.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="669" y1="122.22222222222223" x2="707" y2="122.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="669" y1="132.44444444444446" x2="697" y2="132.44444444444446" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="669" y1="142.66666666666666" x2="707" y2="142.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="669" y1="152.88888888888889" x2="707" y2="152.88888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<rect x="730" y="106" width="120" height="50" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+<text x="790" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#c62828">FIRMA</text>
+<text x="705" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">documento + firma</text>
+<rect x="20" y="246" width="920" height="214" rx="12" fill="#e8f5e980" stroke="#43a047" stroke-width="2"/>
+<text x="36" y="270" text-anchor="start" font-size="15" font-weight="700" fill="#43a047">Bea comprueba</text>
+<path d="M50,282 h42 l14,14 v56 h-56 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M92,282 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="59" y1="298.0" x2="83" y2="298.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="59" y1="308.22222222222223" x2="97" y2="308.22222222222223" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="59" y1="318.44444444444446" x2="87" y2="318.44444444444446" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="59" y1="328.6666666666667" x2="97" y2="328.6666666666667" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="59" y1="338.8888888888889" x2="97" y2="338.8888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<path d="M116,317 L176,317" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="146.0" y="307.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0288d1">hash</text>
+<rect x="186" y="298" width="130" height="38" rx="6" fill="#ffffff" stroke="#0288d1" stroke-width="1.5"/>
+<text x="251" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">7a3f...c901</text>
+<rect x="50" y="372" width="120" height="46" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+<text x="110" y="400" text-anchor="middle" font-size="14" font-weight="700" fill="#c62828">FIRMA</text>
+<path d="M178,395 L250,395" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<g transform="translate(196,420) rotate(0) scale(0.6)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="232" y="435" text-anchor="middle" font-size="10" font-weight="700" fill="#43a047">pública de Ana</text>
+<rect x="260" y="376" width="130" height="38" rx="6" fill="#ffffff" stroke="#0288d1" stroke-width="1.5"/>
+<text x="325" y="400" text-anchor="middle" font-size="13" font-weight="700" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">7a3f...c901</text>
+<text x="440" y="364" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">¿Son iguales?</text>
+<path d="M320,317 C380,317 400,340 420,352" fill="none" stroke="#90a4ae" stroke-width="2" marker-end="url(#m90a4ae)"/>
+<path d="M394,395 C410,395 415,380 422,372" fill="none" stroke="#90a4ae" stroke-width="2" marker-end="url(#m90a4ae)"/>
+<circle cx="520" cy="358" r="16" fill="#43a047"/>
+<path d="M514,358 l4,5 l8,-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="548" y="330" text-anchor="start" font-size="13" font-weight="500" fill="#263238">Sí: el documento es de Ana (solo ella tiene</text>
+<text x="548" y="349" text-anchor="start" font-size="13" font-weight="500" fill="#263238">su privada) y nadie lo ha cambiado.</text>
+<circle cx="520" cy="404" r="16" fill="#c62828"/>
+<path d="M515,399 l10,10 M525,399 l-10,10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+<text x="548" y="400" text-anchor="start" font-size="13" font-weight="500" fill="#263238">No: el documento se ha modificado</text>
+<text x="548" y="419" text-anchor="start" font-size="13" font-weight="500" fill="#263238">o no lo firmó Ana.</text>
+</svg>

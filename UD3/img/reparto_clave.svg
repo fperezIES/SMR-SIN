@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="El problema: cómo hacer llegar la clave">
+<title>El problema: cómo hacer llegar la clave</title>
+<defs><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker><marker id="mef6c00" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker></defs>
+<rect x="1" y="1" width="958" height="338" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">El problema: cómo hacer llegar la clave</text>
+<circle cx="90" cy="93.0" r="13.0" fill="#0288d1"/>
+<path d="M66.0,140.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#0288d1"/>
+<text x="90" y="158.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Ana</text>
+<circle cx="870" cy="93.0" r="13.0" fill="#43a047"/>
+<path d="M846.0,140.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#43a047"/>
+<text x="870" y="158.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Bea</text>
+<g transform="translate(150,112) rotate(0) scale(1.0)"><circle cx="0" cy="0" r="11" fill="#ef6c00"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#ef6c00"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#ef6c00"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#ef6c00"/></g>
+<path d="M210,112 C380,84 580,84 790,112" fill="none" stroke="#ef6c00" stroke-width="3.5" stroke-dasharray="9 6" marker-end="url(#mef6c00)"/>
+<text x="480" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#ef6c00">Le envío la clave por correo, WhatsApp...</text>
+<circle cx="480" cy="153.0" r="13.0" fill="#263238"/>
+<path d="M456.0,200.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#263238"/>
+<text x="480" y="218.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Intruso</text>
+<rect x="459.2" y="144.55" width="41.6" height="4.55" rx="2" fill="#263238"/>
+<rect x="467.65" y="132.85" width="24.7" height="13.0" rx="3.9" fill="#263238"/>
+<rect x="468.95" y="152.35" width="9.75" height="5.8500000000000005" rx="2" fill="#ffffff"/>
+<rect x="481.3" y="152.35" width="9.75" height="5.8500000000000005" rx="2" fill="#ffffff"/>
+<g transform="translate(520,170) rotate(0) scale(0.9)"><circle cx="0" cy="0" r="11" fill="#90a4ae"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#90a4ae"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#90a4ae"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#90a4ae"/></g>
+<text x="574" y="176" text-anchor="start" font-size="12" font-weight="600" fill="#546e7a">copia la clave</text>
+<path d="M480,100 L480,128" fill="none" stroke="#90a4ae" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#m90a4ae)"/>
+<rect x="80" y="262" width="800" height="56" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480" y="284" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Si el intruso consigue la clave, puede leer todos los mensajes (y escribir otros falsos).</text>
+<text x="480" y="304" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Hace falta un canal seguro para repartirla: en persona, por teléfono, en un USB... o el cifrado asimétrico (apartado 4).</text>
+</svg>

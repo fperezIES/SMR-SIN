@@ -1,0 +1,1523 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD3/4.c_asimetrica.html">
+      
+      
+        <link rel="prev" href="3.hash.html">
+      
+      
+        <link rel="next" href="5.PKI.html">
+      
+      
+      <link rel="icon" href="../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>4. Cifrado asimétrico y firma digital - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-cifrado-asimetrico-y-firma-digital" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. Cifrado asimétrico y firma digital
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Dark Mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad Informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"></path></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD1. Introducción
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD1. Introducción
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción a la seguridad informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Conceptos Fundamentales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. SGSI y Análisis de Riesgos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Cumplimiento Legal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD2/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD2. Seguridad pasiva
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD2. Seguridad pasiva
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Almacenamiento de la información
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Almacenamiento redundante y en red
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Copias de seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. Borrado seguro y recuperación de datos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD3. Criptografía
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD3. Criptografía
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Introducción a la criptografía
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.c_simetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Cifrado simétrico
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Funciones hash
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    4. Cifrado asimétrico y firma digital
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="4.c_asimetrica.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Cifrado asimétrico y firma digital
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#41-dos-claves-en-lugar-de-una" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1. Dos claves en lugar de una
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-enviar-un-mensaje-cifrado" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2. Enviar un mensaje cifrado
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-algoritmos" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3. Algoritmos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-acordar-una-clave-a-la-vista-de-todos-diffie-hellman" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4. Acordar una clave a la vista de todos: Diffie-Hellman
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-cifrado-hibrido-lo-mejor-de-los-dos" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5. Cifrado híbrido: lo mejor de los dos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-firma-digital" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6. Firma digital
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-proteger-la-clave-privada" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7. Proteger la clave privada
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-practica-con-gnupg" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.8. Práctica con GnuPG
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      Referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.PKI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Certificados digitales y PKI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="6.c_aplicaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. La criptografía en el día a día
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="7.c_cuantica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    7. Criptografía y ordenadores cuánticos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="4-cifrado-asimetrico-y-firma-digital">4. Cifrado asimétrico y firma digital<a class="headerlink" href="#4-cifrado-asimetrico-y-firma-digital" title="Permanent link">¶</a></h1>
+<h2 id="41-dos-claves-en-lugar-de-una">4.1. Dos claves en lugar de una<a class="headerlink" href="#41-dos-claves-en-lugar-de-una" title="Permanent link">¶</a></h2>
+<p>El cifrado simétrico tiene un problema: hay que hacer llegar la clave secreta al otro (apartado 2.5). En 1976, Whitfield Diffie y Martin Hellman propusieron una idea que lo cambió todo: usar <strong>dos claves distintas</strong>, una para cerrar y otra para abrir. Es el <strong>cifrado asimétrico</strong> o de <strong>clave pública</strong>.</p>
+<p>La mejor forma de entenderlo es pensar en un <strong>buzón</strong>:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/buzon.svg" data-desc-position="bottom"><img alt="La idea del buzón" class="center" src="img/buzon.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Cualquiera puede echar una carta por la ranura, pero solo la dueña puede abrir el buzón para leerlas</p>
+</figcaption>
+</figure>
+<p>Cada persona tiene un <strong>par de claves</strong> que se generan juntas:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/par_claves.svg" data-desc-position="bottom"><img alt="Par de claves" class="center" src="img/par_claves.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>La clave pública se reparte; la privada no sale nunca de su dueña</p>
+</figcaption>
+</figure>
+<dl>
+<dt>Clave pública</dt>
+<dd>Se puede dar a todo el mundo: publicarla en una web, enviarla por correo, ponerla en la firma de los mensajes.</dd>
+<dt>Clave privada</dt>
+<dd>Solo la tiene su dueño. <strong>Nunca</strong> se envía ni se comparte. Si alguien la consigue, puede leer sus mensajes y firmar en su nombre.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Una curiosidad</p>
+<p>En 1997 se supo que el <abbr title="Government Communications Headquarters: servicio de inteligencia británico">GCHQ</abbr>, el servicio de inteligencia británico, había descubierto la criptografía de clave pública unos años antes, en los años 70. Lo mantuvo en secreto.</p>
+</div>
+<h2 id="42-enviar-un-mensaje-cifrado">4.2. Enviar un mensaje cifrado<a class="headerlink" href="#42-enviar-un-mensaje-cifrado" title="Permanent link">¶</a></h2>
+<p>Si Ana quiere enviar un mensaje que solo pueda leer Bea, lo cifra con la <strong>clave pública de Bea</strong>. Una vez cifrado, ni la propia Ana puede descifrarlo: solo Bea, con su clave privada.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/candados.svg" data-desc-position="bottom"><img alt="Enviar un mensaje cifrado a Bea" class="center" src="img/candados.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>La clave pública funciona como un candado abierto: cualquiera puede cerrarlo, pero solo quien tiene la llave lo abre</p>
+</figcaption>
+</figure>
+<p>Ya no hace falta un canal seguro para repartir claves: la clave pública puede viajar a la vista de todos. Y basta con <strong>un par de claves por persona</strong>: en un grupo de 1.000 personas, 1.000 pares, en lugar de casi medio millón de claves simétricas (apartado 2.5).</p>
+<h2 id="43-algoritmos">4.3. Algoritmos<a class="headerlink" href="#43-algoritmos" title="Permanent link">¶</a></h2>
+<p>La seguridad de estos algoritmos se basa en operaciones matemáticas <strong>fáciles en un sentido y muy difíciles al revés</strong>:</p>
+<ul>
+<li><strong><abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr></strong> (1977): multiplicar dos números primos enormes es fácil; a partir del resultado, averiguar cuáles eran es prácticamente imposible.</li>
+<li><strong>Curvas elípticas</strong> (<strong><abbr title="Elliptic Curve Cryptography: criptografía de curva elíptica">ECC</abbr></strong>): se basan en un problema parecido sobre los puntos de una curva. Dan la misma seguridad que <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> con <strong>claves mucho más cortas</strong>, así que son más rápidas y van mejor en móviles y tarjetas.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Seguridad equivalente</th>
+<th style="text-align: center;"><abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr></th>
+<th style="text-align: center;">Curva elíptica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Mínima aceptable hoy</td>
+<td style="text-align: center;">2048 bits</td>
+<td style="text-align: center;">224 bits</td>
+</tr>
+<tr>
+<td style="text-align: left;">Recomendada</td>
+<td style="text-align: center;">3072 bits</td>
+<td style="text-align: center;">256 bits (P-256, Curve25519)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alta</td>
+<td style="text-align: center;">15360 bits</td>
+<td style="text-align: center;">512 bits</td>
+</tr>
+</tbody>
+</table>
+<p>Verás estos nombres en la práctica:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nombre</th>
+<th style="text-align: left;">Qué es</th>
+<th style="text-align: left;">Dónde se usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>rsa2048</code>, <code>rsa4096</code></td>
+<td style="text-align: left;">Claves <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr></td>
+<td style="text-align: left;">Certificados, <abbr title="GNU Privacy Guard: programa libre de cifrado y firma">GPG</abbr>, <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> antiguo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Ed25519</code></td>
+<td style="text-align: left;">Firma con curva elíptica</td>
+<td style="text-align: left;">Claves <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>, <abbr title="GNU Privacy Guard: programa libre de cifrado y firma">GPG</abbr> moderno</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>X25519</code>, <code>ECDHE</code></td>
+<td style="text-align: left;">Acuerdo de claves con curva elíptica</td>
+<td style="text-align: left;"><abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>, <abbr title="Virtual Private Network: red privada virtual, túnel cifrado">VPN</abbr> WireGuard, Signal</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">El cifrado asimétrico es lento</p>
+<p>Cifrar con <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> es <strong>cientos o miles de veces más lento</strong> que con <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>. Por eso nunca se cifran ficheros grandes directamente con <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr>: se usa el cifrado híbrido (apartado 4.5).</p>
+</div>
+<h2 id="44-acordar-una-clave-a-la-vista-de-todos-diffie-hellman">4.4. Acordar una clave a la vista de todos: Diffie-Hellman<a class="headerlink" href="#44-acordar-una-clave-a-la-vista-de-todos-diffie-hellman" title="Permanent link">¶</a></h2>
+<p><strong>Diffie-Hellman</strong> permite que dos personas que nunca se han visto <strong>acuerden una clave secreta</strong> hablando por un canal que todo el mundo escucha. La clave <strong>no viaja nunca</strong>: cada uno la calcula por su cuenta.</p>
+<h3 id="la-idea-con-pintura">La idea, con pintura<a class="headerlink" href="#la-idea-con-pintura" title="Permanent link">¶</a></h3>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/diffie_hellman.svg" data-desc-position="bottom"><img alt="Diffie-Hellman con pintura" class="center" src="img/diffie_hellman.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Un espía ve el amarillo, el naranja y el verde, pero no los colores secretos. Sin ellos no puede obtener el marrón</p>
+</figcaption>
+</figure>
+<ol>
+<li>Ana y Bea eligen en público un color común: amarillo.</li>
+<li>Cada una elige un color secreto y lo mezcla con el amarillo.</li>
+<li>Se intercambian las mezclas a la vista de todos.</li>
+<li>Cada una añade su color secreto a la mezcla de la otra. Las dos obtienen <strong>el mismo marrón</strong>, que nunca ha viajado.</li>
+</ol>
+<p>No hay magia. Funciona porque la pintura tiene <strong>dos propiedades</strong>:</p>
+<ul>
+<li><strong>El orden no importa</strong>. Ana hace amarillo + azul + rojo y Bea hace amarillo + rojo + azul. Son los mismos tres colores, así que sale el mismo marrón.</li>
+<li><strong>Mezclar es fácil, separar es imposible</strong>. El espía ve el naranja, pero no puede sacar de él el rojo de Ana.</li>
+</ul>
+<p>Para hacerlo con un ordenador hace falta una operación con números que cumpla lo mismo. Vamos a construirla en dos pasos.</p>
+<h3 id="primer-paso-las-potencias">Primer paso: las potencias<a class="headerlink" href="#primer-paso-las-potencias" title="Permanent link">¶</a></h3>
+<p>Una <strong>potencia</strong> es multiplicar un número por sí mismo: 2<sup>3</sup> = 2 × 2 × 2 = 8. Cambiamos los colores por números:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Ana</th>
+<th style="text-align: center;">Bea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Número común (público)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Número secreto</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mezcla que envía: 2<sup>secreto</sup></td>
+<td style="text-align: center;">2<sup>3</sup> = <strong>8</strong></td>
+<td style="text-align: center;">2<sup>4</sup> = <strong>16</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mezcla recibida<sup>secreto propio</sup></td>
+<td style="text-align: center;">16<sup>3</sup> = <strong>4096</strong></td>
+<td style="text-align: center;">8<sup>4</sup> = <strong>4096</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Las dos obtienen 4096. No es casualidad: las dos han multiplicado el 2 por sí mismo 3 × 4 = 12 veces (2<sup>12</sup> = 4096). Ana lo hace como (2<sup>4</sup>)<sup>3</sup> y Bea como (2<sup>3</sup>)<sup>4</sup>, pero <strong>el orden no importa</strong>, igual que con la pintura.</p>
+<p>Falta la segunda propiedad. El espía ve el 8 y sabe que el número común es 2. Le basta con contar: 2, 4, <strong>8</strong>... el secreto de Ana es 3. Las potencias normales <strong>crecen en orden</strong> y por eso se deshacen con facilidad.</p>
+<h3 id="segundo-paso-el-reloj">Segundo paso: el reloj<a class="headerlink" href="#segundo-paso-el-reloj" title="Permanent link">¶</a></h3>
+<p>La solución es hacer las cuentas <strong>en un reloj</strong>. En un reloj de 12 horas, 5 horas después de las 10 no son las 15, sino las 3: al pasar de 12 se vuelve a empezar. Es lo mismo que quedarse con el <strong>resto</strong> de dividir entre 12. Se escribe <strong>mod</strong>: 15 mod 12 = 3.</p>
+<p>Diffie-Hellman usa un reloj con un número primo de posiciones, que se llama <strong>p</strong>. Cada vez que un resultado pasa de p, se queda solo el resto. El truco del orden sigue funcionando, pero ahora los resultados <strong>dan vueltas y saltan sin orden</strong>:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/dh_reloj.svg" data-desc-position="bottom"><img alt="Potencias normales y potencias en un reloj" class="center" src="img/dh_reloj.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Con potencias normales, a partir del 8 se adivina el 3. En el reloj, para saber que el 8 sale del 6 hay que probar una a una</p>
+</figcaption>
+</figure>
+<p>El mismo intercambio, ahora con un reloj de p = 23 posiciones y el número común g = 5:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Ana</th>
+<th style="text-align: center;">Bea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Número secreto (clave privada, no se envía)</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mezcla que envía (clave pública): 5<sup>secreto</sup> mod 23</td>
+<td style="text-align: center;">5<sup>6</sup> mod 23 = <strong>8</strong></td>
+<td style="text-align: center;">5<sup>15</sup> mod 23 = <strong>19</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Secreto: mezcla recibida<sup>secreto propio</sup> mod 23</td>
+<td style="text-align: center;">19<sup>6</sup> mod 23 = <strong>2</strong></td>
+<td style="text-align: center;">8<sup>15</sup> mod 23 = <strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Por la red solo han pasado el 8 y el 19. Para obtener el 2, el espía tiene que averiguar el 6 o el 15 probando posiciones del reloj. Con 23 posiciones tarda segundos. En la realidad, p tiene <strong>más de 600 cifras</strong> (2048 bits) y probarlas todas es tan imposible como la fuerza bruta contra <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> (apartado 1.5).</p>
+<div class="admonition note">
+<p class="admonition-title">Hoy se usan curvas elípticas</p>
+<p>En <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>, <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> o WireGuard ya casi no se usa el reloj con números de 600 cifras, sino <strong>curvas elípticas</strong> (<strong><abbr title="Elliptic Curve Diffie-Hellman: Diffie-Hellman con curva elíptica">ECDH</abbr></strong>, por ejemplo <code>X25519</code>). La idea es la misma: una operación en la que el orden no importa y que no se puede deshacer, pero con claves mucho más cortas (apartado 4.3).</p>
+</div>
+<p>Así se corresponden la pintura, los números y los nombres técnicos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pintura</th>
+<th style="text-align: left;">Números</th>
+<th style="text-align: left;">Nombre técnico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Color común (amarillo)</td>
+<td style="text-align: left;">p = 23 y g = 5</td>
+<td style="text-align: left;">Parámetros públicos</td>
+</tr>
+<tr>
+<td style="text-align: left;">Color secreto (rojo)</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Clave privada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mezcla que se envía (naranja)</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Clave pública</td>
+</tr>
+<tr>
+<td style="text-align: left;">Marrón</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Secreto compartido, del que sale la clave de sesión</td>
+</tr>
+</tbody>
+</table>
+<p>Cada lado tiene una clave privada (su número secreto) y una pública (su mezcla). Por eso Diffie-Hellman es criptografía <strong>asimétrica</strong>, aunque no sirve para cifrar mensajes ni para firmar: <strong>solo para acordar una clave</strong>. Después, esa clave se usa con un cifrado simétrico como <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>.</p>
+<p>Es lo que hacen el navegador y el servidor al abrir una web con <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>, o los equipos al conectarse a una <abbr title="Virtual Private Network: red privada virtual, túnel cifrado">VPN</abbr> o a una Wi-Fi <abbr title="Wi-Fi Protected Access 3: seguridad Wi-Fi actual (2018)">WPA3</abbr>. En cada conexión usan números secretos nuevos, que se borran al terminar: son claves <strong>efímeras</strong>. En el apartado 6.1 veremos por qué es tan importante.</p>
+<div class="admonition warning">
+<p class="admonition-title">Diffie-Hellman no dice con quién hablas</p>
+<p>Diffie-Hellman acuerda una clave, pero no comprueba la identidad del otro. Un intruso en medio podría acordar una clave con Ana haciéndose pasar por Bea, y otra con Bea haciéndose pasar por Ana. Es un ataque de <strong>intermediario</strong> (<em>man in the middle</em>). Para evitarlo hacen falta las <strong>firmas</strong> y los <strong>certificados</strong> (apartados 4.6 y 5).</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Diffie-Hellman con lápiz y papel</p>
+<p>Ana y Bea usan el reloj de p = 23 y el número común g = 5. El secreto de Ana es 3 y el de Bea, 7.</p>
+<ol>
+<li>Calcula la mezcla que envía cada una. Puedes leerla en la tabla naranja de la figura del reloj.</li>
+<li>Calcula el secreto compartido que obtiene cada una. Truco: para elevar a 3, multiplica por el número tres veces y, después de cada multiplicación, quédate con el resto de dividir entre 23.</li>
+<li>Un espía ha visto las dos mezclas. ¿Cómo podría averiguar el secreto? ¿Por qué en la realidad no puede?</li>
+<li>En clase, por parejas: cada uno elige un secreto entre 2 y 21 y dice en voz alta solo su mezcla. Calculad el secreto compartido y comprobad que coincide. El resto de la clase hace de espía.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<ol>
+<li>Ana envía 5<sup>3</sup> mod 23 = 125 mod 23 = <strong>10</strong>. Bea envía 5<sup>7</sup> mod 23 = <strong>17</strong>.</li>
+<li>Ana eleva 17 a su secreto, 3: 17 × 17 = 289 → 289 mod 23 = 13; 13 × 17 = 221 → 221 mod 23 = <strong>14</strong>.</li>
+</ol>
+<p>Bea eleva 10 a su secreto, 7: 10 → 100 mod 23 = 8 → 80 mod 23 = 11 → 110 mod 23 = 18 → 180 mod 23 = 19 → 190 mod 23 = 6 → 60 mod 23 = <strong>14</strong>. Las dos obtienen 14.
+3. Buscando en la tabla en qué posición está el 10 (la 3) o el 17 (la 7): con ese secreto calcula lo mismo que Ana o que Bea. En la realidad el reloj tiene más de 600 cifras y no hay forma de recorrerlo.
+4. Si alguien no obtiene el mismo número que su pareja, casi siempre es por olvidar quedarse con el resto en algún paso.</p>
+</details>
+<h2 id="45-cifrado-hibrido-lo-mejor-de-los-dos">4.5. Cifrado híbrido: lo mejor de los dos<a class="headerlink" href="#45-cifrado-hibrido-lo-mejor-de-los-dos" title="Permanent link">¶</a></h2>
+<p>En la práctica se combinan los dos tipos de cifrado:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/hibrido.svg" data-desc-position="bottom"><img alt="Cifrado híbrido" class="center" src="img/hibrido.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>El mensaje viaja cifrado con <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>; la clave de <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> viaja cifrada con la clave pública de Bea</p>
+</figcaption>
+</figure>
+<ol>
+<li>Ana genera una <strong>clave de sesión</strong> aleatoria, de un solo uso.</li>
+<li>Cifra el mensaje con esa clave y <strong><abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr></strong>: es rápido, aunque el mensaje sea enorme.</li>
+<li>Cifra la clave de sesión con la <strong>clave pública de Bea</strong>. Son pocos bytes, así que la lentitud no importa.</li>
+<li>Envía las dos cosas. Bea descifra la clave de sesión con su privada y, con ella, el mensaje.</li>
+</ol>
+<p>Así funcionan el correo cifrado (<abbr title="GNU Privacy Guard: programa libre de cifrado y firma">GPG</abbr>, S/MIME) y, por desgracia, el <strong>ransomware</strong> (apartado 6.6). <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr> también lo hacía así hasta <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.2: el navegador enviaba la clave de sesión cerrada con la clave pública del servidor. Hoy <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr> y WhatsApp acuerdan la clave de sesión con Diffie-Hellman, sin enviarla (apartado 6.1).</p>
+<h2 id="46-firma-digital">4.6. Firma digital<a class="headerlink" href="#46-firma-digital" title="Permanent link">¶</a></h2>
+<p>Las claves también se pueden usar <strong>al revés</strong>: lo que se cifra con la clave <strong>privada</strong> solo se puede descifrar con la <strong>pública</strong>. Esto no oculta nada (la pública la tiene todo el mundo), pero <strong>demuestra quién lo hizo</strong>: solo el dueño de la privada pudo generarlo. Es la <strong>firma digital</strong>.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/firma_digital.svg" data-desc-position="bottom"><img alt="Firma digital" class="center" src="img/firma_digital.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Se firma el hash del documento. Quien recibe el documento recalcula el hash y lo compara con el de la firma</p>
+</figcaption>
+</figure>
+<ol>
+<li>Ana calcula el <strong>hash</strong> del documento (apartado 3).</li>
+<li>Cifra ese hash con su <strong>clave privada</strong>. El resultado es la <strong>firma</strong>.</li>
+<li>Envía el documento y la firma.</li>
+<li>Bea calcula el hash del documento recibido y descifra la firma con la <strong>clave pública de Ana</strong>. Si los dos hashes coinciden, la firma es válida.</li>
+</ol>
+<p>Una firma válida garantiza tres cosas:</p>
+<ul>
+<li><strong>Autenticidad</strong>: lo firmó Ana, porque solo ella tiene su clave privada.</li>
+<li><strong>Integridad</strong>: nadie ha cambiado el documento, porque el hash coincide.</li>
+<li><strong>No repudio</strong>: Ana no puede negar que lo firmó.</li>
+</ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/cifrar_vs_firmar.svg" data-desc-position="bottom"><img alt="Qué clave se usa en cada caso" class="center" src="img/cifrar_vs_firmar.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Para cifrar se usa la pública del destinatario; para firmar, la privada propia</p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Firmar no es cifrar</p>
+<p>Un documento firmado se puede leer igual que antes: la firma va <strong>al lado</strong>. Si además se quiere que sea secreto, hay que firmarlo <strong>y</strong> cifrarlo.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Firma digital no es firma escaneada</p>
+<p>Una imagen de tu firma pegada en un PDF no es una firma digital: cualquiera puede copiarla. La firma digital depende del contenido exacto del documento: si cambia una coma, deja de ser válida.</p>
+</div>
+<p>Dónde se usa la firma digital:</p>
+<ul>
+<li><strong>Actualizaciones de software</strong>: <code>apt</code> comprueba la firma de los paquetes de Debian y Ubuntu; Windows comprueba la firma de los programas y controladores. Así no se instala software modificado.</li>
+<li><strong>Documentos</strong>: contratos, facturas electrónicas y trámites con la Administración (apartado 5.8).</li>
+<li><strong>Correo</strong>: firmar un correo demuestra que es tuyo (apartado 6.3).</li>
+<li><strong>Certificados</strong>: un certificado es una clave pública firmada por una autoridad (apartado 5).</li>
+</ul>
+<h2 id="47-proteger-la-clave-privada">4.7. Proteger la clave privada<a class="headerlink" href="#47-proteger-la-clave-privada" title="Permanent link">¶</a></h2>
+<p>Todo el sistema depende de que la clave privada <strong>siga siendo privada</strong>. Si alguien la roba, puede leer los mensajes cifrados para su dueño y firmar en su nombre.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/custodia.svg" data-desc-position="bottom"><img alt="Dónde guardar la clave privada" class="center" src="img/custodia.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>De menos a más seguro: en un fichero protegido con contraseña, en una tarjeta, en una llave <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> o en un <abbr title="Hardware Security Module: equipo dedicado a guardar claves privadas">HSM</abbr> (<em>Hardware Security Module</em>), un equipo dedicado solo a guardar claves y usarlas</p>
+</figcaption>
+</figure>
+<p>Con una <strong>tarjeta inteligente</strong> o una <strong>llave de seguridad</strong>, la clave privada se genera dentro del chip y <strong>nunca sale de él</strong>. El ordenador le envía lo que hay que firmar o descifrar y el chip devuelve el resultado. Aunque el equipo tenga malware, la clave no se puede copiar. Así funciona el DNI electrónico.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/foto_yubikey.jpg" data-desc-position="bottom"><img alt="Llave de seguridad USB" class="center" src="img/foto_yubikey.jpg" style="width: 35%;"></a></p>
+<figcaption>
+<p>Llave de seguridad YubiKey con <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> y <abbr title="Near Field Communication: comunicación inalámbrica a pocos centímetros">NFC</abbr>. Guarda claves privadas y sirve también como segundo factor de autenticación. Foto: FelixLadd (<a href="https://commons.wikimedia.org/wiki/File:YubiKey_5_NFC.png">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</figcaption>
+</figure>
+<p>Buenas prácticas:</p>
+<ul>
+<li>Proteger la clave privada con una <strong>frase de paso</strong> larga.</li>
+<li><strong>No enviarla nunca</strong> por correo ni subirla a un repositorio. Si eso pasa, se considera robada.</li>
+<li>Guardar una <strong>copia de seguridad cifrada</strong> fuera del equipo. Si se pierde la privada, se pierde todo lo cifrado con la pública.</li>
+<li>Poner <strong>fecha de caducidad</strong> a las claves y renovarlas.</li>
+<li>Preparar un <strong>certificado de revocación</strong>: sirve para avisar a todos de que la clave ya no es válida si se pierde o la roban.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo: Heartbleed</p>
+<p>En 2014 se descubrió un fallo en OpenSSL, la biblioteca que usaban la mayoría de los servidores web para <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>. Permitía leer trozos de la memoria del servidor, incluidas sus <strong>claves privadas</strong>. Hubo que corregir el fallo, generar claves nuevas y revocar millones de certificados. Más información en el <a href="../incidentes/heartbleed.html">informe de Heartbleed</a>.</p>
+</div>
+<h2 id="48-practica-con-gnupg">4.8. Práctica con GnuPG<a class="headerlink" href="#48-practica-con-gnupg" title="Permanent link">¶</a></h2>
+<p><strong>GnuPG</strong> (<code>gpg</code>) es la herramienta libre más usada para cifrar y firmar con clave pública. En Windows se instala con <strong>Gpg4win</strong>, que incluye la interfaz gráfica <strong>Kleopatra</strong>.</p>
+<div class="language-bash highlight"><span class="filename">Crear el par de claves</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>gpg<span class="w"> </span>--full-generate-key<span class="w">        </span><span class="c1"># tipo por defecto (RSA 3072 en AlmaLinux, ECC en Gpg4win), nombre, correo y caducidad</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>gpg<span class="w"> </span>--list-keys<span class="w">                </span><span class="c1"># claves públicas que tengo (la mía y las importadas)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>gpg<span class="w"> </span>--list-secret-keys<span class="w">         </span><span class="c1"># claves privadas que tengo</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Compartir la clave pública</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>gpg<span class="w"> </span>--export<span class="w"> </span>--armor<span class="w"> </span>ana@ejemplo.com<span class="w"> </span>&gt;<span class="w"> </span>ana.pub.asc<span class="w">    </span><span class="c1"># exportar mi pública</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>gpg<span class="w"> </span>--import<span class="w"> </span>bea.pub.asc<span class="w">                              </span><span class="c1"># importar la de Bea</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>gpg<span class="w"> </span>--fingerprint<span class="w"> </span>bea@ejemplo.com<span class="w">                     </span><span class="c1"># ver su huella para comprobarla</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Cifrar y descifrar</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>gpg<span class="w"> </span>-e<span class="w"> </span>-r<span class="w"> </span>bea@ejemplo.com<span class="w"> </span>informe.pdf<span class="w">    </span><span class="c1"># cifrar para Bea: crea informe.pdf.gpg</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>gpg<span class="w"> </span>-d<span class="w"> </span>informe.pdf.gpg<span class="w"> </span>&gt;<span class="w"> </span>informe.pdf<span class="w">     </span><span class="c1"># Bea lo descifra con su privada</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Firmar y comprobar</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>gpg<span class="w"> </span>--detach-sign<span class="w"> </span>--armor<span class="w"> </span>contrato.pdf<span class="w">   </span><span class="c1"># crea contrato.pdf.asc con la firma</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>gpg<span class="w"> </span>--verify<span class="w"> </span>contrato.pdf.asc<span class="w"> </span>contrato.pdf
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Comprueba la huella de la clave</p>
+<p>Antes de confiar en una clave pública que te han enviado, compara su <strong>huella</strong> (<em>fingerprint</em>) con su dueño por otro medio: en persona o por teléfono. Si no, podrías estar usando la clave de un impostor (apartado 5.1).</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: ¿Qué clave uso?</p>
+<p>Ana y Bea tienen cada una su par de claves. Indica qué clave se usa en cada paso:</p>
+<ol>
+<li>Ana quiere enviar a Bea un fichero que solo pueda leer Bea.</li>
+<li>Bea recibe el fichero y quiere leerlo.</li>
+<li>Ana quiere que Bea pueda comprobar que el fichero lo envió ella.</li>
+<li>Bea comprueba la firma.</li>
+<li>Un intruso tiene la clave pública de Ana y la de Bea. ¿Qué puede hacer?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2</summary>
+<ol>
+<li>La <strong>pública de Bea</strong>.</li>
+<li>La <strong>privada de Bea</strong>.</li>
+<li>Ana firma con <strong>su privada</strong>.</li>
+<li>Bea usa la <strong>pública de Ana</strong>.</li>
+<li>Puede cifrar mensajes para cualquiera de las dos y comprobar sus firmas. <strong>No</strong> puede leer mensajes cifrados ni firmar en su nombre.</li>
+</ol>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: Cifrado y firma con un compañero</p>
+<p>Por parejas:</p>
+<ol>
+<li>Cada uno crea su par de claves con <code>gpg --full-generate-key</code> (o Kleopatra).</li>
+<li>Exportad las claves públicas e intercambiadlas (por correo, <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> o una carpeta compartida). Comprobad las huellas en voz alta.</li>
+<li>Cifra un fichero para tu compañero y envíaselo. Él debe descifrarlo.</li>
+<li>Firma otro fichero y envíale el fichero y la firma. Él debe comprobarla.</li>
+<li>Modifica una letra del fichero firmado y vuelve a comprobar la firma. ¿Qué pasa?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 3</summary>
+<ol>
+<li><code>gpg -e -r correo_del_compañero fichero</code> y él <code>gpg -d fichero.gpg</code>.</li>
+<li><code>gpg --detach-sign --armor fichero</code> y él <code>gpg --verify fichero.asc fichero</code>. Debe aparecer <code>Good signature</code> ("Firma correcta") con tu nombre.</li>
+<li>Aparece <code>BAD signature</code>: el hash del fichero modificado ya no coincide con el de la firma.</li>
+</ol>
+</details>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li>GnuPG. <a href="https://www.gnupg.org/gph/es/manual.html">Manual de GNU Privacy Guard</a> (en español).</li>
+<li><a href="https://www.gpg4win.org/">Gpg4win</a>: GnuPG y Kleopatra para Windows.</li>
+<li>Wikipedia. <a href="https://es.wikipedia.org/wiki/Diffie-Hellman">Intercambio de claves de Diffie-Hellman</a> (incluye la explicación con colores).</li>
+<li><abbr title="National Institute of Standards and Technology (EE. UU.)">NIST</abbr>. <a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final">SP 800-57: Recommendation for Key Management</a> (en inglés): tamaños de clave recomendados.</li>
+<li><a href="../incidentes/heartbleed.html">Informe sobre Heartbleed</a>.</li>
+</ul>
+<!-- Glosario de siglas. Se añade automáticamente al final de cada página
+     (pymdownx.snippets, auto_append) y la extensión abbr muestra el
+     significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "search.highlight", "search.suggest", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../js/katex.js"></script>
+      
+        <script src="../UD2/js/raid_sim.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

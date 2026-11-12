@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="El problema: ¿de quién es esta clave pública?">
+<title>El problema: ¿de quién es esta clave pública?</title>
+<defs><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker><marker id="mef6c00" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker></defs>
+<rect x="1" y="1" width="958" height="358" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">El problema: ¿de quién es esta clave pública?</text>
+<circle cx="80" cy="103.0" r="13.0" fill="#0288d1"/>
+<path d="M56.0,150.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#0288d1"/>
+<text x="80" y="168.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Ana</text>
+<circle cx="880" cy="103.0" r="13.0" fill="#43a047"/>
+<path d="M856.0,150.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#43a047"/>
+<text x="880" y="168.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Bea</text>
+<circle cx="480" cy="93.0" r="13.0" fill="#263238"/>
+<path d="M456.0,140.0 v-13.5 a21.6,18.0 0 0 1 48.0,0 v13.5 Z" fill="#263238"/>
+<text x="480" y="158.0" text-anchor="middle" font-size="14.0" font-weight="700" fill="#263238">Intruso</text>
+<rect x="459.2" y="84.55" width="41.6" height="4.55" rx="2" fill="#263238"/>
+<rect x="467.65" y="72.85" width="24.7" height="13.0" rx="3.9" fill="#263238"/>
+<rect x="468.95" y="92.35" width="9.75" height="5.8500000000000005" rx="2" fill="#ffffff"/>
+<rect x="481.3" y="92.35" width="9.75" height="5.8500000000000005" rx="2" fill="#ffffff"/>
+<g transform="translate(820,210) rotate(0) scale(0.8)"><circle cx="0" cy="0" r="11" fill="#43a047"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#43a047"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#43a047"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#43a047"/></g>
+<text x="860" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#43a047">pública real de Bea</text>
+<text x="860" y="266" text-anchor="middle" font-size="11" font-weight="500" fill="#546e7a">(nunca le llega a Ana)</text>
+<g transform="translate(400,186) rotate(0) scale(1.0)"><circle cx="0" cy="0" r="11" fill="#263238"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#263238"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#263238"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#263238"/></g>
+<rect x="440" y="172" width="160" height="28" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="520" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="#ef6c00">"Soy Bea, toma"</text>
+<path d="M390,186 L170,150" fill="none" stroke="#ef6c00" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#mef6c00)"/>
+<text x="250" y="234" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Ana cifra con esa clave</text>
+<text x="250" y="253" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">creyendo que es de Bea...</text>
+<path d="M160,270 L420,270" fill="none" stroke="#90a4ae" stroke-width="3" marker-end="url(#m90a4ae)"/>
+<rect x="435.0" y="249.0" width="70" height="46" rx="6" fill="#ef6c00"/>
+<rect x="435.0" y="249.0" width="70" height="14.72" rx="6" fill="#8d4a12" opacity="0.35"/>
+<rect x="443.0" y="249.0" width="8" height="46" fill="#8d4a12" opacity="0.35"/>
+<rect x="489.0" y="249.0" width="8" height="46" fill="#8d4a12" opacity="0.35"/>
+<path d="M462.0,267.8 v-6.4 a8.0,8.0 0 0 1 16.0,0 v6.4" fill="none" stroke="#263238" stroke-width="3.6"/>
+<rect x="456.4" y="266.8" width="27.200000000000003" height="22.400000000000002" rx="4.0" fill="#263238"/>
+<circle cx="470" cy="276.4" r="2.8800000000000003" fill="#ffffff"/>
+<rect x="468.8" y="277.2" width="2.4000000000000004" height="6.4" rx="1" fill="#fff"/>
+<text x="640" y="266" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">...y el intruso la abre con</text>
+<text x="640" y="285" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">su propia clave privada</text>
+<rect x="120" y="316" width="720" height="32" rx="8" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="480" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#0288d1">Hace falta alguien de confianza que garantice: "esta clave pública es de Bea"</text>
+</svg>

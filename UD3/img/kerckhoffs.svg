@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Principio de Kerckhoffs: el secreto está en la clave">
+<title>Principio de Kerckhoffs: el secreto está en la clave</title>
+<defs></defs>
+<rect x="1" y="1" width="958" height="358" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Principio de Kerckhoffs: el secreto está en la clave</text>
+<rect x="24" y="64" width="440" height="272" rx="12" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<text x="40" y="88" text-anchor="start" font-size="15" font-weight="700" fill="#43a047">Puede ser público</text>
+<path d="M106,182 v-34 a34,34 0 0 1 68,0 v34" fill="none" stroke="#546e7a" stroke-width="12"/>
+<rect x="84" y="178" width="112" height="110" rx="14" fill="#263238" stroke="#263238" stroke-width="2"/>
+<rect x="94" y="218" width="20" height="34" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/>
+<text x="104" y="241" text-anchor="middle" font-size="18" font-weight="700" fill="#546e7a" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">?</text>
+<rect x="118" y="218" width="20" height="34" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/>
+<text x="128" y="241" text-anchor="middle" font-size="18" font-weight="700" fill="#546e7a" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">?</text>
+<rect x="142" y="218" width="20" height="34" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/>
+<text x="152" y="241" text-anchor="middle" font-size="18" font-weight="700" fill="#546e7a" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">?</text>
+<rect x="166" y="218" width="20" height="34" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/>
+<text x="176" y="241" text-anchor="middle" font-size="18" font-weight="700" fill="#546e7a" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">?</text>
+<text x="330" y="150" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Cómo funciona el candado:</text>
+<text x="330" y="169" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">cualquiera puede comprar</text>
+<text x="330" y="188" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">uno y desmontarlo</text>
+<text x="330" y="232" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">En informática: el algoritmo</text>
+<text x="330" y="251" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">(AES, RSA...) es público y</text>
+<text x="330" y="270" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">lo revisan expertos de todo</text>
+<text x="330" y="289" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">el mundo</text>
+<rect x="496" y="64" width="440" height="272" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<text x="512" y="88" text-anchor="start" font-size="15" font-weight="700" fill="#ef6c00">Secreto</text>
+<rect x="560" y="128" width="42" height="60" rx="6" fill="#ffffff" stroke="#ef6c00" stroke-width="2.5"/>
+<text x="581" y="168" text-anchor="middle" font-size="30" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">4</text>
+<rect x="610" y="128" width="42" height="60" rx="6" fill="#ffffff" stroke="#ef6c00" stroke-width="2.5"/>
+<text x="631" y="168" text-anchor="middle" font-size="30" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">7</text>
+<rect x="660" y="128" width="42" height="60" rx="6" fill="#ffffff" stroke="#ef6c00" stroke-width="2.5"/>
+<text x="681" y="168" text-anchor="middle" font-size="30" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">1</text>
+<rect x="710" y="128" width="42" height="60" rx="6" fill="#ffffff" stroke="#ef6c00" stroke-width="2.5"/>
+<text x="731" y="168" text-anchor="middle" font-size="30" font-weight="700" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">9</text>
+<g transform="translate(820,158) rotate(0) scale(1.4)"><circle cx="0" cy="0" r="11" fill="#ef6c00"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#ef6c00"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#ef6c00"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#ef6c00"/></g>
+<text x="716" y="228" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">La combinación (la clave)</text>
+<text x="716" y="247" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">es lo único que hay que proteger.</text>
+<text x="716" y="266" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Si se descubre, se cambia</text>
+<text x="716" y="285" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">y el candado sigue sirviendo</text>
+</svg>

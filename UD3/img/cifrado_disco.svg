@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Portátil robado: con y sin cifrado de disco">
+<title>Portátil robado: con y sin cifrado de disco</title>
+<defs></defs>
+<rect x="1" y="1" width="958" height="378" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Portátil robado: con y sin cifrado de disco</text>
+<rect x="20" y="60" width="450" height="300" rx="12" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+<text x="36" y="84" text-anchor="start" font-size="15" font-weight="700" fill="#c62828">Disco sin cifrar</text>
+<rect x="65.0" y="120" width="150" height="93.0" rx="6" fill="#263238"/>
+<rect x="71.0" y="126" width="138" height="81.0" rx="2" fill="#ffffff"/>
+<path d="M53.0,215.0 h174 l-8,10 h-158 Z" fill="#546e7a"/>
+<circle cx="140" cy="247.7" r="11.700000000000001" fill="#263238"/>
+<path d="M118.4,290.0 v-12.15 a19.44,16.2 0 0 1 43.2,0 v12.15 Z" fill="#263238"/>
+<text x="140" y="306.2" text-anchor="middle" font-size="12.6" font-weight="700" fill="#263238">Ladrón</text>
+<rect x="121.28" y="240.095" width="37.440000000000005" height="4.095" rx="2" fill="#263238"/>
+<rect x="128.885" y="229.565" width="22.23" height="11.700000000000001" rx="3.5100000000000002" fill="#263238"/>
+<rect x="130.055" y="247.115" width="8.775" height="5.265000000000001" rx="2" fill="#ffffff"/>
+<rect x="141.17" y="247.115" width="8.775" height="5.265000000000001" rx="2" fill="#ffffff"/>
+<rect x="270" y="110" width="170" height="210" rx="10" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<text x="355" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#546e7a">Lo que ve al leer el disco</text>
+<text x="288" y="166" text-anchor="start" font-size="12" font-weight="600" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">nominas_2026.xlsx</text>
+<text x="288" y="192" text-anchor="start" font-size="12" font-weight="600" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">clientes.csv</text>
+<text x="288" y="218" text-anchor="start" font-size="12" font-weight="600" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">contraseñas.txt</text>
+<text x="288" y="244" text-anchor="start" font-size="12" font-weight="600" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">fotos/</text>
+<text x="288" y="270" text-anchor="start" font-size="12" font-weight="600" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">DNI_escaneado.pdf</text>
+<text x="355" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#c62828">Todo legible</text>
+<line x1="81.0" y1="140" x2="179.0" y2="140" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="81.0" y1="154" x2="179.0" y2="154" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="81.0" y1="168" x2="179.0" y2="168" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="81.0" y1="182" x2="179.0" y2="182" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<rect x="490" y="60" width="450" height="300" rx="12" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<text x="506" y="84" text-anchor="start" font-size="15" font-weight="700" fill="#43a047">Disco cifrado (BitLocker, LUKS...)</text>
+<rect x="535.0" y="120" width="150" height="93.0" rx="6" fill="#263238"/>
+<rect x="541.0" y="126" width="138" height="81.0" rx="2" fill="#ffffff"/>
+<path d="M523.0,215.0 h174 l-8,10 h-158 Z" fill="#546e7a"/>
+<circle cx="610" cy="247.7" r="11.700000000000001" fill="#263238"/>
+<path d="M588.4,290.0 v-12.15 a19.44,16.2 0 0 1 43.2,0 v12.15 Z" fill="#263238"/>
+<text x="610" y="306.2" text-anchor="middle" font-size="12.6" font-weight="700" fill="#263238">Ladrón</text>
+<rect x="591.28" y="240.095" width="37.440000000000005" height="4.095" rx="2" fill="#263238"/>
+<rect x="598.885" y="229.565" width="22.23" height="11.700000000000001" rx="3.5100000000000002" fill="#263238"/>
+<rect x="600.055" y="247.115" width="8.775" height="5.265000000000001" rx="2" fill="#ffffff"/>
+<rect x="611.17" y="247.115" width="8.775" height="5.265000000000001" rx="2" fill="#ffffff"/>
+<rect x="740" y="110" width="170" height="210" rx="10" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<text x="825" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#546e7a">Lo que ve al leer el disco</text>
+<text x="825" y="166" text-anchor="middle" font-size="12" font-weight="600" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">eb8450ae2a1c5ed5</text>
+<text x="825" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">571342c3967d286c</text>
+<text x="825" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">8a160d1cf407d303</text>
+<text x="825" y="232" text-anchor="middle" font-size="12" font-weight="600" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">66a02402f6d2c624</text>
+<text x="825" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">51184813c751b2b3</text>
+<text x="825" y="276" text-anchor="middle" font-size="12" font-weight="600" fill="#ef6c00" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">be6c60ca0d367e8a</text>
+<text x="825" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#43a047">Datos sin sentido</text>
+<path d="M600.0,157.5 v-8.0 a10.0,10.0 0 0 1 20.0,0 v8.0" fill="none" stroke="#43a047" stroke-width="4.5"/>
+<rect x="593.0" y="156.5" width="34.0" height="28.0" rx="5.0" fill="#43a047"/>
+<circle cx="610.0" cy="168.5" r="3.6" fill="#ffffff"/>
+<rect x="608.5" y="169.5" width="3.0" height="8.0" rx="1" fill="#fff"/>
+</svg>

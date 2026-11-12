@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Cada pareja necesita su propia clave">
+<title>Cada pareja necesita su propia clave</title>
+<defs></defs>
+<rect x="1" y="1" width="958" height="348" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Cada pareja necesita su propia clave</text>
+<line x1="230.0" y1="180.0" x2="90.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="230.0" cy="180.0" r="17" fill="#ffffff" stroke="#0288d1" stroke-width="2.5"/>
+<circle cx="230.0" cy="176.0" r="5.5" fill="#0288d1"/>
+<path d="M221.0,190.0 a9,7 0 0 1 18,0 Z" fill="#0288d1"/>
+<circle cx="90.0" cy="180.0" r="17" fill="#ffffff" stroke="#43a047" stroke-width="2.5"/>
+<circle cx="90.0" cy="176.0" r="5.5" fill="#43a047"/>
+<path d="M81.0,190.0 a9,7 0 0 1 18,0 Z" fill="#43a047"/>
+<text x="160" y="310" text-anchor="middle" font-size="16" font-weight="700" fill="#263238">2 personas</text>
+<text x="160" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#ef6c00">claves: 1</text>
+<line x1="480.0" y1="88.0" x2="572.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="480.0" y1="88.0" x2="480.0" y2="272.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="480.0" y1="88.0" x2="388.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="572.0" y1="180.0" x2="480.0" y2="272.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="572.0" y1="180.0" x2="388.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="480.0" y1="272.0" x2="388.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="480.0" cy="88.0" r="17" fill="#ffffff" stroke="#0288d1" stroke-width="2.5"/>
+<circle cx="480.0" cy="84.0" r="5.5" fill="#0288d1"/>
+<path d="M471.0,98.0 a9,7 0 0 1 18,0 Z" fill="#0288d1"/>
+<circle cx="572.0" cy="180.0" r="17" fill="#ffffff" stroke="#43a047" stroke-width="2.5"/>
+<circle cx="572.0" cy="176.0" r="5.5" fill="#43a047"/>
+<path d="M563.0,190.0 a9,7 0 0 1 18,0 Z" fill="#43a047"/>
+<circle cx="480.0" cy="272.0" r="17" fill="#ffffff" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="480.0" cy="268.0" r="5.5" fill="#ef6c00"/>
+<path d="M471.0,282.0 a9,7 0 0 1 18,0 Z" fill="#ef6c00"/>
+<circle cx="388.0" cy="180.0" r="17" fill="#ffffff" stroke="#546e7a" stroke-width="2.5"/>
+<circle cx="388.0" cy="176.0" r="5.5" fill="#546e7a"/>
+<path d="M379.0,190.0 a9,7 0 0 1 18,0 Z" fill="#546e7a"/>
+<text x="480" y="310" text-anchor="middle" font-size="16" font-weight="700" fill="#263238">4 personas</text>
+<text x="480" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#ef6c00">claves: 6</text>
+<line x1="800.0" y1="88.0" x2="865.0538238691623" y2="114.94617613083763" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.0" y1="88.0" x2="892.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.0" y1="88.0" x2="865.0538238691623" y2="245.0538238691624" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.0" y1="88.0" x2="800.0" y2="272.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.0" y1="88.0" x2="734.9461761308377" y2="245.0538238691624" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.0" y1="88.0" x2="708.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.0" y1="88.0" x2="734.9461761308376" y2="114.94617613083763" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="114.94617613083763" x2="892.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="114.94617613083763" x2="865.0538238691623" y2="245.0538238691624" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="114.94617613083763" x2="800.0" y2="272.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="114.94617613083763" x2="734.9461761308377" y2="245.0538238691624" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="114.94617613083763" x2="708.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="114.94617613083763" x2="734.9461761308376" y2="114.94617613083763" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="892.0" y1="180.0" x2="865.0538238691623" y2="245.0538238691624" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="892.0" y1="180.0" x2="800.0" y2="272.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="892.0" y1="180.0" x2="734.9461761308377" y2="245.0538238691624" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="892.0" y1="180.0" x2="708.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="892.0" y1="180.0" x2="734.9461761308376" y2="114.94617613083763" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="245.0538238691624" x2="800.0" y2="272.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="245.0538238691624" x2="734.9461761308377" y2="245.0538238691624" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="245.0538238691624" x2="708.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="865.0538238691623" y1="245.0538238691624" x2="734.9461761308376" y2="114.94617613083763" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.0" y1="272.0" x2="734.9461761308377" y2="245.0538238691624" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.0" y1="272.0" x2="708.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="800.0" y1="272.0" x2="734.9461761308376" y2="114.94617613083763" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="734.9461761308377" y1="245.0538238691624" x2="708.0" y2="180.0" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="734.9461761308377" y1="245.0538238691624" x2="734.9461761308376" y2="114.94617613083763" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="708.0" y1="180.0" x2="734.9461761308376" y2="114.94617613083763" stroke="#ef6c00" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="800.0" cy="88.0" r="17" fill="#ffffff" stroke="#0288d1" stroke-width="2.5"/>
+<circle cx="800.0" cy="84.0" r="5.5" fill="#0288d1"/>
+<path d="M791.0,98.0 a9,7 0 0 1 18,0 Z" fill="#0288d1"/>
+<circle cx="865.0538238691623" cy="114.94617613083763" r="17" fill="#ffffff" stroke="#43a047" stroke-width="2.5"/>
+<circle cx="865.0538238691623" cy="110.94617613083763" r="5.5" fill="#43a047"/>
+<path d="M856.0538238691623,124.94617613083763 a9,7 0 0 1 18,0 Z" fill="#43a047"/>
+<circle cx="892.0" cy="180.0" r="17" fill="#ffffff" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="892.0" cy="176.0" r="5.5" fill="#ef6c00"/>
+<path d="M883.0,190.0 a9,7 0 0 1 18,0 Z" fill="#ef6c00"/>
+<circle cx="865.0538238691623" cy="245.0538238691624" r="17" fill="#ffffff" stroke="#546e7a" stroke-width="2.5"/>
+<circle cx="865.0538238691623" cy="241.0538238691624" r="5.5" fill="#546e7a"/>
+<path d="M856.0538238691623,255.0538238691624 a9,7 0 0 1 18,0 Z" fill="#546e7a"/>
+<circle cx="800.0" cy="272.0" r="17" fill="#ffffff" stroke="#0288d1" stroke-width="2.5"/>
+<circle cx="800.0" cy="268.0" r="5.5" fill="#0288d1"/>
+<path d="M791.0,282.0 a9,7 0 0 1 18,0 Z" fill="#0288d1"/>
+<circle cx="734.9461761308377" cy="245.0538238691624" r="17" fill="#ffffff" stroke="#43a047" stroke-width="2.5"/>
+<circle cx="734.9461761308377" cy="241.0538238691624" r="5.5" fill="#43a047"/>
+<path d="M725.9461761308377,255.0538238691624 a9,7 0 0 1 18,0 Z" fill="#43a047"/>
+<circle cx="708.0" cy="180.0" r="17" fill="#ffffff" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="708.0" cy="176.0" r="5.5" fill="#ef6c00"/>
+<path d="M699.0,190.0 a9,7 0 0 1 18,0 Z" fill="#ef6c00"/>
+<circle cx="734.9461761308376" cy="114.94617613083763" r="17" fill="#ffffff" stroke="#546e7a" stroke-width="2.5"/>
+<circle cx="734.9461761308376" cy="110.94617613083763" r="5.5" fill="#546e7a"/>
+<path d="M725.9461761308376,124.94617613083763 a9,7 0 0 1 18,0 Z" fill="#546e7a"/>
+<text x="800" y="310" text-anchor="middle" font-size="16" font-weight="700" fill="#263238">8 personas</text>
+<text x="800" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#ef6c00">claves: 28</text>
+</svg>

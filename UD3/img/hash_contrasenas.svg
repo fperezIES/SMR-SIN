@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Las contraseñas se guardan como hash">
+<title>Las contraseñas se guardan como hash</title>
+<defs><marker id="m0288d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker></defs>
+<rect x="1" y="1" width="958" height="398" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Las contraseñas se guardan como hash</text>
+<rect x="20" y="60" width="560" height="320" rx="12" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="2"/>
+<text x="40" y="90" text-anchor="start" font-size="13" font-weight="700" fill="#0288d1">Al crear la cuenta</text>
+<rect x="40" y="102" width="130" height="40" rx="6" fill="#ffffff" stroke="#0288d1" stroke-width="2"/>
+<text x="105" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">Gato#2026</text>
+<path d="M178,122 L238,122" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<rect x="244" y="106" width="70" height="32" rx="6" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="279" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#0288d1">hash</text>
+<path d="M320,122 L380,122" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="388" y="128" text-anchor="start" font-size="14" font-weight="700" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">45132f60a7...</text>
+<text x="40" y="190" text-anchor="start" font-size="13" font-weight="700" fill="#43a047">Al iniciar sesión</text>
+<rect x="40" y="202" width="130" height="40" rx="6" fill="#ffffff" stroke="#43a047" stroke-width="2"/>
+<text x="105" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">Gato#2026</text>
+<path d="M178,222 L238,222" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<rect x="244" y="206" width="70" height="32" rx="6" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="279" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="#0288d1">hash</text>
+<path d="M320,222 L380,222" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="388" y="228" text-anchor="start" font-size="14" font-weight="700" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">45132f60a7...</text>
+<circle cx="552" cy="222" r="13" fill="#43a047"/>
+<path d="M546,222 l4,5 l8,-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="290" text-anchor="start" font-size="13" font-weight="700" fill="#c62828">Contraseña equivocada</text>
+<rect x="40" y="302" width="130" height="40" rx="6" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+<text x="105" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">gato2026</text>
+<path d="M178,322 L238,322" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<rect x="244" y="306" width="70" height="32" rx="6" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="279" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#0288d1">hash</text>
+<path d="M320,322 L380,322" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="388" y="328" text-anchor="start" font-size="14" font-weight="700" fill="#c62828" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">79cfc21bdd...</text>
+<circle cx="552" cy="322" r="13" fill="#c62828"/>
+<path d="M547,317 l10,10 M557,317 l-10,10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+<ellipse cx="770" cy="96" rx="110" ry="18" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<path d="M660,96 v170 a110,18 0 0 0 220,0 v-170" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<ellipse cx="770" cy="96" rx="110" ry="18" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<text x="770" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#263238">Base de datos</text>
+<text x="680" y="168" text-anchor="start" font-size="13" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">ana</text>
+<text x="740" y="168" text-anchor="start" font-size="13" font-weight="600" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">45132f60a7...</text>
+<text x="680" y="194" text-anchor="start" font-size="13" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">luis</text>
+<text x="740" y="194" text-anchor="start" font-size="13" font-weight="600" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">225871dce1...</text>
+<text x="680" y="220" text-anchor="start" font-size="13" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">eva</text>
+<text x="740" y="220" text-anchor="start" font-size="13" font-weight="600" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">65e84be335...</text>
+<path d="M470,106 C560,106 580,150 650,158" fill="none" stroke="#0288d1" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#m0288d1)"/>
+<text x="770" y="316" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Solo guarda la huella, nunca la contraseña.</text>
+<text x="770" y="335" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">Si la roban, el ladrón no ve</text>
+<text x="770" y="354" text-anchor="middle" font-size="13" font-weight="500" fill="#263238">las contraseñas directamente.</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Guardar ahora, descifrar después">
+<title>Guardar ahora, descifrar después</title>
+<defs><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker></defs>
+<rect x="1" y="1" width="958" height="328" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Guardar ahora, descifrar después</text>
+<rect x="60" y="170" width="840" height="10" rx="5" fill="#cfd8dc"/>
+<text x="120" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Hoy</text>
+<text x="800" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Dentro de 10-20 años (?)</text>
+<circle cx="120" cy="175" r="12" fill="#ffffff" stroke="#0288d1" stroke-width="4"/>
+<circle cx="800" cy="175" r="12" fill="#ffffff" stroke="#c62828" stroke-width="4"/>
+<rect x="80.0" y="70" width="80" height="49.6" rx="6" fill="#263238"/>
+<rect x="86.0" y="76" width="68" height="37.6" rx="2" fill="#ffffff"/>
+<path d="M68.0,121.6 h104 l-8,10 h-88 Z" fill="#546e7a"/>
+<path d="M115.0,88.0 v-4.0 a5.0,5.0 0 0 1 10.0,0 v4.0" fill="none" stroke="#43a047" stroke-width="2.25"/>
+<rect x="111.5" y="87.0" width="17.0" height="14.0" rx="2.5" fill="#43a047"/>
+<circle cx="120" cy="93.0" r="1.8" fill="#ffffff"/>
+<rect x="119.25" y="93.5" width="1.5" height="4.0" rx="1" fill="#fff"/>
+<circle cx="250" cy="78.45" r="8.450000000000001" fill="#263238"/>
+<path d="M234.4,109.0 v-8.775 a14.040000000000001,11.7 0 0 1 31.200000000000003,0 v8.775 Z" fill="#263238"/>
+<rect x="236.48" y="72.9575" width="27.040000000000006" height="2.9575" rx="2" fill="#263238"/>
+<rect x="241.9725" y="65.35249999999999" width="16.055" height="8.450000000000001" rx="2.535" fill="#263238"/>
+<rect x="242.8175" y="78.0275" width="6.3375" height="3.8025000000000007" rx="2" fill="#ffffff"/>
+<rect x="250.845" y="78.0275" width="6.3375" height="3.8025000000000007" rx="2" fill="#ffffff"/>
+<path d="M160,100 L220,100" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="300" y="230" text-anchor="middle" font-size="12" font-weight="600" fill="#263238">Un espía copia comunicaciones</text>
+<text x="300" y="246" text-anchor="middle" font-size="12" font-weight="600" fill="#263238">cifradas que hoy no puede leer</text>
+<rect x="430" y="80" width="30" height="66" rx="3" fill="#263238"/>
+<circle cx="445" cy="134" r="3" fill="#43a047"/>
+<rect x="466" y="80" width="30" height="66" rx="3" fill="#263238"/>
+<circle cx="481" cy="134" r="3" fill="#43a047"/>
+<rect x="502" y="80" width="30" height="66" rx="3" fill="#263238"/>
+<circle cx="517" cy="134" r="3" fill="#43a047"/>
+<text x="480" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#546e7a">las guarda</text>
+<path d="M290,110 L420,110" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<path d="M540,110 L700,110" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<path d="M760,60 h80 v10 h-10 v20 h-60 v-20 h-10 Z" fill="#90a4ae"/>
+<rect x="770" y="90" width="60" height="10" rx="2" fill="#ffb300"/>
+<rect x="772" y="104" width="56" height="10" rx="2" fill="#90a4ae"/>
+<rect x="774" y="118" width="52" height="10" rx="2" fill="#ffb300"/>
+<rect x="776" y="132" width="48" height="10" rx="2" fill="#90a4ae"/>
+<text x="800" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">Ordenador cuántico:</text>
+<text x="800" y="256" text-anchor="middle" font-size="12" font-weight="600" fill="#263238">descifra lo guardado</text>
+<rect x="120" y="280" width="720" height="36" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="480" y="303" text-anchor="middle" font-size="12" font-weight="700" fill="#263238">Por eso los datos que deben seguir siendo secretos muchos años ya se protegen con post-cuántica.</text>
+</svg>

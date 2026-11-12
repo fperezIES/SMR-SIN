@@ -1,0 +1,1494 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD3/5.PKI.html">
+      
+      
+        <link rel="prev" href="4.c_asimetrica.html">
+      
+      
+        <link rel="next" href="6.c_aplicaciones.html">
+      
+      
+      <link rel="icon" href="../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>5. Certificados digitales y PKI - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-certificados-digitales-y-pki" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Certificados digitales y PKI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Dark Mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad Informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"></path></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD1. Introducción
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD1. Introducción
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción a la seguridad informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Conceptos Fundamentales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. SGSI y Análisis de Riesgos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Cumplimiento Legal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD2/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD2. Seguridad pasiva
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD2. Seguridad pasiva
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Almacenamiento de la información
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Almacenamiento redundante y en red
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Copias de seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. Borrado seguro y recuperación de datos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD3. Criptografía
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD3. Criptografía
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Introducción a la criptografía
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.c_simetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Cifrado simétrico
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Funciones hash
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.c_asimetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Cifrado asimétrico y firma digital
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    5. Certificados digitales y PKI
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="5.PKI.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Certificados digitales y PKI
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#51-el-problema-de-quien-es-esta-clave" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1. El problema: ¿de quién es esta clave?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-que-es-un-certificado-digital" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2. Qué es un certificado digital
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-autoridades-de-certificacion-y-pki" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3. Autoridades de certificación y PKI
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-la-cadena-de-confianza" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4. La cadena de confianza
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-lo-que-muestra-el-navegador" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5. Lo que muestra el navegador
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-revocacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6. Revocación
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-formatos-de-fichero" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.7. Formatos de fichero
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-certificados-personales-en-espana" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.8. Certificados personales en España
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-practica-con-openssl" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.9. Práctica con OpenSSL
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      Referencias
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="6.c_aplicaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. La criptografía en el día a día
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="7.c_cuantica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    7. Criptografía y ordenadores cuánticos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-certificados-digitales-y-pki">5. Certificados digitales y <abbr title="Public Key Infrastructure: infraestructura de clave pública">PKI</abbr><a class="headerlink" href="#5-certificados-digitales-y-pki" title="Permanent link">¶</a></h1>
+<h2 id="51-el-problema-de-quien-es-esta-clave">5.1. El problema: ¿de quién es esta clave?<a class="headerlink" href="#51-el-problema-de-quien-es-esta-clave" title="Permanent link">¶</a></h2>
+<p>El cifrado asimétrico resuelve el reparto de claves, pero deja una pregunta: cuando recibo una clave pública que dice ser de Bea, ¿cómo sé que <strong>de verdad es de Bea</strong>?</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/suplantacion.svg" data-desc-position="bottom"><img alt="Suplantación de clave pública" class="center" src="img/suplantacion.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Si un intruso consigue que Ana use su clave creyendo que es la de Bea, puede leer todo lo que Ana le envíe</p>
+</figcaption>
+</figure>
+<p>Con un amigo podemos comprobar la huella de su clave en persona (apartado 4.8). Pero con la web de un banco o de Hacienda no es posible. Hace falta <strong>alguien de confianza</strong> que garantice a quién pertenece cada clave pública. Esa es la idea de los <strong>certificados digitales</strong>.</p>
+<h2 id="52-que-es-un-certificado-digital">5.2. Qué es un certificado digital<a class="headerlink" href="#52-que-es-un-certificado-digital" title="Permanent link">¶</a></h2>
+<p>Un <strong>certificado digital</strong> es un documento electrónico que une una <strong>identidad</strong> (una persona, una empresa o una web) con su <strong>clave pública</strong>, y que está <strong>firmado</strong> por una entidad de confianza: la <strong>autoridad de certificación</strong> (<strong><abbr title="Certification Authority: autoridad de certificación">CA</abbr></strong>). Es como un DNI digital.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/certificado.svg" data-desc-position="bottom"><img alt="Un certificado es como un DNI" class="center" src="img/certificado.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>El DNI es creíble porque lo emite la Policía; el certificado, porque lo firma una <abbr title="Certification Authority: autoridad de certificación">CA</abbr> en la que confía el navegador</p>
+</figcaption>
+</figure>
+<p>El formato de los certificados es el estándar <strong>X.509</strong>. Sus campos principales:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Campo</th>
+<th style="text-align: left;">Qué contiene</th>
+<th style="text-align: left;">Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Sujeto</strong></td>
+<td style="text-align: left;">A quién pertenece</td>
+<td style="text-align: left;"><code>CN=www.banco.es</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nombres alternativos</strong></td>
+<td style="text-align: left;">Otros nombres válidos</td>
+<td style="text-align: left;"><code>banco.es</code>, <code>www.banco.es</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Emisor</strong></td>
+<td style="text-align: left;">La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> que lo firma</td>
+<td style="text-align: left;"><code>CN=R11, O=Let's Encrypt</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Validez</strong></td>
+<td style="text-align: left;">Desde cuándo y hasta cuándo</td>
+<td style="text-align: left;">01-09-2026 a 30-11-2026</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Clave pública</strong></td>
+<td style="text-align: left;">La clave del sujeto</td>
+<td style="text-align: left;"><abbr title="Elliptic Curve Cryptography: criptografía de curva elíptica">ECC</abbr> P-256 o <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> 2048</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Número de serie</strong></td>
+<td style="text-align: left;">Identificador único dentro de la <abbr title="Certification Authority: autoridad de certificación">CA</abbr></td>
+<td style="text-align: left;"><code>04:a1:9f:...</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Usos</strong></td>
+<td style="text-align: left;">Para qué se puede usar</td>
+<td style="text-align: left;">Autenticar un servidor, firmar, cifrar correo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Firma</strong></td>
+<td style="text-align: left;">La firma de la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> sobre todo lo anterior</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>Si alguien cambia cualquier dato (por ejemplo, el nombre del sujeto), la firma de la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> deja de ser válida y el navegador lo detecta.</p>
+<h2 id="53-autoridades-de-certificacion-y-pki">5.3. Autoridades de certificación y <abbr title="Public Key Infrastructure: infraestructura de clave pública">PKI</abbr><a class="headerlink" href="#53-autoridades-de-certificacion-y-pki" title="Permanent link">¶</a></h2>
+<p>Una <strong>autoridad de certificación</strong> (<strong><abbr title="Certification Authority: autoridad de certificación">CA</abbr></strong>) es una organización que <strong>comprueba identidades</strong> y <strong>firma certificados</strong>. La <strong><abbr title="Public Key Infrastructure: infraestructura de clave pública">PKI</abbr></strong> (infraestructura de clave pública) es todo el sistema que lo hace posible:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pieza</th>
+<th style="text-align: left;">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Autoridad de certificación</strong></td>
+<td style="text-align: left;">Firma los certificados y los revoca si hace falta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Autoridad de registro</strong></td>
+<td style="text-align: left;">Comprueba la identidad del solicitante. Por ejemplo, la oficina donde vas con tu DNI a acreditarte para el certificado de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Servicio de validación</strong></td>
+<td style="text-align: left;">Responde si un certificado sigue siendo válido o ha sido revocado (apartado 5.6)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Repositorio</strong></td>
+<td style="text-align: left;">Publica los certificados de la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> y las listas de revocados</td>
+</tr>
+</tbody>
+</table>
+<h3 id="como-se-consigue-un-certificado-para-una-web">Cómo se consigue un certificado para una web<a class="headerlink" href="#como-se-consigue-un-certificado-para-una-web" title="Permanent link">¶</a></h3>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/emision.svg" data-desc-position="bottom"><img alt="Cómo se consigue un certificado" class="center" src="img/emision.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> nunca ve la clave privada: firma la clave pública que le llega en la solicitud</p>
+</figcaption>
+</figure>
+<ol>
+<li>El servidor genera su par de claves.</li>
+<li>Crea una <strong>solicitud de firma de certificado</strong> (<strong><abbr title="Certificate Signing Request: solicitud de firma de certificado">CSR</abbr></strong>) con su clave pública y sus datos, y la envía a la <abbr title="Certification Authority: autoridad de certificación">CA</abbr>.</li>
+<li>La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> comprueba que el solicitante es quien dice ser.</li>
+<li>La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> firma el certificado con su clave privada.</li>
+<li>El administrador instala el certificado en el servidor web.</li>
+</ol>
+<p>Según lo que compruebe la <abbr title="Certification Authority: autoridad de certificación">CA</abbr>, hay tres niveles:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nivel</th>
+<th style="text-align: left;">Qué comprueba la <abbr title="Certification Authority: autoridad de certificación">CA</abbr></th>
+<th style="text-align: left;">Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Domain Validation: certificado con validación de dominio">DV</abbr></strong> (validación de dominio)</td>
+<td style="text-align: left;">Que controlas el dominio (por ejemplo, creando un fichero en la web)</td>
+<td style="text-align: left;">La mayoría de las webs. Gratis y automático con Let's Encrypt</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Organization Validation: certificado con validación de organización">OV</abbr></strong> (validación de organización)</td>
+<td style="text-align: left;">Además, que la empresa existe</td>
+<td style="text-align: left;">Webs de empresas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Extended Validation: certificado con validación extendida">EV</abbr></strong> (validación extendida)</td>
+<td style="text-align: left;">Una comprobación exhaustiva de la empresa</td>
+<td style="text-align: left;">Bancos y grandes empresas</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Certificados cada vez más cortos</p>
+<p>Un certificado web dura poco. Desde marzo de 2026, como máximo <strong>200 días</strong>; en 2029 bajará a <strong>47 días</strong>. Así, si una clave privada se roba, sirve durante menos tiempo. Por eso los certificados se renuevan <strong>automáticamente</strong>: Let's Encrypt usa un programa (como <code>certbot</code>) que pide y renueva el certificado sin intervención.</p>
+</div>
+<h2 id="54-la-cadena-de-confianza">5.4. La cadena de confianza<a class="headerlink" href="#54-la-cadena-de-confianza" title="Permanent link">¶</a></h2>
+<p>¿Por qué el navegador confía en la <abbr title="Certification Authority: autoridad de certificación">CA</abbr>? Porque el sistema operativo y el navegador traen instalada de fábrica una lista de <strong><abbr title="Certification Authority: autoridad de certificación">CA</abbr> raíz</strong> de confianza: unas 150. Cada <abbr title="Certification Authority: autoridad de certificación">CA</abbr> raíz firma a <abbr title="Certification Authority: autoridad de certificación">CA</abbr> <strong>intermedias</strong>, que son las que firman los certificados de las webs.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/cadena_confianza.svg" data-desc-position="bottom"><img alt="Cadena de confianza" class="center" src="img/cadena_confianza.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>El navegador sube por la cadena hasta llegar a una raíz que ya tiene instalada</p>
+</figcaption>
+</figure>
+<p>La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> raíz guarda su clave privada desconectada, en un <abbr title="Hardware Security Module: equipo dedicado a guardar claves privadas">HSM</abbr> dentro de una cámara acorazada, y solo la usa para firmar a las intermedias. Si una intermedia se ve comprometida, se revoca sin tocar la raíz.</p>
+<p>Dónde ver los certificados raíz instalados:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">Linux</label><label for="__tabbed_1_3">Firefox</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Ejecuta <code>certmgr.msc</code> (certificados del usuario) o <code>certlm.msc</code> (del equipo) → <em>Entidades de certificación raíz de confianza</em>.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><span class="filename">Certificados raíz del sistema (Debian y Ubuntu)</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ls<span class="w"> </span>/etc/ssl/certs/
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Ajustes</em> → <em>Privacidad y seguridad</em> → <em>Certificados</em> → <em>Ver certificados</em> → <em>Autoridades</em>. Firefox usa su propia lista.</p>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Instalar un certificado raíz es confiar en todo lo que firme</p>
+<p>Quien consiga instalar un certificado raíz en tu equipo puede fabricar certificados falsos de <strong>cualquier web</strong> y el navegador no avisará. En 2015 se descubrió que portátiles Lenovo venían con el programa <strong>Superfish</strong>, que instalaba su propio certificado raíz para meter publicidad en las webs con <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>. La clave privada era la misma en todos los portátiles y se publicó: cualquiera podía suplantar cualquier web ante esos equipos. No instales certificados raíz de origen desconocido.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">En las empresas</p>
+<p>Muchas empresas instalan en sus equipos un certificado raíz <strong>propio</strong>. Lo usan para su <abbr title="Certification Authority: autoridad de certificación">CA</abbr> interna (certificados de servidores internos, Wi-Fi, <abbr title="Virtual Private Network: red privada virtual, túnel cifrado">VPN</abbr>) o para que el cortafuegos pueda inspeccionar el tráfico <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr> en busca de malware. Es legítimo si está en la política de seguridad y los usuarios lo saben.</p>
+</div>
+<h2 id="55-lo-que-muestra-el-navegador">5.5. Lo que muestra el navegador<a class="headerlink" href="#55-lo-que-muestra-el-navegador" title="Permanent link">¶</a></h2>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/navegador.svg" data-desc-position="bottom"><img alt="Lo que muestra el navegador" class="center" src="img/navegador.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Pulsando en el icono de la izquierda de la dirección se ven los datos del certificado. Si algo falla, el navegador muestra un aviso a pantalla completa</p>
+</figcaption>
+</figure>
+<p>Errores típicos y su significado:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Error</th>
+<th style="text-align: left;">Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Certificado <strong>caducado</strong></td>
+<td style="text-align: left;">Ha pasado la fecha de validez. Casi siempre es un descuido del administrador (o la fecha del equipo está mal)</td>
+</tr>
+<tr>
+<td style="text-align: left;">El nombre <strong>no coincide</strong></td>
+<td style="text-align: left;">El certificado es de otro dominio. Puede ser un error de configuración... o una suplantación</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Certification Authority: autoridad de certificación">CA</abbr> <strong>desconocida</strong> o certificado <strong>autofirmado</strong></td>
+<td style="text-align: left;">Lo ha firmado alguien que no está en la lista de confianza. Normal en equipos de red y servidores de pruebas; sospechoso en una web pública</td>
+</tr>
+<tr>
+<td style="text-align: left;">Certificado <strong>revocado</strong></td>
+<td style="text-align: left;">La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> lo ha anulado, por ejemplo porque robaron la clave privada</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">El candado no significa que la web sea honrada</p>
+<p>El candado solo garantiza que la conexión está cifrada y que hablas con el dueño del dominio que aparece en la barra de direcciones. Una web de <em>phishing</em> en <code>bancosantandr-seguro.com</code> puede tener un certificado perfectamente válido. <strong>Lee bien el dominio</strong>.</p>
+</div>
+<h2 id="56-revocacion">5.6. Revocación<a class="headerlink" href="#56-revocacion" title="Permanent link">¶</a></h2>
+<p>A veces hay que anular un certificado antes de que caduque: se ha robado la clave privada, la empresa ha cerrado o el certificado se emitió por error. La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> lo <strong>revoca</strong> y lo añade a una lista pública.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/revocacion.svg" data-desc-position="bottom"><img alt="Revocación" class="center" src="img/revocacion.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>El navegador pregunta si el certificado sigue siendo válido</p>
+</figcaption>
+</figure>
+<p>Hay dos mecanismos:</p>
+<ul>
+<li><strong><abbr title="Certificate Revocation List: lista de certificados revocados">CRL</abbr></strong> (lista de certificados revocados): la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> publica periódicamente la lista con los números de serie anulados.</li>
+<li><strong><abbr title="Online Certificate Status Protocol: consulta del estado de un certificado">OCSP</abbr></strong>: el navegador pregunta en el momento a la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> por un certificado concreto.</li>
+</ul>
+<p>La tendencia actual es emitir certificados de <strong>vida muy corta</strong>: si caducan en pocas semanas, revocarlos importa menos.</p>
+<h2 id="57-formatos-de-fichero">5.7. Formatos de fichero<a class="headerlink" href="#57-formatos-de-fichero" title="Permanent link">¶</a></h2>
+<p>Al instalar o exportar certificados aparecen extensiones distintas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Extensión</th>
+<th style="text-align: left;">Qué contiene</th>
+<th style="text-align: left;">Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>.pem</code>, <code>.crt</code>, <code>.cer</code></td>
+<td style="text-align: left;">Certificado en texto (entre <code>-----BEGIN CERTIFICATE-----</code> y <code>-----END CERTIFICATE-----</code>)</td>
+<td style="text-align: left;">El más habitual en Linux, Apache y Nginx</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.der</code>, <code>.cer</code></td>
+<td style="text-align: left;">Certificado en binario</td>
+<td style="text-align: left;">Habitual en Windows y Java</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.key</code></td>
+<td style="text-align: left;">Clave privada</td>
+<td style="text-align: left;">⚠️ Secreta. Permisos solo para el servicio que la usa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.csr</code></td>
+<td style="text-align: left;">Solicitud de firma de certificado</td>
+<td style="text-align: left;">Se envía a la <abbr title="Certification Authority: autoridad de certificación">CA</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.pfx</code>, <code>.p12</code></td>
+<td style="text-align: left;">Certificado <strong>y clave privada</strong> juntos, protegidos con contraseña</td>
+<td style="text-align: left;">⚠️ Es lo que exportas al hacer copia de tu certificado de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr>. Quien lo tenga y sepa la contraseña puede firmar como tú</td>
+</tr>
+</tbody>
+</table>
+<h2 id="58-certificados-personales-en-espana">5.8. Certificados personales en España<a class="headerlink" href="#58-certificados-personales-en-espana" title="Permanent link">¶</a></h2>
+<p>En España, los ciudadanos usan certificados digitales para hacer trámites con la Administración (Hacienda, Seguridad Social, SEPE, matrícula...) y para firmar documentos con validez legal.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Certificado</th>
+<th style="text-align: left;">Quién lo emite</th>
+<th style="text-align: left;">Dónde se guarda la clave privada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Certificado de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr></strong> (persona física)</td>
+<td style="text-align: left;">Fábrica Nacional de Moneda y Timbre</td>
+<td style="text-align: left;">En el navegador o sistema, como fichero <code>.p12</code>. Hay que acreditarse una vez en una oficina o con el <abbr title="Documento Nacional de Identidad electrónico">DNIe</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DNI electrónico</strong></td>
+<td style="text-align: left;">Policía Nacional</td>
+<td style="text-align: left;">En el chip del DNI. Hace falta un lector (o <abbr title="Near Field Communication: comunicación inalámbrica a pocos centímetros">NFC</abbr> del móvil) y el <abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Certificado de la <abbr title="Agencia de Tecnología y Certificación Electrónica (Comunitat Valenciana)">ACCV</abbr></strong></td>
+<td style="text-align: left;">Agencia de Tecnología y Certificación Electrónica (Generalitat Valenciana)</td>
+<td style="text-align: left;">En fichero o en tarjeta. Habitual en la Comunitat Valenciana</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Certificado de representante</strong></td>
+<td style="text-align: left;"><abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr> y otras <abbr title="Certification Authority: autoridad de certificación">CA</abbr></td>
+<td style="text-align: left;">Para actuar en nombre de una empresa</td>
+</tr>
+</tbody>
+</table>
+<p>Herramientas habituales:</p>
+<ul>
+<li><strong>AutoFirma</strong>: el programa del Gobierno para firmar documentos PDF y otros ficheros con el certificado.</li>
+<li><strong>VALIDe</strong>: web del Gobierno para comprobar firmas y certificados.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Cl@ve no es un certificado</p>
+<p><strong>Cl@ve</strong> es un sistema para identificarse en webs de la Administración con un <abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr> o una app. Es cómodo, pero no es un certificado digital: la firma se hace con un certificado guardado en los servidores de la Administración.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Copia de seguridad del certificado</p>
+<p>El certificado de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr> se instala en el navegador del equipo donde se pidió. Si se formatea el equipo sin exportarlo, hay que pedirlo otra vez. Expórtalo a un <code>.p12</code> con una <strong>contraseña robusta</strong> y guarda la copia en un lugar seguro, no en el escritorio ni en el correo.</p>
+</div>
+<h2 id="59-practica-con-openssl">5.9. Práctica con OpenSSL<a class="headerlink" href="#59-practica-con-openssl" title="Permanent link">¶</a></h2>
+<p><strong>OpenSSL</strong> es la herramienta de línea de comandos más usada para trabajar con certificados. Viene instalada en Linux y en Git para Windows.</p>
+<div class="language-bash highlight"><span class="filename">Ver el certificado de una web</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>www.google.com:443<span class="w"> </span>-servername<span class="w"> </span>www.google.com<span class="w"> </span>&lt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-subject<span class="w"> </span>-issuer<span class="w"> </span>-dates
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Crear un certificado autofirmado para pruebas</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Crea la clave privada (servidor.key) y el certificado (servidor.crt), válido 365 días</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>openssl<span class="w"> </span>req<span class="w"> </span>-x509<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span>servidor.key<span class="w"> </span>-out<span class="w"> </span>servidor.crt<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>-days<span class="w"> </span><span class="m">365</span><span class="w"> </span>-subj<span class="w"> </span><span class="s2">"/CN=intranet.local"</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Ver su contenido</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>servidor.crt<span class="w"> </span>-text<span class="w"> </span>-noout
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Inspecciona un certificado</p>
+<p>Abre en el navegador <code>https://www.fnmt.es</code> y consulta su certificado (icono de la izquierda de la dirección → <em>La conexión es segura</em> → <em>El certificado es válido</em>). Anota:</p>
+<ol>
+<li>A quién se ha emitido y qué otros nombres incluye.</li>
+<li>Quién lo ha emitido y cuál es la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> raíz de la cadena.</li>
+<li>Las fechas de validez. ¿Cuántos días dura?</li>
+<li>El tipo de clave pública y su tamaño.</li>
+<li>Repite con la web de tu banco y compara.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<p>Las respuestas cambian con el tiempo, porque los certificados se renuevan. Lo importante es localizar cada campo: <strong>Emitido para</strong> (sujeto y nombres alternativos), <strong>Emitido por</strong> (<abbr title="Certification Authority: autoridad de certificación">CA</abbr> intermedia), la pestaña <strong>Jerarquía</strong> o <strong>Ruta de certificación</strong> (hasta la raíz), <strong>Período de validez</strong> y <strong>Clave pública</strong> (por ejemplo, <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> 2048 bits o <abbr title="Elliptic Curve Cryptography: criptografía de curva elíptica">ECC</abbr> P-256). Lo normal es que la validez sea menor de 200 días.</p>
+</details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: Diagnostica el aviso</p>
+<p>Explica qué ocurre en cada caso y qué harías:</p>
+<ol>
+<li>Al entrar en <code>https://192.168.1.1</code> para configurar el router aparece "La conexión no es privada".</li>
+<li>La web de la intranet funcionaba ayer y hoy da "certificado caducado".</li>
+<li>En la Wi-Fi de un hotel, al entrar en <code>https://www.gmail.com</code> aparece un aviso de certificado emitido por "Hotel Firewall <abbr title="Certification Authority: autoridad de certificación">CA</abbr>".</li>
+<li>Un compañero te pide que le pases el <code>.p12</code> de tu certificado de la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr> para hacerte un trámite.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2</summary>
+<ol>
+<li>El router usa un certificado <strong>autofirmado</strong>. Es normal en equipos de red. Si estás en tu red y es tu router, puedes continuar.</li>
+<li>Al administrador se le ha olvidado renovarlo. Hay que renovarlo y, mejor, automatizar la renovación.</li>
+<li><strong>Peligro</strong>: alguien intercepta el tráfico <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>. No continúes ni introduzcas contraseñas. Usa los datos del móvil o una <abbr title="Virtual Private Network: red privada virtual, túnel cifrado">VPN</abbr>.</li>
+<li><strong>No</strong>. Con el <code>.p12</code> y la contraseña puede firmar cualquier cosa en tu nombre, y legalmente serías tú. Si alguien te representa, existen los apoderamientos.</li>
+</ol>
+</details>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li><abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr>. <a href="https://www.sede.fnmt.gob.es/certificados/persona-fisica">Certificado de persona física</a>.</li>
+<li>Policía Nacional. <a href="https://www.dnielectronico.es/">Portal del DNI electrónico</a>.</li>
+<li><abbr title="Agencia de Tecnología y Certificación Electrónica (Comunitat Valenciana)">ACCV</abbr>. <a href="https://www.accv.es/">Agencia de Tecnología y Certificación Electrónica</a>.</li>
+<li>Gobierno de España. <a href="https://firmaelectronica.gob.es/Home/Descargas.html">AutoFirma</a> y <a href="https://valide.redsara.es/">VALIDe</a>.</li>
+<li><a href="https://letsencrypt.org/es/">Let's Encrypt</a>: certificados gratuitos y automáticos.</li>
+<li><a href="https://crt.sh/">crt.sh</a>: buscador de todos los certificados emitidos para un dominio (<em>Certificate Transparency</em>).</li>
+</ul>
+<!-- Glosario de siglas. Se añade automáticamente al final de cada página
+     (pymdownx.snippets, auto_append) y la extensión abbr muestra el
+     significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "search.highlight", "search.suggest", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../js/katex.js"></script>
+      
+        <script src="../UD2/js/raid_sim.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

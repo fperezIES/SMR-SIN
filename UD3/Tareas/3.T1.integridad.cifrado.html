@@ -1,0 +1,1740 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD3/Tareas/3.T1.integridad.cifrado.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>Tarea 3.T1: Integridad y cifrado de ficheros - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tarea-3t1-integridad-y-cifrado-de-ficheros" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tarea 3.T1: Integridad y cifrado de ficheros
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Dark Mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Seguridad Informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"></path></svg>
+  
+  <span class="md-ellipsis">
+    Presentación del módulo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD1. Introducción
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD1. Introducción
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introducción a la seguridad informática
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Conceptos Fundamentales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. SGSI y Análisis de Riesgos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Cumplimiento Legal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD2/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD2. Seguridad pasiva
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD2. Seguridad pasiva
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Almacenamiento de la información
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Almacenamiento redundante y en red
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Copias de seguridad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. Borrado seguro y recuperación de datos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD3. Criptografía
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            UD3. Criptografía
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1. Introducción a la criptografía
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.c_simetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2. Cifrado simétrico
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3. Funciones hash
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.c_asimetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    4. Cifrado asimétrico y firma digital
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.PKI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    5. Certificados digitales y PKI
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.c_aplicaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    6. La criptografía en el día a día
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7.c_cuantica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    7. Criptografía y ordenadores cuánticos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tarea-3t1-integridad-y-cifrado-de-ficheros">Tarea 3.T1: Integridad y cifrado de ficheros<a class="headerlink" href="#tarea-3t1-integridad-y-cifrado-de-ficheros" title="Permanent link">¶</a></h1>
+<div class="center">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/veracrypt_logo.svg" data-desc-position="bottom"><img alt="Logo de VeraCrypt" src="img/veracrypt_logo.svg" style="width: 14%; vertical-align: middle;"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/gnupg_logo.png" data-desc-position="bottom"><img alt="Logo de GnuPG" src="../img/gnupg_logo.png" style="width: 28%; vertical-align: middle; margin-left: 2rem;"></a></p>
+</div>
+<h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
+<p>En la clínica dental de las tareas de la UD2 han pasado tres cosas esta semana:</p>
+<ol>
+<li>El laboratorio que fabrica las prótesis ha enviado cinco <strong>presupuestos</strong> por correo. Uno de ellos pide el pago en una cuenta distinta. ¿Lo ha cambiado alguien por el camino?</li>
+<li>Hay que enviar al laboratorio un <strong>informe</strong> con datos de un paciente. El correo no es un medio seguro.</li>
+<li>La doctora quiere llevarse a casa unas <strong>historias clínicas</strong> en un pendrive. Si lo pierde, nadie debe poder leerlas.</li>
+</ol>
+<p>Para cada problema hay una herramienta criptográfica:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/esquema_3T1.svg" data-desc-position="bottom"><img alt="Esquema de la tarea 3.T1" class="center" src="img/esquema_3T1.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Los tres problemas de la práctica y la herramienta que usarás en cada uno</p>
+</figcaption>
+</figure>
+<p>La práctica tiene dos partes:</p>
+<ul>
+<li><strong>Parte 1 (guiada)</strong>: compruebas <em>hashes</em>, cifras un fichero con <code>gpg</code> y guardas ficheros en un contenedor cifrado con VeraCrypt.</li>
+<li><strong>Parte 2 (reto)</strong>: abres el mismo contenedor en Windows, comprobando antes que el programa es auténtico y, si quieres, cifras un pendrive con BitLocker To Go.</li>
+</ul>
+<p>Al terminar serás capaz de:</p>
+<ul>
+<li>Comprobar con un <strong>hash</strong> que un fichero no ha cambiado, en Linux y en Windows.</li>
+<li>Comprobar un programa <strong>antes de instalarlo</strong>.</li>
+<li><strong>Cifrar y descifrar</strong> un fichero con contraseña.</li>
+<li>Crear y usar un <strong>contenedor cifrado</strong> que funciona en Windows y en Linux.</li>
+<li>Elegir la herramienta de cifrado adecuada para cada situación.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio de evaluación</th>
+<th style="text-align: left;">Dónde se trabaja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">RA2, contenido «criptografía»</td>
+<td style="text-align: left;">Cifrado de ficheros con <code>gpg</code> y contenedor cifrado con VeraCrypt</td>
+</tr>
+<tr>
+<td style="text-align: left;">2i (RA2). Uso de medios de almacenamiento extraíbles</td>
+<td style="text-align: left;">Contenedor para llevar en un pendrive; BitLocker To Go (reto B)</td>
+</tr>
+<tr>
+<td style="text-align: left;">3d (RA3). Verificar el origen y la autenticidad de las aplicaciones</td>
+<td style="text-align: left;"><em>Hash</em> de la ISO y del instalador de VeraCrypt; firma digital del instalador en Windows (reto A)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-punto-de-partida">2. Punto de partida<a class="headerlink" href="#2-punto-de-partida" title="Permanent link">¶</a></h2>
+<h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">¶</a></h3>
+<ul>
+<li>La máquina virtual <strong>AlmaLinux 10</strong> de las tareas 2.T4 o 2.T5, con conexión a Internet y acceso por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> desde tu equipo.</li>
+<li>La <strong>ISO de AlmaLinux</strong> que descargaste para instalarla. Si ya la has borrado, descarga cualquiera de la <a href="https://almalinux.org/es/get-almalinux/#ISO_Images-x86_64-10">página oficial de descargas</a> (la <code>minimal</code> es la más pequeña).</li>
+<li>Para el reto: tu equipo con <strong>Windows</strong> (o una máquina virtual Windows).</li>
+<li>Haber leído los apartados <a href="../2.c_simetrica.html#26-de-la-contrasena-a-la-clave">2.6 y 2.7 de cifrado simétrico</a> y <a href="../3.hash.html#33-comprobar-que-un-fichero-no-ha-cambiado">3.3 de funciones hash</a> de los apuntes.</li>
+</ul>
+<h3 id="22-conceptos-previos">2.2. Conceptos previos<a class="headerlink" href="#22-conceptos-previos" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Término</th>
+<th style="text-align: left;">Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Hash</strong> (huella)</td>
+<td style="text-align: left;">Resumen de tamaño fijo de un fichero. Si cambia un solo byte del fichero, el hash cambia por completo. <abbr title="Secure Hash Algorithm: familia de funciones hash">SHA</abbr>-256 da 64 caracteres hexadecimales.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fichero de hashes</strong></td>
+<td style="text-align: left;">Lista que publica una web con el hash de cada descarga (<code>SHA256SUMS</code>, <code>CHECKSUM</code>, <code>sha256sum.txt</code>...).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cifrado simétrico</strong></td>
+<td style="text-align: left;">Se cifra y se descifra con la <strong>misma</strong> contraseña. Es lo que hace <code>gpg -c</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Contenedor cifrado</strong></td>
+<td style="text-align: left;">Un fichero (por ejemplo <code>historias.hc</code>) que, al <strong>montarlo</strong> con la contraseña, aparece como una carpeta o una unidad (<code>X:</code>). Lo que guardas dentro se cifra al vuelo. <strong>Desmontado</strong>, es un fichero de bytes aleatorios.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Montar / desmontar</strong></td>
+<td style="text-align: left;">Conectar el contenedor para usarlo como una carpeta, y desconectarlo al terminar. Mientras está montado, cualquiera que use tu sesión puede leer su contenido.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-como-se-evalua">2.3. Cómo se evalúa<a class="headerlink" href="#23-como-se-evalua" title="Permanent link">¶</a></h3>
+<ol>
+<li>Al final de la parte guiada ejecutas en la máquina virtual el script <a href="assets/integridad/evidencias_3T1.sh"><code>evidencias_3T1.sh</code></a>, con el contenedor montado. Genera <code>~/cripto/evidencias_3T1_tuequipo.txt</code> y muestra un resumen <code>[OK]</code> / <code>[FALTA]</code>, así sabes al momento si te falta algo.</li>
+<li>Entregas ese fichero, una hoja de respuestas con las preguntas y las capturas de los retos.</li>
+</ol>
+<details class="example">
+<summary>Contenido del script</summary>
+<div class="language-bash highlight"><span class="filename">evidencias_3T1.sh</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Recoge las evidencias de la tarea 3.T1 en ~/cripto/evidencias_3T1_&lt;equipo&gt;.txt</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Uso (con tu usuario, NO con sudo, y con el contenedor montado en ~/historias):</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">#     bash evidencias_3T1.sh</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Puedes ejecutarlo tantas veces como quieras: cada vez rehace el fichero.</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Las comprobaciones usan LC_ALL=C para no depender del idioma del sistema</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># (en español, sha256sum escribe "La suma coincide" en lugar de "OK").</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">C</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/cripto"</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nv">EQUIPO</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nv">MARCA</span><span class="o">=</span><span class="s2">"MARCA-</span><span class="nv">$EQUIPO</span><span class="s2">"</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nv">SALIDA</span><span class="o">=</span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/evidencias_3T1_</span><span class="nv">$EQUIPO</span><span class="s2">.txt"</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nv">OK</span><span class="o">=()</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nv">FALTA</span><span class="o">=()</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>seccion<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\n========== %s ==========\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>bien<span class="o">()</span><span class="w">    </span><span class="o">{</span><span class="w"> </span><span class="nv">OK</span><span class="o">+=(</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>mal<span class="o">()</span><span class="w">     </span><span class="o">{</span><span class="w"> </span><span class="nv">FALTA</span><span class="o">+=(</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>marcas<span class="o">()</span><span class="w">  </span><span class="o">{</span><span class="w"> </span>grep<span class="w"> </span>-a<span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$MARCA</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="p">;</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Ejecuta el script con tu usuario, sin sudo: bash evidencias_3T1.sh"</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="k">fi</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No existe la carpeta </span><span class="nv">$C</span><span class="s2">. Créala y haz la práctica dentro de ella."</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="k">fi</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="o">{</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"EQUIPO"</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Equipo:  </span><span class="k">$(</span>hostname<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usuario: </span><span class="k">$(</span>whoami<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Fecha:   </span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%F %T %Z'</span><span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Sistema: </span><span class="k">$(</span>cat<span class="w"> </span>/etc/almalinux-release<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>uname<span class="w"> </span>-sr<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Marca:   </span><span class="nv">$MARCA</span><span class="s2">"</span>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"1. INTEGRIDAD DE LOS PRESUPUESTOS (sha256sum -c)"</span>
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/presupuestos/SHA256SUMS"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">        </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/presupuestos"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>SHA256SUMS<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="o">)</span>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/presupuestos"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">LC_ALL</span><span class="o">=</span>C<span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>SHA256SUMS<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span>FAILED<span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">            </span>bien<span class="w"> </span><span class="s2">"Presupuestos comprobados: se detecta el fichero manipulado"</span>
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">            </span>mal<span class="w"> </span><span class="s2">"Presupuestos: no aparece ningún FAILED (¿has modificado los ficheros?)"</span>
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No se encuentra </span><span class="nv">$C</span><span class="s2">/presupuestos/SHA256SUMS"</span>
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"Presupuestos: no se han descargado y descomprimido en ~/cripto"</span>
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"2. INSTALADOR DE VERACRYPT COMPROBADO ANTES DE INSTALAR"</span>
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="w">    </span><span class="nv">RPM</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>ls<span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">"</span>/veracrypt-console-*.rpm<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="w">    </span><span class="nv">SUMS</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>ls<span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">"</span>/veracrypt-*-sha256sum.txt<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$RPM</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$SUMS</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="w">        </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$SUMS</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>--ignore-missing<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="o">)</span>
+</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">LC_ALL</span><span class="o">=</span>C<span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$SUMS</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>--ignore-missing<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s1">': OK'</span><span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a><span class="w">            </span>bien<span class="w"> </span><span class="s2">"Hash del instalador de VeraCrypt comprobado"</span>
+</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="w">            </span>mal<span class="w"> </span><span class="s2">"El hash del instalador de VeraCrypt no coincide"</span>
+</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No están el .rpm y el fichero de hashes de VeraCrypt en </span><span class="nv">$C</span><span class="s2">"</span>
+</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"Falta descargar el instalador de VeraCrypt y su fichero de hashes en ~/cripto"</span>
+</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>veracrypt<span class="w"> </span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a><span class="w">        </span>veracrypt<span class="w"> </span>--text<span class="w"> </span>--version
+</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="w">        </span>rpm<span class="w"> </span>-q<span class="w"> </span>veracrypt-console<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a><span class="w">        </span>bien<span class="w"> </span><span class="s2">"VeraCrypt instalado"</span>
+</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-72"><a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"VeraCrypt no está instalado"</span>
+</span><span id="__span-0-73"><a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-74"><a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a>
+</span><span id="__span-0-75"><a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-76"><a id="__codelineno-0-76" name="__codelineno-0-76" href="#__codelineno-0-76"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"3. FICHERO CIFRADO CON GPG"</span>
+</span><span id="__span-0-77"><a id="__codelineno-0-77" name="__codelineno-0-77" href="#__codelineno-0-77"></a><span class="w">    </span><span class="nv">GPG</span><span class="o">=</span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/informe_laboratorio.txt.gpg"</span>
+</span><span id="__span-0-78"><a id="__codelineno-0-78" name="__codelineno-0-78" href="#__codelineno-0-78"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$GPG</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-79"><a id="__codelineno-0-79" name="__codelineno-0-79" href="#__codelineno-0-79"></a><span class="w">        </span>ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$GPG</span><span class="s2">"</span>
+</span><span id="__span-0-80"><a id="__codelineno-0-80" name="__codelineno-0-80" href="#__codelineno-0-80"></a><span class="w">        </span>file<span class="w"> </span><span class="s2">"</span><span class="nv">$GPG</span><span class="s2">"</span>
+</span><span id="__span-0-81"><a id="__codelineno-0-81" name="__codelineno-0-81" href="#__codelineno-0-81"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Marcas legibles dentro del .gpg: </span><span class="k">$(</span>marcas<span class="w"> </span><span class="s2">"</span><span class="nv">$GPG</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-82"><a id="__codelineno-0-82" name="__codelineno-0-82" href="#__codelineno-0-82"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nv">LC_ALL</span><span class="o">=</span>C<span class="w"> </span>file<span class="w"> </span><span class="s2">"</span><span class="nv">$GPG</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s1">'symmetric key encrypted'</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-83"><a id="__codelineno-0-83" name="__codelineno-0-83" href="#__codelineno-0-83"></a><span class="w">            </span>bien<span class="w"> </span><span class="s2">"informe_laboratorio.txt.gpg cifrado con contraseña (simétrico)"</span>
+</span><span id="__span-0-84"><a id="__codelineno-0-84" name="__codelineno-0-84" href="#__codelineno-0-84"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-0-85"><a id="__codelineno-0-85" name="__codelineno-0-85" href="#__codelineno-0-85"></a><span class="w">            </span>mal<span class="w"> </span><span class="s2">"informe_laboratorio.txt.gpg no parece cifrado con gpg -c"</span>
+</span><span id="__span-0-86"><a id="__codelineno-0-86" name="__codelineno-0-86" href="#__codelineno-0-86"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-0-87"><a id="__codelineno-0-87" name="__codelineno-0-87" href="#__codelineno-0-87"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-88"><a id="__codelineno-0-88" name="__codelineno-0-88" href="#__codelineno-0-88"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No existe </span><span class="nv">$GPG</span><span class="s2">"</span>
+</span><span id="__span-0-89"><a id="__codelineno-0-89" name="__codelineno-0-89" href="#__codelineno-0-89"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"Falta informe_laboratorio.txt.gpg"</span>
+</span><span id="__span-0-90"><a id="__codelineno-0-90" name="__codelineno-0-90" href="#__codelineno-0-90"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-91"><a id="__codelineno-0-91" name="__codelineno-0-91" href="#__codelineno-0-91"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/informe_laboratorio.txt"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-92"><a id="__codelineno-0-92" name="__codelineno-0-92" href="#__codelineno-0-92"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"El original sin cifrar SIGUE en la carpeta: </span><span class="nv">$C</span><span class="s2">/informe_laboratorio.txt"</span>
+</span><span id="__span-0-93"><a id="__codelineno-0-93" name="__codelineno-0-93" href="#__codelineno-0-93"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"El informe original sin cifrar no se ha borrado"</span>
+</span><span id="__span-0-94"><a id="__codelineno-0-94" name="__codelineno-0-94" href="#__codelineno-0-94"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-95"><a id="__codelineno-0-95" name="__codelineno-0-95" href="#__codelineno-0-95"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"El original sin cifrar no está en la carpeta."</span>
+</span><span id="__span-0-96"><a id="__codelineno-0-96" name="__codelineno-0-96" href="#__codelineno-0-96"></a><span class="w">        </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$GPG</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bien<span class="w"> </span><span class="s2">"Informe original borrado"</span>
+</span><span id="__span-0-97"><a id="__codelineno-0-97" name="__codelineno-0-97" href="#__codelineno-0-97"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-98"><a id="__codelineno-0-98" name="__codelineno-0-98" href="#__codelineno-0-98"></a>
+</span><span id="__span-0-99"><a id="__codelineno-0-99" name="__codelineno-0-99" href="#__codelineno-0-99"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-100"><a id="__codelineno-0-100" name="__codelineno-0-100" href="#__codelineno-0-100"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"4. CONTENEDOR VERACRYPT"</span>
+</span><span id="__span-0-101"><a id="__codelineno-0-101" name="__codelineno-0-101" href="#__codelineno-0-101"></a><span class="w">    </span><span class="nv">HC</span><span class="o">=</span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/historias.hc"</span>
+</span><span id="__span-0-102"><a id="__codelineno-0-102" name="__codelineno-0-102" href="#__codelineno-0-102"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$HC</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-103"><a id="__codelineno-0-103" name="__codelineno-0-103" href="#__codelineno-0-103"></a><span class="w">        </span>ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$HC</span><span class="s2">"</span>
+</span><span id="__span-0-104"><a id="__codelineno-0-104" name="__codelineno-0-104" href="#__codelineno-0-104"></a><span class="w">        </span>file<span class="w"> </span><span class="s2">"</span><span class="nv">$HC</span><span class="s2">"</span>
+</span><span id="__span-0-105"><a id="__codelineno-0-105" name="__codelineno-0-105" href="#__codelineno-0-105"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Marcas legibles en el fichero .hc (en bruto): </span><span class="k">$(</span>marcas<span class="w"> </span><span class="s2">"</span><span class="nv">$HC</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-106"><a id="__codelineno-0-106" name="__codelineno-0-106" href="#__codelineno-0-106"></a><span class="w">        </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>marcas<span class="w"> </span><span class="s2">"</span><span class="nv">$HC</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bien<span class="w"> </span><span class="s2">"En el contenedor en bruto no se lee ninguna historia"</span>
+</span><span id="__span-0-107"><a id="__codelineno-0-107" name="__codelineno-0-107" href="#__codelineno-0-107"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-108"><a id="__codelineno-0-108" name="__codelineno-0-108" href="#__codelineno-0-108"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No existe </span><span class="nv">$HC</span><span class="s2">"</span>
+</span><span id="__span-0-109"><a id="__codelineno-0-109" name="__codelineno-0-109" href="#__codelineno-0-109"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"Falta el contenedor historias.hc"</span>
+</span><span id="__span-0-110"><a id="__codelineno-0-110" name="__codelineno-0-110" href="#__codelineno-0-110"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-111"><a id="__codelineno-0-111" name="__codelineno-0-111" href="#__codelineno-0-111"></a><span class="w">    </span><span class="nb">echo</span>
+</span><span id="__span-0-112"><a id="__codelineno-0-112" name="__codelineno-0-112" href="#__codelineno-0-112"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Volúmenes montados:"</span>
+</span><span id="__span-0-113"><a id="__codelineno-0-113" name="__codelineno-0-113" href="#__codelineno-0-113"></a><span class="w">    </span>veracrypt<span class="w"> </span>--text<span class="w"> </span>--list<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-0-114"><a id="__codelineno-0-114" name="__codelineno-0-114" href="#__codelineno-0-114"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span>veracrypt<span class="w"> </span>--text<span class="w"> </span>--list<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s2">"</span><span class="nv">$HC</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-115"><a id="__codelineno-0-115" name="__codelineno-0-115" href="#__codelineno-0-115"></a><span class="w">        </span><span class="nb">echo</span>
+</span><span id="__span-0-116"><a id="__codelineno-0-116" name="__codelineno-0-116" href="#__codelineno-0-116"></a><span class="w">        </span>ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/historias"</span>
+</span><span id="__span-0-117"><a id="__codelineno-0-117" name="__codelineno-0-117" href="#__codelineno-0-117"></a><span class="w">        </span><span class="nv">N</span><span class="o">=</span><span class="k">$(</span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">"</span>/historias/*<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-a<span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$MARCA</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span>
+</span><span id="__span-0-118"><a id="__codelineno-0-118" name="__codelineno-0-118" href="#__codelineno-0-118"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Marcas dentro del contenedor montado: </span><span class="nv">$N</span><span class="s2">"</span>
+</span><span id="__span-0-119"><a id="__codelineno-0-119" name="__codelineno-0-119" href="#__codelineno-0-119"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$N</span><span class="s2">"</span><span class="w"> </span>-ge<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-120"><a id="__codelineno-0-120" name="__codelineno-0-120" href="#__codelineno-0-120"></a><span class="w">            </span>bien<span class="w"> </span><span class="s2">"Contenedor montado con </span><span class="nv">$N</span><span class="s2"> historias dentro"</span>
+</span><span id="__span-0-121"><a id="__codelineno-0-121" name="__codelineno-0-121" href="#__codelineno-0-121"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-0-122"><a id="__codelineno-0-122" name="__codelineno-0-122" href="#__codelineno-0-122"></a><span class="w">            </span>mal<span class="w"> </span><span class="s2">"El contenedor montado tiene menos de 3 historias con tu marca"</span>
+</span><span id="__span-0-123"><a id="__codelineno-0-123" name="__codelineno-0-123" href="#__codelineno-0-123"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-0-124"><a id="__codelineno-0-124" name="__codelineno-0-124" href="#__codelineno-0-124"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-125"><a id="__codelineno-0-125" name="__codelineno-0-125" href="#__codelineno-0-125"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"El contenedor no está montado en ~/historias: móntalo y vuelve a ejecutar el script"</span>
+</span><span id="__span-0-126"><a id="__codelineno-0-126" name="__codelineno-0-126" href="#__codelineno-0-126"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-127"><a id="__codelineno-0-127" name="__codelineno-0-127" href="#__codelineno-0-127"></a>
+</span><span id="__span-0-128"><a id="__codelineno-0-128" name="__codelineno-0-128" href="#__codelineno-0-128"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-129"><a id="__codelineno-0-129" name="__codelineno-0-129" href="#__codelineno-0-129"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"RESUMEN"</span>
+</span><span id="__span-0-130"><a id="__codelineno-0-130" name="__codelineno-0-130" href="#__codelineno-0-130"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span>m<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OK</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"[OK]    </span><span class="nv">$m</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</span><span id="__span-0-131"><a id="__codelineno-0-131" name="__codelineno-0-131" href="#__codelineno-0-131"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span>m<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">FALTA</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"[FALTA] </span><span class="nv">$m</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</span><span id="__span-0-132"><a id="__codelineno-0-132" name="__codelineno-0-132" href="#__codelineno-0-132"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-0-133"><a id="__codelineno-0-133" name="__codelineno-0-133" href="#__codelineno-0-133"></a>
+</span><span id="__span-0-134"><a id="__codelineno-0-134" name="__codelineno-0-134" href="#__codelineno-0-134"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'/= RESUMEN =/,$p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span>
+</span><span id="__span-0-135"><a id="__codelineno-0-135" name="__codelineno-0-135" href="#__codelineno-0-135"></a><span class="nb">echo</span>
+</span><span id="__span-0-136"><a id="__codelineno-0-136" name="__codelineno-0-136" href="#__codelineno-0-136"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
+</span></code></pre></div>
+</details>
+<h2 id="3-parte-1-practica-guiada">3. Parte 1: práctica guiada<a class="headerlink" href="#3-parte-1-practica-guiada" title="Permanent link">¶</a></h2>
+<h3 id="31-preparar-la-maquina">3.1. Preparar la máquina<a class="headerlink" href="#31-preparar-la-maquina" title="Permanent link">¶</a></h3>
+<ol>
+<li>Arranca la máquina virtual AlmaLinux y conéctate por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> desde tu equipo, como en la tarea 2.T4. Así podrás <strong>copiar y pegar</strong> los comandos.</li>
+<li>
+<p>Comprueba que el nombre del equipo lleva tu apellido (lo pusiste en la 2.T5). Si no, cámbialo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>hostname
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span class="w"> </span>pc-tuapellido
+</span></code></pre></div>
+</li>
+<li>
+<p>Crea la carpeta de trabajo. <strong>Toda la práctica se hace dentro de ella</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/cripto
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span></code></pre></div>
+</li>
+<li>
+<p>Instala lo necesario. En la instalación mínima de AlmaLinux casi todo viene ya; el comando no hace daño si ya está instalado:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>gnupg2<span class="w"> </span>pinentry<span class="w"> </span>tar
+</span></code></pre></div>
+</li>
+</ol>
+<h3 id="32-comprobar-la-iso-que-descargaste">3.2. Comprobar la ISO que descargaste<a class="headerlink" href="#32-comprobar-la-iso-que-descargaste" title="Permanent link">¶</a></h3>
+<p>Antes de instalar AlmaLinux tendrías que haber comprobado que la ISO no estaba dañada ni manipulada. Hazlo ahora en <strong>tu equipo</strong>, donde tienes la ISO.</p>
+<ol>
+<li>
+<p>Abre en el navegador el fichero de hashes de AlmaLinux 10: <a href="https://repo.almalinux.org/almalinux/10/isos/x86_64/CHECKSUM">https://repo.almalinux.org/almalinux/10/isos/x86_64/CHECKSUM</a>. Busca la línea de tu ISO. Por ejemplo:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>SHA256 (AlmaLinux-10.2-x86_64-minimal.iso) = 1b532f534231da0d1cd0ccae622bea6cd588d8a0d7b259f1f131501a6eed41a4
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">El fichero de hashes está junto a las ISO</p>
+<p>En la <a href="https://almalinux.org/es/get-almalinux/#ISO_Images-x86_64-10">página de descargas de AlmaLinux</a>, fíjate en que, además de las ISO, aparece para descargar el fichero <strong><code>CHECKSUM</code></strong> con sus hashes. Es lo habitual: casi todas las webs que ofrecen descargas importantes publican al lado su fichero de hashes.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">¿Tu ISO no aparece?</p>
+<p>Cuando sale una versión nueva, los hashes de las anteriores pasan a <a href="https://vault.almalinux.org/">https://vault.almalinux.org/</a>: por ejemplo, <code>https://vault.almalinux.org/10.1/isos/x86_64/CHECKSUM</code>.</p>
+</div>
+</li>
+<li>
+<p>Calcula el hash de tu ISO y compáralo:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Windows (PowerShell)</label><label for="__tabbed_1_2">Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-powershell highlight"><span class="filename">En la carpeta donde está la ISO (normalmente Descargas)</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd </span><span class="nv">$HOME</span><span class="p">\</span><span class="n">Downloads</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">Get-FileHash</span> <span class="p">.\</span><span class="n">AlmaLinux</span><span class="p">-</span><span class="n">10</span><span class="p">.</span><span class="n">2-x86_64-minimal</span><span class="p">.</span><span class="n">iso</span>
+</span></code></pre></div>
+<p>Tarda un poco: tiene que leer el fichero entero. Para no comparar 64 caracteres a ojo, deja que lo haga PowerShell. Pega entre las comillas el hash publicado:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">(</span><span class="nb">Get-FileHash</span> <span class="p">.\</span><span class="n">AlmaLinux</span><span class="p">-</span><span class="n">10</span><span class="p">.</span><span class="n">2-x86_64-minimal</span><span class="p">.</span><span class="n">iso</span><span class="p">).</span><span class="n">Hash</span> <span class="o">-eq</span> <span class="s2">"1b532f534231da0d1cd0ccae622bea6cd588d8a0d7b259f1f131501a6eed41a4"</span>
+</span></code></pre></div>
+<p>Debe responder <code>True</code>. <code>Get-FileHash</code> escribe el hash en <strong>mayúsculas</strong> y la web en minúsculas: es el mismo número y <code>-eq</code> no distingue mayúsculas de minúsculas.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><span class="filename">En la carpeta donde está la ISO</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://repo.almalinux.org/almalinux/10/isos/x86_64/CHECKSUM
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sha256sum<span class="w"> </span>-c<span class="w"> </span>CHECKSUM<span class="w"> </span>--ignore-missing
+</span></code></pre></div>
+<p><code>--ignore-missing</code> evita que se queje de las ISO que no tienes. Debe salir tu ISO con <code>OK</code> (si tu sistema está en español, <code>La suma coincide</code>).</p>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 1</p>
+<p>a) ¿Coincide el hash de tu ISO? ¿Qué significaría que no coincidiera?</p>
+<p>b) En Linux, <code>sha256sum</code> avisa de que hay <code>17 lines are improperly formatted</code> (líneas mal formadas). Abre <code>CHECKSUM</code> y mira qué hay al principio y al final. ¿Qué crees que es? (Lo usarás en la tarea 3.T2).</p>
+</div>
+<h3 id="33-detectar-un-fichero-manipulado">3.3. Detectar un fichero manipulado<a class="headerlink" href="#33-detectar-un-fichero-manipulado" title="Permanent link">¶</a></h3>
+<p>A partir de aquí, todo se hace en la <strong>máquina virtual</strong>, dentro de <code>~/cripto</code>.</p>
+<ol>
+<li>
+<p>Descarga los presupuestos del laboratorio, que vienen con su fichero de hashes, y descomprímelos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://fperezies.github.io/SMR-SIN/UD3/Tareas/assets/integridad/presupuestos.tar.gz
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>tar<span class="w"> </span>xzf<span class="w"> </span>presupuestos.tar.gz
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nb">cd</span><span class="w"> </span>presupuestos
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>ls
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba todos los ficheros de una vez con el fichero de hashes:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sha256sum<span class="w"> </span>-c<span class="w"> </span>SHA256SUMS
+</span></code></pre></div>
+<p>Cada línea dice <code>OK</code> si el fichero es idéntico al original, y <code>FAILED</code> si ha cambiado. Si tu sistema está en español, verás <code>La suma coincide</code> y <code>La suma no coincide</code>.</p>
+</li>
+<li>
+<p>Mira el contenido del fichero que falla y compáralo con uno correcto:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>cat<span class="w"> </span>presupuesto_03.txt
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>cat<span class="w"> </span>presupuesto_0X.txt<span class="w">      </span><span class="c1"># cambia la X por el que ha fallado</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba el <strong>efecto avalancha</strong>: un cambio mínimo cambia todo el hash.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Importe: 60 euros"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Importe: 61 euros"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Resultado</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>1189bb93070fb839c5afff7b2ea491790fd8b308ae8151c45f154ef8fb18243c  -
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>8186fcc1f157e3605ccd4de21fd8bc7d247e89de873a9623aee3d2692d2a60c6  -
+</span></code></pre></div>
+<p>Los dos hashes no se parecen en nada, aunque el texto solo cambia en una cifra.</p>
+</li>
+<li>
+<p>Vuelve a la carpeta de trabajo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 2</p>
+<p>a) ¿Qué presupuesto se ha modificado y qué dato han cambiado? ¿Por qué es peligroso este cambio en concreto? Busca «fraude del cambio de <abbr title="International Bank Account Number: código internacional de una cuenta bancaria">IBAN</abbr>» o «fraude del <abbr title="Chief Executive Officer: director general de una empresa">CEO</abbr>».</p>
+<p>b) Un atacante listo cambiaría <strong>también</strong> el fichero <code>SHA256SUMS</code>, poniendo el hash del presupuesto falso. ¿Lo detectaría <code>sha256sum -c</code>? ¿Qué haría falta para detectarlo?</p>
+</div>
+<h3 id="34-comprobar-un-programa-antes-de-instalarlo">3.4. Comprobar un programa antes de instalarlo<a class="headerlink" href="#34-comprobar-un-programa-antes-de-instalarlo" title="Permanent link">¶</a></h3>
+<p>Vas a instalar <strong>VeraCrypt</strong>. Antes de instalar cualquier programa descargado de Internet, se comprueba que es el auténtico. VeraCrypt publica el hash de cada descarga en un fichero <code>sha256sum.txt</code>.</p>
+<ol>
+<li>
+<p>Mira cuál es la última versión en la <a href="https://veracrypt.io/en/Downloads.html">página de descargas de VeraCrypt</a> (en noviembre de 2026, la <strong>1.26.30</strong>) y descarga el paquete de <strong>consola</strong> para RHEL/CentOS 8, que funciona en AlmaLinux 10, y el fichero de hashes:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nv">V</span><span class="o">=</span><span class="m">1</span>.26.30
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nv">B</span><span class="o">=</span>https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_<span class="nv">$V</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>curl<span class="w"> </span>-LO<span class="w"> </span><span class="nv">$B</span>/veracrypt-console-<span class="nv">$V</span>-CentOS-8-x86_64.rpm
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>curl<span class="w"> </span>-LO<span class="w"> </span><span class="nv">$B</span>/veracrypt-<span class="nv">$V</span>-sha256sum.txt
+</span></code></pre></div>
+<p>La opción <code>-L</code> hace que <code>curl</code> siga las redirecciones de GitHub. Sin ella, descargarías una página vacía.</p>
+<div class="admonition warning">
+<p class="admonition-title"><code>V</code> y <code>B</code> solo existen en esta terminal</p>
+<p>Los comandos de los pasos siguientes usan <code>$V</code>. Si cierras la sesión <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> y vuelves a entrar, escribe otra vez <code>V=1.26.30</code> antes de seguir.</p>
+</div>
+</li>
+<li>
+<p>Comprueba el hash <strong>antes</strong> de instalar:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sha256sum<span class="w"> </span>-c<span class="w"> </span>veracrypt-<span class="nv">$V</span>-sha256sum.txt<span class="w"> </span>--ignore-missing
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Resultado esperado (en español, «La suma coincide» en lugar de «OK»)</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>veracrypt-console-1.26.30-CentOS-8-x86_64.rpm: OK
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sha256sum: WARNING: 1 line is improperly formatted
+</span></code></pre></div>
+<p>El aviso de la línea mal formada no es importante: es un fichero del instalador de Windows con espacios en el nombre.</p>
+</li>
+<li>
+<p>Solo si sale <code>OK</code>, instálalo y comprueba la versión:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>./veracrypt-console-<span class="nv">$V</span>-CentOS-8-x86_64.rpm
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--version
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">No borres el <code>.rpm</code> ni el <code>sha256sum.txt</code></p>
+<p>El script de evidencias vuelve a hacer la comprobación con ellos.</p>
+</div>
+<h3 id="35-cifrar-un-fichero-con-contrasena">3.5. Cifrar un fichero con contraseña<a class="headerlink" href="#35-cifrar-un-fichero-con-contrasena" title="Permanent link">¶</a></h3>
+<p>El informe para el laboratorio irá cifrado con <code>gpg -c</code> (<em>c</em> de <em>cifrado simétrico</em>: una sola contraseña).</p>
+<ol>
+<li>
+<p>Crea el informe. Lleva una <strong>marca</strong> con el nombre de tu equipo, como en la tarea 2.T5:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'Informe para el laboratorio. MARCA-%s\nPaciente: paciente de prueba 7\nTrabajo: corona de porcelana, color A2\n'</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>informe_laboratorio.txt
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>cat<span class="w"> </span>informe_laboratorio.txt
+</span></code></pre></div>
+</li>
+<li>
+<p>Cífralo. Elige una contraseña tipo <strong>frase</strong> (por ejemplo, cuatro palabras separadas por guiones):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>gpg<span class="w"> </span>-c<span class="w"> </span>informe_laboratorio.txt
+</span></code></pre></div>
+<p>Aparece una ventana en la terminal (<em>pinentry</em>) con <strong>dos campos</strong> dentro del mismo cuadro:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>┌──────────────────────────────────────────────────────────────┐
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>│ Por favor introduzca frase contraseña                        │
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>│                                                              │
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>│ Frase contraseña: ******************________________________ │  ← escribe la contraseña
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>│ Repetir: ***************************________________________ │  ← Tab y repítela
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>│                                                              │
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>│      &lt;OK&gt;                                      &lt;Cancelar&gt;    │
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>└──────────────────────────────────────────────────────────────┘
+</span></code></pre></div>
+<p>Si tu sistema está en inglés, los campos se llaman <code>Passphrase</code> y <code>Repeat</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Usa <strong>Tab</strong> para pasar al segundo campo</p>
+<p>Si pulsas <strong>Intro</strong> después de la primera contraseña, envías el cuadro con la repetición vacía y sale <code>no coincide - reinténtelo</code> (en inglés, <code>does not match - try again</code>). Escribe la contraseña, pulsa <strong>Tab</strong>, repítela y pulsa <strong>Intro</strong>. Cuando coinciden, en el cuadro aparece <code>Passphrases match</code>.</p>
+</div>
+</li>
+<li>
+<p>Mira lo que se ha creado:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>informe_laboratorio.txt*
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>file<span class="w"> </span>informe_laboratorio.txt.gpg
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>grep<span class="w"> </span>-a<span class="w"> </span>-c<span class="w"> </span><span class="s2">"MARCA"</span><span class="w"> </span>informe_laboratorio.txt<span class="w"> </span>informe_laboratorio.txt.gpg
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Resultado</span><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>informe_laboratorio.txt.gpg: PGP symmetric key encrypted data - AES with 256-bit key salted &amp; iterated - SHA256 .
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>informe_laboratorio.txt:1
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>informe_laboratorio.txt.gpg:0
+</span></code></pre></div>
+<p><code>file</code> lo dice todo: datos cifrados con <strong><abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> de 256 bits</strong> y una clave <strong>salted &amp; iterated</strong>, es decir, calculada a partir de tu contraseña con una sal y miles de repeticiones (apartado 2.6). En el fichero cifrado ya no se puede leer la marca.</p>
+</li>
+<li>
+<p>Descífralo. Antes, haz que <code>gpg</code> "olvide" la contraseña: la recuerda unos minutos y no te la volvería a pedir.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>gpgconf<span class="w"> </span>--kill<span class="w"> </span>gpg-agent
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>gpg<span class="w"> </span>-o<span class="w"> </span>informe_descifrado.txt<span class="w"> </span>-d<span class="w"> </span>informe_laboratorio.txt.gpg
+</span></code></pre></div>
+<p>Primero escribe una contraseña <strong>incorrecta</strong>: sale <code>decryption failed: Bad session key</code> (descifrado fallido). Repite el comando con la buena.</p>
+</li>
+<li>
+<p>Comprueba con un hash que el descifrado es <strong>idéntico</strong> al original:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>sha256sum<span class="w"> </span>informe_laboratorio.txt<span class="w"> </span>informe_descifrado.txt
+</span></code></pre></div>
+</li>
+<li>
+<p>Ahora solo debe quedar el <code>.gpg</code>. Borra el original y el descifrado <strong>sobrescribiéndolos</strong>, como viste en la tarea 2.T5:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>shred<span class="w"> </span>-u<span class="w"> </span>informe_laboratorio.txt<span class="w"> </span>informe_descifrado.txt
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>ls
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 3</p>
+<p>a) Si no ejecutas <code>gpgconf --kill gpg-agent</code>, ¿te pide la contraseña al descifrar? ¿Por qué? ¿Qué riesgo tiene si te levantas del ordenador sin bloquearlo?</p>
+<p>b) Vas a enviar <code>informe_laboratorio.txt.gpg</code> por correo al laboratorio. ¿Cómo le haces llegar la contraseña? ¿Qué pasaría si la pusieras en el mismo correo?</p>
+<p>c) ¿Por qué se borra el original con <code>shred</code> y no con <code>rm</code>?</p>
+</div>
+<h3 id="36-guardar-las-historias-en-un-contenedor-veracrypt">3.6. Guardar las historias en un contenedor VeraCrypt<a class="headerlink" href="#36-guardar-las-historias-en-un-contenedor-veracrypt" title="Permanent link">¶</a></h3>
+<p>Para el pendrive de la doctora vas a crear un <strong>contenedor</strong>: un fichero de 20 MB que, montado, funciona como una carpeta cifrada. Se puede copiar a un pendrive y abrir en Windows, Linux o macOS.</p>
+<ol>
+<li>
+<p>Crea el contenedor. El comando lleva todas las opciones para que solo tengas que escribir la contraseña:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--create<span class="w"> </span>historias.hc<span class="w"> </span>--volume-type<span class="o">=</span>normal<span class="w"> </span>--size<span class="o">=</span>20M<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span>--encryption<span class="o">=</span>AES<span class="w"> </span>--hash<span class="o">=</span>SHA-512<span class="w"> </span>--filesystem<span class="o">=</span>FAT<span class="w"> </span>--pim<span class="o">=</span><span class="m">0</span><span class="w"> </span>--keyfiles<span class="o">=</span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">    </span>--random-source<span class="o">=</span>/dev/urandom
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Opción</th>
+<th style="text-align: left;">Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>--size=20M</code></td>
+<td style="text-align: left;">Tamaño del contenedor: 20 MB, aunque esté vacío.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--encryption=AES</code></td>
+<td style="text-align: left;">Algoritmo de cifrado de los datos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--hash=SHA-512</code></td>
+<td style="text-align: left;">Hash que se usa para calcular la clave a partir de la contraseña.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--filesystem=FAT</code></td>
+<td style="text-align: left;">Sistema de ficheros de dentro. FAT se abre en cualquier sistema operativo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--pim=0</code></td>
+<td style="text-align: left;">Número de repeticiones por defecto al derivar la clave.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--keyfiles=""</code></td>
+<td style="text-align: left;">Sin ficheros de clave: solo contraseña.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--random-source=/dev/urandom</code></td>
+<td style="text-align: left;">De dónde salen los datos aleatorios. Sin esta opción, VeraCrypt te pide teclear 320 caracteres al azar.</td>
+</tr>
+</tbody>
+</table>
+<p>Usa una contraseña <strong>distinta</strong> de la del apartado anterior y de <strong>20 caracteres o más</strong>: con menos, VeraCrypt avisa de que es corta y pregunta si quieres seguir.</p>
+</li>
+<li>
+<p>Mira el fichero creado:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>historias.hc
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>file<span class="w"> </span>historias.hc
+</span></code></pre></div>
+<p><code>file</code> solo dice <code>data</code>: el contenedor no tiene ninguna cabecera reconocible. Compáralo con lo que decía del fichero <code>.gpg</code>.</p>
+</li>
+<li>
+<p>Móntalo en la carpeta <code>~/historias</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/historias
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--mount<span class="w"> </span>~/cripto/historias.hc<span class="w"> </span>~/historias<span class="w"> </span>--pim<span class="o">=</span><span class="m">0</span><span class="w"> </span>--keyfiles<span class="o">=</span><span class="s2">""</span><span class="w"> </span>--protect-hidden<span class="o">=</span>no
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Te pide <strong>dos</strong> contraseñas, una detrás de otra</p>
+<ol>
+<li><code>Enter password for .../historias.hc</code>: la del <strong>contenedor</strong>.</li>
+<li><code>Enter your user password or administrator password</code>: la de <strong>tu usuario de Linux</strong>, porque montar necesita permisos de administrador (<code>sudo</code>).</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Guarda dentro tres historias clínicas con tu marca y comprueba que se pueden leer:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Historia clínica %d. MARCA-%s\nPaciente: paciente de prueba %d\nTratamiento: revisión y limpieza dental\n'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">        </span><span class="s2">"</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>~/historias/paciente_<span class="nv">$i</span>.txt
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="k">done</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>ls<span class="w"> </span>-l<span class="w"> </span>~/historias
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>cat<span class="w"> </span>~/historias/paciente_1.txt
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--list
+</span></code></pre></div>
+</li>
+<li>
+<p>Con el contenedor <strong>montado</strong>, descarga y ejecuta el script de evidencias. Con tu usuario, <strong>sin</strong> <code>sudo</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://fperezies.github.io/SMR-SIN/UD3/Tareas/assets/integridad/evidencias_3T1.sh
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>bash<span class="w"> </span>evidencias_3T1.sh
+</span></code></pre></div>
+<p>Si el resumen muestra alguna línea <code>[FALTA]</code>, corrígela y vuelve a ejecutarlo.</p>
+</li>
+<li>
+<p>Desmonta el contenedor y comprueba que la carpeta queda vacía:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--dismount<span class="w"> </span>~/cripto/historias.hc
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>ls<span class="w"> </span>~/historias
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>grep<span class="w"> </span>-a<span class="w"> </span>-c<span class="w"> </span><span class="s2">"MARCA"</span><span class="w"> </span>~/cripto/historias.hc
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 4</p>
+<p>a) Con el contenedor montado, el script cuenta las marcas <strong>dentro</strong> de <code>~/historias</code> y en el fichero <code>historias.hc</code> <strong>en bruto</strong>. ¿Qué resultado da cada una? ¿Por qué?</p>
+<p>b) <code>file</code> reconoce el <code>.gpg</code> pero no el <code>.hc</code>. ¿Qué ventaja tiene que un contenedor parezca datos aleatorios?</p>
+<p>c) Si la doctora olvida la contraseña del contenedor, ¿se pueden recuperar las historias? ¿Qué debería hacer la clínica para que eso no sea un problema?</p>
+</div>
+<h2 id="4-parte-2-retos">4. Parte 2: retos<a class="headerlink" href="#4-parte-2-retos" title="Permanent link">¶</a></h2>
+<h3 id="41-reto-a-el-contenedor-en-windows">4.1. Reto A: el contenedor en Windows<a class="headerlink" href="#41-reto-a-el-contenedor-en-windows" title="Permanent link">¶</a></h3>
+<p>La doctora tiene Windows en la clínica. Demuestra que el contenedor que has creado en Linux se abre allí.</p>
+<p><strong>Requisitos</strong>:</p>
+<ol>
+<li>
+<p>Copia <code>historias.hc</code> de la máquina virtual a tu equipo Windows, con <code>scp</code> desde PowerShell, como en la tarea 2.T4:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">cripto</span><span class="p">/</span><span class="n">historias</span><span class="p">.</span><span class="n">hc</span> <span class="nv">$HOME</span><span class="p">\</span><span class="n">Desktop</span><span class="p">\</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Descarga el <strong>instalador de VeraCrypt para Windows</strong> de la web oficial y, <strong>antes de instalarlo</strong>, compruébalo de dos formas:</p>
+<ul>
+<li>Su <strong>hash</strong>, con <code>Get-FileHash</code>, comparado con el fichero <code>sha256sum.txt</code> de la misma versión.</li>
+<li>Su <strong>firma digital</strong>: botón derecho sobre el instalador → <strong>Propiedades</strong> → pestaña <strong>Firmas digitales</strong> → <strong>Detalles</strong>. Debe estar firmado por <strong>IDRIX SARL</strong> y decir <em>Esta firma digital es correcta</em>.</li>
+</ul>
+</li>
+<li>Instala VeraCrypt, <strong>monta</strong> <code>historias.hc</code> en una letra de unidad (por ejemplo <code>X:</code>), abre una historia y <strong>desmonta</strong> el contenedor.</li>
+</ol>
+<p><strong>Cómo comprobarlo</strong>: dos capturas. La primera, la pestaña de la firma digital del instalador. La segunda, la ventana de VeraCrypt con el volumen montado y el Explorador mostrando los tres ficheros.</p>
+<details class="tip">
+<summary>Pistas del reto A</summary>
+<ul>
+<li>En la ventana principal de VeraCrypt: elige una letra libre, pulsa <strong>Seleccionar archivo...</strong>, busca <code>historias.hc</code>, pulsa <strong>Montar</strong> y escribe la contraseña del contenedor.</li>
+<li>Si las tildes de las historias se ven raras en el Bloc de notas, elige la codificación UTF-8 al abrir el fichero.</li>
+<li>En el fichero <code>sha256sum.txt</code> de VeraCrypt, los nombres de los instaladores de Windows llevan espacios (<code>VeraCrypt Setup 1.26.29.exe</code>) y los que descargas llevan puntos. Busca la línea por la versión y compara el hash.</li>
+</ul>
+</details>
+<h3 id="42-reto-b-opcional-pendrive-con-bitlocker-to-go">4.2. Reto B (opcional): pendrive con BitLocker To Go<a class="headerlink" href="#42-reto-b-opcional-pendrive-con-bitlocker-to-go" title="Permanent link">¶</a></h3>
+<p>Si tu Windows es <strong>Pro, Education o Enterprise</strong>, cifra un pendrive (o un disco virtual creado en <strong>Administración de discos → Acción → Crear VHD</strong>) con <strong>BitLocker To Go</strong>: botón derecho sobre la unidad en el Explorador → <strong>Activar BitLocker</strong> → <strong>Usar una contraseña</strong>.</p>
+<p>Entrega una captura de <code>manage-bde -status X:</code> (PowerShell como administrador, cambiando <code>X:</code> por la letra del pendrive) donde se vea <em>Cifrado completo</em> y responde: ¿dónde guardarías la <strong>clave de recuperación</strong> de 48 cifras que te da Windows? ¿Se podría abrir ese pendrive en la máquina virtual AlmaLinux?</p>
+<h2 id="5-preguntas">5. Preguntas<a class="headerlink" href="#5-preguntas" title="Permanent link">¶</a></h2>
+<p>Responde en la hoja de respuestas. Respuestas cortas: de tres a seis líneas cada una.</p>
+<ol>
+<li><strong>Preguntas 1 a 4</strong> de la parte guiada.</li>
+<li>
+<p><strong>Pregunta 5</strong>: completa la tabla. ¿Qué herramienta usarías en cada caso y por qué? Elige entre: hash <abbr title="Secure Hash Algorithm: familia de funciones hash">SHA</abbr>-256, <code>gpg -c</code> (o 7-Zip con contraseña), contenedor VeraCrypt, BitLocker y BitLocker To Go.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Situación</th>
+<th style="text-align: left;">Herramienta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Comprobar que el instalador de un programa no está modificado</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Enviar por correo un único fichero con datos de un paciente</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Un pendrive que se usa en equipos Windows y Linux</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Proteger el disco entero del portátil de la doctora (Windows 11 Pro)</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Llevar las copias de seguridad semanales en un disco <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> a casa del gerente</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Pregunta 6</strong>: un compañero dice: «Mi portátil tiene contraseña de Windows, así que no necesito cifrar el disco». Explícale por qué no es así (apartado 2.7 de los apuntes).</p>
+</li>
+</ol>
+<h2 id="6-entrega-y-evaluacion">6. Entrega y evaluación<a class="headerlink" href="#6-entrega-y-evaluacion" title="Permanent link">¶</a></h2>
+<h3 id="61-que-entregar">6.1. Qué entregar<a class="headerlink" href="#61-que-entregar" title="Permanent link">¶</a></h3>
+<p>Un <strong>zip</strong> llamado <code>Apellido_Nombre_3T1.zip</code> con:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fichero</th>
+<th style="text-align: left;">Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>evidencias_3T1_tuequipo.txt</code></td>
+<td style="text-align: left;">Generado por <code>evidencias_3T1.sh</code>. <strong>No lo edites.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>respuestas.pdf</code></td>
+<td style="text-align: left;">Preguntas 1 a 6.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>retoA_firma.png</code>, <code>retoA_montado.png</code></td>
+<td style="text-align: left;">Solo si haces el reto A.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>retoB_bitlocker.png</code></td>
+<td style="text-align: left;">Solo si haces el reto B.</td>
+</tr>
+</tbody>
+</table>
+<p>Para sacar el fichero de evidencias de la máquina virtual, usa <code>scp</code> desde tu equipo:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">cripto</span><span class="p">/</span><span class="n">evidencias_3T1_</span><span class="p">*.</span><span class="n">txt</span> <span class="p">.</span>
+</span></code></pre></div>
+<h3 id="62-rubrica">6.2. Rúbrica<a class="headerlink" href="#62-rubrica" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: center;">Puntos</th>
+<th style="text-align: left;">Dónde se comprueba</th>
+<th style="text-align: left;">Completo</th>
+<th style="text-align: left;">Parcial</th>
+<th style="text-align: left;">No conseguido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Integridad con hashes</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Evidencias (apartado 1) y preguntas 1 y 2</td>
+<td style="text-align: left;">Detecta el presupuesto manipulado y explica qué haría falta para detectar un <code>SHA256SUMS</code> falso</td>
+<td style="text-align: left;">Detecta el fichero, pero las respuestas son incompletas</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Comprobar el instalador</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Evidencias (apartado 2)</td>
+<td style="text-align: left;">Hash del <code>.rpm</code> comprobado y VeraCrypt instalado</td>
+<td style="text-align: left;">Instalado sin la comprobación</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cifrado con <code>gpg</code></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Evidencias (apartado 3) y pregunta 3</td>
+<td style="text-align: left;"><code>.gpg</code> cifrado con <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>-256, original borrado y respuestas correctas</td>
+<td style="text-align: left;">Falta borrar el original o alguna respuesta</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Contenedor VeraCrypt</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Evidencias (apartado 4) y pregunta 4</td>
+<td style="text-align: left;">3 historias dentro, 0 marcas en bruto y respuestas correctas</td>
+<td style="text-align: left;">Contenedor creado pero sin montar o sin historias</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preguntas 5 y 6</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Hoja de respuestas</td>
+<td style="text-align: left;">Herramienta adecuada y justificada en cada caso</td>
+<td style="text-align: left;">Algún caso sin justificar o incorrecto</td>
+<td style="text-align: left;">No entregado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reto A</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Capturas</td>
+<td style="text-align: left;">Firma digital comprobada y contenedor montado en Windows</td>
+<td style="text-align: left;">Solo una de las dos</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reto B (opcional)</td>
+<td style="text-align: center;">+0,5</td>
+<td style="text-align: left;">Captura y respuesta</td>
+<td style="text-align: left;">Pendrive cifrado y lugar razonable para la clave de recuperación</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li>AlmaLinux. <a href="https://almalinux.org/security/">Security</a> (en inglés): claves y huellas con las que se firman las descargas.</li>
+<li><a href="https://veracrypt.io/en/Documentation.html">VeraCrypt</a>: documentación oficial (en inglés).</li>
+<li>GnuPG. <a href="https://www.gnupg.org/gph/es/manual.html">The GNU Privacy Handbook</a> (en español).</li>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/ciudadania/blog/cifrado-y-almacenamiento-seguro-de-ficheros-paso-paso">Cifrado y almacenamiento seguro de ficheros paso a paso</a>.</li>
+<li>Microsoft. <a href="https://learn.microsoft.com/es-es/windows/security/operating-system-security/data-protection/bitlocker/faq">BitLocker To Go</a> (preguntas frecuentes de BitLocker).</li>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/empresas/blog/fraude-del-ceo-te-explicamos-que-es-y-como-identificarlo">Fraude del <abbr title="Chief Executive Officer: director general de una empresa">CEO</abbr> y cambio de cuenta bancaria</a>.</li>
+</ul>
+<!-- Glosario de siglas. Se añade automáticamente al final de cada página
+     (pymdownx.snippets, auto_append) y la extensión abbr muestra el
+     significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "search.highlight", "search.suggest", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="../../UD2/js/raid_sim.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

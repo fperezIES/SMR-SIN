@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Dónde guardar la clave privada">
+<title>Dónde guardar la clave privada</title>
+<defs></defs>
+<rect x="1" y="1" width="958" height="328" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Dónde guardar la clave privada</text>
+<rect x="20" y="62" width="216" height="248" rx="14" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+<path d="M102,84 h38 l14,14 v50 h-52 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M140,84 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(114,124) rotate(0) scale(0.6)"><circle cx="0" cy="0" r="11" fill="#c62828"/><circle cx="-2" cy="0" r="4.2" fill="#fff"/><rect x="9" y="-3.5" width="34" height="7" rx="2" fill="#c62828"/><rect x="31" y="2" width="5" height="9" rx="1" fill="#c62828"/><rect x="38" y="2" width="5" height="12" rx="1" fill="#c62828"/></g>
+<text x="128" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#c62828">Fichero en el disco</text>
+<text x="128" y="206" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">con contraseña</text>
+<text x="128" y="244" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">Si roban el fichero y la</text>
+<text x="128" y="262" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">contraseña es débil, se pierde</text>
+<rect x="252" y="62" width="216" height="248" rx="14" fill="#ffffff" stroke="#43a047" stroke-width="2"/>
+<rect x="298" y="86" width="124" height="74" rx="10" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
+<rect x="298" y="86" width="124" height="22" rx="10" fill="#0288d1"/>
+<rect x="298" y="98" width="124" height="10" fill="#0288d1"/>
+<text x="360.0" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">DNIe</text>
+<rect x="310" y="122" width="30" height="24" rx="4" fill="#f9a825" stroke="#c49000" stroke-width="1.2"/>
+<path d="M310,134 h30 M325,122 v24 M318,122 v8 M332,138 v8" stroke="#c49000" stroke-width="1.2"/>
+<text x="360" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#43a047">Tarjeta inteligente</text>
+<text x="360" y="206" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">DNIe, tarjeta de empresa</text>
+<text x="360" y="244" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">La clave nunca sale del chip.</text>
+<text x="360" y="262" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">Hace falta la tarjeta y el PIN</text>
+<rect x="484" y="62" width="216" height="248" rx="14" fill="#ffffff" stroke="#43a047" stroke-width="2"/>
+<rect x="542" y="108" width="100" height="34" rx="8" fill="#263238" stroke="#263238" stroke-width="1"/>
+<circle cx="566" cy="125" r="9" fill="#f9a825"/>
+<rect x="642" y="114" width="22" height="22" rx="2" fill="#90a4ae" stroke="#90a4ae" stroke-width="1"/>
+<circle cx="554" cy="125" r="3" fill="#ffffff"/>
+<text x="592" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#43a047">Llave de seguridad USB</text>
+<text x="592" y="206" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">YubiKey, Nitrokey...</text>
+<text x="592" y="244" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">Igual que la tarjeta, pero</text>
+<text x="592" y="262" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">en formato USB o NFC</text>
+<rect x="716" y="62" width="216" height="248" rx="14" fill="#ffffff" stroke="#0288d1" stroke-width="2"/>
+<rect x="754" y="96" width="140" height="50" rx="6" fill="#263238" stroke="#263238" stroke-width="1"/>
+<circle cx="774" cy="121" r="3" fill="#43a047"/>
+<circle cx="788" cy="121" r="3" fill="#43a047"/>
+<circle cx="802" cy="121" r="3" fill="#43a047"/>
+<circle cx="816" cy="121" r="3" fill="#43a047"/>
+<rect x="834" y="110" width="48" height="22" rx="3" fill="#1e2a30" stroke="#546e7a" stroke-width="1"/>
+<path d="M854.0,116.4 v-3.2 a4.0,4.0 0 0 1 8.0,0 v3.2" fill="none" stroke="#43a047" stroke-width="1.8"/>
+<rect x="851.2" y="115.4" width="13.600000000000001" height="11.200000000000001" rx="2.0" fill="#43a047"/>
+<circle cx="858" cy="120.2" r="1.4400000000000002" fill="#ffffff"/>
+<rect x="857.4" y="120.6" width="1.2000000000000002" height="3.2" rx="1" fill="#fff"/>
+<text x="824" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#0288d1">HSM</text>
+<text x="824" y="206" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">en el CPD de la empresa</text>
+<text x="824" y="244" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">Hardware especial para claves</text>
+<text x="824" y="262" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">de servidores y de las CA</text>
+<text x="480" y="324" text-anchor="middle" font-size="1" font-weight="400" fill="#263238"></text>
+</svg>

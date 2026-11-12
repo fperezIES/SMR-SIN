@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>UD3 diapositivas (1/2): Introducción, cifrado simétrico y hash</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #01579b 100%)" -->
+
+<div class="box-title">
+<div class="unit">Seguridad informática · UD3 · Diapositivas 1/2</div>
+<h1>Secretos con clave</h1>
+<p class="subtitle">Qué es la criptografía, de dónde viene, cómo se cifran discos, ficheros y conexiones con una sola clave y cómo se comprueba que nada ha cambiado.</p>
+<div class="lo">
+<div><b>RA 3 · Seguridad activa</b>Verificar el origen y la autenticidad de las aplicaciones que se instalan.</div>
+<div><b>RA 4 · Privacidad de la información</b>Asegura la privacidad de la información transmitida en redes informáticas describiendo vulnerabilidades e instalando software específico.</div>
+</div>
+</div>
+<img class="cover" src="img/cifrado_basico.svg" alt="Ana cifra un mensaje, un intruso lo intercepta sin entenderlo y Bea lo descifra con la clave">
+
+--
+
+## Hoja de ruta
+
+<div class="cols c3">
+<div class="card blue">
+<h4><span class="ms">history_edu</span> 1. Introducción a la criptografía</h4>
+<ul>
+<li>Vocabulario</li>
+<li>Para qué sirve
+<ul>
+<li>Confidencialidad</li>
+<li>Integridad</li>
+<li>Autenticación</li>
+<li>No repudio</li>
+</ul>
+</li>
+<li>Historia
+<ul>
+<li>Escítala</li>
+<li>César</li>
+<li>Enigma</li>
+</ul>
+</li>
+<li>Principio de Kerckhoffs</li>
+<li>Fuerza bruta y longitud de la clave</li>
+</ul>
+</div>
+<div class="card orange">
+<h4><span class="ms">key</span> 2. Cifrado simétrico</h4>
+<ul>
+<li>Una sola clave
+<ul>
+<li>DES</li>
+<li>AES</li>
+<li>ChaCha20</li>
+</ul>
+</li>
+<li>Bloque y flujo, modos de operación</li>
+<li>El problema del reparto de claves</li>
+<li>De la contraseña a la clave</li>
+<li>Cifrar discos, USB y ficheros</li>
+</ul>
+</div>
+<div class="card green">
+<h4><span class="ms">fingerprint</span> 3. Funciones hash</h4>
+<ul>
+<li>La huella de los datos y sus propiedades</li>
+<li>MD5, SHA-1, SHA-256. Colisiones</li>
+<li>Comprobar descargas</li>
+<li>Guardar contraseñas
+<ul>
+<li>Sal</li>
+<li>Funciones lentas</li>
+</ul>
+</li>
+<li>Otros usos y HMAC</li>
+</ul>
+</div>
+</div>
+
+<div class="callout">La UD3 tiene dos presentaciones: <a href="intro_simetrico_hash.slides.html">1 · Introducción, cifrado simétrico y hash</a> y <a href="asimetrico_pki.slides.html">2 · Cifrado asimétrico, certificados y aplicaciones</a>.</div>
+
+--
+
+## Cómo usar estas diapositivas
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> diapositiva siguiente / anterior
+- <kbd>↓</kbd> / <kbd>↑</kbd> dentro de una sección
+- <kbd>Esc</kbd> vista general de todas
+- <kbd>F</kbd> pantalla completa
+- <kbd>Alt</kbd> + clic para ampliar
+
+</div>
+<div>
+
+<div class="callout tip">Las cajas <b>Pruébalo</b> son interactivas: escribe o mueve el control. Para volver a pasar diapositivas, pulsa <kbd>Esc</kbd> o haz clic fuera de la caja.</div>
+
+<div class="callout">Las diapositivas son un resumen. Los detalles, los ejercicios y sus soluciones están en los <a href="index.html">apuntes de la unidad</a>. El enlace <span class="ms">menu_book</span> del pie abre la parte de los apuntes que resume cada diapositiva.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="1 · Introducción" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #0277bd 100%)" -->
+
+<div class="box-divider">
+<div class="num">1</div>
+<h2>Introducción a la criptografía</h2>
+<p class="lead">Transformar la información para que solo la entienda quien debe.</p>
+<div class="chips"><span>Vocabulario</span><span>Codificar ≠ cifrar</span><span>Objetivos</span><span>Escítala</span><span>César</span><span>Enigma</span><span>Kerckhoffs</span><span>Fuerza bruta</span><span>Bits de la clave</span></div>
+<a class="notes-link" href="1.introduccion.html"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#11-que-es-la-criptografia" data-ref-title="1.1 Qué es la criptografía" -->
+
+## 1.1 La usas todos los días
+
+<img class="fig" style="max-height: 360px;" src="img/cifrado_basico.svg" alt="Ana cifra un mensaje, un intruso lo intercepta sin entenderlo y Bea lo descifra con la clave">
+
+<div class="cols c5" style="margin-top: 18px;">
+<div class="card blue center"><span class="ms big-icon">lock</span>Web con candado <b>HTTPS</b></div>
+<div class="card blue center"><span class="ms big-icon">chat</span>Mensajes de <b>WhatsApp</b></div>
+<div class="card blue center"><span class="ms big-icon">wifi</span><b>Wi-Fi</b> de casa</div>
+<div class="card blue center"><span class="ms big-icon">credit_card</span>Tarjeta y <b>DNIe</b></div>
+<div class="card blue center"><span class="ms big-icon">laptop</span><b>Disco</b> cifrado</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#vocabulario-basico" data-ref-title="1.1 Vocabulario básico" -->
+
+## Vocabulario básico
+
+<div class="chain">
+<div><span class="ms">description</span><b>Texto en claro</b><br>El mensaje que se entiende<br><code>HOLA</code></div>
+<div class="arrow">→</div>
+<div class="orange"><span class="ms">settings</span><b>Cifrar</b><br><b>Algoritmo</b> (la receta, p. ej. AES)<br>+ <b>clave</b> (el dato secreto)</div>
+<div class="arrow">→</div>
+<div><span class="ms">enhanced_encryption</span><b>Texto cifrado</b><br>Caracteres sin sentido<br><code>KROD</code></div>
+<div class="arrow">→</div>
+<div class="green"><span class="ms">lock_open</span><b>Descifrar</b><br>Volver al texto en claro <b>con la clave</b></div>
+</div>
+
+<div class="cols">
+<div class="card red"><h4><span class="ms">bug_report</span> Criptoanálisis</h4>Intentar descubrir el mensaje <b>sin</b> tener la clave: «romper» el cifrado.</div>
+<div class="card grey"><h4><span class="ms">translate</span> ¿Cifrar o encriptar?</h4><i>Encriptar</i> viene del inglés <i>encrypt</i>. Se admite, pero en español técnico se dice <b>cifrar</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#vocabulario-basico" data-ref-title="1.1 Codificar no es cifrar" -->
+
+## Codificar no es cifrar
+
+<div class="cols middle">
+<div>
+
+<div class="chain">
+<div class="orange"><span class="ms">password</span><code>Hola</code></div>
+<div class="arrow">⇄</div>
+<div class="orange"><span class="ms">code</span><code>SG9sYQ==</code></div>
+</div>
+
+```bash
+echo SG9sYQ== | base64 -d     # Hola
+```
+
+</div>
+<div>
+
+**Codificar** (Base64, hexadecimal...) cambia la forma de escribir los datos **sin clave**. Cualquiera lo deshace con un comando.
+
+<div class="callout warning">Es muy habitual encontrar contraseñas «protegidas» con Base64 en ficheros de configuración. <b>No están protegidas en absoluto.</b></div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#12-para-que-sirve" data-ref-title="1.2 Para qué sirve" -->
+
+## 1.2 Para qué sirve la criptografía
+
+<img class="fig" style="max-height: 390px;" src="img/objetivos.svg" alt="Los cuatro objetivos: confidencialidad, integridad, autenticación y no repudio">
+
+<table class="compact" style="margin-top: 12px;">
+<thead><tr><th>Objetivo</th><th>Qué garantiza</th><th>Con qué se consigue</th></tr></thead>
+<tbody>
+<tr><td><span class="ms" style="color: var(--blue);">visibility_off</span> <b>Confidencialidad</b></td><td>Que solo lo lea quien debe</td><td>Cifrado simétrico y asimétrico</td></tr>
+<tr><td><span class="ms" style="color: var(--blue);">fingerprint</span> <b>Integridad</b></td><td>Que nadie lo ha modificado</td><td>Funciones hash</td></tr>
+<tr><td><span class="ms" style="color: var(--blue);">badge</span> <b>Autenticación</b></td><td>Que el otro es quien dice ser</td><td>Firma digital y certificados</td></tr>
+<tr><td><span class="ms" style="color: var(--blue);">gavel</span> <b>No repudio</b></td><td>Que el autor no puede negar que lo hizo</td><td>Firma digital</td></tr>
+</tbody>
+</table>
+
+--
+
+## Pregunta rápida
+
+<div class="quiz">
+
+¿Qué objetivo se busca en cada caso?
+
+1. Cifrar el disco de un portátil por si lo roban.
+2. Comprobar que la ISO de Ubuntu descargada es la original.
+3. El navegador comprueba que `www.mibanco.es` es de verdad el banco.
+4. Una empresa firma un contrato y luego no puede decir que no lo firmó.
+
+</div>
+
+<div class="answer fragment"><b>1.</b> Confidencialidad · <b>2.</b> Integridad · <b>3.</b> Autenticación · <b>4.</b> No repudio</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#13-un-poco-de-historia" data-ref-title="1.3 Un poco de historia" -->
+
+## 1.3 Un poco de historia
+
+<img class="fig" src="img/historia.svg" alt="Línea del tiempo: escítala, César, Enigma, DES y RSA, AES, post-cuántica">
+
+<div class="callout">De los métodos <b>a mano</b> a las <b>máquinas</b> y, después, a los <b>ordenadores</b>. La necesidad de mensajes secretos es tan antigua como la guerra y la política.</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#la-escitala-siglo-v-a-c" data-ref-title="1.3 La escítala" -->
+
+## La escítala espartana (siglo V a. C.)
+
+<img class="fig" style="max-height: 400px;" src="img/escitala.svg" alt="Una tira enrollada en una vara: al desenrollarla las letras quedan desordenadas">
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">swap_horiz</span> Transposición</h4>Las letras <b>no cambian</b>, solo cambian <b>de sitio</b>.</div>
+<div class="card orange"><h4><span class="ms">key</span> La clave</h4>El <b>grosor de la vara</b>: con otra vara no se lee.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#el-cifrado-cesar-siglo-i-a-c" data-ref-title="1.3 El cifrado César" -->
+
+## El cifrado César (siglo I a. C.)
+
+Cada letra se cambia por la que está **3 posiciones** más adelante: es **sustitución**.
+
+<div class="cols middle" style="grid-template-columns: 3fr 1fr;">
+<div>
+<img class="fig" style="max-height: 420px;" src="img/cesar.svg" alt="Cifrado César con desplazamiento 3: HOLA se convierte en KROD">
+</div>
+<div>
+<img class="fig photo" style="max-height: 400px;" src="img/foto_disco_cifrado.jpg" alt="Disco de cifrado con dos alfabetos concéntricos">
+<p class="credit">Disco de cifrado (Museo Nacional de Criptología, NSA). Foto: austinmills, CC BY-SA 2.0</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#el-cifrado-cesar-siglo-i-a-c" data-ref-title="1.3 El cifrado César" -->
+
+## Cifra con César
+
+<div class="demo" data-demo="cesar"></div>
+
+<div class="callout tip">Escribe tu nombre y prueba con desplazamiento 5. La fila <b>azul</b> son las letras de tu texto y la <b>naranja</b>, por cuáles se cambian. ¿Qué pasa con desplazamiento 0? ¿Y con 26?</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#el-cifrado-cesar-siglo-i-a-c" data-ref-title="1.3 Por qué César es débil" -->
+
+## César es débil: solo hay 25 claves
+
+Has interceptado <code>HO DWDTXH HV D ODV FLQFR</code>. Prueba **todas** las claves (**fuerza bruta**) y haz clic en la que tenga sentido. Pista: ¿qué palabra de dos letras suele empezar una frase?
+
+<div class="demo" data-demo="cesar-romper" data-texto="HO DWDTXH HV D ODV FLQFR"></div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#el-cifrado-cesar-siglo-i-a-c" data-ref-title="1.3 Análisis de frecuencias" -->
+
+## Análisis de frecuencias
+
+<div class="cols middle">
+<div>
+
+Cada letra **siempre** se cambia por la misma. Y en español unas letras se repiten mucho más que otras:
+
+<div class="bars narrow">
+<div class="bar-row"><span><b>E</b></span><div class="bar blue" style="width: 100%;">13,7 %</div></div>
+<div class="bar-row"><span><b>A</b></span><div class="bar blue" style="width: 91%;">12,5 %</div></div>
+<div class="bar-row"><span><b>O</b></span><div class="bar" style="width: 63%;">8,7 %</div></div>
+<div class="bar-row"><span><b>S</b></span><div class="bar" style="width: 58%;">8,0 %</div></div>
+<div class="bar-row"><span><b>R</b></span><div class="bar" style="width: 50%;">6,9 %</div></div>
+<div class="bar-row"><span><b>N</b></span><div class="bar" style="width: 49%;">6,7 %</div></div>
+</div>
+
+</div>
+<div>
+
+<div class="callout key">Si en el texto cifrado la letra que más se repite es la <b>H</b>, seguramente la H es la <b>E</b>: desplazamiento 3.</div>
+
+<div class="callout">El <b>análisis de frecuencias</b> rompe cualquier sustitución simple, aunque no sea un desplazamiento: basta con un texto largo.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#la-maquina-enigma-1920-1945" data-ref-title="1.3 La máquina Enigma" -->
+
+## La máquina Enigma (1920-1945)
+
+<div class="cols">
+<div>
+<img class="fig photo" style="max-height: 300px;" src="img/foto_enigma.jpg" alt="Máquina Enigma con rotores, lámparas y teclado">
+<p class="credit">Enigma del ejército suizo. Foto: Rama, CC BY-SA 2.0 FR</p>
+
+- **Rotores** que giran en cada tecla: la misma letra se cifra **distinta** cada vez. Adiós al análisis de frecuencias.
+- Clave diaria: unos **159 trillones** de combinaciones.
+
+</div>
+<div>
+<img class="fig photo" style="max-height: 300px;" src="img/foto_bombe.jpg" alt="Réplica de una bomba de Turing">
+<p class="credit">Réplica de una bomba de Turing en Bletchley Park. Foto: Sarah Hartwell, CC BY 2.5</p>
+
+- Matemáticos **polacos** y el equipo de **Alan Turing** la rompieron con las **bombas**, máquinas que probaban combinaciones a toda velocidad.
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#la-maquina-enigma-1920-1945" data-ref-title="1.3 La lección de Enigma" -->
+
+## La lección de Enigma
+
+<div class="cols c3">
+<div class="card orange"><span class="ms big-icon">repeat</span><b>Repetían claves</b><br>Por comodidad, la misma varios días.</div>
+<div class="card orange"><span class="ms big-icon">partly_cloudy_day</span><b>Textos previsibles</b><br>Los mensajes empezaban por «parte meteorológico».</div>
+<div class="card orange"><span class="ms big-icon">content_copy</span><b>Mismo texto, dos claves</b><br>Daba pistas para comparar.</div>
+</div>
+
+<div class="callout key" style="margin-top: 30px;">Enigma no cayó solo por la potencia de las bombas, sino por <b>cómo se usaba</b>. Hoy pasa lo mismo: contraseñas débiles, claves olvidadas en un servidor, configuraciones antiguas.</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#la-era-de-los-ordenadores" data-ref-title="1.3 La era de los ordenadores" -->
+
+## La era de los ordenadores
+
+<div class="steps">
+<div><b>1976</b>Diffie y Hellman: cómo <b>acordar una clave</b> por un canal inseguro.</div>
+<div><b>1977</b><b>DES</b>, el primer estándar de cifrado, y <b>RSA</b>, el primero de clave pública.</div>
+<div><b>2001</b><b>AES</b> sustituye a DES. Es el estándar actual.</div>
+<div><b>2024</b>Primeros estándares <b>post-cuánticos</b>.</div>
+</div>
+
+<div class="callout">Lo veremos en esta unidad: DES y AES en el apartado 2, Diffie-Hellman y RSA en el 4, la criptografía post-cuántica en el 7.</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#14-el-principio-de-kerckhoffs" data-ref-title="1.4 El principio de Kerckhoffs" -->
+
+## 1.4 El principio de Kerckhoffs (1883)
+
+<div class="formula">El sistema debe ser seguro aunque el enemigo sepa <b>cómo funciona</b>. Lo único secreto es <b>la clave</b>.</div>
+
+<img class="fig" style="max-height: 360px;" src="img/kerckhoffs.svg" alt="Un candado de combinación es seguro aunque se sepa cómo está hecho por dentro">
+
+- AES, RSA y SHA-256 son **públicos**: miles de expertos los han estudiado buscando fallos.
+- Lo contrario es la **seguridad por oscuridad**: tarde o temprano alguien lo descubre.
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#14-el-principio-de-kerckhoffs" data-ref-title="1.4 Seguridad por oscuridad" -->
+
+## La oscuridad no protege
+
+<div class="cols middle wide-right">
+<div>
+<img class="fig photo" style="max-height: 420px;" src="img/foto_mifare.jpg" alt="Tarjeta MIFARE transparente: se ven el chip y la antena de cobre que la rodea">
+<p class="credit">Tarjeta MIFARE 1K transparente: chip y antena. Foto: Cisk, CC BY-SA 3.0 DE</p>
+</div>
+<div>
+<div class="callout case" style="margin-top: 0;">
+<b>MIFARE Classic (2008)</b>: tarjetas de transporte y de acceso a edificios con un algoritmo <b>secreto</b> del fabricante. Unos investigadores desmontaron el chip, encontraron fallos graves y se podían <b>copiar tarjetas en segundos</b>. Hubo que cambiar millones.
+</div>
+<div class="callout warning">
+<b>Error típico: inventarse un cifrado.</b> Cambiar letras, sumar números o hacer XOR con una palabra no es seguro aunque «nadie lo conozca». Se usan siempre <b>algoritmos estándar</b> y <b>bibliotecas conocidas</b>: OpenSSL, libsodium, las del sistema.
+</div>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#15-fuerza-bruta-y-longitud-de-la-clave" data-ref-title="1.5 Fuerza bruta" -->
+
+## 1.5 Fuerza bruta: probarlas todas
+
+<img class="fig" style="max-height: 370px;" src="img/fuerza_bruta.svg" alt="El número de intentos crece muy deprisa con la longitud de la clave">
+
+Probar **todas las claves** siempre funciona... si hay tiempo. La defensa es que haya tantas que **no dé tiempo**. Cada **bit** más **duplica** las claves:
+
+<table class="compact" style="margin-top: 8px;">
+<tbody>
+<tr><th>Bits</th><td>3</td><td>10</td><td>20</td><td>128</td></tr>
+<tr><th>Claves</th><td>8</td><td>≈ mil</td><td>≈ un millón</td><td>39 cifras</td></tr>
+</tbody>
+</table>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#15-fuerza-bruta-y-longitud-de-la-clave" data-ref-title="1.5 Longitud de la clave" -->
+
+## ¿Cuánto se tarda?
+
+<div class="demo" data-demo="bits"></div>
+
+<div class="callout tip">Sube de 56 a 57 bits: ¿qué le pasa al tiempo? Ahora prueba 64, 80 y 128.</div>
+
+<div class="callout key">De 56 a 128 bits no se tarda «el doble»: se tarda 2<sup>72</sup> veces más. Con AES <b>no se ataca el algoritmo</b>: se ataca lo que lo rodea, sobre todo la <b>contraseña</b>.</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#15-fuerza-bruta-y-longitud-de-la-clave" data-ref-title="1.5 Deep Crack" -->
+
+## Deep Crack: el fin de DES
+
+<div class="cols middle">
+<div>
+<img class="fig photo" style="max-height: 420px;" src="img/foto_deep_crack.jpg" alt="Placa de Deep Crack llena de chips">
+<p class="credit">Una placa de Deep Crack. Foto: Matt Crypto, CC BY 3.0 US</p>
+</div>
+<div>
+
+<div class="big-nums">
+<div class="orange"><b>1856</b>chips que solo probaban claves DES</div>
+<div class="red"><b>22 h</b>para encontrar una clave (enero de 1999)</div>
+</div>
+
+La **EFF** construyó esta máquina en 1998. Junto con miles de ordenadores voluntarios demostró que **56 bits ya no bastaban**.
+
+</div>
+</div>
+
+--
+
+## Pregunta rápida
+
+<div class="quiz">
+
+1. Un móvil pasa de un PIN de **4 cifras** a uno de **6**. ¿Cuántas veces más combinaciones hay?
+2. Una clave pasa de **128 a 129 bits**. ¿Cuántas veces más intentos hacen falta?
+3. ¿Por qué el móvil se bloquea tras varios intentos fallidos?
+
+</div>
+
+<div class="answer fragment"><b>1.</b> De 10.000 a 1.000.000: <b>100 veces</b> más. <b>2.</b> El <b>doble</b>: cada bit duplica. <b>3.</b> Con 10.000 combinaciones la fuerza bruta es rapidísima; limitando los intentos, no se pueden probar todas.</div>
+
+--
+
+<!-- .slide: data-ref="1.introduccion.html#16-los-tres-tipos-de-herramientas" data-ref-title="1.6 Los tres tipos de herramientas" -->
+
+## 1.6 Las tres herramientas de la criptografía moderna
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">key</span> Cifrado simétrico</h4><span class="ms big-icon">lock</span><b>Una clave</b>, la misma para cifrar y descifrar.<p><span class="pill blue">AES</span></p>Cifrar datos rápido: discos, ficheros, conexiones.<p class="muted">Apartado 2</p></div>
+<div class="card green"><h4><span class="ms">fingerprint</span> Funciones hash</h4><span class="ms big-icon">fingerprint</span>Una <b>huella</b> de los datos, <b>sin clave</b>.<p><span class="pill green">SHA-256</span></p>Comprobar que no han cambiado; guardar contraseñas.<p class="muted">Apartado 3</p></div>
+<div class="card orange"><h4><span class="ms">key_vertical</span> Cifrado asimétrico</h4><span class="ms big-icon">vpn_key</span><b>Dos claves</b>: una pública y una privada.<p><span class="pill">RSA · ECC</span></p>Repartir claves, firmar, certificados.<p class="muted">Apartados 4 y 5</p></div>
+</div>
+
+<div class="callout">Casi siempre se <b>combinan</b>: al abrir una web con HTTPS se usan las tres.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="2 · Cifrado simétrico" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--orange-dark);">2</div>
+<h2>Cifrado simétrico</h2>
+<p class="lead">La misma clave cierra y abre. Rápido, y protege la mayor parte de los datos del mundo.</p>
+<div class="chips"><span>Una sola clave</span><span>DES y AES</span><span>ChaCha20</span><span>Bloque y flujo</span><span>ECB, CBC, GCM</span><span>Reparto de la clave</span><span>Contraseña → clave</span><span>BitLocker, LUKS, VeraCrypt</span><span>gpg y 7-Zip</span></div>
+<a class="notes-link" href="2.c_simetrica.html" style="color: var(--orange-dark);"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#21-una-sola-clave" data-ref-title="2.1 Una sola clave" -->
+
+## 2.1 Una sola clave
+
+<img class="fig" style="max-height: 400px; margin-bottom: 24px;" src="img/simetrica.svg" alt="Ana cierra la caja con su llave y Bea la abre con su copia, que es igual">
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">inventory_2</span> Como una caja con candado</h4>Las dos personas tienen una <b>copia de la misma llave</b>.</div>
+<div class="card green"><h4><span class="ms">speed</span> Muy rápido</h4>Un procesador actual cifra <b>varios GB por segundo</b>: discos, ficheros, copias, webs, Wi-Fi y VPN.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#22-algoritmos" data-ref-title="2.2 Algoritmos" -->
+
+## 2.2 Algoritmos
+
+<div class="cols c4 equal">
+<div class="card red"><h4>DES · 1977</h4><span class="ms big-icon">cancel</span>Clave de <b>56 bits</b>.<br>Roto por fuerza bruta en 1999.</div>
+<div class="card red"><h4>3DES · 1998</h4><span class="ms big-icon">cancel</span>DES tres veces: 112 bits efectivos.<br>Lento. <b>Prohibido</b> por el NIST desde 2024.</div>
+<div class="card green"><h4>AES · 2001</h4><span class="ms big-icon">check_circle</span>128, 192 o 256 bits.<br><b>El estándar actual.</b></div>
+<div class="card green"><h4>ChaCha20 · 2008</h4><span class="ms big-icon">check_circle</span>256 bits.<br>Alternativa a AES, muy rápida en <b>móviles</b>.</div>
+</div>
+
+<div class="cols equal">
+<div class="callout" style="margin-top: 26px;"><b>Sobre AES</b>
+<ul style="margin: 6px 0 0; padding-left: 1.1em;">
+<li>Ganó un <b>concurso público</b> del NIST (algoritmo <i>Rijndael</i>, de dos belgas).</li>
+<li>Los procesadores tienen instrucciones especiales: <b>AES-NI</b>.</li>
+<li>Por dentro, de 10 a 14 <b>rondas</b> que sustituyen, mueven y mezclan los bytes con la clave.</li>
+</ul>
+</div>
+<div class="callout tip" style="margin-top: 26px;"><b>¿AES-128 o AES-256?</b>
+<ul style="margin: 6px 0 0; padding-left: 1.1em;">
+<li>Las dos son <b>seguras</b>.</li>
+<li>AES-256 aguanta mejor un futuro <b>ordenador cuántico</b>: se usa para datos que deben durar muchos años.</li>
+<li>Es lo que suelen traer las herramientas <b>por defecto</b>.</li>
+</ul>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#23-cifrado-en-bloque-y-en-flujo" data-ref-title="2.3 Cifrado en bloque y en flujo" -->
+
+## 2.3 En bloque o en flujo
+
+<img class="fig" style="max-height: 440px; margin-bottom: 20px;" src="img/bloque_flujo.svg" alt="AES trabaja con bloques de 16 bytes; ChaCha20, byte a byte">
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">view_module</span> En bloque · AES</h4>Trozos de <b>16 bytes</b>. Si el último no se llena, se <b>rellena</b> (<i>padding</i>).</div>
+<div class="card orange"><h4><span class="ms">waves</span> En flujo · ChaCha20</h4>Una secuencia secreta muy larga que se mezcla con el mensaje <b>byte a byte</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#24-modos-de-operacion" data-ref-title="2.4 Modos de operación" -->
+
+## 2.4 El modo importa tanto como el algoritmo
+
+<img class="fig" style="max-height: 420px; margin-bottom: 24px;" src="img/ecb_cbc.svg" alt="El mismo dibujo cifrado en modo ECB deja ver la forma; en CBC o GCM parece ruido">
+
+<div class="cols c3">
+<div class="card red"><h4>ECB · <span style="font-weight: 400; font-style: italic;">Electronic Codebook</span></h4>Cada bloque por separado: <b>se ven los patrones</b>. No se usa.</div>
+<div class="card orange"><h4>CBC · <span style="font-weight: 400; font-style: italic;">Cipher Block Chaining</span></h4>Mezcla cada bloque con el anterior. Correcto, pero <b>no detecta cambios</b>.</div>
+<div class="card green"><h4>GCM · <span style="font-weight: 400; font-style: italic;">Galois/Counter Mode</span></h4>Cifra y añade un <b>código de control</b>: detecta cualquier cambio. <b>El recomendado.</b></div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#24-modos-de-operacion" data-ref-title="2.4 Cómo leer el nombre de un cifrado" -->
+
+## Cómo leer el nombre de un cifrado
+
+<div class="anatomy" style="font-size: 1.4em; margin-top: 6px;">
+<span class="blue"><code>AES</code><small>Algoritmo</small></span>
+<span class="sep"><code>-</code></span>
+<span class="orange"><code>256</code><small>Longitud de la clave, en bits</small></span>
+<span class="sep"><code>-</code></span>
+<span class="green"><code>GCM</code><small>Modo de operación</small></span>
+</div>
+
+<div class="cols wide-left equal" style="margin-top: 22px;">
+<div class="card blue"><h4><span class="ms">casino</span> Vector de inicialización (IV)</h4>
+<ul>
+<li>Un valor <b>aleatorio</b> que se genera <b>en cada cifrado</b> (16 bytes en CBC, 12 en GCM).</li>
+<li><b>Sin IV</b>: mismo mensaje + misma clave = <b>mismo texto cifrado</b>. Un espía no lo lee, pero sabe cuándo se repite un mensaje («sí», «ataque a las 8»...).</li>
+<li><b>Con IV</b>: el mismo mensaje sale <b>distinto cada vez</b>.</li>
+<li><b>No es secreto</b>: viaja delante del texto cifrado. Para descifrar hacen falta la clave (secreta) y el IV (público).</li>
+<li><b>No se repite</b> con la misma clave: en GCM, repetirlo rompe la protección.</li>
+</ul>
+</div>
+<div class="card green"><h4><span class="ms">visibility</span> Ejemplo y otros nombres</h4>
+<ul>
+<li><code>«sí»</code> + clave + IV<sub>1</sub> → <code>9f3a…</code></li>
+<li><code>«sí»</code> + clave + IV<sub>2</sub> → <code>27c1…</code></li>
+</ul>
+<p style="margin-top: 14px;">Otros que verás:</p>
+<ul>
+<li><code>aes-128-cbc</code></li>
+<li><code>AES-128-GCM</code></li>
+<li><code>CHACHA20-POLY1305</code>: ChaCha20 con su código de control</li>
+</ul>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#el-problema-del-reparto-de-la-clave" data-ref-title="2.5 El problema del reparto de la clave" -->
+
+## 2.5 El gran problema: ¿cómo le llega la clave?
+
+<img class="fig" style="max-height: 415px; margin-bottom: 24px;" src="img/reparto_clave.svg" alt="Si la clave viaja por el mismo canal, el intruso la copia y lee todo">
+
+<div class="callout danger">Si Ana envía la clave por el mismo canal que los mensajes, quien la intercepte <b>puede leer todo</b> lo que se cifre con ella.</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#demasiadas-claves" data-ref-title="2.5 Demasiadas claves" -->
+
+## Y además, demasiadas claves
+
+<img class="fig" style="max-height: 380px; margin-bottom: 20px;" src="img/claves_grupo.svg" alt="Cada línea entre dos personas es una clave secreta distinta">
+
+<div class="cols middle">
+<div>
+
+Cada **pareja** necesita su propia clave:
+
+<div class="formula">claves = n × (n − 1) / 2</div>
+
+</div>
+<div>
+
+<div class="bars mid" style="font-size: 0.7em;">
+<div class="bar-row"><span>4 personas</span><div class="bar blue" style="width: 14%;">6</div></div>
+<div class="bar-row"><span>8 personas</span><div class="bar blue" style="width: 22%;">28</div></div>
+<div class="bar-row"><span>100 personas</span><div class="bar orange" style="width: 55%;">4.950</div></div>
+<div class="bar-row"><span>1.000 personas</span><div class="bar red" style="width: 100%;">499.500</div></div>
+</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#25-ventajas-e-inconvenientes" data-ref-title="2.5 Ventajas e inconvenientes" -->
+
+## Ventajas e inconvenientes del cifrado simétrico
+
+<div class="cols equal">
+<div class="card green"><h4><span class="ms">thumb_up</span> Ventajas</h4>
+
+- Muy **rápido**, incluso con muchos datos
+- Claves **cortas** (128-256 bits)
+- Lo soporta **cualquier dispositivo**
+
+</div>
+<div class="card red"><h4><span class="ms">thumb_down</span> Inconvenientes</h4>
+
+- Hay que **hacer llegar la clave** de forma segura
+- Una clave **por cada pareja**
+- No demuestra **quién** envió el mensaje (no repudio)
+
+</div>
+<div class="card orange" style="grid-column: 2;"><h4><span class="ms">key</span> La solución</h4>
+
+- Llegó con el **cifrado asimétrico** (apartado 4)
+- Hoy se **combinan** los dos:
+    - el asimétrico **reparte la clave**
+    - el simétrico **cifra los datos**
+
+</div>
+</div>
+
+--
+
+## Pregunta rápida
+
+<div class="quiz">
+
+1. Una aplicación cifra las fotos de los usuarios con `AES-256-ECB`. ¿Qué le dirías al programador?
+2. Una empresa de **20 empleados** quiere que cada pareja tenga su clave simétrica. ¿Cuántas claves necesita?
+3. Un servidor VPN antiguo solo admite `3DES-CBC`. ¿Es aceptable?
+
+</div>
+
+<div class="answer fragment"><b>1.</b> AES-256 está bien, pero <b>ECB</b> deja ver patrones de las imágenes: debe usar <b>GCM</b>.<br><b>2.</b> 20 × 19 / 2 = <b>190 claves</b>.<br><b>3.</b> <b>No</b>: 3DES está obsoleto. Hay que actualizarlo a AES-GCM o ChaCha20.</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#26-de-la-contrasena-a-la-clave" data-ref-title="2.6 De la contraseña a la clave" -->
+
+## 2.6 De la contraseña a la clave
+
+- AES no cifra con tu **contraseña**: cifra con una **clave de 32 bytes** que el programa **calcula a partir de ella**.
+- La misma contraseña da siempre la misma clave: **no hay que guardarla** en ningún sitio.
+
+<div class="chain">
+<div class="orange"><span class="ms">password</span><b>Contraseña</b><br><code>verano2026</code></div>
+<div class="arrow">→</div>
+<div><span class="ms">hourglass_top</span><b>Función lenta a propósito</b><br>PBKDF2, scrypt, Argon2</div>
+<div class="arrow">→</div>
+<div class="green"><span class="ms">key</span><b>Clave AES</b><br>32 bytes (256 bits)</div>
+<div class="arrow">→</div>
+<div><span class="ms">lock</span><b>AES-256</b><br>cifra el fichero o el disco</div>
+</div>
+
+<div class="cols equal">
+<div class="callout"><b>¿Por qué lenta?</b>
+<ul style="margin: 6px 0 0; padding-left: 1.1em;">
+<li>Tú la calculas <b>una vez</b>: 1 segundo no se nota.</li>
+<li>El atacante, <b>por cada contraseña</b> que prueba.</li>
+<li>Mil millones de intentos a una millonésima de segundo: unos <b>17 minutos</b>.</li>
+<li>Los mismos intentos a 1 segundo cada uno: unos <b>32 años</b>.</li>
+</ul>
+</div>
+<div class="callout warning"><b>El punto débil es la contraseña</b>
+<ul style="margin: 6px 0 0; padding-left: 1.1em;">
+<li>El atacante <b>no ataca AES</b>: prueba contraseñas de un <b>diccionario</b>.</li>
+<li>Con <code>1234</code> o <code>verano2026</code> acierta enseguida, por lenta que sea la función.</li>
+<li>Para cifrar, una <b>frase larga</b>: <code>caballo-tomate-nube-lunes-azul</code>.</li>
+</ul>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#27-cifrar-ficheros-discos-y-usb" data-ref-title="2.7 Cifrar ficheros, discos y USB" -->
+
+## 2.7 ¿Y si roban el portátil?
+
+<img class="fig" style="max-height: 450px; margin-bottom: 24px;" src="img/cifrado_disco.svg" alt="El ladrón saca el disco y lo conecta a su equipo: si está cifrado solo ve datos sin sentido">
+
+<div class="callout danger">La contraseña de inicio de sesión de Windows <b>no protege el disco</b>: se saca, se conecta a otro equipo y se lee todo. Solo el <b>cifrado</b> lo impide.</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#27-cifrar-ficheros-discos-y-usb" data-ref-title="2.7 Herramientas de cifrado" -->
+
+## Herramientas para cifrar
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">hard_drive</span> Discos completos</h4>
+<div class="tools">
+<div class="tool"><span class="ms tool-icon">window</span><div><b>BitLocker</b><br>Windows Pro, Enterprise, Education. USB: <i>BitLocker To Go</i></div></div>
+<div class="tool"><span class="ms tool-icon">laptop_mac</span><div><b>FileVault</b><br>macOS</div></div>
+<div class="tool"><span class="ms tool-icon">terminal</span><div><b>LUKS</b><br>Linux, al instalar</div></div>
+</div></div>
+<div class="card orange"><h4><span class="ms">usb</span> Discos y contenedores</h4>
+<div class="tools">
+<div class="tool"><span class="ms tool-icon">devices</span><div><b>VeraCrypt</b><br>Windows, Linux y macOS. Un <b>contenedor</b> es un fichero que funciona como un disco</div></div>
+</div></div>
+<div class="card green"><h4><span class="ms">description</span> Ficheros sueltos</h4>
+<div class="tools">
+<div class="tool"><span class="ms tool-icon">folder_zip</span><div><b>7-Zip</b><br>Comprimir con contraseña (AES-256)</div></div>
+<div class="tool"><img src="img/gnupg_logo.png" alt="Logo de GnuPG"><div><b>GnuPG</b> (<code>gpg</code>)<br>Linux, Windows y macOS</div></div>
+</div></div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#27-cifrar-ficheros-discos-y-usb" data-ref-title="2.7 TPM y clave de recuperación" -->
+
+## TPM y clave de recuperación
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">memory</span> El chip TPM</h4>
+Chip de seguridad de la placa base. BitLocker guarda en él la clave del disco:
+
+- El equipo arranca **sin pedir contraseña**.
+- El disco solo se descifra **en ese equipo**: conectado a otro, no se lee.
+- Mejor aún con un **PIN de arranque**.
+
+</div>
+<div class="card orange"><h4><span class="ms">key</span> La clave de recuperación</h4>
+<b>48 cifras</b> que genera BitLocker. Hace falta si cambia la placa, falla el TPM o se olvida la contraseña.
+
+- Guárdala **fuera del equipo**: impresa, en la cuenta de Microsoft o en el directorio de la empresa.
+- **Sin ella, los datos se pierden.**
+
+</div>
+</div>
+
+<div class="callout warning">El cifrado <b>no sustituye a las copias de seguridad</b> (UD2). Y las copias también deben ir cifradas.</div>
+
+--
+
+<!-- .slide: data-ref="2.c_simetrica.html#cifrar-un-fichero" data-ref-title="2.7 Cifrar un fichero" -->
+
+## Cifrar un fichero
+
+<div class="cols">
+<div>
+
+### <span class="ms" style="color: var(--blue);">terminal</span> Linux
+
+```bash
+# Cifrar: pide una contraseña y crea informe.pdf.gpg
+gpg -c --cipher-algo AES256 informe.pdf
+
+# Descifrar
+gpg -o informe.pdf -d informe.pdf.gpg
+
+# Carpeta con 7-Zip; -mhe=on cifra
+# también los nombres de los ficheros
+7z a -p -mhe=on nominas.7z nominas/
+```
+
+</div>
+<div>
+
+### <span class="ms" style="color: var(--blue);">window</span> Windows
+
+**7-Zip**: botón derecho → *7-Zip* → *Añadir al archivo...* → contraseña, **AES-256** y *Encriptar nombres de fichero*.
+
+**USB**: botón derecho sobre la unidad → *Activar BitLocker*.
+
+```powershell
+# Estado de BitLocker (PowerShell como administrador)
+manage-bde -status
+```
+
+</div>
+</div>
+
+<div class="callout warning">La contraseña se pasa <b>por otro medio</b>: si va en el mismo correo que el fichero, el cifrado no sirve de nada.</div>
+
+--
+
+## Pregunta rápida
+
+<div class="quiz">
+
+Una gestoría tiene **6 portátiles** con Windows 11 Pro, un servidor con **copias en discos USB** que se lleva el gerente a casa, y los empleados se pasan documentos en **pendrives**. ¿Qué cifrarías y con qué?
+
+</div>
+
+<div class="answer fragment">
+<ul style="margin: 6px 0 0; padding-left: 1.1em;">
+<li><b>Portátiles</b>: BitLocker con TPM y PIN, con las claves de recuperación guardadas fuera.</li>
+<li><b>Discos de copias</b>: BitLocker To Go o cifrado AES-256 del programa de copias. Es la copia que sale de la oficina y lo contiene <b>todo</b>.</li>
+<li><b>Pendrives</b>: BitLocker To Go o, mejor, una carpeta compartida con permisos en el servidor.</li>
+</ul>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="3 · Funciones hash" data-background-gradient="linear-gradient(135deg, #43a047 0%, #2e7d32 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--green-dark);">3</div>
+<h2>Funciones hash</h2>
+<p class="lead">Una huella de tamaño fijo que identifica cualquier dato sin revelarlo.</p>
+<div class="chips"><span>Huella digital</span><span>Efecto avalancha</span><span>MD5, SHA-1, SHA-256</span><span>Colisiones</span><span>Comprobar descargas</span><span>Contraseñas</span><span>Sal</span><span>yescrypt</span><span>HMAC</span></div>
+<a class="notes-link" href="3.hash.html" style="color: var(--green-dark);"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#31-la-huella-digital-de-los-datos" data-ref-title="3.1 La huella digital de los datos" -->
+
+## 3.1 La huella digital de los datos
+
+<img class="fig" style="max-height: 400px;" src="img/hash_concepto.svg" alt="Datos de cualquier tamaño entran en SHA-256 y sale siempre un resumen de 64 caracteres">
+
+<div class="callout">
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>Igual que la huella dactilar identifica a una persona <b>sin ser la persona</b>, el hash identifica un fichero <b>sin ser el fichero</b>.</li>
+<li>SHA-256 da siempre <b>256 bits</b>, sea cual sea el tamaño de los datos.</li>
+<li>Se escriben como 64 caracteres en <b>hexadecimal</b>: 0-9 y a-f, 4 bits cada uno.</li>
+</ul>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#31-la-huella-digital-de-los-datos" data-ref-title="3.1 Propiedades de un hash" -->
+
+## Las cinco propiedades de un buen hash
+
+<div class="cols c5 equal">
+<div class="card green center"><span class="ms big-icon">replay</span><b>Siempre igual</b><br>Mismos datos, mismo hash, en cualquier equipo.</div>
+<div class="card green center"><span class="ms big-icon">straighten</span><b>Tamaño fijo</b><br>Da igual una palabra que una película.</div>
+<div class="card green center"><span class="ms big-icon">east</span><b>Un solo sentido</b><br>Del hash no se sacan los datos.</div>
+<div class="card green center"><span class="ms big-icon">ac_unit</span><b>Avalancha</b><br>Un cambio mínimo lo cambia todo.</div>
+<div class="card green center"><span class="ms big-icon">join_inner</span><b>Colisiones improbables</b><br>Existen, pero la probabilidad de dar con una es ínfima.</div>
+</div>
+
+<div class="cols equal" style="margin-top: 26px;">
+<div class="card blue"><h4><span class="ms">lock</span> Cifrado</h4>Tiene <b>clave</b> y se puede <b>deshacer</b> (descifrar).</div>
+<div class="card green"><h4><span class="ms">fingerprint</span> Hash</h4><b>Sin clave</b> y <b>no se deshace</b>. «Descifrar un hash» no tiene sentido.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#31-la-huella-digital-de-los-datos" data-ref-title="3.1 Efecto avalancha" -->
+
+## El efecto avalancha
+
+<div class="demo" data-demo="hash" data-a="Aprobado" data-b="aprobado"></div>
+
+<div class="callout tip">
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>Cambia <b>una sola letra</b>, añade un punto o un espacio al final.</li>
+<li>Después deja los dos textos <b>iguales</b>: ¿qué pasa?</li>
+<li>Es SHA-256 de verdad: compáralo con <code>echo -n Aprobado | sha256sum</code>.</li>
+</ul>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#32-algoritmos" data-ref-title="3.2 Algoritmos" -->
+
+## 3.2 Algoritmos y colisiones
+
+<img class="fig" style="max-height: 300px;" src="img/colision.svg" alt="Dos ficheros distintos con la misma huella">
+
+<table class="compact" style="margin-top: 12px;">
+<tbody>
+<tr><th>Algoritmo</th><td><b>MD5</b></td><td><b>SHA-1</b></td><td><b>SHA-256</b></td><td><b>SHA-3</b></td></tr>
+<tr><th>Tamaño</th><td>128 bits</td><td>160 bits</td><td>256 bits</td><td>224-512 bits</td></tr>
+<tr><th>Estado</th><td><span class="bad">Roto (2004)</span></td><td><span class="bad">Roto (2017)</span></td><td><span class="ok">El más usado</span></td><td><span class="ok">El más reciente</span></td></tr>
+</tbody>
+</table>
+
+<div class="callout danger">
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>Un hash está <b>roto</b> cuando alguien fabrica una <b>colisión</b>: dos ficheros distintos con la misma huella.</li>
+<li>Entonces la huella ya no demuestra cuál es el original.</li>
+<li>MD5 solo sirve para detectar <b>errores accidentales</b>.</li>
+</ul>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#32-algoritmos" data-ref-title="3.2 Colisiones reales" -->
+
+## Colisiones reales
+
+<div class="cols">
+<div class="callout case" style="margin-top: 0;">
+<b>Flame (2012)</b>: malware espía que usó una colisión de <b>MD5</b> para falsificar un certificado de Microsoft. <b>Windows Update</b> lo instalaba como si fuera una actualización legítima.
+</div>
+<div class="callout case" style="margin-top: 0;">
+<b>SHAttered (2017)</b>: Google y el CWI de Ámsterdam crearon <b>dos PDF distintos con el mismo SHA-1</b>. Hizo falta el equivalente a <b>6.500 años</b> de cálculo de un procesador... pero lo lograron.
+</div>
+</div>
+
+<div class="callout key" style="margin-top: 30px;">Cuando un algoritmo empieza a dar problemas, se <b>abandona antes</b> de que el ataque sea barato. Hoy: <b>SHA-256</b> o <b>SHA-3</b>.</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#33-comprobar-que-un-fichero-no-ha-cambiado" data-ref-title="3.3 Comprobar que un fichero no ha cambiado" -->
+
+## 3.3 ¿La descarga es la original?
+
+<img class="fig" style="max-height: 445px; margin-bottom: 8px;" src="img/verificar_descarga.svg" alt="Se calcula el hash del fichero descargado y se compara con el publicado en la web">
+
+<div class="cols">
+<div>
+
+```bash
+# Linux
+sha256sum debian-13.iso
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+</div>
+<div>
+
+```powershell
+# Windows (PowerShell)
+Get-FileHash .\debian-13.iso
+certutil -hashfile debian-13.iso SHA256
+```
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#33-comprobar-que-un-fichero-no-ha-cambiado" data-ref-title="3.3 Hash y firma" -->
+
+## ¿Y si el atacante cambia también el hash?
+
+<div class="chain square">
+<div class="orange"><span class="ms">dns</span><span>Entra en el <b>servidor de descargas</b></span></div>
+<div class="arrow">→</div>
+<div class="orange"><span class="ms">bug_report</span><span>Cambia la ISO por una <b>con malware</b></span></div>
+<div class="arrow">→</div>
+<div class="orange"><span class="ms">edit</span><span>Publica el <b>hash de su ISO</b></span></div>
+<div class="arrow">→</div>
+<div class="green"><span class="ms">verified</span><span>Solución: el fichero de hashes va <b>firmado</b></span></div>
+</div>
+
+<div class="cols">
+<div class="card green"><h4><span class="ms">fingerprint</span> El hash</h4>Detecta errores y descargas manipuladas <b>por el camino</b>.</div>
+<div class="card orange"><h4><span class="ms">draw</span> La firma</h4>Demuestra <b>quién</b> lo publicó (apartado 4.6).</div>
+</div>
+
+<div class="callout warning">El hash depende de los <b>bytes exactos</b>. <code>echo Aprobado > nota.txt</code> añade un salto de línea, y Windows y Linux lo guardan distinto: el mismo texto puede dar hashes diferentes.</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#33-comprobar-que-un-fichero-no-ha-cambiado" data-ref-title="Ejercicio 1: Huellas de ficheros" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+1. Copias `nota.txt` como `copia.txt`. ¿Cambia el hash?
+2. Cambias `Aprobado` por `aprobado`. ¿Cuánto del hash se mantiene?
+3. Vuelves a escribir `Aprobado`. ¿Vuelve el hash original?
+
+</div>
+
+<div class="answer fragment"><b>1.</b> <b>No</b>: el hash depende solo del <b>contenido</b>, no del nombre ni de la fecha.<br><b>2.</b> Casi nada; por azar coincidirá algún carácter suelto.<br><b>3.</b> <b>Sí</b>: mismos datos, mismo hash.</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#34-guardar-contrasenas" data-ref-title="3.4 Guardar contraseñas" -->
+
+## 3.4 Las contraseñas se guardan como hash
+
+<img class="fig" style="max-height: 400px;" src="img/hash_contrasenas.svg" alt="El sistema guarda el hash y compara el hash de lo que escribe el usuario">
+
+<div class="callout key">El sistema <b>no necesita saber</b> la contraseña: le basta con comprobar que el hash coincide. Si roban la base de datos, no ven las contraseñas... directamente.</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#34-guardar-contrasenas" data-ref-title="3.4 Ataque de diccionario" -->
+
+## Cómo se atacan: el diccionario
+
+<div class="chain square">
+<div class="orange"><span class="ms">menu_book</span><span><b>Diccionario</b><br><code>123456</code>, <code>qwerty</code>, <code>verano2026</code>...</span></div>
+<div class="arrow">→</div>
+<div><span class="ms">calculate</span><span>Calcula el <b>hash</b> de cada una</span></div>
+<div class="arrow">→</div>
+<div><span class="ms">compare_arrows</span><span>¿Coincide con el <b>robado</b>?</span></div>
+<div class="arrow">→</div>
+<div class="orange"><span class="ms">lock_open</span><span>Contraseña <b>encontrada</b></span></div>
+</div>
+
+<div class="cols middle">
+<div>
+<img class="fig" style="max-height: 110px; width: auto;" src="img/John-the-Ripper-Logo.jpg" alt="Logo de John the Ripper">
+</div>
+<div>
+
+**John the Ripper** y **Hashcat** prueban **miles de millones** de contraseñas por segundo con una tarjeta gráfica. `123456` cae al instante.
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#34-guardar-contrasenas" data-ref-title="3.4 Sal y funciones lentas" -->
+
+## Las tres defensas
+
+<div class="cols c3 equal">
+<div class="card blue"><h4><span class="ms">grain</span> Sal</h4>
+<ul>
+<li>Valor <b>aleatorio por usuario</b> que se mezcla con la contraseña.</li>
+<li>Misma contraseña → <b>hashes distintos</b>.</li>
+<li>No sirven las tablas precalculadas (<i>rainbow tables</i>).</li>
+</ul>
+</div>
+<div class="card orange"><h4><span class="ms">hourglass_top</span> Lenta a propósito</h4>
+<ul>
+<li><b>bcrypt</b>, scrypt, yescrypt y Argon2 repiten el cálculo <b>miles de veces</b>.</li>
+<li>El usuario no nota una décima de segundo.</li>
+<li>Quien prueba millones, sí.</li>
+</ul>
+</div>
+<div class="card green"><h4><span class="ms">memory</span> Mucha memoria</h4>
+<ul>
+<li><b>yescrypt</b>, scrypt y Argon2 necesitan bastante <b>RAM</b> por intento.</li>
+<li>Frenan a las <b>GPU</b> y a los chips a medida (<b>ASIC</b>).</li>
+</ul>
+</div>
+</div>
+
+<div class="bars mid" style="font-size: 0.72em;">
+<div class="bar-row"><span>SHA-256 «pelado»</span><div class="bar red" style="width: 100%;">cientos de millones de pruebas por segundo</div></div>
+<div class="bar-row"><span>yescrypt</span><div class="bar green" style="width: 22%;">unos cientos</div></div>
+</div>
+
+<div class="callout warning">
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>Esto encarece el ataque, pero <b>no salva una contraseña mala</b>: <code>123456</code> cae igual.</li>
+<li>Hace falta hash fuerte <b>y</b> contraseña larga y única.</li>
+</ul>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#34-guardar-contrasenas" data-ref-title="3.4 /etc/shadow" -->
+
+## Dónde están: Linux y Windows
+
+<div class="anatomy" style="font-size: 1.05em;">
+<span class="grey"><code>ana</code><small>Usuario</small></span>
+<span class="sep"><code>:</code></span>
+<span class="blue"><code>$y$</code><small>Algoritmo: yescrypt</small></span>
+<span class="orange"><code>j9T$Fm2s9...$</code><small>Parámetros y <b>sal</b></small></span>
+<span class="green"><code>Qx7Lk...</code><small>El hash</small></span>
+<span class="sep"><code>:20375:0:99999:7:::</code><small>Fechas y caducidad</small></span>
+</div>
+
+<div class="cols" style="margin-top: 26px;">
+<div class="card blue"><h4><span class="ms">terminal</span> Linux</h4><code>/etc/shadow</code>, que solo puede leer <b>root</b>. yescrypt en AlmaLinux, Debian y Ubuntu.</div>
+<div class="card blue"><h4><span class="ms">window</span> Windows</h4>Base de datos <b>SAM</b> (<code>C:\Windows\System32\config\SAM</code>), protegida por el sistema. En un dominio, en <b>Active Directory</b>.</div>
+</div>
+
+<div class="callout danger"><b>Error típico</b>: guardar <code>md5(contraseña)</code> o <code>sha256(contraseña)</code> sin sal. Son perfectos para ficheros, pero <b>demasiado rápidos</b> para contraseñas.</div>
+
+--
+
+## Pregunta rápida
+
+<div class="quiz">
+
+En una base de datos robada aparecen estos hashes **SHA-256 sin sal**:
+
+| Usuario | Hash |
+| :--- | :--- |
+| luis | `8d969eef6ecad3c29a3a629280e686cf...` |
+| marta | `8d969eef6ecad3c29a3a629280e686cf...` |
+
+¿Qué sabes sin descifrar nada? ¿Qué cambiaría con sal?
+
+</div>
+
+<div class="answer fragment">Que <b>tienen la misma contraseña</b>. Y es el SHA-256 de <code>123456</code> (compruébalo en el efecto avalancha). Con sal, cada uno tendría un hash distinto y el atacante tendría que probar el diccionario <b>para cada usuario por separado</b>.</div>
+
+--
+
+<!-- .slide: data-ref="3.hash.html#35-otros-usos" data-ref-title="3.5 Otros usos" -->
+
+## 3.5 Los hashes están en todas partes
+
+<div class="cols c3">
+<div class="card green"><h4><span class="ms">draw</span> Firma digital</h4>Se firma el <b>hash</b> del documento, no el documento entero.</div>
+<div class="card green"><h4><span class="ms">coronavirus</span> Antivirus</h4>Listas de hashes de malware. Búscalos en <b>VirusTotal</b>.</div>
+<div class="card green"><h4><span class="ms">backup</span> Copias</h4>La <b>deduplicación</b> detecta trozos repetidos por su hash (UD2).</div>
+<div class="card green"><h4><span class="ms">storage</span> Sistemas de ficheros</h4><b>ZFS</b> y <b>Btrfs</b> detectan si un disco devuelve datos dañados.</div>
+<div class="card green"><h4><span class="ms">policy</span> Análisis forense</h4>El hash del disco intervenido demuestra ante el juez que <b>no se ha tocado</b>.</div>
+<div class="card green"><h4><span class="ms">link</span> Git y blockchain</h4>Cada bloque lleva el hash del anterior: cambiar el pasado <b>rompe la cadena</b>.</div>
+</div>
+
+<div class="callout"><b>HMAC</b>: hash mezclado con una <b>clave secreta</b>. Solo quien tiene la clave puede generarlo: demuestra que el mensaje no ha cambiado <b>y</b> de dónde viene. Lo usan TLS y las API web.</div>
+
+--
+
+## Ideas clave de la primera parte
+
+<div class="cols c4 equal" style="grid-auto-rows: 1fr;">
+<div class="card blue"><h4><span class="ms">key</span> La clave es el secreto</h4>
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>El algoritmo es <b>público</b> (Kerckhoffs).</li>
+<li>Base64 no cifra: no tiene clave.</li>
+</ul>
+</div>
+<div class="card blue"><h4><span class="ms">exposure_plus_1</span> Cada bit duplica</h4>
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>56 bits caen en horas; 128 bits, nunca.</li>
+<li>Se ataca la <b>contraseña</b>.</li>
+</ul>
+</div>
+<div class="card green"><h4><span class="ms">verified</span> AES-GCM</h4>
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>AES-256-GCM o ChaCha20.</li>
+<li>Nada de DES, 3DES ni ECB.</li>
+</ul>
+</div>
+<div class="card red"><h4><span class="ms">share</span> Reparto de la clave</h4>
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>El punto débil del simétrico.</li>
+<li>Lo resuelve el asimétrico.</li>
+</ul>
+</div>
+<div class="card green"><h4><span class="ms">laptop</span> Cifra los discos</h4>
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>BitLocker, LUKS, VeraCrypt...</li>
+<li>Guarda la <b>clave de recuperación</b>.</li>
+</ul>
+</div>
+<div class="card orange"><h4><span class="ms">fingerprint</span> Hash = huella</h4>
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>Sin clave, no se deshace.</li>
+<li>SHA-256; nada de MD5 ni SHA-1.</li>
+</ul>
+</div>
+<div class="card orange"><h4><span class="ms">task_alt</span> Descargas</h4>
+<ul style="margin: 0; padding-left: 1.1em;">
+<li><code>sha256sum</code> (Linux)</li>
+<li><code style="white-space: nowrap;">Get-FileHash</code> (Windows)</li>
+<li>Mejor con firma.</li>
+</ul>
+</div>
+<div class="card orange"><h4><span class="ms">password</span> Contraseñas</h4>
+<ul style="margin: 0; padding-left: 1.1em;">
+<li>Hash <b>con sal</b> y <b>lento</b>.</li>
+<li>yescrypt, bcrypt, Argon2.</li>
+</ul>
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Fin" data-background-gradient="linear-gradient(135deg, #43a047 0%, #2e7d32 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--green-dark);"><span class="ms" style="font-size: 1em; vertical-align: 0;">arrow_forward</span></div>
+<h2>Siguiente: cifrado asimétrico y certificados</h2>
+<p class="lead">Ya sabemos cifrar rápido con una clave y comprobar que nada ha cambiado. Falta repartir la clave sin que la vean, demostrar quién firmó y saber de quién es cada clave pública.</p>
+<a class="notes-link" href="asimetrico_pki.slides.html" style="color: var(--green-dark);"><span class="ms">slideshow</span> Parte 2: asimétrico y certificados</a>
+<a class="notes-link" href="index.html" style="color: var(--green-dark);"><span class="ms">menu_book</span> Volver a los apuntes</a>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/slides.js"></script>
+<script src="js/cripto_demos.js"></script>
+</body>
+</html>

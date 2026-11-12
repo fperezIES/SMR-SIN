@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Función hash: la huella digital de los datos">
+<title>Función hash: la huella digital de los datos</title>
+<defs><marker id="m0288d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker></defs>
+<rect x="1" y="1" width="958" height="398" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#263238">Función hash: la huella digital de los datos</text>
+<rect x="60" y="98" width="110" height="44" rx="8" fill="#f7f9fa" stroke="#546e7a" stroke-width="2"/>
+<text x="115" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#263238" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">Hola</text>
+<text x="200" y="118" text-anchor="start" font-size="13" font-weight="700" fill="#263238">"Hola"</text>
+<text x="200" y="136" text-anchor="start" font-size="12" font-weight="500" fill="#546e7a">4 bytes</text>
+<path d="M300,122 C350,122 360,190 400,190" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<path d="M88,182 h38 l14,14 v50 h-52 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M126,182 v14 h14" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<line x1="97" y1="198.0" x2="117" y2="198.0" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="97" y1="206.88888888888889" x2="131" y2="206.88888888888889" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="97" y1="215.77777777777777" x2="121" y2="215.77777777777777" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="97" y1="224.66666666666666" x2="131" y2="224.66666666666666" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<line x1="97" y1="233.55555555555554" x2="131" y2="233.55555555555554" stroke="#90a4ae" stroke-width="3" stroke-linecap="round"/>
+<text x="200" y="214" text-anchor="start" font-size="13" font-weight="700" fill="#263238">contrato.pdf</text>
+<text x="200" y="232" text-anchor="start" font-size="12" font-weight="500" fill="#546e7a">2 MB</text>
+<path d="M300,218 C350,218 360,190 400,190" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<rect x="60" y="284" width="110" height="60" rx="6" fill="#263238" stroke="#263238" stroke-width="1"/>
+<rect x="64" y="288" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="64" y="333" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="85" y="288" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="85" y="333" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="106" y="288" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="106" y="333" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="127" y="288" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="127" y="333" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="148" y="288" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="148" y="333" width="12" height="7" rx="1" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<path d="M108,302 l16,12 l-16,12 Z" fill="#ffffff"/>
+<text x="200" y="310" text-anchor="start" font-size="13" font-weight="700" fill="#263238">pelicula.mp4</text>
+<text x="200" y="328" text-anchor="start" font-size="12" font-weight="500" fill="#546e7a">4 GB</text>
+<path d="M300,314 C350,314 360,190 400,190" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<path d="M400,146 h120 l-26,40 v40 h-68 v-40 Z" fill="#e1f5fe" stroke="#0288d1" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="460" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#0288d1">SHA-256</text>
+<circle cx="442" cy="174" r="5" fill="#0288d1"/>
+<circle cx="460" cy="174" r="5" fill="#0288d1"/>
+<circle cx="478" cy="174" r="5" fill="#0288d1"/>
+<path d="M520,190 C560,190 560,122 600,122" fill="none" stroke="#0288d1" stroke-width="2.5" marker-end="url(#m0288d1)"/>
+<path d="M623.5,123.575 a4.5,5.175 0 1 1 9.0,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="9.9 1.8"/>
+<path d="M619.75,124.8875 a8.25,9.487499999999999 0 1 1 16.5,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="18.150000000000002 7.425"/>
+<path d="M616.0,126.2 a12.0,13.799999999999999 0 1 1 24.0,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="26.400000000000002 4.800000000000001"/>
+<path d="M612.25,127.5125 a15.75,18.112499999999997 0 1 1 31.5,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="34.650000000000006 14.175"/>
+<path d="M608.5,128.825 a19.5,22.424999999999997 0 1 1 39.0,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="42.900000000000006 7.800000000000001"/>
+<rect x="660" y="104" width="250" height="36" rx="6" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="785" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">e633f4fc79badea1...</text>
+<path d="M520,190 C560,190 560,218 600,218" fill="none" stroke="#0288d1" stroke-width="2.5" marker-end="url(#m0288d1)"/>
+<path d="M623.5,219.575 a4.5,5.175 0 1 1 9.0,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="9.9 1.8"/>
+<path d="M619.75,220.8875 a8.25,9.487499999999999 0 1 1 16.5,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="18.150000000000002 7.425"/>
+<path d="M616.0,222.2 a12.0,13.799999999999999 0 1 1 24.0,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="26.400000000000002 4.800000000000001"/>
+<path d="M612.25,223.5125 a15.75,18.112499999999997 0 1 1 31.5,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="34.650000000000006 14.175"/>
+<path d="M608.5,224.825 a19.5,22.424999999999997 0 1 1 39.0,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="42.900000000000006 7.800000000000001"/>
+<rect x="660" y="200" width="250" height="36" rx="6" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="785" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">9b3e0c71a5f2d8e4...</text>
+<path d="M520,190 C560,190 560,314 600,314" fill="none" stroke="#0288d1" stroke-width="2.5" marker-end="url(#m0288d1)"/>
+<path d="M623.5,315.575 a4.5,5.175 0 1 1 9.0,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="9.9 1.8"/>
+<path d="M619.75,316.8875 a8.25,9.487499999999999 0 1 1 16.5,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="18.150000000000002 7.425"/>
+<path d="M616.0,318.2 a12.0,13.799999999999999 0 1 1 24.0,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="26.400000000000002 4.800000000000001"/>
+<path d="M612.25,319.5125 a15.75,18.112499999999997 0 1 1 31.5,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="34.650000000000006 14.175"/>
+<path d="M608.5,320.825 a19.5,22.424999999999997 0 1 1 39.0,0" fill="none" stroke="#0288d1" stroke-width="1.9500000000000002" stroke-linecap="round" stroke-dasharray="42.900000000000006 7.800000000000001"/>
+<rect x="660" y="296" width="250" height="36" rx="6" fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+<text x="785" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="#0288d1" font-family="'Roboto Mono', Consolas, 'Courier New', monospace">e7c1504fa93b6d28...</text>
+<text x="785" y="384" text-anchor="middle" font-size="12" font-weight="600" fill="#0288d1">Siempre 64 caracteres (256 bits), sea cual sea el tamaño</text>
+<text x="175" y="384" text-anchor="middle" font-size="12" font-weight="600" fill="#546e7a">Datos de cualquier tamaño</text>
+<text x="460" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">No hay vuelta atrás:</text>
+<text x="460" y="316" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">de la huella no se</text>
+<text x="460" y="332" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">saca el original</text>
+</svg>
