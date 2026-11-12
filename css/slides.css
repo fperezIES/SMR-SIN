@@ -291,7 +291,13 @@
 .reveal .cols.wide-left { grid-template-columns: 3fr 2fr; }
 .reveal .cols.wide-right { grid-template-columns: 2fr 3fr; }
 .reveal .cols.middle { align-items: center; }
-/* Columnas de la misma altura. No se llama "stretch": Reveal le fija la altura a esa clase */
+/* Tarjetas y cajas de una misma fila, siempre con la misma altura; y, si hay varias filas
+   de tarjetas, todas las filas iguales. Las columnas "middle" (figura y texto centrados)
+   no cambian. Las imágenes sueltas no se estiran.
+   "equal" fuerza lo mismo en cualquier fila. No se llama "stretch": Reveal le fija la
+   altura a esa clase */
+.reveal .cols:not(.middle) > :is(.card, .callout) { align-self: stretch; }
+.reveal .cols:not(.middle):has(> .card) { grid-auto-rows: 1fr; }
 .reveal .cols.equal { align-items: stretch; }
 
 .reveal .cols > * { min-width: 0; }
@@ -530,6 +536,10 @@
 .reveal .chain > div.orange .ms { color: var(--orange); }
 .reveal .chain > div.green { background: var(--green-light); border-color: var(--green); }
 .reveal .chain > div.green .ms { color: var(--green); }
+
+/* Cadena con todas las cajas de la misma altura */
+.reveal .chain.equal { align-items: stretch; }
+.reveal .chain.equal > .arrow { align-self: center; }
 
 /* Cadena de cajas cuadradas, con el contenido centrado */
 .reveal .chain.square { font-size: 0.85em; }

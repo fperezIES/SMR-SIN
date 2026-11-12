@@ -142,7 +142,7 @@
 
 <img class="fig" style="max-height: 360px;" src="img/cifrado_basico.svg" alt="Ana cifra un mensaje, un intruso lo intercepta sin entenderlo y Bea lo descifra con la clave">
 
-<div class="cols c5" style="margin-top: 18px;">
+<div class="cols c5 equal" style="margin-top: 18px;">
 <div class="card blue center"><span class="ms big-icon">lock</span>Web con candado <b>HTTPS</b></div>
 <div class="card blue center"><span class="ms big-icon">chat</span>Mensajes de <b>WhatsApp</b></div>
 <div class="card blue center"><span class="ms big-icon">wifi</span><b>Wi-Fi</b> de casa</div>
@@ -156,7 +156,7 @@
 
 ## Vocabulario básico
 
-<div class="chain">
+<div class="chain equal">
 <div><span class="ms">description</span><b>Texto en claro</b><br>El mensaje que se entiende<br><code>HOLA</code></div>
 <div class="arrow">→</div>
 <div class="orange"><span class="ms">settings</span><b>Cifrar</b><br><b>Algoritmo</b> (la receta, p. ej. AES)<br>+ <b>clave</b> (el dato secreto)</div>
@@ -177,10 +177,9 @@
 
 ## Codificar no es cifrar
 
-<div class="cols middle">
-<div>
+<div style="max-width: 860px; margin: 30px auto 0; font-size: 1.25em;">
 
-<div class="chain">
+<div class="chain" style="font-size: 1.1em;">
 <div class="orange"><span class="ms">password</span><code>Hola</code></div>
 <div class="arrow">⇄</div>
 <div class="orange"><span class="ms">code</span><code>SG9sYQ==</code></div>
@@ -191,12 +190,19 @@ echo SG9sYQ== | base64 -d     # Hola
 ```
 
 </div>
-<div>
 
-**Codificar** (Base64, hexadecimal...) cambia la forma de escribir los datos **sin clave**. Cualquiera lo deshace con un comando.
-
-<div class="callout warning">Es muy habitual encontrar contraseñas «protegidas» con Base64 en ficheros de configuración. <b>No están protegidas en absoluto.</b></div>
-
+<div class="cols equal" style="margin-top: 50px;">
+<div class="callout"><b>Codificar</b> (Base64, hexadecimal...)
+<ul style="margin: 6px 0 0; padding-left: 1.1em;">
+<li>Cambia la forma de escribir los datos <b>sin clave</b>.</li>
+<li>Cualquiera lo deshace con un comando.</li>
+</ul>
+</div>
+<div class="callout warning"><b>Contraseñas en Base64</b>
+<ul style="margin: 6px 0 0; padding-left: 1.1em;">
+<li>Es muy habitual encontrarlas así en ficheros de configuración.</li>
+<li><b>No están protegidas en absoluto.</b></li>
+</ul>
 </div>
 </div>
 
@@ -251,7 +257,7 @@ echo SG9sYQ== | base64 -d     # Hola
 
 ## La escítala espartana (siglo V a. C.)
 
-<img class="fig" style="max-height: 400px;" src="img/escitala.svg" alt="Una tira enrollada en una vara: al desenrollarla las letras quedan desordenadas">
+<img class="fig" style="max-height: 380px; margin-bottom: 24px;" src="img/escitala.svg" alt="Una tira enrollada en una vara: al desenrollarla las letras quedan desordenadas">
 
 <div class="cols">
 <div class="card blue"><h4><span class="ms">swap_horiz</span> Transposición</h4>Las letras <b>no cambian</b>, solo cambian <b>de sitio</b>.</div>
@@ -356,7 +362,7 @@ Cada letra **siempre** se cambia por la misma. Y en español unas letras se repi
 
 ## La lección de Enigma
 
-<div class="cols c3">
+<div class="cols c3 equal">
 <div class="card orange"><span class="ms big-icon">repeat</span><b>Repetían claves</b><br>Por comodidad, la misma varios días.</div>
 <div class="card orange"><span class="ms big-icon">partly_cloudy_day</span><b>Textos previsibles</b><br>Los mensajes empezaban por «parte meteorológico».</div>
 <div class="card orange"><span class="ms big-icon">content_copy</span><b>Mismo texto, dos claves</b><br>Daba pistas para comparar.</div>
@@ -477,7 +483,7 @@ La **EFF** construyó esta máquina en 1998. Junto con miles de ordenadores volu
 
 </div>
 
-<div class="answer fragment"><b>1.</b> De 10.000 a 1.000.000: <b>100 veces</b> más. <b>2.</b> El <b>doble</b>: cada bit duplica. <b>3.</b> Con 10.000 combinaciones la fuerza bruta es rapidísima; limitando los intentos, no se pueden probar todas.</div>
+<div class="answer fragment"><b>1.</b> De 10.000 a 1.000.000: <b>100 veces</b> más.<br><b>2.</b> El <b>doble</b>: cada bit duplica.<br><b>3.</b> Con 10.000 combinaciones la fuerza bruta es rapidísima; limitando los intentos, no se pueden probar todas.</div>
 
 --
 
@@ -485,7 +491,7 @@ La **EFF** construyó esta máquina en 1998. Junto con miles de ordenadores volu
 
 ## 1.6 Las tres herramientas de la criptografía moderna
 
-<div class="cols c3">
+<div class="cols c3 equal">
 <div class="card blue"><h4><span class="ms">key</span> Cifrado simétrico</h4><span class="ms big-icon">lock</span><b>Una clave</b>, la misma para cifrar y descifrar.<p><span class="pill blue">AES</span></p>Cifrar datos rápido: discos, ficheros, conexiones.<p class="muted">Apartado 2</p></div>
 <div class="card green"><h4><span class="ms">fingerprint</span> Funciones hash</h4><span class="ms big-icon">fingerprint</span>Una <b>huella</b> de los datos, <b>sin clave</b>.<p><span class="pill green">SHA-256</span></p>Comprobar que no han cambiado; guardar contraseñas.<p class="muted">Apartado 3</p></div>
 <div class="card orange"><h4><span class="ms">key_vertical</span> Cifrado asimétrico</h4><span class="ms big-icon">vpn_key</span><b>Dos claves</b>: una pública y una privada.<p><span class="pill">RSA · ECC</span></p>Repartir claves, firmar, certificados.<p class="muted">Apartados 4 y 5</p></div>
@@ -513,7 +519,7 @@ La **EFF** construyó esta máquina en 1998. Junto con miles de ordenadores volu
 
 <img class="fig" style="max-height: 400px; margin-bottom: 24px;" src="img/simetrica.svg" alt="Ana cierra la caja con su llave y Bea la abre con su copia, que es igual">
 
-<div class="cols">
+<div class="cols equal">
 <div class="card blue"><h4><span class="ms">inventory_2</span> Como una caja con candado</h4>Las dos personas tienen una <b>copia de la misma llave</b>.</div>
 <div class="card green"><h4><span class="ms">speed</span> Muy rápido</h4>Un procesador actual cifra <b>varios GB por segundo</b>: discos, ficheros, copias, webs, Wi-Fi y VPN.</div>
 </div>
@@ -567,9 +573,9 @@ La **EFF** construyó esta máquina en 1998. Junto con miles de ordenadores volu
 
 ## 2.4 El modo importa tanto como el algoritmo
 
-<img class="fig" style="max-height: 420px; margin-bottom: 24px;" src="img/ecb_cbc.svg" alt="El mismo dibujo cifrado en modo ECB deja ver la forma; en CBC o GCM parece ruido">
+<img class="fig" style="max-height: 370px; margin-bottom: 20px;" src="img/ecb_cbc.svg" alt="El mismo dibujo cifrado en modo ECB deja ver la forma; en CBC o GCM parece ruido">
 
-<div class="cols c3">
+<div class="cols c3 equal">
 <div class="card red"><h4>ECB · <span style="font-weight: 400; font-style: italic;">Electronic Codebook</span></h4>Cada bloque por separado: <b>se ven los patrones</b>. No se usa.</div>
 <div class="card orange"><h4>CBC · <span style="font-weight: 400; font-style: italic;">Cipher Block Chaining</span></h4>Mezcla cada bloque con el anterior. Correcto, pero <b>no detecta cambios</b>.</div>
 <div class="card green"><h4>GCM · <span style="font-weight: 400; font-style: italic;">Galois/Counter Mode</span></h4>Cifra y añade un <b>código de control</b>: detecta cualquier cambio. <b>El recomendado.</b></div>
@@ -749,7 +755,7 @@ Cada **pareja** necesita su propia clave:
 
 ## Herramientas para cifrar
 
-<div class="cols c3">
+<div class="cols c3 equal">
 <div class="card blue"><h4><span class="ms">hard_drive</span> Discos completos</h4>
 <div class="tools">
 <div class="tool"><span class="ms tool-icon">window</span><div><b>BitLocker</b><br>Windows Pro, Enterprise, Education. USB: <i>BitLocker To Go</i></div></div>
@@ -773,7 +779,7 @@ Cada **pareja** necesita su propia clave:
 
 ## TPM y clave de recuperación
 
-<div class="cols">
+<div class="cols equal">
 <div class="card blue"><h4><span class="ms">memory</span> El chip TPM</h4>
 Chip de seguridad de la placa base. BitLocker guarda en él la clave del disco:
 
@@ -1053,7 +1059,7 @@ certutil -hashfile debian-13.iso SHA256
 
 <div class="cols middle">
 <div>
-<img class="fig" style="max-height: 110px; width: auto;" src="img/John-the-Ripper-Logo.jpg" alt="Logo de John the Ripper">
+<img class="fig" style="max-height: 220px; width: auto;" src="img/John-the-Ripper-Logo.jpg" alt="Logo de John the Ripper">
 </div>
 <div>
 
@@ -1150,7 +1156,7 @@ En una base de datos robada aparecen estos hashes **SHA-256 sin sal**:
 
 ## 3.5 Los hashes están en todas partes
 
-<div class="cols c3">
+<div class="cols c3 equal" style="grid-auto-rows: 1fr;">
 <div class="card green"><h4><span class="ms">draw</span> Firma digital</h4>Se firma el <b>hash</b> del documento, no el documento entero.</div>
 <div class="card green"><h4><span class="ms">coronavirus</span> Antivirus</h4>Listas de hashes de malware. Búscalos en <b>VirusTotal</b>.</div>
 <div class="card green"><h4><span class="ms">backup</span> Copias</h4>La <b>deduplicación</b> detecta trozos repetidos por su hash (UD2).</div>
