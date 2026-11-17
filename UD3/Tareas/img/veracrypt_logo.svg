@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="256" height="256" version="1.1" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
- <polygon points="2 128 65 19 191 19 254 128 191 237 65 237" fill="#fff"/>
+<svg width="166" height="98" version="1.1" viewBox="45 79 166 98" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
  <path id="t1" d="m74.5 82h-27l13 23z" fill="#08abd8"/>
  <path id="t2" d="m74.5 82-14 23h27z" fill="#0ea6d3"/>
  <path id="t3" d="m87.5 105h-27l13 23z" fill="#1a9cd1"/>

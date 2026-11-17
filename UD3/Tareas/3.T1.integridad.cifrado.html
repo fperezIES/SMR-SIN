@@ -903,8 +903,8 @@
 
 <h1 id="tarea-3t1-integridad-y-cifrado-de-ficheros">Tarea 3.T1: Integridad y cifrado de ficheros<a class="headerlink" href="#tarea-3t1-integridad-y-cifrado-de-ficheros" title="Permanent link">¶</a></h1>
 <div class="center">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/veracrypt_logo.svg" data-desc-position="bottom"><img alt="Logo de VeraCrypt" src="img/veracrypt_logo.svg" style="width: 14%; vertical-align: middle;"></a>
-<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/gnupg_logo.png" data-desc-position="bottom"><img alt="Logo de GnuPG" src="../img/gnupg_logo.png" style="width: 28%; vertical-align: middle; margin-left: 2rem;"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/veracrypt_logo.svg" data-desc-position="bottom"><img alt="Logo de VeraCrypt" src="img/veracrypt_logo.svg" style="height: 6rem; vertical-align: middle;"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/gnupg_logo.png" data-desc-position="bottom"><img alt="Logo de GnuPG" src="../img/gnupg_logo.png" style="height: 6rem; vertical-align: middle; margin-left: 2rem;"></a></p>
 </div>
 <h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
 <p>En la clínica dental de las tareas de la UD2 han pasado tres cosas esta semana:</p>
@@ -1254,9 +1254,9 @@
 <p>Vas a instalar <strong>VeraCrypt</strong>. Antes de instalar cualquier programa descargado de Internet, se comprueba que es el auténtico. VeraCrypt publica el hash de cada descarga en un fichero <code>sha256sum.txt</code>.</p>
 <ol>
 <li>
-<p>Mira cuál es la última versión en la <a href="https://veracrypt.io/en/Downloads.html">página de descargas de VeraCrypt</a> (en noviembre de 2026, la <strong>1.26.30</strong>) y descarga el paquete de <strong>consola</strong> para RHEL/CentOS 8, que funciona en AlmaLinux 10, y el fichero de hashes:</p>
+<p>Mira cuál es la última versión en la <a href="https://veracrypt.io/en/Downloads.html">página de descargas de VeraCrypt</a> (en noviembre de 2026, la <strong>1.26.31</strong>) y descarga el paquete de <strong>consola</strong> para RHEL/CentOS 8, que funciona en AlmaLinux 10, y el fichero de hashes:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nv">V</span><span class="o">=</span><span class="m">1</span>.26.30
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nv">V</span><span class="o">=</span><span class="m">1</span>.26.31
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nv">B</span><span class="o">=</span>https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_<span class="nv">$V</span>
 </span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>curl<span class="w"> </span>-LO<span class="w"> </span><span class="nv">$B</span>/veracrypt-console-<span class="nv">$V</span>-CentOS-8-x86_64.rpm
 </span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>curl<span class="w"> </span>-LO<span class="w"> </span><span class="nv">$B</span>/veracrypt-<span class="nv">$V</span>-sha256sum.txt
@@ -1264,14 +1264,14 @@
 <p>La opción <code>-L</code> hace que <code>curl</code> siga las redirecciones de GitHub. Sin ella, descargarías una página vacía.</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>V</code> y <code>B</code> solo existen en esta terminal</p>
-<p>Los comandos de los pasos siguientes usan <code>$V</code>. Si cierras la sesión <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> y vuelves a entrar, escribe otra vez <code>V=1.26.30</code> antes de seguir.</p>
+<p>Los comandos de los pasos siguientes usan <code>$V</code>. Si cierras la sesión <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> y vuelves a entrar, escribe otra vez <code>V=1.26.31</code> antes de seguir.</p>
 </div>
 </li>
 <li>
 <p>Comprueba el hash <strong>antes</strong> de instalar:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sha256sum<span class="w"> </span>-c<span class="w"> </span>veracrypt-<span class="nv">$V</span>-sha256sum.txt<span class="w"> </span>--ignore-missing
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Resultado esperado (en español, «La suma coincide» en lugar de «OK»)</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>veracrypt-console-1.26.30-CentOS-8-x86_64.rpm: OK
+<div class="language-text highlight"><span class="filename">Resultado esperado (en español, «La suma coincide» en lugar de «OK»)</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>veracrypt-console-1.26.31-CentOS-8-x86_64.rpm: OK
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sha256sum: WARNING: 1 line is improperly formatted
 </span></code></pre></div>
 <p>El aviso de la línea mal formada no es importante: es un fichero del instalador de Windows con espacios en el nombre.</p>
@@ -1313,38 +1313,46 @@
 </span></code></pre></div>
 <p>Si tu sistema está en inglés, los campos se llaman <code>Passphrase</code> y <code>Repeat</code>.</p>
 <div class="admonition warning">
+<p class="admonition-title"><code>problema con el agente: No hay Pinentry</code></p>
+<p>Si en lugar de la ventana sale este error (en inglés, <code>problem with the agent: No pinentry</code>), falta el programa que dibuja la ventana: no instalaste <code>pinentry</code> en el apartado 3.1. Instálalo, haz que <code>gpg</code> vuelva a arrancar su agente y repite el cifrado:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>pinentry
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>gpgconf<span class="w"> </span>--kill<span class="w"> </span>gpg-agent
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>gpg<span class="w"> </span>-c<span class="w"> </span>informe_laboratorio.txt
+</span></code></pre></div>
+</div>
+<div class="admonition warning">
 <p class="admonition-title">Usa <strong>Tab</strong> para pasar al segundo campo</p>
 <p>Si pulsas <strong>Intro</strong> después de la primera contraseña, envías el cuadro con la repetición vacía y sale <code>no coincide - reinténtelo</code> (en inglés, <code>does not match - try again</code>). Escribe la contraseña, pulsa <strong>Tab</strong>, repítela y pulsa <strong>Intro</strong>. Cuando coinciden, en el cuadro aparece <code>Passphrases match</code>.</p>
 </div>
 </li>
 <li>
 <p>Mira lo que se ha creado:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>informe_laboratorio.txt*
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>file<span class="w"> </span>informe_laboratorio.txt.gpg
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>grep<span class="w"> </span>-a<span class="w"> </span>-c<span class="w"> </span><span class="s2">"MARCA"</span><span class="w"> </span>informe_laboratorio.txt<span class="w"> </span>informe_laboratorio.txt.gpg
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>informe_laboratorio.txt*
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>file<span class="w"> </span>informe_laboratorio.txt.gpg
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>grep<span class="w"> </span>-a<span class="w"> </span>-c<span class="w"> </span><span class="s2">"MARCA"</span><span class="w"> </span>informe_laboratorio.txt<span class="w"> </span>informe_laboratorio.txt.gpg
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Resultado</span><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>informe_laboratorio.txt.gpg: PGP symmetric key encrypted data - AES with 256-bit key salted &amp; iterated - SHA256 .
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>informe_laboratorio.txt:1
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>informe_laboratorio.txt.gpg:0
+<div class="language-text highlight"><span class="filename">Resultado</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>informe_laboratorio.txt.gpg: PGP symmetric key encrypted data - AES with 256-bit key salted &amp; iterated - SHA256 .
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>informe_laboratorio.txt:1
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>informe_laboratorio.txt.gpg:0
 </span></code></pre></div>
 <p><code>file</code> lo dice todo: datos cifrados con <strong><abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> de 256 bits</strong> y una clave <strong>salted &amp; iterated</strong>, es decir, calculada a partir de tu contraseña con una sal y miles de repeticiones (apartado 2.6). En el fichero cifrado ya no se puede leer la marca.</p>
 </li>
 <li>
 <p>Descífralo. Antes, haz que <code>gpg</code> "olvide" la contraseña: la recuerda unos minutos y no te la volvería a pedir.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>gpgconf<span class="w"> </span>--kill<span class="w"> </span>gpg-agent
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>gpg<span class="w"> </span>-o<span class="w"> </span>informe_descifrado.txt<span class="w"> </span>-d<span class="w"> </span>informe_laboratorio.txt.gpg
-</span></code></pre></div>
 <p>Primero escribe una contraseña <strong>incorrecta</strong>: sale <code>decryption failed: Bad session key</code> (descifrado fallido). Repite el comando con la buena.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>gpgconf<span class="w"> </span>--kill<span class="w"> </span>gpg-agent
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>gpg<span class="w"> </span>-o<span class="w"> </span>informe_descifrado.txt<span class="w"> </span>-d<span class="w"> </span>informe_laboratorio.txt.gpg
+</span></code></pre></div>
 </li>
 <li>
 <p>Comprueba con un hash que el descifrado es <strong>idéntico</strong> al original:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>sha256sum<span class="w"> </span>informe_laboratorio.txt<span class="w"> </span>informe_descifrado.txt
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sha256sum<span class="w"> </span>informe_laboratorio.txt<span class="w"> </span>informe_descifrado.txt
 </span></code></pre></div>
 </li>
 <li>
 <p>Ahora solo debe quedar el <code>.gpg</code>. Borra el original y el descifrado <strong>sobrescribiéndolos</strong>, como viste en la tarea 2.T5:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>shred<span class="w"> </span>-u<span class="w"> </span>informe_laboratorio.txt<span class="w"> </span>informe_descifrado.txt
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>ls
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>shred<span class="w"> </span>-u<span class="w"> </span>informe_laboratorio.txt<span class="w"> </span>informe_descifrado.txt
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>ls
 </span></code></pre></div>
 </li>
 </ol>
@@ -1359,10 +1367,10 @@
 <ol>
 <li>
 <p>Crea el contenedor. El comando lleva todas las opciones para que solo tengas que escribir la contraseña:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--create<span class="w"> </span>historias.hc<span class="w"> </span>--volume-type<span class="o">=</span>normal<span class="w"> </span>--size<span class="o">=</span>20M<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span>--encryption<span class="o">=</span>AES<span class="w"> </span>--hash<span class="o">=</span>SHA-512<span class="w"> </span>--filesystem<span class="o">=</span>FAT<span class="w"> </span>--pim<span class="o">=</span><span class="m">0</span><span class="w"> </span>--keyfiles<span class="o">=</span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">    </span>--random-source<span class="o">=</span>/dev/urandom
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--create<span class="w"> </span>historias.hc<span class="w"> </span>--volume-type<span class="o">=</span>normal<span class="w"> </span>--size<span class="o">=</span>20M<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span>--encryption<span class="o">=</span>AES<span class="w"> </span>--hash<span class="o">=</span>SHA-512<span class="w"> </span>--filesystem<span class="o">=</span>FAT<span class="w"> </span>--pim<span class="o">=</span><span class="m">0</span><span class="w"> </span>--keyfiles<span class="o">=</span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">    </span>--random-source<span class="o">=</span>/dev/urandom
 </span></code></pre></div>
 <table>
 <thead>
@@ -1406,15 +1414,15 @@
 </li>
 <li>
 <p>Mira el fichero creado:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>historias.hc
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>file<span class="w"> </span>historias.hc
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>historias.hc
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>file<span class="w"> </span>historias.hc
 </span></code></pre></div>
 <p><code>file</code> solo dice <code>data</code>: el contenedor no tiene ninguna cabecera reconocible. Compáralo con lo que decía del fichero <code>.gpg</code>.</p>
 </li>
 <li>
 <p>Móntalo en la carpeta <code>~/historias</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/historias
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--mount<span class="w"> </span>~/cripto/historias.hc<span class="w"> </span>~/historias<span class="w"> </span>--pim<span class="o">=</span><span class="m">0</span><span class="w"> </span>--keyfiles<span class="o">=</span><span class="s2">""</span><span class="w"> </span>--protect-hidden<span class="o">=</span>no
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/historias
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--mount<span class="w"> </span>~/cripto/historias.hc<span class="w"> </span>~/historias<span class="w"> </span>--pim<span class="o">=</span><span class="m">0</span><span class="w"> </span>--keyfiles<span class="o">=</span><span class="s2">""</span><span class="w"> </span>--protect-hidden<span class="o">=</span>no
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Te pide <strong>dos</strong> contraseñas, una detrás de otra</p>
@@ -1426,28 +1434,28 @@
 </li>
 <li>
 <p>Guarda dentro tres historias clínicas con tu marca y comprueba que se pueden leer:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Historia clínica %d. MARCA-%s\nPaciente: paciente de prueba %d\nTratamiento: revisión y limpieza dental\n'</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">        </span><span class="s2">"</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>~/historias/paciente_<span class="nv">$i</span>.txt
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="k">done</span>
-</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>ls<span class="w"> </span>-l<span class="w"> </span>~/historias
-</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>cat<span class="w"> </span>~/historias/paciente_1.txt
-</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--list
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Historia clínica %d. MARCA-%s\nPaciente: paciente de prueba %d\nTratamiento: revisión y limpieza dental\n'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">        </span><span class="s2">"</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>~/historias/paciente_<span class="nv">$i</span>.txt
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="k">done</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>ls<span class="w"> </span>-l<span class="w"> </span>~/historias
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>cat<span class="w"> </span>~/historias/paciente_1.txt
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--list
 </span></code></pre></div>
 </li>
 <li>
 <p>Con el contenedor <strong>montado</strong>, descarga y ejecuta el script de evidencias. Con tu usuario, <strong>sin</strong> <code>sudo</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://fperezies.github.io/SMR-SIN/UD3/Tareas/assets/integridad/evidencias_3T1.sh
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>bash<span class="w"> </span>evidencias_3T1.sh
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="nb">cd</span><span class="w"> </span>~/cripto
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://fperezies.github.io/SMR-SIN/UD3/Tareas/assets/integridad/evidencias_3T1.sh
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>bash<span class="w"> </span>evidencias_3T1.sh
 </span></code></pre></div>
 <p>Si el resumen muestra alguna línea <code>[FALTA]</code>, corrígela y vuelve a ejecutarlo.</p>
 </li>
 <li>
 <p>Desmonta el contenedor y comprueba que la carpeta queda vacía:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--dismount<span class="w"> </span>~/cripto/historias.hc
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>ls<span class="w"> </span>~/historias
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>grep<span class="w"> </span>-a<span class="w"> </span>-c<span class="w"> </span><span class="s2">"MARCA"</span><span class="w"> </span>~/cripto/historias.hc
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>veracrypt<span class="w"> </span>--text<span class="w"> </span>--dismount<span class="w"> </span>~/cripto/historias.hc
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>ls<span class="w"> </span>~/historias
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>grep<span class="w"> </span>-a<span class="w"> </span>-c<span class="w"> </span><span class="s2">"MARCA"</span><span class="w"> </span>~/cripto/historias.hc
 </span></code></pre></div>
 </li>
 </ol>
@@ -1464,7 +1472,7 @@
 <ol>
 <li>
 <p>Copia <code>historias.hc</code> de la máquina virtual a tu equipo Windows, con <code>scp</code> desde PowerShell, como en la tarea 2.T4:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">cripto</span><span class="p">/</span><span class="n">historias</span><span class="p">.</span><span class="n">hc</span> <span class="nv">$HOME</span><span class="p">\</span><span class="n">Desktop</span><span class="p">\</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">cripto</span><span class="p">/</span><span class="n">historias</span><span class="p">.</span><span class="n">hc</span> <span class="nv">$HOME</span><span class="p">\</span><span class="n">Desktop</span><span class="p">\</span>
 </span></code></pre></div>
 </li>
 <li>
@@ -1482,7 +1490,7 @@
 <ul>
 <li>En la ventana principal de VeraCrypt: elige una letra libre, pulsa <strong>Seleccionar archivo...</strong>, busca <code>historias.hc</code>, pulsa <strong>Montar</strong> y escribe la contraseña del contenedor.</li>
 <li>Si las tildes de las historias se ven raras en el Bloc de notas, elige la codificación UTF-8 al abrir el fichero.</li>
-<li>En el fichero <code>sha256sum.txt</code> de VeraCrypt, los nombres de los instaladores de Windows llevan espacios (<code>VeraCrypt Setup 1.26.29.exe</code>) y los que descargas llevan puntos. Busca la línea por la versión y compara el hash.</li>
+<li>En el fichero <code>sha256sum.txt</code> de VeraCrypt, los nombres de los instaladores de Windows llevan espacios (<code>VeraCrypt Setup 1.26.31.exe</code>) y los que descargas llevan puntos. Busca la línea por la versión y compara el hash.</li>
 </ul>
 </details>
 <h3 id="42-reto-b-opcional-pendrive-con-bitlocker-to-go">4.2. Reto B (opcional): pendrive con BitLocker To Go<a class="headerlink" href="#42-reto-b-opcional-pendrive-con-bitlocker-to-go" title="Permanent link">¶</a></h3>
@@ -1559,7 +1567,7 @@
 </tbody>
 </table>
 <p>Para sacar el fichero de evidencias de la máquina virtual, usa <code>scp</code> desde tu equipo:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">cripto</span><span class="p">/</span><span class="n">evidencias_3T1_</span><span class="p">*.</span><span class="n">txt</span> <span class="p">.</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">cripto</span><span class="p">/</span><span class="n">evidencias_3T1_</span><span class="p">*.</span><span class="n">txt</span> <span class="p">.</span>
 </span></code></pre></div>
 <h3 id="62-rubrica">6.2. Rúbrica<a class="headerlink" href="#62-rubrica" title="Permanent link">¶</a></h3>
 <table>

@@ -905,7 +905,7 @@
 <div class="admonition note">
 <p class="admonition-title">Para el profesor</p>
 <p>Esta página se publica con una dirección aleatoria que no aparece en la navegación, el buscador ni el <code>sitemap.xml</code>. Solo llega a ella quien tenga el enlace: compártelo cuando quieras dar la solución.</p>
-<p>La parte guiada está probada de principio a fin en AlmaLinux 10.2 (VirtualBox), con un usuario normal con <code>sudo</code> y copiando los comandos del enunciado, en inglés y en español. Versiones: GnuPG 2.4.5, VeraCrypt 1.26.30 (paquete <code>CentOS-8</code> de consola) y coreutils 9.5. El reto A está probado en Windows 11 Pro 25H2 con VeraCrypt 1.26.29: el contenedor creado en Linux se monta en Windows y los dos instaladores (<code>.exe</code> y <code>.msi</code>) tienen una firma de IDRIX SARL válida.</p>
+<p>La parte guiada está probada de principio a fin en AlmaLinux 10.2 (VirtualBox), con un usuario normal con <code>sudo</code> y copiando los comandos del enunciado, en inglés y en español. Versiones: GnuPG 2.4.5, VeraCrypt 1.26.30 (paquete <code>CentOS-8</code> de consola) y coreutils 9.5. El reto A está probado en Windows 11 Pro 25H2 con VeraCrypt 1.26.29: el contenedor creado en Linux se monta en Windows y los dos instaladores (<code>.exe</code> y <code>.msi</code>) tienen una firma de IDRIX SARL válida. De la 1.26.31, el enunciado actual, solo se han comprobado el hash y la firma <abbr title="GNU Privacy Guard: programa libre de cifrado y firma">GPG</abbr> del paquete de consola (17/11/2026).</p>
 <p>Resumen esperado de <code>evidencias_3T1_pc-apellido.txt</code>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[OK]    Presupuestos comprobados: se detecta el fichero manipulado
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>[OK]    Hash del instalador de VeraCrypt comprobado
@@ -919,8 +919,9 @@
 <p>Errores habituales (aparecieron al probar la práctica):</p>
 <ul>
 <li><strong><code>no coincide - reinténtelo</code></strong> (<code>does not match - try again</code>) al cifrar: el alumno pulsa <strong>Intro</strong> tras la primera contraseña. En la ventana de <em>pinentry</em> hay que pasar al campo <em>Repetir</em> con <strong>Tab</strong>.</li>
+<li><strong><code>problema con el agente: No hay Pinentry</code></strong> al cifrar: no está instalado el paquete <code>pinentry</code> (está en AppStream y no viene en la instalación mínima); el alumno se saltó el paso 4 del apartado 3.1 o falló el <code>dnf</code>. Se arregla con <code>sudo dnf install -y pinentry</code> y <code>gpgconf --kill gpg-agent</code>.</li>
 <li><strong>No pide la contraseña al descifrar</strong>: <code>gpg-agent</code> la tiene en caché. Por eso el enunciado pide <code>gpgconf --kill gpg-agent</code> antes de descifrar.</li>
-<li><strong><code>sha256sum -c veracrypt-$V-sha256sum.txt</code> no encuentra el fichero</strong>: el alumno ha cerrado la sesión y <code>$V</code> ya no existe. Basta con volver a escribir <code>V=1.26.30</code>.</li>
+<li><strong><code>sha256sum -c veracrypt-$V-sha256sum.txt</code> no encuentra el fichero</strong>: el alumno ha cerrado la sesión y <code>$V</code> ya no existe. Basta con volver a escribir <code>V=1.26.31</code>.</li>
 <li><strong>El <code>.rpm</code> ocupa unos pocos bytes y <code>dnf</code> dice que no es un paquete</strong>: se descargó sin <code>-L</code> y es la página de redirección de GitHub.</li>
 <li><strong>VeraCrypt pide dos contraseñas al montar</strong>: la del contenedor y la del usuario (para <code>sudo</code>). Si el alumno escribe dos veces la del contenedor, falla.</li>
 <li><strong>VeraCrypt avisa de que la contraseña es corta</strong>: menos de 20 caracteres. Se puede seguir respondiendo <code>y</code>, pero lo correcto es usar una frase más larga.</li>
@@ -953,13 +954,13 @@
 <li><em>Propiedades → Firmas digitales</em> del instalador: firmante <strong>IDRIX SARL</strong>, algoritmo <abbr title="Secure Hash Algorithm: familia de funciones hash">SHA</abbr>-256 y, en <strong>Detalles</strong>, <em>Esta firma digital es correcta</em>.</li>
 <li>VeraCrypt con el volumen <code>historias.hc</code> montado en una letra (por ejemplo <code>X:</code>) y el Explorador con <code>paciente_1.txt</code>, <code>paciente_2.txt</code> y <code>paciente_3.txt</code>.</li>
 </ol>
-<p>El hash del instalador debe coincidir con la línea <code>VeraCrypt Setup 1.26.29.exe</code> (o la versión que haya en ese momento) del fichero <code>veracrypt-1.26.29-sha256sum.txt</code>. Por ejemplo, para la 1.26.29:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>DCA9DDEC7934FC0B1C25AC8984DB7D504BFE9F37C21861AC91C67A98ECD3964B  VeraCrypt Setup 1.26.29.exe
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>5BA6426983123CFB92BC1F09BD888FDBC0F53F300D0D9C5DA52CE3AEE8D474F0  VeraCrypt_Setup_x64_1.26.29.msi
+<p>El hash del instalador debe coincidir con la línea <code>VeraCrypt Setup 1.26.31.exe</code> (o la versión que haya en ese momento) del fichero <code>veracrypt-1.26.31-sha256sum.txt</code>. Por ejemplo, para la 1.26.31:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>9D7B4C294A353EFD45855205133286C04F07308218877F29EE881F686268A615  VeraCrypt Setup 1.26.31.exe
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>6B0DBCC1D6910EC9F045689DD29172B4AE825B5FDCDAE1A2D5F1E5B692782265  VeraCrypt_Setup_x64_1.26.31.msi
 </span></code></pre></div>
 <div class="admonition note">
-<p class="admonition-title">Versiones de VeraCrypt para Windows</p>
-<p>En noviembre de 2026, la página de descargas ofrece la <strong>1.26.29</strong> para Windows: la 1.26.30 solo se publicó para Linux y macOS (y la portable de Windows). Si el alumno usa la 1.26.29 en Windows y la 1.26.30 en Linux, no hay problema: el formato del contenedor es el mismo.</p>
+<p class="admonition-title">Versiones de VeraCrypt</p>
+<p>La 1.26.31 (2 de noviembre de 2026) se publicó para Windows, Linux y macOS. Si un alumno usa una versión distinta en Windows y en Linux (por ejemplo, la 1.26.29 en Windows), no hay problema: el formato del contenedor es el mismo.</p>
 </div>
 <p>Si las tildes se ven mal al abrir una historia con <code>Get-Content</code> en PowerShell 5, es porque lee el fichero como ANSI; en el Bloc de notas se ven bien.</p>
 <h2 id="reto-b">Reto B<a class="headerlink" href="#reto-b" title="Permanent link">¶</a></h2>
