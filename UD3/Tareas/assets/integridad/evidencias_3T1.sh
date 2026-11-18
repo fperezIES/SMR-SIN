@@ -121,6 +121,21 @@ fi
         else
             mal "El contenedor montado tiene menos de 3 historias con tu marca"
         fi
+        echo
+        echo "Fichero de hashes de las historias:"
+        if [ -f "$HOME/historias/SHA256SUMS" ]; then
+            cat "$HOME/historias/SHA256SUMS"
+            (cd "$HOME/historias" && sha256sum -c SHA256SUMS 2>&1)
+            if (cd "$HOME/historias" && LC_ALL=C sha256sum -c SHA256SUMS >/dev/null 2>&1) \
+                && [ "$(grep -c 'paciente_' "$HOME/historias/SHA256SUMS")" -ge 3 ]; then
+                bien "SHA256SUMS de las historias generado y correcto"
+            else
+                mal "El SHA256SUMS de las historias no incluye las 3 historias o alguna no coincide: genéralo de nuevo"
+            fi
+        else
+            echo "No existe $HOME/historias/SHA256SUMS"
+            mal "Falta generar el fichero SHA256SUMS de las historias"
+        fi
     else
         mal "El contenedor no está montado en ~/historias: móntalo y vuelve a ejecutar el script"
     fi
