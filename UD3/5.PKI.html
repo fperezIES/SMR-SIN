@@ -1288,6 +1288,13 @@
 </tr>
 </tbody>
 </table>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/pki.svg" data-desc-position="bottom"><img alt="Las piezas de una PKI y cómo se relacionan" class="center" src="img/pki.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>En azul, la emisión del certificado (pasos 1 a 3). En verde, su uso cada vez que alguien visita la web (pasos 4 y 5). La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> raíz no firma certificados de webs: firma a la intermedia y viene instalada en el navegador</p>
+</figcaption>
+</figure>
+<p>En una <abbr title="Certification Authority: autoridad de certificación">CA</abbr> pequeña, la misma organización hace de autoridad de registro y de autoridad de certificación. En la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr> están separadas: la RA es la oficina (Agencia Tributaria, Seguridad Social, ayuntamientos...) donde vas con tu DNI, y la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> es la <abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr>, que emite el certificado. Con Let's Encrypt no hay oficina: la comprobación es automática (que controlas el dominio).</p>
 <h3 id="como-se-consigue-un-certificado-para-una-web">Cómo se consigue un certificado para una web<a class="headerlink" href="#como-se-consigue-un-certificado-para-una-web" title="Permanent link">¶</a></h3>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/emision.svg" data-desc-position="bottom"><img alt="Cómo se consigue un certificado" class="center" src="img/emision.svg" style="width: 100%;"></a></p>

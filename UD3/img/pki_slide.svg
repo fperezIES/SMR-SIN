@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Las piezas de una PKI y cómo se relacionan">
+<title>Las piezas de una PKI y cómo se relacionan</title>
+<defs><marker id="m0288d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0288d1"/></marker><marker id="m43a047" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#43a047"/></marker><marker id="m90a4ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#90a4ae"/></marker><marker id="mef6c00" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ef6c00"/></marker></defs>
+<rect x="1" y="1" width="958" height="498" rx="14" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.5"/>
+<g transform="translate(0,-44)">
+<rect x="370" y="62" width="220" height="84" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<text x="480.0" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#ef6c00">CA raíz</text>
+<text x="480.0" y="116" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">desconectada, en un HSM</text>
+<text x="480.0" y="133" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">solo firma a las intermedias</text>
+<path d="M387.8,81.12 v-3.36 a4.2,4.2 0 0 1 8.4,0 v3.36" fill="none" stroke="#ef6c00" stroke-width="1.89"/>
+<rect x="384.86" y="80.12" width="14.28" height="11.76" rx="2.1" fill="#ef6c00"/>
+<circle cx="392" cy="85.16" r="1.512" fill="#ffffff"/>
+<rect x="391.37" y="85.58" width="1.26" height="3.36" rx="1" fill="#fff"/>
+<path d="M480,146 L480,206" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#mef6c00)"/>
+<text x="492" y="182" text-anchor="start" font-size="12" font-weight="700" fill="#ef6c00">firma a</text>
+<rect x="370" y="212" width="220" height="96" rx="10" fill="#e1f5fe" stroke="#0288d1" stroke-width="2"/>
+<text x="480.0" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#0288d1">Autoridad de certificación</text>
+<text x="480.0" y="274" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">CA intermedia: firma los</text>
+<text x="480.0" y="291" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">certificados y los revoca</text>
+<rect x="165" y="212" width="160" height="96" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<text x="245.0" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#43a047">Autoridad de</text>
+<text x="245.0" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#43a047">registro</text>
+<text x="245.0" y="302" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">comprueba la identidad</text>
+<circle cx="232" cy="223.46" r="5.46" fill="#43a047"/>
+<path d="M221.92,243.2 v-5.67 a9.072000000000001,7.56 0 0 1 20.16,0 v5.67 Z" fill="#43a047"/>
+<circle cx="262" cy="236" r="9" fill="#43a047"/>
+<path d="M256,236 l4,5 l8,-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="75" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Solicitante</text>
+<text x="75" y="216" text-anchor="middle" font-size="12" font-weight="500" fill="#546e7a">www.tienda.es</text>
+<rect x="42.0" y="230" width="66" height="80" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="2"/>
+<rect x="50.0" y="238" width="50" height="18" rx="2" fill="#263238"/>
+<circle cx="92.0" cy="247" r="2.5" fill="#43a047"/>
+<rect x="50.0" y="262" width="50" height="18" rx="2" fill="#263238"/>
+<circle cx="92.0" cy="271" r="2.5" fill="#43a047"/>
+<rect x="50.0" y="286" width="50" height="18" rx="2" fill="#263238"/>
+<circle cx="92.0" cy="295" r="2.5" fill="#43a047"/>
+<rect x="660" y="176" width="220" height="70" rx="10" fill="#f7f9fa" stroke="#546e7a" stroke-width="2"/>
+<text x="770.0" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="#546e7a">Repositorio</text>
+<text x="770.0" y="226" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">certificados de la CA y CRL</text>
+<rect x="660" y="272" width="220" height="70" rx="10" fill="#f7f9fa" stroke="#546e7a" stroke-width="2"/>
+<text x="770.0" y="300" text-anchor="middle" font-size="15" font-weight="700" fill="#546e7a">Servicio de validación</text>
+<text x="770.0" y="322" text-anchor="middle" font-size="12" font-weight="500" fill="#263238">OCSP: ¿sigue siendo válido?</text>
+<path d="M592,236 L654,214" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="620" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#546e7a">publica</text>
+<path d="M592,286 L654,304" fill="none" stroke="#90a4ae" stroke-width="2.5" marker-end="url(#m90a4ae)"/>
+<text x="622" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="#546e7a">informa</text>
+<rect x="715.0" y="406" width="110" height="68.2" rx="6" fill="#263238"/>
+<rect x="721.0" y="412" width="98" height="56.2" rx="2" fill="#ffffff"/>
+<path d="M703.0,476.2 h134 l-8,10 h-118 Z" fill="#546e7a"/>
+<text x="770" y="506.2" text-anchor="middle" font-size="13" font-weight="700" fill="#263238">Usuario (navegador)</text>
+<text x="770" y="522.2" text-anchor="middle" font-size="12" font-weight="400" fill="#546e7a">tiene la raíz instalada</text>
+<path d="M765.0,434.0 v-4.0 a5.0,5.0 0 0 1 10.0,0 v4.0" fill="none" stroke="#43a047" stroke-width="2.25"/>
+<rect x="761.5" y="433.0" width="17.0" height="14.0" rx="2.5" fill="#43a047"/>
+<circle cx="770" cy="439.0" r="1.8" fill="#ffffff"/>
+<rect x="769.25" y="439.5" width="1.5" height="4.0" rx="1" fill="#fff"/>
+<path d="M112,270 L159,270" fill="none" stroke="#0288d1" stroke-width="3" marker-end="url(#m0288d1)"/>
+<circle cx="136" cy="250" r="11" fill="#0288d1"/>
+<text x="136" y="254.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<path d="M327,260 L364,260" fill="none" stroke="#0288d1" stroke-width="3" marker-end="url(#m0288d1)"/>
+<circle cx="346" cy="240" r="11" fill="#0288d1"/>
+<text x="346" y="244.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<path d="M450,310 C450,384 96,388 88,318" fill="none" stroke="#0288d1" stroke-width="3" marker-end="url(#m0288d1)"/>
+<circle cx="270" cy="368" r="11" fill="#0288d1"/>
+<text x="270" y="372.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<path d="M60,312 V452 H704" fill="none" stroke="#43a047" stroke-width="3" marker-end="url(#m43a047)"/>
+<circle cx="380" cy="452" r="11" fill="#43a047"/>
+<text x="380" y="456.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<path d="M770,400 L770,350" fill="none" stroke="#43a047" stroke-width="3" marker-end="url(#m43a047)"/>
+<circle cx="792" cy="374" r="11" fill="#43a047"/>
+<text x="792" y="378.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<path d="M592,100 H926 V436 H842" fill="none" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#mef6c00)"/>
+<text x="760" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#ef6c00">viene instalada de fábrica</text>
+<rect x="20" y="58" width="330" height="126" rx="10" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="1.5"/>
+<circle cx="40" cy="78" r="9" fill="#0288d1"/>
+<text x="40" y="81.6" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">1</text>
+<text x="56" y="82" text-anchor="start" font-size="12" font-weight="500" fill="#263238">La web envía su CSR y sus datos a la RA.</text>
+<circle cx="40" cy="100" r="9" fill="#0288d1"/>
+<text x="40" y="103.6" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">2</text>
+<text x="56" y="104" text-anchor="start" font-size="12" font-weight="500" fill="#263238">La RA comprueba la identidad y avisa a la CA.</text>
+<circle cx="40" cy="122" r="9" fill="#0288d1"/>
+<text x="40" y="125.6" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">3</text>
+<text x="56" y="126" text-anchor="start" font-size="12" font-weight="500" fill="#263238">La CA firma el certificado y se lo entrega.</text>
+<circle cx="40" cy="144" r="9" fill="#43a047"/>
+<text x="40" y="147.6" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">4</text>
+<text x="56" y="148" text-anchor="start" font-size="12" font-weight="500" fill="#263238">La web envía su certificado al navegador.</text>
+<circle cx="40" cy="166" r="9" fill="#43a047"/>
+<text x="40" y="169.6" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">5</text>
+<text x="56" y="170" text-anchor="start" font-size="12" font-weight="500" fill="#263238">El navegador pregunta si está revocado.</text>
+</g>
+</svg>
