@@ -4,7 +4,7 @@
      cesar-romper fuerza bruta: las 25 posibilidades de un texto cifrado (data-texto)
      bits         cuánto se tarda en probar todas las claves de n bits
      hash         SHA-256 de dos textos, con los caracteres que cambian resaltados
-     dh           Diffie-Hellman con el reloj de p = 23 y g = 5
+     dh           Diffie-Hellman con p = 23 y g = 5
    Sin dependencias. El SHA-256 se calcula aquí para que funcione también sin HTTPS. */
 (function () {
   "use strict";
@@ -253,7 +253,7 @@
           <h5><span class="ms">visibility</span> El espía ve</h5>
           <p>p = 23 · g = 5</p>
           <p>Ana → <b class="A2"></b> · Bea → <b class="B2"></b></p>
-          <p class="muted">No ve los secretos: para sacarlos tiene que probar posiciones del reloj</p>
+          <p class="muted">No ve los secretos: para sacarlos tiene que probar uno a uno</p>
         </div>
         <div class="side bea">
           <h5><span class="ms">person</span> Bea</h5>

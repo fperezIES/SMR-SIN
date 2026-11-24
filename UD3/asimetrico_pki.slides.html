@@ -43,16 +43,13 @@
 <div class="card orange">
 <h4><span class="ms">vpn_key</span> 4. Cifrado asimétrico y firma</h4>
 <ul>
-<li>Clave pública y privada
-<ul>
-<li>RSA</li>
-<li>Curvas elípticas</li>
-</ul>
-</li>
-<li>Diffie-Hellman con pintura y con un reloj</li>
+<li>Clave pública y privada</li>
+<li>RSA y curvas elípticas</li>
+<li>Ventajas e inconvenientes frente al simétrico</li>
+<li>Diffie-Hellman</li>
 <li>Cifrado híbrido</li>
 <li>Firma digital</li>
-<li>Proteger la clave privada. GnuPG</li>
+<li>Clave privada y GnuPG</li>
 </ul>
 </div>
 <div class="card blue">
@@ -126,11 +123,11 @@
 
 <!-- .slide: data-ref="4.c_asimetrica.html#41-dos-claves-en-lugar-de-una" data-ref-title="4.1 Dos claves en lugar de una" -->
 
-## 4.1 La idea del buzón
+## 4.1 Dos claves en lugar de una
 
-<img class="fig" style="max-height: 420px;" src="img/buzon.svg" alt="Cualquiera echa cartas por la ranura, pero solo la dueña abre el buzón">
+<img class="fig" style="max-height: 451px; margin-bottom: 16px;" src="img/asimetrica.svg" alt="Ana cierra la caja con la clave pública de Bea y solo la privada de Bea la abre">
 
-<div class="callout key">En 1976 <b>Diffie y Hellman</b> propusieron usar <b>dos claves distintas</b>: una para cerrar y otra para abrir. Es el cifrado <b>asimétrico</b> o de <b>clave pública</b>.</div>
+<div class="callout key">En 1976 <b>Diffie y Hellman</b> propusieron usar <b>dos claves distintas</b> que forman un par: <b>lo que cifra una, solo lo descifra la otra</b>. Es el cifrado <b>asimétrico</b> o de <b>clave pública</b>.</div>
 
 --
 
@@ -138,25 +135,44 @@
 
 ## Un par de claves por persona
 
-<img class="fig" style="max-height: 340px;" src="img/par_claves.svg" alt="La clave pública se reparte y la privada no sale nunca de su dueña">
+<img class="fig" style="max-height: 483px; margin-bottom: 16px;" src="img/par_claves.svg" alt="La clave pública se reparte y la privada no sale nunca de su dueña">
+
+<div class="callout warning">Quien consiga la privada de Bea <b>lee sus mensajes</b> y <b>firma en su nombre</b>. Por eso nunca sale de su equipo.</div>
+
+--
+
+<!-- .slide: data-ref="4.c_asimetrica.html#una-comparacion-el-buzon" data-ref-title="4.1 Una comparación: el buzón" -->
+
+## Una comparación: el buzón
+
+<img class="fig" style="max-height: 468px; margin-bottom: 16px;" src="img/buzon.svg" alt="Cualquiera echa cartas por la ranura, pero solo la dueña abre el buzón">
 
 <div class="cols">
-<div class="card green"><h4><span class="ms">public</span> Clave pública</h4>Para <b>todo el mundo</b>: en una web, por correo, en la firma de los mensajes.</div>
-<div class="card red"><h4><span class="ms">lock_person</span> Clave privada</h4>Solo su dueño. <b>Nunca</b> se envía. Quien la tenga lee sus mensajes y <b>firma en su nombre</b>.</div>
+<div class="callout" style="margin-top: 0;"><b>Ranura</b> = clave pública: cualquiera mete cartas. Y quien la echa ya no puede sacarla.</div>
+<div class="callout key" style="margin-top: 0;"><b>Llave</b> = clave privada: solo la dueña abre el buzón y lee las cartas.</div>
 </div>
 
 --
 
-<!-- .slide: data-ref="4.c_asimetrica.html#42-enviar-un-mensaje-cifrado" data-ref-title="4.2 Enviar un mensaje cifrado" -->
+<!-- .slide: data-ref="4.c_asimetrica.html#42-ventajas-e-inconvenientes-frente-al-cifrado-simetrico" data-ref-title="4.2 Ventajas e inconvenientes" -->
 
-## 4.2 Enviar un mensaje que solo lea Bea
+## 4.2 Asimétrico frente a simétrico
 
-<img class="fig" style="max-height: 380px;" src="img/candados.svg" alt="La clave pública de Bea es un candado abierto que cualquiera puede cerrar">
+<table class="compact">
+<thead><tr><th></th><th>Simétrico (AES)</th><th>Asimétrico (RSA, curvas elípticas)</th></tr></thead>
+<tbody>
+<tr><td>Reparto de la clave</td><td><span class="bad">Necesita un canal seguro</span></td><td><span class="ok">La pública viaja a la vista de todos</span></td></tr>
+<tr><td>Claves en un grupo de 1.000</td><td><span class="bad">499.500</span></td><td><span class="ok">1.000 pares</span></td></tr>
+<tr><td>Firma digital</td><td><span class="bad">No</span></td><td><span class="ok">Sí</span></td></tr>
+<tr><td>Velocidad</td><td><span class="ok">Gigabytes por segundo</span></td><td><span class="bad">Cientos o miles de veces más lento</span></td></tr>
+<tr><td>Qué puede cifrar</td><td><span class="ok">Datos de cualquier tamaño</span></td><td><span class="bad">Unos pocos bytes cada vez</span></td></tr>
+<tr><td>Tamaño de la clave</td><td><span class="ok">128 o 256 bits</span></td><td><span class="bad">3072 bits (RSA) o 256 (curvas)</span></td></tr>
+<tr><td>Confianza en la clave</td><td>Se acuerda con quien se conoce</td><td><span class="bad">¿Es de verdad la pública de Bea? → certificados</span></td></tr>
+<tr><td>Ordenador cuántico</td><td><span class="ok">Aguanta con 256 bits</span></td><td><span class="bad">Se rompe</span></td></tr>
+</tbody>
+</table>
 
-<div class="cols">
-<div class="callout" style="margin-top: 0;">Ana cifra con la <b>pública de Bea</b>. Una vez cifrado, <b>ni Ana</b> puede abrirlo: solo Bea, con su privada.</div>
-<div class="callout tip" style="margin-top: 0;">La pública viaja <b>a la vista de todos</b>. Y en un grupo de 1.000 personas bastan <b>1.000 pares</b>, no 499.500 claves.</div>
-</div>
+<div class="callout key">En la práctica <b>se usan los dos</b>: el asimétrico reparte la clave y firma; el simétrico cifra los datos. Es el <b>cifrado híbrido</b> (4.5).</div>
 
 --
 
@@ -181,91 +197,78 @@ Un problema parecido sobre los puntos de una curva. <b>Misma seguridad con clave
 </tbody>
 </table>
 
-<div class="callout warning">RSA es <b>cientos o miles de veces más lento</b> que AES: nunca cifra ficheros grandes directamente.</div>
-
 --
 
-<!-- .slide: data-ref="4.c_asimetrica.html#la-idea-con-pintura" data-ref-title="4.4 Diffie-Hellman con pintura" -->
+<!-- .slide: data-ref="4.c_asimetrica.html#como-se-hace" data-ref-title="4.4 Diffie-Hellman" -->
 
 ## 4.4 Diffie-Hellman: acordar una clave a la vista de todos
 
-<img class="fig" style="max-height: 450px;" src="img/diffie_hellman.svg" alt="Ana y Bea mezclan pintura: comparten amarillo, añaden su color secreto y obtienen el mismo marrón">
+<img class="fig" style="max-height: 470px; margin-bottom: 16px;" src="img/diffie_hellman.svg" alt="Ana y Bea eligen un secreto, envían 5 elevado al secreto mod 23 y las dos obtienen 2">
 
-<div class="callout key">La clave <b>no viaja nunca</b>: cada una la calcula por su cuenta. El espía ve el amarillo, el naranja y el verde, pero no los colores secretos.</div>
+<div class="cols">
+<div class="callout" style="margin-top: 0;"><b>mod</b> = resto de dividir. 15 mod 12 = 3, como en un reloj: 5&nbsp;horas después de las 10 son las 3.</div>
+<div class="callout key" style="margin-top: 0;">La clave <b>no viaja nunca</b>: cada una calcula el 2 por su cuenta.</div>
+</div>
 
 --
 
-<!-- .slide: data-ref="4.c_asimetrica.html#la-idea-con-pintura" data-ref-title="4.4 Las dos propiedades" -->
+<!-- .slide: data-ref="4.c_asimetrica.html#por-que-funciona" data-ref-title="4.4 Por qué funciona" -->
 
-## ¿Por qué funciona? Dos propiedades
+## ¿Por qué funciona?
 
 <div class="cols">
 <div class="card blue"><h4><span class="ms">swap_horiz</span> El orden no importa</h4>
-<p>Ana: <b>amarillo + azul</b> + rojo</p>
-<p>Bea: <b>amarillo + rojo</b> + azul</p>
-Son los mismos tres colores: <b>el mismo marrón</b>.</div>
-<div class="card orange"><h4><span class="ms">blender</span> Mezclar es fácil, separar no</h4>
-El espía ve el <b>naranja</b> (amarillo + rojo), pero <b>no puede sacar el rojo</b> de él.</div>
+<ul>
+<li>Ana recibe 5<sup>15</sup> de Bea y lo eleva a <b>6</b>.</li>
+<li>Bea recibe 5<sup>6</sup> de Ana y lo eleva a <b>15</b>.</li>
+<li>Las dos calculan 5<sup>90</sup> mod 23 = <b>2</b>.</li>
+</ul></div>
+<div class="card orange"><h4><span class="ms">block</span> El espía no puede deshacerlo</h4>
+<ul>
+<li>Ve el 23, el 5, el 8 y el 19.</li>
+<li>Necesita el 6 o el 15: ¿a qué hay que elevar el 5 para que salga 8?</li>
+<li>Con el resto de la división, solo queda <b>probar uno a uno</b>.</li>
+</ul></div>
 </div>
-
-<div class="callout" style="margin-top: 30px;">Para hacerlo con un ordenador hace falta una <b>operación con números</b> que cumpla lo mismo. La construimos en dos pasos: <b>potencias</b> y <b>reloj</b>.</div>
 
 --
 
-<!-- .slide: data-ref="4.c_asimetrica.html#primer-paso-las-potencias" data-ref-title="4.4 Primer paso: las potencias" -->
+<!-- .slide: data-ref="4.c_asimetrica.html#por-que-funciona" data-ref-title="4.4 Probar uno a uno" -->
 
-## Primer paso: potencias
+## Por qué el espía tiene que probar uno a uno
 
-| | Ana | Bea |
-| :--- | :---: | :---: |
-| Número común (público) | 2 | 2 |
-| Número secreto | **3** | **4** |
-| Envía 2<sup>secreto</sup> | 2<sup>3</sup> = **8** | 2<sup>4</sup> = **16** |
-| Recibido<sup>secreto propio</sup> | 16<sup>3</sup> = **4096** | 8<sup>4</sup> = **4096** |
+<img class="fig" style="max-height: 450px; margin-bottom: 16px;" src="img/dh_reloj.svg" alt="Las potencias normales crecen en orden; con el resto de dividir saltan sin orden">
 
 <div class="cols">
-<div class="callout tip">El orden no importa: las dos multiplican el 2 por sí mismo <b>3 × 4 = 12</b> veces.</div>
-<div class="callout danger">Pero el espía ve el <b>8</b> y cuenta: 2, 4, <b>8</b>... el secreto es 3. Las potencias <b>crecen en orden</b> y se deshacen fácil.</div>
+<div class="callout">Sin el <b>mod</b>, las potencias <b>crecen en orden</b>: ver el 8 delata el secreto 3.</div>
+<div class="callout key">Con el <b>mod</b>, los resultados <b>saltan sin orden</b>: para saber de dónde sale el 8, hay que probar una a una.</div>
 </div>
 
 --
 
-<!-- .slide: data-ref="4.c_asimetrica.html#segundo-paso-el-reloj" data-ref-title="4.4 Segundo paso: el reloj" -->
-
-## Segundo paso: hacer las cuentas en un reloj
-
-<img class="fig" style="max-height: 380px;" src="img/dh_reloj.svg" alt="Las potencias normales crecen en orden; en el reloj saltan sin orden">
-
-<div class="cols">
-<div class="callout">En un reloj de 12 horas, 5 h después de las 10 son las <b>3</b>: <b>15 mod 12 = 3</b> (el resto de dividir).</div>
-<div class="callout key">Con un reloj de <b>p</b> posiciones (un número primo), los resultados <b>saltan sin orden</b>: para saber de dónde sale el 8, hay que probar una a una.</div>
-</div>
-
---
-
-<!-- .slide: data-ref="4.c_asimetrica.html#segundo-paso-el-reloj" data-ref-title="4.4 Diffie-Hellman con números" -->
+<!-- .slide: data-ref="4.c_asimetrica.html#por-que-funciona" data-ref-title="4.4 Diffie-Hellman con números" -->
 
 ## Diffie-Hellman con p = 23 y g = 5
 
 <div class="demo" data-demo="dh"></div>
 
 <div class="cols">
-<div class="callout tip">Por parejas: cada uno elige un secreto entre 2 y 21 y dice <b>solo su mezcla</b> en voz alta. El resto de la clase hace de espía.</div>
+<div class="callout tip">Por parejas: cada uno elige un secreto entre 2 y 21 y dice en voz alta <b>solo el número que envía</b>. El resto de la clase hace de espía.</div>
 <div class="callout">En la realidad <b>p</b> tiene <b>más de 600 cifras</b> (2048 bits) o se usan curvas elípticas (<code>X25519</code>): probarlas todas es imposible.</div>
 </div>
 
 --
 
-<!-- .slide: data-ref="4.c_asimetrica.html#segundo-paso-el-reloj" data-ref-title="4.4 Correspondencia de nombres" -->
+<!-- .slide: data-ref="4.c_asimetrica.html#por-que-funciona" data-ref-title="4.4 Nombres técnicos" -->
 
-## Pintura, números y nombres técnicos
+## Diffie-Hellman: nombres técnicos
 
-| Pintura | Números | Nombre técnico |
-| :--- | :--- | :--- |
-| <span class="pill" style="background: #fbc02d;">Amarillo</span> color común | p = 23 y g = 5 | Parámetros públicos |
-| <span class="pill red">Rojo</span> color secreto | 6 | **Clave privada** |
-| <span class="pill">Naranja</span> mezcla que se envía | 8 | **Clave pública** |
-| <span class="pill" style="background: #6d4c41;">Marrón</span> | 2 | **Secreto compartido** → clave de sesión |
+| En el ejemplo | Nombre técnico |
+| :--- | :--- |
+| p = 23 y g = 5 | Parámetros públicos |
+| 6 (Ana) y 15 (Bea) | **Claves privadas** |
+| 8 y 19, lo que se envía (la «mezcla») | **Claves públicas** |
+| 2 | **Secreto compartido** → clave de sesión |
 
 <div class="cols">
 <div class="callout">Diffie-Hellman <b>solo acuerda una clave</b>: no cifra ni firma. Después se usa con <b>AES</b>. Lo usan HTTPS, VPN y Wi-Fi WPA3, con números nuevos en cada conexión: claves <b>efímeras</b>.</div>
@@ -274,11 +277,12 @@ El espía ve el <b>naranja</b> (amarillo + rojo), pero <b>no puede sacar el rojo
 
 --
 
+
 ## Pregunta rápida
 
 <div class="quiz">
 
-Reloj de **p = 23**, número común **g = 5**. El secreto de Ana es **3** y el de Bea, **7**.
+Con **p = 23** y **g = 5**. El secreto de Ana es **3** y el de Bea, **7**.
 
 1. ¿Qué mezcla envía cada una?
 2. ¿Qué secreto compartido obtienen?
@@ -294,16 +298,14 @@ Reloj de **p = 23**, número común **g = 5**. El secreto de Ana es **3** y el d
 
 ## 4.5 Cifrado híbrido: lo mejor de los dos
 
-<img class="fig" style="max-height: 320px;" src="img/hibrido.svg" alt="El mensaje viaja cifrado con AES; la clave de AES viaja cifrada con la pública de Bea">
+<img class="fig" style="max-height: 416px; margin-bottom: 16px;" src="img/hibrido.svg" alt="El mensaje viaja cifrado con AES; la clave de AES viaja cifrada con la pública de Bea">
 
 <div class="steps">
-<div><b>1</b>Ana genera una <b>clave de sesión</b> aleatoria.</div>
-<div><b>2</b>Cifra el mensaje con <b>AES</b>: rápido aunque sea enorme.</div>
-<div><b>3</b>Cifra la clave de sesión con la <b>pública de Bea</b>: pocos bytes.</div>
-<div><b>4</b>Bea abre la clave con su <b>privada</b> y, con ella, el mensaje.</div>
+<div><b>1</b>Ana genera una <b>clave de sesión</b> al azar.</div>
+<div><b>2</b>Cifra el mensaje con <b>AES</b>, que es rápido.</div>
+<div><b>3</b>Cifra la clave con la <b>pública de Bea</b>.</div>
+<div><b>4</b>Bea la abre con su <b>privada</b> y lee el mensaje.</div>
 </div>
-
-<div class="callout">Así funcionan GPG, S/MIME y, por desgracia, el <b>ransomware</b>.</div>
 
 --
 
@@ -311,13 +313,13 @@ Reloj de **p = 23**, número común **g = 5**. El secreto de Ana es **3** y el d
 
 ## 4.6 Firma digital: las claves al revés
 
-<img class="fig" style="max-height: 390px;" src="img/firma_digital.svg" alt="Ana cifra el hash con su privada; Bea recalcula el hash y lo compara con el de la firma">
+<img class="fig" style="max-height: 440px; margin-bottom: 16px;" src="img/firma_digital.svg" alt="Ana cifra el hash con su privada; Bea recalcula el hash y lo compara con el de la firma">
 
 <div class="steps">
 <div><b>1 · Hash</b>Ana calcula el hash del documento.</div>
 <div><b>2 · Firma</b>Lo cifra con <b>su privada</b>.</div>
 <div><b>3 · Envía</b>El documento y la firma.</div>
-<div><b>4 · Comprueba</b>Bea abre la firma con la <b>pública de Ana</b> y compara hashes.</div>
+<div><b>4 · Comprueba</b>Bea la abre con la <b>pública de Ana</b> y compara.</div>
 </div>
 
 --
@@ -332,7 +334,7 @@ Reloj de **p = 23**, número común **g = 5**. El secreto de Ana es **3** y el d
 <div class="card orange center"><span class="ms big-icon">gavel</span><b>No repudio</b><br>Ana no puede negar que lo firmó.</div>
 </div>
 
-<img class="fig" style="max-height: 260px; margin-top: 18px;" src="img/cifrar_vs_firmar.svg" alt="Para cifrar se usa la pública del destinatario; para firmar, la privada propia">
+<img class="fig" style="max-height: 360px; margin-top: 18px;" src="img/cifrar_vs_firmar.svg" alt="Para cifrar se usa la pública del destinatario; para firmar, la privada propia">
 
 --
 
@@ -360,17 +362,15 @@ Reloj de **p = 23**, número común **g = 5**. El secreto de Ana es **3** y el d
 
 ## 4.7 Todo depende de la clave privada
 
+<img class="fig" style="max-height: 380px; margin-bottom: 16px;" src="img/custodia.svg" alt="De menos a más seguro: fichero con contraseña, tarjeta, llave USB y HSM">
+
 <div class="cols middle wide-left">
+<div class="callout key" style="margin-top: 0;">En una <b>tarjeta</b> (como el DNIe) o una <b>llave de seguridad</b>, la privada se genera dentro del chip y <b>nunca sale</b>. El equipo le pasa lo que hay que firmar y el chip devuelve el resultado: aunque haya malware, no se puede copiar.</div>
 <div>
-<img class="fig" src="img/custodia.svg" alt="De menos a más seguro: fichero con contraseña, tarjeta, llave USB y HSM">
-</div>
-<div>
-<img class="fig photo" style="max-height: 220px;" src="img/foto_yubikey.jpg" alt="Llave de seguridad YubiKey">
+<img class="fig photo" style="max-height: 150px;" src="img/foto_yubikey.jpg" alt="Llave de seguridad YubiKey">
 <p class="credit">YubiKey 5 NFC. Foto: FelixLadd, CC BY-SA 4.0</p>
 </div>
 </div>
-
-<div class="callout key">En una <b>tarjeta</b> (como el DNIe) o una <b>llave de seguridad</b>, la privada se genera dentro del chip y <b>nunca sale</b>. El equipo le pasa lo que hay que firmar y el chip devuelve el resultado: aunque haya malware, no se puede copiar.</div>
 
 --
 
@@ -378,15 +378,16 @@ Reloj de **p = 23**, número común **g = 5**. El secreto de Ana es **3** y el d
 
 ## Buenas prácticas con la clave privada
 
-<div class="cols">
-<div>
-
 - <span class="ms" style="color: var(--green);">password</span> Protégela con una **frase de paso** larga.
 - <span class="ms" style="color: var(--red);">block</span> **Nunca** por correo ni en un repositorio: si pasa, se da por **robada**.
 - <span class="ms" style="color: var(--green);">backup</span> **Copia cifrada** fuera del equipo: si se pierde, se pierde todo lo cifrado para ella.
 - <span class="ms" style="color: var(--green);">event</span> **Fecha de caducidad** y renovación.
 - <span class="ms" style="color: var(--green);">cancel</span> Prepara un **certificado de revocación** por si la pierdes.
 
+<div class="cols middle" style="grid-template-columns: auto 1fr; gap: 24px; margin-top: 20px;">
+<div>
+<img src="img/heartbleed_logo.svg" style="height: 210px; margin: 0;" alt="Logo de Heartbleed: un corazón rojo que gotea">
+<p class="credit">Logo: Codenomicon, CC0</p>
 </div>
 <div class="callout case" style="margin-top: 0;">
 <b>Heartbleed (2014)</b>: un fallo en <b>OpenSSL</b>, la biblioteca de casi todos los servidores HTTPS, permitía leer trozos de su memoria, incluidas las <b>claves privadas</b>. Hubo que corregirlo, generar claves nuevas y revocar <b>millones de certificados</b>.
@@ -470,7 +471,7 @@ Ana y Bea tienen cada una su par de claves.
 
 ## 5.1 El problema: ¿de quién es esta clave?
 
-<img class="fig" style="max-height: 400px;" src="img/suplantacion.svg" alt="El intruso consigue que Ana use su clave creyendo que es la de Bea">
+<img class="fig" style="max-height: 422px; margin-bottom: 16px;" src="img/suplantacion.svg" alt="El intruso consigue que Ana use su clave creyendo que es la de Bea">
 
 <div class="cols">
 <div class="callout danger">Si Ana usa la clave del intruso creyendo que es la de Bea, el intruso <b>lee todo</b> lo que Ana le envía.</div>
@@ -483,7 +484,7 @@ Ana y Bea tienen cada una su par de claves.
 
 ## 5.2 Un certificado es como un DNI digital
 
-<img class="fig" style="max-height: 380px;" src="img/certificado.svg" alt="El DNI es creíble porque lo emite la Policía; el certificado, porque lo firma una CA">
+<img class="fig" style="max-height: 473px; margin-bottom: 16px;" src="img/certificado.svg" alt="El DNI es creíble porque lo emite la Policía; el certificado, porque lo firma una CA">
 
 <div class="formula">Certificado = <b>identidad</b> + <b>clave pública</b> + <b>firma de una autoridad de certificación (CA)</b></div>
 
@@ -539,17 +540,9 @@ Ana y Bea tienen cada una su par de claves.
 
 ## Cómo se consigue un certificado para una web
 
-<img class="fig" style="max-height: 300px;" src="img/emision.svg" alt="El servidor genera sus claves, envía una CSR, la CA comprueba y firma, y se instala el certificado">
+<img class="fig" style="max-height: 470px; margin-bottom: 16px;" src="img/emision.svg" alt="El servidor genera sus claves, envía una CSR, la CA comprueba y firma, y se instala el certificado">
 
-<div class="steps">
-<div><b>1</b>El servidor genera su <b>par de claves</b>.</div>
-<div><b>2</b>Envía una <b>CSR</b> (solicitud) con su pública y sus datos.</div>
-<div><b>3</b>La CA <b>comprueba</b> la identidad.</div>
-<div><b>4</b>La CA <b>firma</b> con su privada.</div>
-<div><b>5</b>Se <b>instala</b> en el servidor web.</div>
-</div>
-
-<div class="callout key">La CA <b>nunca ve la clave privada</b> del servidor: firma la pública que le llega.</div>
+<div class="callout key" style="margin-top: 0;">La CA <b>nunca ve la clave privada</b> del servidor: firma la pública que le llega.</div>
 
 --
 
@@ -557,19 +550,14 @@ Ana y Bea tienen cada una su par de claves.
 
 ## Qué comprueba la CA y cuánto dura
 
-<div class="cols">
-<div>
-
 | Nivel | Qué comprueba | Uso |
 | :--- | :--- | :--- |
-| <span class="pill green">DV</span> | Que controlas el **dominio** | Casi todas las webs. Gratis con **Let's Encrypt** |
-| <span class="pill blue">OV</span> | Además, que la **empresa existe** | Webs de empresas |
-| <span class="pill">EV</span> | Comprobación **exhaustiva** | Bancos, grandes empresas |
+| <span class="pill green">DV</span> <i>Domain Validation</i>: validación de dominio | Que controlas el **dominio** | Casi todas las webs. Gratis con **Let's Encrypt** |
+| <span class="pill blue">OV</span> <i>Organization Validation</i>: validación de organización | Además, que la **empresa existe** | Webs de empresas |
+| <span class="pill">EV</span> <i>Extended Validation</i>: validación extendida | Comprobación **exhaustiva** | Bancos, grandes empresas |
 
-</div>
+<div class="cols middle" style="margin-top: 24px;">
 <div>
-
-### Duración máxima de un certificado web
 
 <div class="bars mid" style="font-size: 0.7em;">
 <div class="bar-row"><span>Hasta 2026</span><div class="bar" style="width: 100%;">398 días</div></div>
@@ -578,9 +566,8 @@ Ana y Bea tienen cada una su par de claves.
 <div class="bar-row"><span>Marzo de 2029</span><div class="bar green" style="width: 12%;">47</div></div>
 </div>
 
-<div class="callout tip">Si roban la clave, sirve menos tiempo. Por eso se renuevan <b>solos</b> (<code>certbot</code>).</div>
-
 </div>
+<div class="callout tip" style="margin-top: 0;"><b>Duración máxima de un certificado web</b>: cada vez más corta. Si roban la clave, sirve menos tiempo. Por eso se renuevan <b>solos</b> (<code>certbot</code>).</div>
 </div>
 
 --
@@ -589,20 +576,9 @@ Ana y Bea tienen cada una su par de claves.
 
 ## 5.4 La cadena de confianza
 
-<div class="cols middle wide-left">
-<div>
-<img class="fig" src="img/cadena_confianza.svg" alt="El navegador sube por la cadena: certificado de la web, CA intermedia y CA raíz">
-</div>
-<div>
+<img class="fig" style="max-height: 480px; margin-bottom: 16px;" src="img/cadena_confianza.svg" alt="El navegador sube por la cadena: certificado de la web, CA intermedia y CA raíz">
 
-- El sistema y el navegador traen unas **150 CA raíz** de confianza.
-- La raíz firma a las **intermedias**, y estas a las webs.
-- La privada de la raíz está **desconectada**, en un HSM en una cámara acorazada.
-
-<div class="callout tip">Míralas: <code>certmgr.msc</code> en Windows, <code>/etc/ssl/certs/</code> en Linux, o en Firefox → Ajustes → Certificados.</div>
-
-</div>
-</div>
+<div class="callout tip" style="margin-top: 0;">Vienen de fábrica unas <b>150 CA raíz</b>, con su privada <b>desconectada</b> en un HSM. Míralas en <code>certmgr.msc</code> (Windows), <code>/etc/ssl/certs/</code> (Linux) o Firefox → Ajustes → Certificados.</div>
 
 --
 
@@ -627,23 +603,24 @@ Ana y Bea tienen cada una su par de claves.
 
 ## 5.5 Lo que dice el navegador
 
-<div class="cols middle">
-<div>
-<img class="fig" src="img/navegador.svg" alt="El icono de la izquierda muestra el certificado; si falla, aparece un aviso a pantalla completa">
-</div>
-<div>
+<img class="fig" style="max-height: 440px; margin-bottom: 16px;" src="img/navegador.svg" alt="El icono de la izquierda muestra el certificado; si falla, aparece un aviso a pantalla completa">
 
-| Aviso | Qué significa |
-| :--- | :--- |
-| <span class="meh">Caducado</span> | Descuido del administrador (o fecha mal) |
-| <span class="bad">El nombre no coincide</span> | Error de configuración... o suplantación |
-| <span class="meh">CA desconocida / autofirmado</span> | Normal en routers y pruebas; sospechoso en una web pública |
-| <span class="bad">Revocado</span> | La CA lo anuló: robaron la clave |
+<div class="callout warning" style="margin-top: 0;">El candado <b>no significa que la web sea honrada</b>: solo que la conexión está cifrada y hablas con el dueño de <b>ese</b> dominio. <code>bancosantandr-seguro.com</code> puede tener un certificado perfecto. <b>Lee bien el dominio</b>.</div>
 
-</div>
-</div>
+--
 
-<div class="callout warning">El candado <b>no significa que la web sea honrada</b>: solo que la conexión está cifrada y hablas con el dueño de <b>ese</b> dominio. <code>bancosantandr-seguro.com</code> puede tener un certificado perfecto. <b>Lee bien el dominio</b>.</div>
+<!-- .slide: data-ref="5.PKI.html#55-lo-que-muestra-el-navegador" data-ref-title="5.5 Qué significa cada aviso" -->
+
+## Qué significa cada aviso
+
+| Aviso | Qué significa | ¿Sigo? |
+| :--- | :--- | :--- |
+| <span class="meh">Caducado</span> | Descuido del administrador (o fecha mal) | Mira la fecha del equipo; no metas datos |
+| <span class="bad">El nombre no coincide</span> | Error de configuración... o suplantación | **No** |
+| <span class="meh">CA desconocida / autofirmado</span> | Normal en routers y pruebas; sospechoso en una web pública | Solo en <b>tu</b> router o en pruebas |
+| <span class="bad">Revocado</span> | La CA lo anuló: robaron la clave | **No** |
+
+<div class="callout danger">En una web donde vas a escribir <b>contraseñas o datos</b>, no pulses nunca «Continuar de todos modos».</div>
 
 --
 
@@ -651,7 +628,7 @@ Ana y Bea tienen cada una su par de claves.
 
 ## 5.6 Revocación: anular antes de tiempo
 
-<img class="fig" style="max-height: 300px;" src="img/revocacion.svg" alt="El navegador pregunta a la CA si el certificado sigue siendo válido">
+<img class="fig" style="max-height: 378px; margin-bottom: 16px;" src="img/revocacion.svg" alt="El navegador pregunta a la CA si el certificado sigue siendo válido">
 
 <div class="cols c3">
 <div class="card orange"><h4><span class="ms">list_alt</span> CRL</h4>La CA publica cada cierto tiempo la <b>lista</b> de números de serie anulados.</div>
@@ -751,7 +728,7 @@ openssl x509 -in servidor.crt -text -noout
 
 ## 6.1 HTTP frente a HTTPS en una Wi-Fi pública
 
-<img class="fig" style="max-height: 440px;" src="img/http_vs_https.svg" alt="Con HTTP el intruso ve la contraseña; con HTTPS solo ve datos cifrados">
+<img class="fig" style="max-height: 453px; margin-bottom: 16px;" src="img/http_vs_https.svg" alt="Con HTTP el intruso ve la contraseña; con HTTPS solo ve datos cifrados">
 
 <div class="callout"><b>HTTPS</b> = HTTP dentro de una conexión cifrada con <b>TLS</b>. Por costumbre se sigue diciendo «certificado <b>SSL</b>», el nombre antiguo.</div>
 
@@ -761,21 +738,14 @@ openssl x509 -in servidor.crt -text -noout
 
 ## La negociación TLS 1.3: toda la unidad en milisegundos
 
-<div class="cols middle" style="grid-template-columns: 1.6fr 1fr; gap: 18px;">
-<div>
-<img class="fig" style="max-height: 470px;" src="img/tls_pasos.svg" alt="Pasos de TLS 1.3: saludo con mezcla DH, respuesta con mezcla, certificado y firma, y datos cifrados">
-</div>
-<div>
+<img class="fig" style="max-height: 492px; margin-bottom: 16px;" src="img/tls_pasos.svg" alt="Pasos de TLS 1.3: saludo con mezcla DH, respuesta con mezcla, certificado y firma, y datos cifrados">
 
-| Paso | Pieza |
-| :--- | :--- |
-| Acordar la clave | **ECDHE** (4.4) |
-| ¿Certificado del sitio? | **Cadena de confianza** (5) |
-| ¿Es su dueño? | **Firma** (4.6) |
-| Cifrar los datos | **AES-GCM** (2) |
-| Detectar cambios | Código de **GCM** (2.4) |
+<div style="font-size: 0.8em;">
 
-</div>
+| Paso | Acordar la clave | ¿Certificado del sitio? | ¿Es su dueño? | Cifrar los datos | Detectar cambios |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Pieza** | **ECDHE** (4.4) | **Cadena de confianza** (5) | **Firma** (4.6) | **AES-GCM** (2) | Código de **GCM** (2.4) |
+
 </div>
 
 --
@@ -800,11 +770,11 @@ openssl x509 -in servidor.crt -text -noout
 
 ## Antes de TLS 1.3: grabar hoy, abrir mañana
 
-<img class="fig" style="max-height: 420px;" src="img/tls_antes.svg" alt="Con RSA, robar la clave del servidor abre todo lo grabado; con DH efímero, no">
+<img class="fig" style="max-height: 496px; margin-bottom: 16px;" src="img/tls_antes.svg" alt="Con RSA, robar la clave del servidor abre todo lo grabado; con DH efímero, no">
 
 <div class="cols">
-<div class="callout danger" style="margin-top: 0;"><b>TLS 1.2 con RSA</b>: la clave de sesión <b>viajaba</b> cerrada con la pública del servidor. Quien robe la privada años después abre <b>todo lo grabado</b>.</div>
-<div class="callout tip" style="margin-top: 0;"><b>Diffie-Hellman efímero</b>: la clave no viaja y los secretos se borran. Robar la privada no descifra el pasado: <b>secreto hacia adelante</b>.</div>
+<div class="callout danger" style="margin-top: 0;"><b>TLS 1.2 con RSA</b>: la clave de sesión viajaba. Robar la privada abre <b>todo lo grabado</b>.</div>
+<div class="callout tip" style="margin-top: 0;"><b>DH efímero</b>: la clave no viaja. Robar la privada no abre el pasado: <b>secreto hacia adelante</b>.</div>
 </div>
 
 --
@@ -860,7 +830,7 @@ New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
 
 ## 6.2 Mensajería: ¿hasta el servidor o hasta el destinatario?
 
-<img class="fig" style="max-height: 400px;" src="img/e2e.svg" alt="En tránsito el servidor ve el mensaje en claro; de extremo a extremo solo reenvía datos cifrados">
+<img class="fig" style="max-height: 456px; margin-bottom: 16px;" src="img/e2e.svg" alt="En tránsito el servidor ve el mensaje en claro; de extremo a extremo solo reenvía datos cifrados">
 
 <div class="cols">
 <div class="callout tip" style="margin-top: 0;"><b>Código de seguridad de WhatsApp</b> (contacto → <i>Cifrado</i>): es la huella de las dos claves públicas. Si coincide en persona, nadie se ha colado en medio.</div>
@@ -1005,7 +975,7 @@ ssh-copy-id usuario@servidor    # copia la pública al servidor: ya no pide cont
 
 ## 7.2 ¿Qué caería?
 
-<img class="fig" style="max-height: 340px;" src="img/cuantica.svg" alt="El cifrado asimétrico caería; el simétrico y los hash aguantan con claves más largas">
+<img class="fig" style="max-height: 412px; margin-bottom: 16px;" src="img/cuantica.svg" alt="El cifrado asimétrico caería; el simétrico y los hash aguantan con claves más largas">
 
 <div class="cols c3">
 <div class="card red"><h4>RSA, ECC, Diffie-Hellman</h4>Se rompen (algoritmo de <b>Shor</b>). Hay que sustituirlos.</div>
@@ -1019,7 +989,7 @@ ssh-copy-id usuario@servidor    # copia la pública al servidor: ya no pide cont
 
 ## 7.3 Guardar ahora, descifrar después
 
-<img class="fig" style="max-height: 340px;" src="img/harvest.svg" alt="Lo que se captura hoy cifrado con RSA o ECC se podrá descifrar en el futuro">
+<img class="fig" style="max-height: 353px; margin-bottom: 16px;" src="img/harvest.svg" alt="Lo que se captura hoy cifrado con RSA o ECC se podrá descifrar en el futuro">
 
 <div class="callout danger">Un servicio de espionaje puede <b>grabar hoy</b> comunicaciones cifradas y guardarlas hasta tener un ordenador cuántico. Historiales médicos, secretos industriales o de defensa deben protegerse <b>ya</b>.</div>
 
@@ -1083,7 +1053,7 @@ Algoritmos nuevos, en ordenadores normales, que **resisten** a los cuánticos. E
 <div class="cols c3">
 <div class="card blue"><h4><span class="ms">key</span> Simétrico</h4>Una clave, rápido: AES-256-GCM para discos, ficheros y conexiones.</div>
 <div class="card green"><h4><span class="ms">fingerprint</span> Hash</h4>La huella: integridad y contraseñas (con sal y lento).</div>
-<div class="card orange"><h4><span class="ms">vpn_key</span> Asimétrico</h4>Pública y privada: acordar claves y firmar.</div>
+<div class="card orange"><h4><span class="ms">vpn_key</span> Asimétrico</h4>Lo que cifra una clave, lo descifra la otra. Reparte claves y firma; es lento.</div>
 <div class="card blue"><h4><span class="ms">workspace_premium</span> Certificados</h4>Una CA garantiza de quién es cada clave pública.</div>
 <div class="card orange"><h4><span class="ms">lock</span> HTTPS</h4>Todo junto. El candado no garantiza que la web sea honrada.</div>
 <div class="card grey"><h4><span class="ms">blur_on</span> Cuántica</h4>RSA y ECC caerán: post-cuántica y AES-256.</div>

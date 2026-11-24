@@ -974,10 +974,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#42-enviar-un-mensaje-cifrado" class="md-nav__link">
+  <a href="#42-ventajas-e-inconvenientes-frente-al-cifrado-simetrico" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4.2. Enviar un mensaje cifrado
+        4.2. Ventajas e inconvenientes frente al cifrado simétrico
       
     </span>
   </a>
@@ -1180,15 +1180,16 @@
 
 <h1 id="4-cifrado-asimetrico-y-firma-digital">4. Cifrado asimétrico y firma digital<a class="headerlink" href="#4-cifrado-asimetrico-y-firma-digital" title="Permanent link">¶</a></h1>
 <h2 id="41-dos-claves-en-lugar-de-una">4.1. Dos claves en lugar de una<a class="headerlink" href="#41-dos-claves-en-lugar-de-una" title="Permanent link">¶</a></h2>
-<p>El cifrado simétrico tiene un problema: hay que hacer llegar la clave secreta al otro (apartado 2.5). En 1976, Whitfield Diffie y Martin Hellman propusieron una idea que lo cambió todo: usar <strong>dos claves distintas</strong>, una para cerrar y otra para abrir. Es el <strong>cifrado asimétrico</strong> o de <strong>clave pública</strong>.</p>
-<p>La mejor forma de entenderlo es pensar en un <strong>buzón</strong>:</p>
+<p>El cifrado simétrico tiene un problema: hay que hacer llegar la clave secreta al otro (apartado 2.5). En 1976, Whitfield Diffie y Martin Hellman propusieron una idea que lo cambió todo: usar <strong>dos claves distintas</strong>, que se generan juntas y forman un <strong>par</strong>. Es el <strong>cifrado asimétrico</strong> o de <strong>clave pública</strong>.</p>
+<p>La regla básica es esta: <strong>lo que se cifra con una de las claves del par solo se puede descifrar con la otra</strong>. Ni siquiera con la misma clave que se usó para cifrar.</p>
 <figure>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/buzon.svg" data-desc-position="bottom"><img alt="La idea del buzón" class="center" src="img/buzon.svg" style="width: 100%;"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/asimetrica.svg" data-desc-position="bottom"><img alt="Cifrado asimétrico" class="center" src="img/asimetrica.svg" style="width: 100%;"></a></p>
 <figcaption>
-<p>Cualquiera puede echar una carta por la ranura, pero solo la dueña puede abrir el buzón para leerlas</p>
+<p>Ana cierra la caja con la clave pública de Bea; solo la clave privada de Bea la abre</p>
 </figcaption>
 </figure>
-<p>Cada persona tiene un <strong>par de claves</strong> que se generan juntas:</p>
+<p>Si Ana quiere enviar un mensaje que solo pueda leer Bea, lo cifra con la <strong>clave pública de Bea</strong>. Una vez cifrado, ni la propia Ana puede descifrarlo: solo Bea, con su <strong>clave privada</strong>.</p>
+<p>Cada persona tiene su propio par de claves:</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/par_claves.svg" data-desc-position="bottom"><img alt="Par de claves" class="center" src="img/par_claves.svg" style="width: 100%;"></a></p>
 <figcaption>
@@ -1201,19 +1202,91 @@
 <dt>Clave privada</dt>
 <dd>Solo la tiene su dueño. <strong>Nunca</strong> se envía ni se comparte. Si alguien la consigue, puede leer sus mensajes y firmar en su nombre.</dd>
 </dl>
+<p>Las dos claves están relacionadas matemáticamente, pero <strong>a partir de la pública no se puede calcular la privada</strong> (apartado 4.3). Por eso la pública puede viajar a la vista de todos.</p>
+<p>La regla también funciona al revés: lo que se cifra con la <strong>privada</strong> solo se descifra con la <strong>pública</strong>. Eso no sirve para ocultar nada, porque la pública la tiene cualquiera, pero sí para demostrar quién lo cifró. Es la base de la <strong>firma digital</strong> (apartado 4.6).</p>
+<h3 id="una-comparacion-el-buzon">Una comparación: el buzón<a class="headerlink" href="#una-comparacion-el-buzon" title="Permanent link">¶</a></h3>
+<p>Si cuesta imaginar dos claves distintas, piensa en un <strong>buzón</strong>:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/buzon.svg" data-desc-position="bottom"><img alt="La idea del buzón" class="center" src="img/buzon.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Cualquiera puede echar una carta por la ranura, pero solo la dueña puede abrir el buzón para leerlas</p>
+</figcaption>
+</figure>
+<ul>
+<li>La <strong>ranura</strong> es la clave pública: cualquiera puede usarla para meter una carta.</li>
+<li>La <strong>llave</strong> del buzón es la clave privada: solo la dueña puede sacar las cartas y leerlas.</li>
+<li>Quien echa una carta ya no puede recuperarla, igual que Ana no puede descifrar lo que ha cifrado para Bea.</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Una curiosidad</p>
 <p>En 1997 se supo que el <abbr title="Government Communications Headquarters: servicio de inteligencia británico">GCHQ</abbr>, el servicio de inteligencia británico, había descubierto la criptografía de clave pública unos años antes, en los años 70. Lo mantuvo en secreto.</p>
 </div>
-<h2 id="42-enviar-un-mensaje-cifrado">4.2. Enviar un mensaje cifrado<a class="headerlink" href="#42-enviar-un-mensaje-cifrado" title="Permanent link">¶</a></h2>
-<p>Si Ana quiere enviar un mensaje que solo pueda leer Bea, lo cifra con la <strong>clave pública de Bea</strong>. Una vez cifrado, ni la propia Ana puede descifrarlo: solo Bea, con su clave privada.</p>
-<figure>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/candados.svg" data-desc-position="bottom"><img alt="Enviar un mensaje cifrado a Bea" class="center" src="img/candados.svg" style="width: 100%;"></a></p>
-<figcaption>
-<p>La clave pública funciona como un candado abierto: cualquiera puede cerrarlo, pero solo quien tiene la llave lo abre</p>
-</figcaption>
-</figure>
-<p>Ya no hace falta un canal seguro para repartir claves: la clave pública puede viajar a la vista de todos. Y basta con <strong>un par de claves por persona</strong>: en un grupo de 1.000 personas, 1.000 pares, en lugar de casi medio millón de claves simétricas (apartado 2.5).</p>
+<h2 id="42-ventajas-e-inconvenientes-frente-al-cifrado-simetrico">4.2. Ventajas e inconvenientes frente al cifrado simétrico<a class="headerlink" href="#42-ventajas-e-inconvenientes-frente-al-cifrado-simetrico" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Simétrico (<abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>)</th>
+<th style="text-align: left;">Asimétrico (<abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr>, curvas elípticas)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Claves</td>
+<td style="text-align: left;">Una, secreta y compartida</td>
+<td style="text-align: left;">Un par por persona: pública y privada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reparto de la clave</td>
+<td style="text-align: left;">Necesita un canal seguro</td>
+<td style="text-align: left;">La pública se envía a la vista de todos</td>
+</tr>
+<tr>
+<td style="text-align: left;">Claves en un grupo de 1.000</td>
+<td style="text-align: left;">499.500</td>
+<td style="text-align: left;">1.000 pares</td>
+</tr>
+<tr>
+<td style="text-align: left;">Velocidad</td>
+<td style="text-align: left;">Muy rápido: gigabytes por segundo</td>
+<td style="text-align: left;">Cientos o miles de veces más lento</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tamaño de la clave</td>
+<td style="text-align: left;">128 o 256 bits</td>
+<td style="text-align: left;">2048 a 4096 bits (<abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr>) o 256 bits (curvas)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qué puede cifrar</td>
+<td style="text-align: left;">Datos de cualquier tamaño</td>
+<td style="text-align: left;">Solo unos pocos bytes cada vez</td>
+</tr>
+<tr>
+<td style="text-align: left;">Firma digital</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ordenador cuántico</td>
+<td style="text-align: left;">Aguanta con claves de 256 bits</td>
+<td style="text-align: left;">Se rompe (apartado 7)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ventajas</strong> del cifrado asimétrico:</p>
+<ul>
+<li><strong>Resuelve el reparto de claves</strong>: la clave pública no es secreta, así que no hace falta un canal seguro para enviarla.</li>
+<li><strong>Necesita muchas menos claves</strong>: un par por persona, en lugar de una clave por cada pareja (apartado 2.5).</li>
+<li><strong>Permite firmar</strong>: como la privada solo la tiene su dueño, sirve para demostrar quién hizo algo y que no se ha modificado (apartado 4.6). Con una clave compartida no se puede, porque las dos personas tienen la misma.</li>
+</ul>
+<p><strong>Inconvenientes</strong>:</p>
+<ul>
+<li><strong>Es lento</strong>: cifrar con <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> es cientos o miles de veces más lento que con <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>. Además, <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> solo puede cifrar de una vez un bloque más pequeño que la clave, unos cientos de bytes. Nunca se cifran ficheros grandes directamente.</li>
+<li><strong>Claves más largas</strong>: una clave <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> segura mide 3072 bits, frente a los 128 o 256 de <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>.</li>
+<li><strong>Hay que fiarse de la clave pública</strong>: si un intruso consigue que Ana use la clave pública de él creyendo que es la de Bea, leerá el mensaje. Hace falta comprobar de quién es cada clave: para eso están los <strong>certificados</strong> (apartado 5).</li>
+<li><strong>Un ordenador cuántico lo rompería</strong>: <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> y las curvas elípticas caerían, mientras que <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> solo necesita claves más largas (apartado 7).</li>
+</ul>
+<p>Por eso, en la práctica <strong>se usan los dos</strong>: el asimétrico para repartir o acordar la clave y para firmar, y el simétrico para cifrar los datos. Es el <strong>cifrado híbrido</strong> (apartado 4.5).</p>
 <h2 id="43-algoritmos">4.3. Algoritmos<a class="headerlink" href="#43-algoritmos" title="Permanent link">¶</a></h2>
 <p>La seguridad de estos algoritmos se basa en operaciones matemáticas <strong>fáciles en un sentido y muy difíciles al revés</strong>:</p>
 <ul>
@@ -1273,140 +1346,39 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition warning">
-<p class="admonition-title">El cifrado asimétrico es lento</p>
-<p>Cifrar con <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> es <strong>cientos o miles de veces más lento</strong> que con <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>. Por eso nunca se cifran ficheros grandes directamente con <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr>: se usa el cifrado híbrido (apartado 4.5).</p>
-</div>
 <h2 id="44-acordar-una-clave-a-la-vista-de-todos-diffie-hellman">4.4. Acordar una clave a la vista de todos: Diffie-Hellman<a class="headerlink" href="#44-acordar-una-clave-a-la-vista-de-todos-diffie-hellman" title="Permanent link">¶</a></h2>
-<p><strong>Diffie-Hellman</strong> permite que dos personas que nunca se han visto <strong>acuerden una clave secreta</strong> hablando por un canal que todo el mundo escucha. La clave <strong>no viaja nunca</strong>: cada uno la calcula por su cuenta.</p>
-<h3 id="la-idea-con-pintura">La idea, con pintura<a class="headerlink" href="#la-idea-con-pintura" title="Permanent link">¶</a></h3>
+<p><strong>Diffie-Hellman</strong> permite que dos personas que nunca se han visto <strong>acuerden una clave secreta</strong> hablando por un canal que todo el mundo escucha. La clave <strong>no viaja nunca</strong>: cada una la calcula por su cuenta.</p>
+<h3 id="como-se-hace">Cómo se hace<a class="headerlink" href="#como-se-hace" title="Permanent link">¶</a></h3>
+<p>Las cuentas usan la operación <strong>mod</strong>, que es quedarse con el <strong>resto</strong> de una división: 15 mod 12 = 3, porque 15 entre 12 da 1 y sobran 3. Es lo que hace un reloj: 5 horas después de las 10 no son las 15, sino las 3.</p>
 <figure>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/diffie_hellman.svg" data-desc-position="bottom"><img alt="Diffie-Hellman con pintura" class="center" src="img/diffie_hellman.svg" style="width: 100%;"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/diffie_hellman.svg" data-desc-position="bottom"><img alt="Diffie-Hellman con números" class="center" src="img/diffie_hellman.svg" style="width: 100%;"></a></p>
 <figcaption>
-<p>Un espía ve el amarillo, el naranja y el verde, pero no los colores secretos. Sin ellos no puede obtener el marrón</p>
+<p>Por la red solo pasan el 23, el 5, el 8 y el 19. El 2 lo calcula cada una por su cuenta</p>
 </figcaption>
 </figure>
 <ol>
-<li>Ana y Bea eligen en público un color común: amarillo.</li>
-<li>Cada una elige un color secreto y lo mezcla con el amarillo.</li>
-<li>Se intercambian las mezclas a la vista de todos.</li>
-<li>Cada una añade su color secreto a la mezcla de la otra. Las dos obtienen <strong>el mismo marrón</strong>, que nunca ha viajado.</li>
+<li>Ana y Bea acuerdan en público dos números: <strong>p = 23</strong> y <strong>g = 5</strong>.</li>
+<li>Cada una elige un <strong>número secreto</strong> y no se lo dice a nadie: Ana, el 6; Bea, el 15. Es su <strong>clave privada</strong>.</li>
+<li>Cada una eleva g a su secreto, se queda con el resto de dividir entre p y envía el resultado. Ana envía 5<sup>6</sup> mod 23 = <strong>8</strong> y Bea, 5<sup>15</sup> mod 23 = <strong>19</strong>. Es su <strong>clave pública</strong>, que a veces se llama su <strong>mezcla</strong>.</li>
+<li>Cada una eleva lo que ha recibido a su propio secreto, otra vez mod 23. Ana calcula 19<sup>6</sup> mod 23 y Bea, 8<sup>15</sup> mod 23. Las dos obtienen <strong>2</strong>: el <strong>secreto compartido</strong>, del que sale la clave de sesión.</li>
 </ol>
-<p>No hay magia. Funciona porque la pintura tiene <strong>dos propiedades</strong>:</p>
+<h3 id="por-que-funciona">Por qué funciona<a class="headerlink" href="#por-que-funciona" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>El orden no importa</strong>. Ana hace amarillo + azul + rojo y Bea hace amarillo + rojo + azul. Son los mismos tres colores, así que sale el mismo marrón.</li>
-<li><strong>Mezclar es fácil, separar es imposible</strong>. El espía ve el naranja, pero no puede sacar de él el rojo de Ana.</li>
+<li><strong>Las dos llegan al mismo número</strong>. En el fondo, las dos han elevado el 5 a 6 y a 15, cada una en un orden distinto: Bea elevó a 15 y Ana elevó ese resultado a 6; Ana elevó a 6 y Bea elevó ese resultado a 15. Con las potencias <strong>el orden no importa</strong>: las dos han calculado 5<sup>90</sup> mod 23 (6 × 15 = 90).</li>
+<li><strong>El espía no puede deshacer la cuenta</strong>. Ve el 23, el 5, el 8 y el 19. Para obtener el 2 necesita el 6 o el 15, es decir, averiguar a qué número hay que elevar el 5 para que salga 8. Con el resto de la división, los resultados dan vueltas y saltan sin orden, así que solo puede <strong>probar uno a uno</strong>:</li>
 </ul>
-<p>Para hacerlo con un ordenador hace falta una operación con números que cumpla lo mismo. Vamos a construirla en dos pasos.</p>
-<h3 id="primer-paso-las-potencias">Primer paso: las potencias<a class="headerlink" href="#primer-paso-las-potencias" title="Permanent link">¶</a></h3>
-<p>Una <strong>potencia</strong> es multiplicar un número por sí mismo: 2<sup>3</sup> = 2 × 2 × 2 = 8. Cambiamos los colores por números:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"></th>
-<th style="text-align: center;">Ana</th>
-<th style="text-align: center;">Bea</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Número común (público)</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">2</td>
-</tr>
-<tr>
-<td style="text-align: left;">Número secreto</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">4</td>
-</tr>
-<tr>
-<td style="text-align: left;">Mezcla que envía: 2<sup>secreto</sup></td>
-<td style="text-align: center;">2<sup>3</sup> = <strong>8</strong></td>
-<td style="text-align: center;">2<sup>4</sup> = <strong>16</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Mezcla recibida<sup>secreto propio</sup></td>
-<td style="text-align: center;">16<sup>3</sup> = <strong>4096</strong></td>
-<td style="text-align: center;">8<sup>4</sup> = <strong>4096</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Las dos obtienen 4096. No es casualidad: las dos han multiplicado el 2 por sí mismo 3 × 4 = 12 veces (2<sup>12</sup> = 4096). Ana lo hace como (2<sup>4</sup>)<sup>3</sup> y Bea como (2<sup>3</sup>)<sup>4</sup>, pero <strong>el orden no importa</strong>, igual que con la pintura.</p>
-<p>Falta la segunda propiedad. El espía ve el 8 y sabe que el número común es 2. Le basta con contar: 2, 4, <strong>8</strong>... el secreto de Ana es 3. Las potencias normales <strong>crecen en orden</strong> y por eso se deshacen con facilidad.</p>
-<h3 id="segundo-paso-el-reloj">Segundo paso: el reloj<a class="headerlink" href="#segundo-paso-el-reloj" title="Permanent link">¶</a></h3>
-<p>La solución es hacer las cuentas <strong>en un reloj</strong>. En un reloj de 12 horas, 5 horas después de las 10 no son las 15, sino las 3: al pasar de 12 se vuelve a empezar. Es lo mismo que quedarse con el <strong>resto</strong> de dividir entre 12. Se escribe <strong>mod</strong>: 15 mod 12 = 3.</p>
-<p>Diffie-Hellman usa un reloj con un número primo de posiciones, que se llama <strong>p</strong>. Cada vez que un resultado pasa de p, se queda solo el resto. El truco del orden sigue funcionando, pero ahora los resultados <strong>dan vueltas y saltan sin orden</strong>:</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/dh_reloj.svg" data-desc-position="bottom"><img alt="Potencias normales y potencias en un reloj" class="center" src="img/dh_reloj.svg" style="width: 100%;"></a></p>
 <figcaption>
-<p>Con potencias normales, a partir del 8 se adivina el 3. En el reloj, para saber que el 8 sale del 6 hay que probar una a una</p>
+<p>Con potencias normales, a partir del 8 se adivina el 3. Con el resto de dividir entre 23, para saber que el 8 sale del 6 hay que probar una a una</p>
 </figcaption>
 </figure>
-<p>El mismo intercambio, ahora con un reloj de p = 23 posiciones y el número común g = 5:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"></th>
-<th style="text-align: center;">Ana</th>
-<th style="text-align: center;">Bea</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Número secreto (clave privada, no se envía)</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">15</td>
-</tr>
-<tr>
-<td style="text-align: left;">Mezcla que envía (clave pública): 5<sup>secreto</sup> mod 23</td>
-<td style="text-align: center;">5<sup>6</sup> mod 23 = <strong>8</strong></td>
-<td style="text-align: center;">5<sup>15</sup> mod 23 = <strong>19</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">Secreto: mezcla recibida<sup>secreto propio</sup> mod 23</td>
-<td style="text-align: center;">19<sup>6</sup> mod 23 = <strong>2</strong></td>
-<td style="text-align: center;">8<sup>15</sup> mod 23 = <strong>2</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Por la red solo han pasado el 8 y el 19. Para obtener el 2, el espía tiene que averiguar el 6 o el 15 probando posiciones del reloj. Con 23 posiciones tarda segundos. En la realidad, p tiene <strong>más de 600 cifras</strong> (2048 bits) y probarlas todas es tan imposible como la fuerza bruta contra <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> (apartado 1.5).</p>
+<p>Con p = 23 se prueba en segundos. En la realidad, p tiene <strong>más de 600 cifras</strong> (2048 bits) y probarlas todas es tan imposible como la fuerza bruta contra <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr> (apartado 1.5).</p>
 <div class="admonition note">
 <p class="admonition-title">Hoy se usan curvas elípticas</p>
-<p>En <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>, <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> o WireGuard ya casi no se usa el reloj con números de 600 cifras, sino <strong>curvas elípticas</strong> (<strong><abbr title="Elliptic Curve Diffie-Hellman: Diffie-Hellman con curva elíptica">ECDH</abbr></strong>, por ejemplo <code>X25519</code>). La idea es la misma: una operación en la que el orden no importa y que no se puede deshacer, pero con claves mucho más cortas (apartado 4.3).</p>
+<p>En <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>, <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> o WireGuard ya casi no se usan números de 600 cifras, sino <strong>curvas elípticas</strong> (<strong><abbr title="Elliptic Curve Diffie-Hellman: Diffie-Hellman con curva elíptica">ECDH</abbr></strong>, por ejemplo <code>X25519</code>). La idea es la misma: una operación en la que el orden no importa y que no se puede deshacer, pero con claves mucho más cortas (apartado 4.3).</p>
 </div>
-<p>Así se corresponden la pintura, los números y los nombres técnicos:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Pintura</th>
-<th style="text-align: left;">Números</th>
-<th style="text-align: left;">Nombre técnico</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Color común (amarillo)</td>
-<td style="text-align: left;">p = 23 y g = 5</td>
-<td style="text-align: left;">Parámetros públicos</td>
-</tr>
-<tr>
-<td style="text-align: left;">Color secreto (rojo)</td>
-<td style="text-align: left;">6</td>
-<td style="text-align: left;">Clave privada</td>
-</tr>
-<tr>
-<td style="text-align: left;">Mezcla que se envía (naranja)</td>
-<td style="text-align: left;">8</td>
-<td style="text-align: left;">Clave pública</td>
-</tr>
-<tr>
-<td style="text-align: left;">Marrón</td>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Secreto compartido, del que sale la clave de sesión</td>
-</tr>
-</tbody>
-</table>
-<p>Cada lado tiene una clave privada (su número secreto) y una pública (su mezcla). Por eso Diffie-Hellman es criptografía <strong>asimétrica</strong>, aunque no sirve para cifrar mensajes ni para firmar: <strong>solo para acordar una clave</strong>. Después, esa clave se usa con un cifrado simétrico como <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>.</p>
+<p>Cada lado tiene una clave privada (su número secreto) y una pública (el número que envía). Por eso Diffie-Hellman es criptografía <strong>asimétrica</strong>, aunque no sirve para cifrar mensajes ni para firmar: <strong>solo para acordar una clave</strong>. Después, esa clave se usa con un cifrado simétrico como <abbr title="Advanced Encryption Standard: estándar de cifrado simétrico">AES</abbr>.</p>
 <p>Es lo que hacen el navegador y el servidor al abrir una web con <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>, o los equipos al conectarse a una <abbr title="Virtual Private Network: red privada virtual, túnel cifrado">VPN</abbr> o a una Wi-Fi <abbr title="Wi-Fi Protected Access 3: seguridad Wi-Fi actual (2018)">WPA3</abbr>. En cada conexión usan números secretos nuevos, que se borran al terminar: son claves <strong>efímeras</strong>. En el apartado 6.1 veremos por qué es tan importante.</p>
 <div class="admonition warning">
 <p class="admonition-title">Diffie-Hellman no dice con quién hablas</p>
@@ -1414,9 +1386,9 @@
 </div>
 <div class="admonition question">
 <p class="admonition-title">Ejercicio 1: Diffie-Hellman con lápiz y papel</p>
-<p>Ana y Bea usan el reloj de p = 23 y el número común g = 5. El secreto de Ana es 3 y el de Bea, 7.</p>
+<p>Ana y Bea usan p = 23 y g = 5. El secreto de Ana es 3 y el de Bea, 7.</p>
 <ol>
-<li>Calcula la mezcla que envía cada una. Puedes leerla en la tabla naranja de la figura del reloj.</li>
+<li>Calcula la mezcla que envía cada una. Puedes leerla en la fila naranja de la figura de las potencias.</li>
 <li>Calcula el secreto compartido que obtiene cada una. Truco: para elevar a 3, multiplica por el número tres veces y, después de cada multiplicación, quédate con el resto de dividir entre 23.</li>
 <li>Un espía ha visto las dos mezclas. ¿Cómo podría averiguar el secreto? ¿Por qué en la realidad no puede?</li>
 <li>En clase, por parejas: cada uno elige un secreto entre 2 y 21 y dice en voz alta solo su mezcla. Calculad el secreto compartido y comprobad que coincide. El resto de la clase hace de espía.</li>
@@ -1429,7 +1401,7 @@
 <li>Ana eleva 17 a su secreto, 3: 17 × 17 = 289 → 289 mod 23 = 13; 13 × 17 = 221 → 221 mod 23 = <strong>14</strong>.</li>
 </ol>
 <p>Bea eleva 10 a su secreto, 7: 10 → 100 mod 23 = 8 → 80 mod 23 = 11 → 110 mod 23 = 18 → 180 mod 23 = 19 → 190 mod 23 = 6 → 60 mod 23 = <strong>14</strong>. Las dos obtienen 14.
-3. Buscando en la tabla en qué posición está el 10 (la 3) o el 17 (la 7): con ese secreto calcula lo mismo que Ana o que Bea. En la realidad el reloj tiene más de 600 cifras y no hay forma de recorrerlo.
+3. Buscando en la tabla en qué posición está el 10 (la 3) o el 17 (la 7): con ese secreto calcula lo mismo que Ana o que Bea. En la realidad p tiene más de 600 cifras y no hay forma de probarlas todas.
 4. Si alguien no obtiene el mismo número que su pareja, casi siempre es por olvidar quedarse con el resto en algún paso.</p>
 </details>
 <h2 id="45-cifrado-hibrido-lo-mejor-de-los-dos">4.5. Cifrado híbrido: lo mejor de los dos<a class="headerlink" href="#45-cifrado-hibrido-lo-mejor-de-los-dos" title="Permanent link">¶</a></h2>
