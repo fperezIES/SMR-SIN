@@ -1547,6 +1547,121 @@
 <li><strong>No</strong>. Con el <code>.p12</code> y la contraseña puede firmar cualquier cosa en tu nombre, y legalmente serías tú. Si alguien te representa, existen los apoderamientos.</li>
 </ol>
 </details>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: ¿Qué certificado usa tu banco?</p>
+<p>Consulta el certificado de estas tres webs, en el navegador o con OpenSSL:</p>
+<ul>
+<li><code>https://www.bancosantander.es</code></li>
+<li><code>https://www.bbva.es</code></li>
+<li><code>https://www.caixabank.es</code></li>
+</ul>
+<div class="language-bash highlight"><span class="filename">Sujeto, emisor, fechas y política del certificado</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">for</span><span class="w"> </span>web<span class="w"> </span><span class="k">in</span><span class="w"> </span>www.bancosantander.es<span class="w"> </span>www.bbva.es<span class="w"> </span>www.caixabank.es<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"== </span><span class="nv">$web</span><span class="s2">"</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span><span class="nv">$web</span>:443<span class="w"> </span>-servername<span class="w"> </span><span class="nv">$web</span><span class="w"> </span>&lt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-text<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"Subject:|Issuer:|Not Before|Not After|Policy:"</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">done</span>
+</span></code></pre></div>
+<p>La línea <code>Policy</code> indica el nivel de validación con un código estándar: <code>2.23.140.1.2.1</code> es <strong><abbr title="Domain Validation: certificado con validación de dominio">DV</abbr></strong>, <code>2.23.140.1.2.2</code> es <strong><abbr title="Organization Validation: certificado con validación de organización">OV</abbr></strong> y <code>2.23.140.1.1</code> es <strong><abbr title="Extended Validation: certificado con validación extendida">EV</abbr></strong>. En el navegador, fíjate en los campos del <strong>sujeto</strong> (<em>Emitido para</em>): cuantos más datos de la empresa aparecen, más ha comprobado la <abbr title="Certification Authority: autoridad de certificación">CA</abbr>.</p>
+<ol>
+<li>Haz una tabla con el banco, la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> que lo emite, el nivel (<abbr title="Domain Validation: certificado con validación de dominio">DV</abbr>, <abbr title="Organization Validation: certificado con validación de organización">OV</abbr> o <abbr title="Extended Validation: certificado con validación extendida">EV</abbr>), los datos de la empresa que aparecen en el sujeto y los días de validez.</li>
+<li>¿Cifran mejor o peor unos que otros? ¿Qué es entonces lo que cambia de un tipo a otro?</li>
+<li>Abre las tres webs. ¿Ves alguna diferencia en la barra de direcciones? ¿Cuál te transmite más confianza a ti, y cuál debería transmitirla?</li>
+<li>Un delincuente monta una web de <em>phishing</em> en <code>bancosantander-clientes.es</code>. ¿Qué tipo de certificado podría conseguir? ¿Y para hacerse pasar por BBVA con un <abbr title="Extended Validation: certificado con validación extendida">EV</abbr>?</li>
+<li>Ponte en el lugar del departamento de sistemas de cada banco. ¿Qué ventajas e inconvenientes tiene usar <abbr title="Domain Validation: certificado con validación de dominio">DV</abbr>, <abbr title="Organization Validation: certificado con validación de organización">OV</abbr> o <abbr title="Extended Validation: certificado con validación extendida">EV</abbr>? Piensa en el coste, la renovación (cada vez más frecuente) y lo que pasa si un certificado caduca sin renovar.</li>
+<li>Mira los <strong>nombres alternativos</strong> (<em>Subject Alternative Name</em>) del certificado de CaixaBank y del de BBVA. ¿Cuántos dominios cubre cada uno? ¿Qué inconvenientes tiene que un mismo certificado sirva para muchos dominios?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 3</summary>
+<p>Los datos son de noviembre de 2026 y cambian con cada renovación: puede que los bancos ya hayan cambiado de <abbr title="Certification Authority: autoridad de certificación">CA</abbr> o de tipo.</p>
+<ol>
+<li>
+<p>Cada banco usa un tipo distinto:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Banco</th>
+<th style="text-align: left;"><abbr title="Certification Authority: autoridad de certificación">CA</abbr></th>
+<th style="text-align: left;">Nivel</th>
+<th style="text-align: left;">Datos de la empresa en el sujeto</th>
+<th style="text-align: right;">Validez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Santander</td>
+<td style="text-align: left;">Amazon <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> 2048 M01</td>
+<td style="text-align: left;"><strong><abbr title="Domain Validation: certificado con validación de dominio">DV</abbr></strong></td>
+<td style="text-align: left;">Ninguno: solo <code>CN=www.bancosantander.es</code></td>
+<td style="text-align: right;">197 días</td>
+</tr>
+<tr>
+<td style="text-align: left;">CaixaBank</td>
+<td style="text-align: left;">Sectigo Public Server Authentication <abbr title="Certification Authority: autoridad de certificación">CA</abbr> <abbr title="Organization Validation: certificado con validación de organización">OV</abbr> R36</td>
+<td style="text-align: left;"><strong><abbr title="Organization Validation: certificado con validación de organización">OV</abbr></strong></td>
+<td style="text-align: left;">Nombre (<code>O=CaixaBank SA</code>), provincia y país</td>
+<td style="text-align: right;">198 días</td>
+</tr>
+<tr>
+<td style="text-align: left;">BBVA</td>
+<td style="text-align: left;">DigiCert <abbr title="Extended Validation: certificado con validación extendida">EV</abbr> <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> <abbr title="Certification Authority: autoridad de certificación">CA</abbr> G2</td>
+<td style="text-align: left;"><strong><abbr title="Extended Validation: certificado con validación extendida">EV</abbr></strong></td>
+<td style="text-align: left;">Nombre, localidad, <abbr title="Código de Identificación Fiscal: número fiscal de una empresa (hoy, NIF de persona jurídica)">CIF</abbr> (código de identificación fiscal: <code>serialNumber=A48265169</code>), registro (<code>jurisdictionStateOrProvinceName=Bizkaia</code>) y tipo de empresa</td>
+<td style="text-align: right;">365 días</td>
+</tr>
+</tbody>
+</table>
+<p>El de BBVA dura más porque se emitió en enero de 2026, antes de que el máximo bajara a 200 días.</p>
+</li>
+<li>
+<p><strong>Cifran exactamente igual</strong>: los tres usan <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> de 2048 bits, <abbr title="Secure Hash Algorithm: familia de funciones hash">SHA</abbr>-256 y el mismo <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>. La diferencia está en <strong>qué comprobó la <abbr title="Certification Authority: autoridad de certificación">CA</abbr></strong> antes de firmar. Con <abbr title="Domain Validation: certificado con validación de dominio">DV</abbr> solo se sabe que quien lo pidió controla el dominio. Con <abbr title="Organization Validation: certificado con validación de organización">OV</abbr>, además, que la empresa existe. Con <abbr title="Extended Validation: certificado con validación extendida">EV</abbr>, la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> ha verificado a fondo su identidad legal.</p>
+</li>
+<li>
+<p><strong>No hay diferencia visible</strong>: los tres muestran el mismo icono. Hasta 2019, los <abbr title="Extended Validation: certificado con validación extendida">EV</abbr> ponían el nombre de la empresa en verde junto a la dirección. Chrome y Firefox lo quitaron porque los estudios demostraron que casi nadie se fijaba ni cambiaba su comportamiento. Ahora solo se ve el nombre de la empresa si abres los detalles del certificado.</p>
+<p>En teoría, el <abbr title="Extended Validation: certificado con validación extendida">EV</abbr> es el que más confianza debería dar: es el único que dice <strong>quién</strong> está detrás, con su <abbr title="Código de Identificación Fiscal: número fiscal de una empresa (hoy, NIF de persona jurídica)">CIF</abbr>. En la práctica, lo que de verdad protege al usuario es <strong>comprobar el dominio</strong>: <code>bancosantander.es</code> es del Santander aunque su certificado sea <abbr title="Domain Validation: certificado con validación de dominio">DV</abbr>.</p>
+</li>
+<li>
+<p>Puede conseguir un <strong><abbr title="Domain Validation: certificado con validación de dominio">DV</abbr></strong> sin problema, incluso gratis con Let's Encrypt: basta con controlar el dominio <code>bancosantander-clientes.es</code>. Su web tendrá el mismo icono que la del banco. Un <abbr title="Extended Validation: certificado con validación extendida">EV</abbr> a nombre de BBVA no lo conseguiría, porque la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> comprueba la empresa en el registro mercantil. Pero sí podría registrar una empresa con un nombre parecido: en 2017, un investigador registró una empresa llamada «Stripe, Inc» en otro estado de EE. UU. y consiguió un <abbr title="Extended Validation: certificado con validación extendida">EV</abbr> con ese nombre, igual que el de la empresa de pagos Stripe.</p>
+</li>
+<li>
+<p>Ventajas e inconvenientes para el banco:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Ventajas</th>
+<th style="text-align: left;">Inconvenientes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Domain Validation: certificado con validación de dominio">DV</abbr></strong></td>
+<td style="text-align: left;">Barato o gratis. Se emite y renueva <strong>automáticamente</strong> en minutos (el Santander usa el servicio de certificados de Amazon, donde tiene la web). Con certificados de 47 días, renovar a mano no es viable</td>
+<td style="text-align: left;">No dice nada de quién está detrás: técnicamente, es el mismo certificado que puede tener una web de <em>phishing</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Organization Validation: certificado con validación de organización">OV</abbr></strong></td>
+<td style="text-align: left;">El certificado lleva el nombre de la empresa</td>
+<td style="text-align: left;">Más caro. La <abbr title="Certification Authority: autoridad de certificación">CA</abbr> tiene que comprobar la empresa de vez en cuando, y eso no siempre se puede automatizar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Extended Validation: certificado con validación extendida">EV</abbr></strong></td>
+<td style="text-align: left;">Identidad comprobada a fondo, con el <abbr title="Código de Identificación Fiscal: número fiscal de una empresa (hoy, NIF de persona jurídica)">CIF</abbr> y el registro. Algunos clientes de empresa o auditorías lo piden</td>
+<td style="text-align: left;">El más caro y el más lento de conseguir. Si la renovación falla y caduca, la web del banco deja de funcionar para todos los clientes, y conseguir otro <abbr title="Extended Validation: certificado con validación extendida">EV</abbr> de urgencia lleva tiempo. Su principal ventaja (la barra verde) ya no se ve</td>
+</tr>
+</tbody>
+</table>
+<p>Con la duración bajando a 100 días en 2027 y a 47 en 2029, la tendencia es usar <strong><abbr title="Domain Validation: certificado con validación de dominio">DV</abbr> automáticos</strong> y proteger al cliente por otras vías: dominios fáciles de reconocer, avisos contra el <em>phishing</em> y autenticación de dos factores.</p>
+</li>
+<li>
+<p>El de CaixaBank cubre <strong>36 nombres</strong> (<code>www.caixabank.es</code>, <code>bancapersonal.lacaixa.es</code>, <code>bancaprivada.lacaixa.es</code>...) y el de BBVA, <strong>7</strong>. Es cómodo: un solo certificado para todos los servidores. Pero:</p>
+<ul>
+<li>La <strong>misma clave privada</strong> está en todos esos servidores. Si la roban de uno, sirve para suplantar los 36 nombres, y al revocarla dejan de funcionar todos a la vez.</li>
+<li>El certificado es público y <strong>enseña la infraestructura</strong>: el de BBVA incluye <code>pre.web.bbva.es</code> y <code>pro.web.bbva.es</code>, que parecen los entornos de preproducción y producción. Esa información le sirve a un atacante para buscar objetivos. Con <a href="https://crt.sh/">crt.sh</a> se ven todos los certificados que se han emitido para un dominio, con todos sus nombres.</li>
+</ul>
+</li>
+</ol>
+</details>
 <h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
 <ul>
 <li><abbr title="Fábrica Nacional de Moneda y Timbre">FNMT</abbr>. <a href="https://www.sede.fnmt.gob.es/certificados/persona-fisica">Certificado de persona física</a>.</li>
@@ -1555,6 +1670,7 @@
 <li>Gobierno de España. <a href="https://firmaelectronica.gob.es/Home/Descargas.html">AutoFirma</a> y <a href="https://valide.redsara.es/">VALIDe</a>.</li>
 <li><a href="https://letsencrypt.org/es/">Let's Encrypt</a>: certificados gratuitos y automáticos.</li>
 <li><a href="https://crt.sh/">crt.sh</a>: buscador de todos los certificados emitidos para un dominio (<em>Certificate Transparency</em>).</li>
+<li>Troy Hunt. <a href="https://www.troyhunt.com/extended-validation-certificates-are-really-really-dead/">Extended Validation Certificates are (Really, Really) Dead</a>: por qué los navegadores dejaron de destacar los certificados <abbr title="Extended Validation: certificado con validación extendida">EV</abbr>.</li>
 </ul>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el

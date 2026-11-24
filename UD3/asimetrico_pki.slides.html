@@ -203,11 +203,11 @@ Un problema parecido sobre los puntos de una curva. <b>Misma seguridad con clave
 
 ## 4.4 Diffie-Hellman: acordar una clave a la vista de todos
 
-<img class="fig" style="max-height: 470px; margin-bottom: 16px;" src="img/diffie_hellman.svg" alt="Ana y Bea eligen un secreto, envían 5 elevado al secreto mod 23 y las dos obtienen 2">
+<img class="fig" style="max-height: 510px; margin-bottom: 16px;" src="img/diffie_hellman.svg" alt="Ana y Bea eligen un secreto, envían 5 elevado al secreto mod 23 y las dos obtienen 2">
 
 <div class="cols">
-<div class="callout" style="margin-top: 0;"><b>mod</b> = resto de dividir. 15 mod 12 = 3, como en un reloj: 5&nbsp;horas después de las 10 son las 3.</div>
-<div class="callout key" style="margin-top: 0;">La clave <b>no viaja nunca</b>: cada una calcula el 2 por su cuenta.</div>
+<div class="callout" style="margin-top: 0;"><b>mod</b> = resto: 15 mod 12 = 3, como en un reloj.</div>
+<div class="callout key" style="margin-top: 0;">La clave <b>no viaja</b>: cada una calcula el 2.</div>
 </div>
 
 --
@@ -389,10 +389,49 @@ Con **p = 23** y **g = 5**. El secreto de Ana es **3** y el de Bea, **7**.
 <img src="img/heartbleed_logo.svg" style="height: 210px; margin: 0;" alt="Logo de Heartbleed: un corazón rojo que gotea">
 <p class="credit">Logo: Codenomicon, CC0</p>
 </div>
-<div class="callout case" style="margin-top: 0;">
-<b>Heartbleed (2014)</b>: un fallo en <b>OpenSSL</b>, la biblioteca de casi todos los servidores HTTPS, permitía leer trozos de su memoria, incluidas las <b>claves privadas</b>. Hubo que corregirlo, generar claves nuevas y revocar <b>millones de certificados</b>.
+<div class="callout case" style="margin-top: 0;">¿Y si la privada se roba <b>sin que nadie lo sepa</b>? Le pasó a medio millón de webs en 2014: <b>Heartbleed</b>. Lo vemos a continuación.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="../incidentes/heartbleed.html" data-ref-title="Informe: Heartbleed (2014)" -->
+
+## Caso real: Heartbleed (2014)
+
+<div class="cols middle" style="grid-template-columns: auto 1fr; gap: 32px;">
+<div>
+<img src="img/heartbleed_logo.svg" style="height: 200px; margin: 0;" alt="Logo de Heartbleed: un corazón rojo que gotea">
+<p class="credit">Logo: Codenomicon, CC0</p>
+</div>
+<div>
+
+- Fallo de programación en **OpenSSL** (CVE-2014-0160), la biblioteca de HTTPS de Apache y nginx.
+- Estuvo **dos años** en versiones publicadas antes de descubrirse.
+- Afectaba al **17 %** de las webs HTTPS: **medio millón**.
+- Cualquiera, **sin usuario ni contraseña**, podía leer hasta **64 KB** de la memoria del servidor en cada petición.
+
 </div>
 </div>
+
+<div class="cols c4">
+<div class="card orange center"><span class="ms big-icon">password</span><b>Contraseñas</b><br>Que otros usuarios acababan de enviar</div>
+<div class="card orange center"><span class="ms big-icon">cookie</span><b>Cookies de sesión</b><br>Para entrar como otro sin su contraseña</div>
+<div class="card orange center"><span class="ms big-icon">mail</span><b>Mensajes</b><br>Correos y documentos</div>
+<div class="card red center"><span class="ms big-icon">key</span><b>Clave privada</b><br>La del certificado de la web</div>
+</div>
+
+<div class="callout danger">No dejaba <b>ningún rastro</b> en los registros: nadie podía saber si le habían atacado ni qué le habían leído.</div>
+
+--
+
+<!-- .slide: data-ref="../incidentes/heartbleed.html#22-la-longitud-que-nadie-comprobaba" data-ref-title="Heartbleed: cómo funciona" -->
+
+## Cómo funciona: un latido con trampa
+
+<img class="fig" style="max-height: 470px; margin-bottom: 16px;" src="img/xkcd_heartbleed.png" alt="Tira de xkcd: Meg pide al servidor que repita POTATO (6 letras) y BIRD (4 letras), y después HAT (500 letras); el servidor responde HAT seguido de lo que tiene en memoria">
+<p class="credit" style="margin-top: -12px;">«Heartbleed Explanation», Randall Munroe, <a href="https://xkcd.com/1354/">xkcd 1354</a>, CC BY-NC 2.5 (viñetas recolocadas)</p>
+
+<div class="callout warning" style="margin-top: 8px;">El cliente dice el texto <b>y</b> su longitud. OpenSSL <b>no comprobaba que coincidieran</b>: devolvía las letras pedidas y todo lo que hubiera detrás en memoria.</div>
 
 --
 
@@ -634,6 +673,51 @@ Ana y Bea tienen cada una su par de claves.
 <div class="card orange"><h4><span class="ms">list_alt</span> CRL</h4>La CA publica cada cierto tiempo la <b>lista</b> de números de serie anulados.</div>
 <div class="card orange"><h4><span class="ms">contact_support</span> OCSP</h4>El navegador <b>pregunta en el momento</b> por un certificado concreto.</div>
 <div class="card green"><h4><span class="ms">timer</span> Vida corta</h4>La tendencia: si caducan en semanas, revocar importa menos.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="../incidentes/heartbleed.html#5-la-renovacion-de-certificados" data-ref-title="Heartbleed: la renovación de certificados" -->
+
+## Heartbleed: renovar no basta
+
+Tras el parche había que **generar una clave nueva**, pedir un **certificado nuevo** con ella y **revocar el antiguo**. Un mes después, Netcraft revisó las webs afectadas:
+
+<div class="big-nums" style="margin: 24px 0;">
+<div class="green"><b>43 %</b>emitieron un certificado nuevo. El <b>57 %</b> no hizo nada.</div>
+<div class="orange"><b>20 %</b>revocaron el antiguo. Los demás lo dejaron valer hasta que caducara.</div>
+<div class="red"><b>7 %</b>pidieron el nuevo <b>con la misma clave privada</b>.</div>
+</div>
+
+<div class="cols" style="margin-bottom: 24px;">
+<div class="callout danger" style="margin-top: 0;"><b>Sin revocar</b>, el certificado viejo sigue siendo válido: quien robó su clave puede montar una web falsa y el navegador no avisa.</div>
+<div class="callout danger" style="margin-top: 0;"><b>Con la misma clave</b>, el certificado es nuevo, pero la clave sigue en manos del atacante. Pasa al reutilizar la CSR de la vez anterior.</div>
+</div>
+
+<div class="callout">Las CA pasaron de unas decenas de certificados por hora a picos de <b>más de 4500</b>. Las CRL crecieron tanto que a GlobalSign publicar la de CloudFlare le iba a costar unos <b>400 000 $ al mes</b>.</div>
+
+--
+
+## Pregunta rápida: ¿está protegido?
+
+<div class="quiz">
+
+Tras Heartbleed, cuatro administradores hacen lo siguiente. ¿Quién ha quedado protegido?
+
+1. Actualiza OpenSSL y no toca nada más.
+2. Pide un certificado nuevo con una clave nueva y después actualiza OpenSSL.
+3. Actualiza OpenSSL y pide un certificado nuevo reutilizando la CSR de siempre.
+4. Actualiza OpenSSL, genera una clave nueva, pide el certificado y revoca el antiguo.
+
+</div>
+
+<div class="answer fragment">
+
+- **Solo el 4.**
+- **1**: la clave pudo robarse antes del parche y el certificado sigue valiendo.
+- **2**: la clave nueva estuvo expuesta mientras OpenSSL seguía sin parchear.
+- **3**: la CSR lleva dentro la clave pública de siempre, así que el certificado nuevo usa la misma clave, que pudo ser robada.
+
 </div>
 
 --

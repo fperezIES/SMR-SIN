@@ -18,7 +18,7 @@
     
     
       
-        <title>Heartbleed - 2SMR Seguridad Informática</title>
+        <title>Heartbleed (2014): el fallo que hizo sangrar a OpenSSL - 2SMR Seguridad Informática</title>
       
     
     
@@ -82,6 +82,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#heartbleed-2014-el-fallo-que-hizo-sangrar-a-openssl" class="md-skip">
+          Saltar a contenido
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -113,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Heartbleed
+              Heartbleed (2014): el fallo que hizo sangrar a OpenSSL
             
           </span>
         </div>
@@ -1021,71 +1026,214 @@
 
 
 
-  <h1>Heartbleed</h1>
-
-<h3 id="informe-detallado-de-la-vulnerabilidad-heartbleed">Informe Detallado de la Vulnerabilidad <strong>Heartbleed</strong><a class="headerlink" href="#informe-detallado-de-la-vulnerabilidad-heartbleed" title="Permanent link">¶</a></h3>
-<hr>
-<h4 id="introduccion"><strong>Introducción</strong><a class="headerlink" href="#introduccion" title="Permanent link">¶</a></h4>
-<p>La vulnerabilidad <strong>Heartbleed</strong> (identificada como <strong><abbr title="Common Vulnerabilities and Exposures: identificador único de una vulnerabilidad pública">CVE</abbr>-2014-0160</strong>) fue una de las vulnerabilidades más críticas y ampliamente explotadas de la última década. Descubierta en abril de 2014, afectó a una versión específica de la popular biblioteca de código abierto <strong>OpenSSL</strong>, que se utiliza para implementar el protocolo <strong><abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr></strong> en servidores web y otros sistemas. Esta vulnerabilidad permitió a los atacantes extraer información confidencial directamente de la memoria de los servidores afectados, comprometiendo claves privadas, contraseñas, nombres de usuario y otros datos sensibles.</p>
-<hr>
-<h4 id="descripcion-de-la-vulnerabilidad"><strong>Descripción de la Vulnerabilidad</strong><a class="headerlink" href="#descripcion-de-la-vulnerabilidad" title="Permanent link">¶</a></h4>
-<p>Heartbleed es un fallo de software en la implementación de la extensión <strong>heartbeat</strong> del protocolo <strong><abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>/DTLS</strong> en OpenSSL. Esta extensión permite que un cliente y un servidor mantengan una conexión abierta enviando mensajes de "heartbeat" ("latido") periódicos para asegurarse de que la conexión sigue viva, sin necesidad de volver a establecerla desde cero.</p>
-<p>La vulnerabilidad reside en la forma en que se implementa el manejo de estos mensajes <strong>heartbeat</strong>. Un atacante podía enviar un mensaje malformado al servidor, solicitando una cantidad mayor de datos de los que originalmente enviaba en el mensaje, y el servidor, debido a una falta de validación adecuada, devolvía esos datos adicionales, que provenían directamente de su memoria.</p>
-<h5 id="detalles-tecnicos"><strong>Detalles Técnicos</strong><a class="headerlink" href="#detalles-tecnicos" title="Permanent link">¶</a></h5>
+<h1 id="heartbleed-2014-el-fallo-que-hizo-sangrar-a-openssl">Heartbleed (2014): el fallo que hizo sangrar a OpenSSL<a class="headerlink" href="#heartbleed-2014-el-fallo-que-hizo-sangrar-a-openssl" title="Permanent link">¶</a></h1>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../UD3/img/heartbleed_logo.svg" data-desc-position="bottom"><img alt="Logo de Heartbleed: un corazón rojo que gotea" class="center" src="../UD3/img/heartbleed_logo.svg" style="width: 20%;"></a></p>
+<p><strong>Heartbleed</strong> (<abbr title="Common Vulnerabilities and Exposures: identificador único de una vulnerabilidad pública">CVE</abbr>-2014-0160) fue un fallo de programación en <strong>OpenSSL</strong>, la biblioteca de código abierto con la que la mayoría de los servidores web implementaban <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>. Permitía a cualquiera, sin usuario ni contraseña, leer trozos de la memoria del servidor: contraseñas, cookies de sesión, correos y, lo más grave, la <strong>clave privada</strong> de su certificado.</p>
+<p>Es un buen caso para entender tres ideas de la unidad de criptografía: un algoritmo robusto no sirve si su <strong>implementación</strong> falla, una clave privada robada obliga a <strong>revocar</strong> el certificado, y el <strong>secreto hacia adelante</strong> (<em>forward secrecy</em>) protege el tráfico grabado en el pasado.</p>
+<h2 id="1-cronologia">1. Cronología<a class="headerlink" href="#1-cronologia" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fecha</th>
+<th style="text-align: left;">Suceso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">31 dic. 2011</td>
+<td style="text-align: left;">Se añade a OpenSSL el código de la extensión <em>heartbeat</em> de <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>/<abbr title="Datagram Transport Layer Security: versión de TLS para protocolos sin conexión (UDP)">DTLS</abbr>. Contiene el fallo.</td>
+</tr>
+<tr>
+<td style="text-align: left;">14 mar. 2012</td>
+<td style="text-align: left;">Sale OpenSSL 1.0.1, la primera versión publicada con el fallo.</td>
+</tr>
+<tr>
+<td style="text-align: left;">1 abr. 2014</td>
+<td style="text-align: left;">Neel Mehta, del equipo de seguridad de Google, avisa en privado a OpenSSL.</td>
+</tr>
+<tr>
+<td style="text-align: left;">3 abr. 2014</td>
+<td style="text-align: left;">Codenomicon, una empresa finlandesa de seguridad, lo descubre por su cuenta. Le pone nombre, logo y crea la web <code>heartbleed.com</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">7 abr. 2014</td>
+<td style="text-align: left;">Se hace público y sale OpenSSL 1.0.1g, que lo corrige.</td>
+</tr>
+<tr>
+<td style="text-align: left;">8 abr. 2014</td>
+<td style="text-align: left;">Empieza la avalancha de renovaciones de certificados. Ese mismo día roban datos a la Agencia Tributaria de Canadá.</td>
+</tr>
+</tbody>
+</table>
+<p>El fallo estuvo <strong>más de dos años</strong> en versiones publicadas antes de que se conociera.</p>
+<div class="admonition note">
+<p class="admonition-title"><abbr title="Common Vulnerabilities and Exposures: identificador único de una vulnerabilidad pública">CVE</abbr></p>
+<p>Un <strong><abbr title="Common Vulnerabilities and Exposures: identificador único de una vulnerabilidad pública">CVE</abbr></strong> (<em>Common Vulnerabilities and Exposures</em>) es un identificador público y único para cada vulnerabilidad conocida. <code>CVE-2014-0160</code> permite buscar Heartbleed en cualquier base de datos de seguridad, aviso de fabricante o escáner.</p>
+</div>
+<h2 id="2-en-que-consiste-el-fallo">2. En qué consiste el fallo<a class="headerlink" href="#2-en-que-consiste-el-fallo" title="Permanent link">¶</a></h2>
+<h3 id="21-el-latido-heartbeat">2.1. El latido (<em>heartbeat</em>)<a class="headerlink" href="#21-el-latido-heartbeat" title="Permanent link">¶</a></h3>
+<p>Una conexión <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> cuesta establecerla, así que interesa mantenerla abierta aunque no se envíen datos. Para comprobar que el otro extremo sigue ahí, <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> tiene una extensión llamada <strong>heartbeat</strong> (latido): el cliente envía un mensaje con un texto y su longitud, y el servidor le devuelve ese mismo texto.</p>
+<h3 id="22-la-longitud-que-nadie-comprobaba">2.2. La longitud que nadie comprobaba<a class="headerlink" href="#22-la-longitud-que-nadie-comprobaba" title="Permanent link">¶</a></h3>
+<p>El cliente indicaba la longitud del texto en un campo aparte, y OpenSSL se fiaba de ese campo <strong>sin comprobar que coincidía</strong> con lo que había llegado de verdad. Si el cliente enviaba 4 letras y decía que eran 500, el servidor devolvía las 4 letras... y las 496 posiciones de memoria que había a continuación.</p>
+<p>La tira cómica de xkcd lo explica mejor que cualquier diagrama:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/xkcd_heartbleed.png" data-desc-position="bottom"><img alt="Tira de xkcd «Heartbleed Explanation»: Meg pide al servidor que repita POTATO (6 letras) y BIRD (4 letras), y después HAT (500 letras); el servidor responde HAT seguido del contenido de su memoria" src="img/xkcd_heartbleed.png" style="width: 60%;"></a></p>
+<figcaption>«Heartbleed Explanation», de Randall Munroe (<a href="https://xkcd.com/1354/">xkcd 1354</a>), licencia CC BY-NC 2.5.</figcaption>
+</figure>
+<p>Cada petición devolvía hasta <strong>64 KB</strong> de memoria. Parece poco, pero el atacante podía repetirla miles de veces y juntar los trozos hasta encontrar algo valioso.</p>
+<div class="admonition example">
+<p class="admonition-title">Qué podía aparecer en esos 64 KB</p>
+<p>Cualquier cosa que estuviera en la memoria del proceso en ese momento:</p>
 <ul>
-<li><strong>Ubicación del fallo</strong>: OpenSSL 1.0.1 (desde la versión 1.0.1 hasta la versión 1.0.1f, ambas incluidas).</li>
-<li><strong>Error de validación</strong>: El código no verificaba adecuadamente si el tamaño del mensaje "heartbeat" era coherente con la cantidad de datos enviados por el cliente.</li>
-<li><strong>Exploit</strong>: Un atacante podía enviar una solicitud de heartbeat malformada, en la que especificaba que enviaba un bloque de datos (por ejemplo, 1 byte) pero solicitaba al servidor que devolviera una respuesta con más datos (por ejemplo, 64 KB). El servidor, en lugar de devolver solo el byte recibido, respondía con los 64 KB solicitados, sacados directamente de su memoria.</li>
+<li>Nombres de usuario y contraseñas que otros usuarios acababan de enviar.</li>
+<li>Cookies de sesión, con las que suplantar a un usuario sin conocer su contraseña.</li>
+<li>Mensajes, correos y documentos.</li>
+<li>La <strong>clave privada</strong> del certificado X.509 del servidor.</li>
 </ul>
-<p><strong>Ejemplo de una solicitud Heartbeat:</strong>
-1. El cliente envía una solicitud indicando que enviará, por ejemplo, 1 byte de datos y solicita 64 KB de respuesta.
-2. El servidor no valida correctamente el tamaño de los datos y responde enviando 64 KB de su memoria, que podrían contener cualquier tipo de información sensible.</p>
-<p>Este fallo permitió que los atacantes accedieran a datos almacenados en la memoria de los servidores afectados, que incluía:
-- <strong>Claves privadas</strong>: Utilizadas para asegurar las conexiones <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>.
-- <strong>Nombres de usuario y contraseñas</strong>.
-- <strong>Datos sensibles</strong> transmitidos en la sesión segura.
-- <strong>Cookies de sesión</strong>.</p>
-<hr>
-<h4 id="impacto-de-heartbleed"><strong>Impacto de Heartbleed</strong><a class="headerlink" href="#impacto-de-heartbleed" title="Permanent link">¶</a></h4>
-<p>El impacto de Heartbleed fue devastador debido a la amplia adopción de OpenSSL en servidores web y otros dispositivos. Dado que OpenSSL era la biblioteca más común para implementar <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr>, muchas de las conexiones seguras en Internet estaban en riesgo.</p>
-<h5 id="alcance-de-los-sistemas-afectados"><strong>Alcance de los sistemas afectados</strong><a class="headerlink" href="#alcance-de-los-sistemas-afectados" title="Permanent link">¶</a></h5>
+</div>
+<h3 id="23-por-que-era-tan-grave">2.3. Por qué era tan grave<a class="headerlink" href="#23-por-que-era-tan-grave" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Servidores web</strong>: Un gran número de sitios web y servicios en línea que utilizaban versiones vulnerables de OpenSSL quedaron expuestos, permitiendo que los atacantes accedieran a datos sensibles.</li>
-<li><strong>Dispositivos de red</strong>: Muchos routers, firewalls y dispositivos IoT que implementaban <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> utilizando OpenSSL fueron vulnerables.</li>
-<li><strong>Sistemas operativos</strong>: Distribuciones de Linux como Ubuntu, Debian, CentOS y otros que dependían de OpenSSL también se vieron afectadas.</li>
+<li><strong>No dejaba rastro</strong>: el latido es un mensaje normal del protocolo, así que no quedaba nada en los registros (<em>logs</em>) del servidor. Nadie podía saber si le habían atacado ni qué le habían leído.</li>
+<li><strong>No hacía falta autenticarse</strong>: bastaba con conectarse al puerto <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>.</li>
+<li><strong>También afectaba a los clientes</strong>: un servidor malicioso podía usar el mismo truco para leer la memoria del programa cliente que se conectaba a él.</li>
+<li><strong>Era fácil de explotar</strong>: a los pocos días había programas que lo hacían de forma automática.</li>
 </ul>
-<h5 id="gravedad-de-la-vulnerabilidad"><strong>Gravedad de la vulnerabilidad</strong><a class="headerlink" href="#gravedad-de-la-vulnerabilidad" title="Permanent link">¶</a></h5>
+<h3 id="24-versiones-afectadas">2.4. Versiones afectadas<a class="headerlink" href="#24-versiones-afectadas" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Versión de OpenSSL</th>
+<th style="text-align: left;">¿Vulnerable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0.9.8 y 1.0.0</td>
+<td style="text-align: left;">No (no tenían el código de <em>heartbeat</em>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.0.1 a 1.0.1f</td>
+<td style="text-align: left;"><strong>Sí</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">1.0.1g y posteriores</td>
+<td style="text-align: left;">No</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">La versión no siempre dice si estás parcheado</p>
+<p>Las distribuciones de Linux suelen corregir los fallos de seguridad <strong>sin cambiar el número de versión</strong> del programa: aplican el parche a la versión que ya tenían (<em>backport</em>). Un Ubuntu 14.04 actualizado muestra <code>OpenSSL 1.0.1f</code> y, sin embargo, no es vulnerable. Para saberlo hay que mirar la versión del <strong>paquete</strong> y los avisos de seguridad de la distribución, no solo <code>openssl version</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>openssl<span class="w"> </span>version<span class="w"> </span>-a<span class="w">          </span><span class="c1"># versión y fecha de compilación</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>dpkg<span class="w"> </span>-l<span class="w"> </span>openssl<span class="w"> </span>libssl1.0.0<span class="w"> </span><span class="c1"># versión del paquete en Debian/Ubuntu</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>rpm<span class="w"> </span>-q<span class="w"> </span>openssl<span class="w">              </span><span class="c1"># versión del paquete en RHEL/AlmaLinux</span>
+</span></code></pre></div>
+</div>
+<h2 id="3-alcance">3. Alcance<a class="headerlink" href="#3-alcance" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Acceso a claves privadas</strong>: El hecho de que Heartbleed permitiera la extracción de claves privadas comprometió la seguridad a largo plazo, ya que las claves privadas podían ser utilizadas para descifrar el tráfico interceptado o incluso firmar digitalmente documentos en nombre de la víctima.</li>
-<li><strong>Dificultad de detección</strong>: Los ataques que explotaban Heartbleed no dejaban ningún rastro en los registros del servidor, lo que hacía extremadamente difícil saber si un servidor había sido comprometido.</li>
-<li><strong>Facilidad de explotación</strong>: El exploit de Heartbleed era fácil de llevar a cabo, y herramientas automatizadas estuvieron disponibles rápidamente después de la divulgación de la vulnerabilidad.</li>
+<li>OpenSSL lo usaban Apache y nginx, que juntos servían en torno a dos tercios de las webs de Internet.</li>
+<li>Según Netcraft, el <strong>17 %</strong> de los servidores web seguros con certificado de una autoridad de confianza (alrededor de <strong>medio millón</strong>) tenía activado el <em>heartbeat</em> vulnerable.</li>
+<li>Entre los servicios afectados estaban Yahoo, GitHub, Bitbucket, Amazon Web Services, Akamai, Reddit, Tumblr, Pinterest, SoundCloud, Stripe e incluso Wikipedia.</li>
+<li>No solo eran webs: Cisco publicó un aviso con <strong>78 productos</strong> afectados (teléfonos <abbr title="Internet Protocol: protocolo y dirección de cada equipo en la red">IP</abbr>, equipos de red...), y lo mismo ocurrió con routers, cortafuegos, <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr> y servidores de <abbr title="Virtual Private Network: red privada virtual, túnel cifrado">VPN</abbr> de otros fabricantes. Muchos de esos equipos tardaron meses en recibir el parche, o nunca lo recibieron.</li>
 </ul>
-<hr>
-<h4 id="explotacion-practica"><strong>Explotación Práctica</strong><a class="headerlink" href="#explotacion-practica" title="Permanent link">¶</a></h4>
-<p>Heartbleed fue fácilmente explotada por atacantes que podían escanear Internet en busca de servidores vulnerables y luego ejecutar el exploit para extraer datos sensibles. Muchos de los ataques fueron dirigidos a grandes sitios web y servicios en línea, pero también afectó a sistemas más pequeños y personales.</p>
-<h5 id="casos-conocidos-de-explotacion"><strong>Casos conocidos de explotación</strong><a class="headerlink" href="#casos-conocidos-de-explotacion" title="Permanent link">¶</a></h5>
+<h3 id="31-ataques-conocidos">3.1. Ataques conocidos<a class="headerlink" href="#31-ataques-conocidos" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Yahoo</strong>: Los servidores de Yahoo se vieron afectados, y durante un tiempo los atacantes pudieron capturar correos electrónicos y otra información sensible.</li>
-<li><strong>Content Delivery Networks (CDN)</strong>: Algunas redes de distribución de contenido que utilizan <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> para proteger el tráfico web también se vieron comprometidas.</li>
-<li><strong>Explotación en routers y dispositivos de red</strong>: Los atacantes también explotaron Heartbleed para obtener acceso a dispositivos de red y comprometer el tráfico cifrado.</li>
+<li><strong>Agencia Tributaria de Canadá</strong>: el 8 de abril, en unas seis horas, se robaron los números de la seguridad social de <strong>900 contribuyentes</strong>. Detuvieron a un estudiante de informática.</li>
+<li><strong>Community Health Systems</strong> (hospitales de EE. UU.): en agosto de 2014 se supo que los atacantes habían entrado usando Heartbleed en un equipo de red y se habían llevado los datos de <strong>4,5 millones de pacientes</strong>.</li>
+<li><strong>Mumsnet</strong> (foro británico): robaron cuentas de usuarios y suplantaron a su directora.</li>
 </ul>
-<hr>
-<h4 id="mitigacion-y-soluciones"><strong>Mitigación y Soluciones</strong><a class="headerlink" href="#mitigacion-y-soluciones" title="Permanent link">¶</a></h4>
-<h5 id="parche-de-openssl"><strong>Parche de OpenSSL</strong><a class="headerlink" href="#parche-de-openssl" title="Permanent link">¶</a></h5>
-<p>La solución inmediata para Heartbleed fue la publicación de una versión parcheada de OpenSSL (<strong>OpenSSL 1.0.1g</strong>), que corrigió el problema de validación de la extensión heartbeat. Además, se instó a los administradores de sistemas a:
-1. <strong>Actualizar OpenSSL</strong> a una versión segura.
-2. <strong>Revocar y regenerar certificados <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr></strong>: Dado que Heartbleed permitía la extracción de claves privadas, se recomendó la revocación de todos los certificados <abbr title="Secure Sockets Layer: protocolo antiguo de cifrado web, sustituido por TLS">SSL</abbr>/<abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> comprometidos y la generación de nuevos.
-3. <strong>Restablecer contraseñas</strong>: A los usuarios de servicios afectados se les recomendó cambiar sus contraseñas, ya que podían haber sido comprometidas durante el periodo en el que los sistemas eran vulnerables.
-4. <strong>Monitorear vulnerabilidades similares</strong>: Se pidió a las organizaciones que revisaran sus sistemas para detectar posibles ataques y monitorearan el tráfico anómalo.</p>
-<h5 id="lecciones-aprendidas"><strong>Lecciones aprendidas</strong><a class="headerlink" href="#lecciones-aprendidas" title="Permanent link">¶</a></h5>
-<p>Heartbleed resaltó la importancia de una gestión más rigurosa del código abierto y la necesidad de auditorías de seguridad periódicas. También subrayó la necesidad de tener mecanismos de respuesta rápidos ante vulnerabilidades críticas.</p>
+<p>Dos meses después de hacerse público, todavía había más de <strong>300 000 servidores</strong> vulnerables en Internet.</p>
+<h2 id="4-como-se-soluciona">4. Cómo se soluciona<a class="headerlink" href="#4-como-se-soluciona" title="Permanent link">¶</a></h2>
+<p>Actualizar OpenSSL cierra la puerta, pero no arregla lo que ya se haya podido robar. Como no había forma de saber si te habían atacado, había que suponer lo peor:</p>
+<ol>
+<li><strong>Actualizar OpenSSL</strong> a la versión 1.0.1g o a un paquete corregido, y reiniciar los servicios que lo usan (si no se reinician, siguen usando la biblioteca vieja que tienen cargada en memoria).</li>
+<li><strong>Generar una clave privada nueva</strong> y pedir un certificado nuevo con ella.</li>
+<li><strong>Revocar el certificado antiguo</strong>, para que los navegadores dejen de confiar en él aunque todavía no haya caducado.</li>
+<li><strong>Pedir a los usuarios que cambien su contraseña</strong> y cerrar las sesiones abiertas (las cookies robadas siguen sirviendo hasta que caducan).</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">El orden importa</p>
+<p>Si se cambia el certificado <strong>antes</strong> de parchear OpenSSL, la clave nueva también se puede robar. Y si los usuarios cambian la contraseña antes del parche, la contraseña nueva queda igual de expuesta. Primero el parche; después, claves, certificados y contraseñas.</p>
+</div>
+<h2 id="5-la-renovacion-de-certificados">5. La renovación de certificados<a class="headerlink" href="#5-la-renovacion-de-certificados" title="Permanent link">¶</a></h2>
+<p>Heartbleed fue la mayor prueba de fuego que había tenido nunca la infraestructura de clave pública (<abbr title="Public Key Infrastructure: infraestructura de clave pública">PKI</abbr>) de la web. Los datos de Netcraft muestran que la mayoría de los administradores no la superaron.</p>
+<h3 id="51-la-avalancha">5.1. La avalancha<a class="headerlink" href="#51-la-avalancha" title="Permanent link">¶</a></h3>
+<p>Antes del 7 de abril, las autoridades de certificación (<abbr title="Certification Authority: autoridad de certificación">CA</abbr>) emitían unas pocas decenas de certificados de sustitución por hora. Tras hacerse público el fallo, se llegó a picos de <strong>más de 4 500 certificados por hora</strong> el 8 de abril, con picos parecidos los días siguientes. A 11 de abril ya se habían vuelto a emitir unos <strong>30 000</strong> certificados, una pequeña parte de los más de 500 000 que podían estar comprometidos.</p>
+<h3 id="52-fallos-importantes-al-renovar">5.2. Fallos importantes al renovar<a class="headerlink" href="#52-fallos-importantes-al-renovar" title="Permanent link">¶</a></h3>
+<p>Un mes después (mayo de 2014), Netcraft revisó todas las webs que habían sido vulnerables:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">De todas las webs afectadas...</th>
+<th style="text-align: right;">Porcentaje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Habían vuelto a emitir su certificado</td>
+<td style="text-align: right;">43 %</td>
+</tr>
+<tr>
+<td style="text-align: left;">Habían <strong>revocado</strong> el certificado antiguo</td>
+<td style="text-align: right;">20 %</td>
+</tr>
+<tr>
+<td style="text-align: left;">Habían emitido el certificado nuevo <strong>con la misma clave privada</strong></td>
+<td style="text-align: right;">7 %</td>
+</tr>
+</tbody>
+</table>
+<p>Es decir:</p>
 <ul>
-<li><strong>Auditorías de código</strong>: Una de las lecciones clave fue la necesidad de auditar el código fuente de bibliotecas de seguridad tan ampliamente utilizadas como OpenSSL.</li>
-<li><strong>Seguridad proactiva</strong>: Heartbleed puso de relieve la importancia de ser proactivo al identificar y corregir vulnerabilidades críticas antes de que se conviertan en problemas de seguridad a gran escala.</li>
+<li><strong>Más de la mitad no hizo nada</strong>: siguió usando un certificado cuya clave privada podía estar en manos de un atacante.</li>
+<li><strong>Renovar sin revocar no sirve de mucho</strong>: el certificado antiguo seguía siendo válido hasta su fecha de caducidad. Quien tuviera su clave privada podía montar una web falsa con él, y el navegador la aceptaría sin avisos.</li>
+<li><strong>Renovar con la misma clave no sirve de nada</strong>: el certificado es nuevo, pero la clave sigue siendo la que se pudo robar. Ese 7 % pagó el certificado y siguió igual de expuesto. Muchos lo hicieron porque reutilizaron la misma petición de firma (<abbr title="Certificate Signing Request: solicitud de firma de certificado">CSR</abbr>) que habían usado la vez anterior.</li>
 </ul>
-<hr>
-<h4 id="conclusion"><strong>Conclusión</strong><a class="headerlink" href="#conclusion" title="Permanent link">¶</a></h4>
-<p>Heartbleed fue una de las vulnerabilidades más graves de la era moderna debido a su alcance, facilidad de explotación y el impacto potencial en la seguridad de datos confidenciales en Internet. La capacidad de extraer claves privadas y datos sensibles sin dejar rastros lo convirtió en un punto de inflexión en cómo se gestionan las bibliotecas de seguridad y resaltó la necesidad de una mejor auditoría de código y gestión de vulnerabilidades. Si bien la vulnerabilidad se parcheó rápidamente, el daño ya estaba hecho, y las lecciones aprendidas han influido profundamente en la forma en que la comunidad de seguridad aborda la criptografía y la seguridad en Internet.</p>
+<div class="admonition note">
+<p class="admonition-title">El coste de revocar en masa</p>
+<p>La revocación tampoco estaba preparada para algo así. Las listas de certificados revocados (<abbr title="Certificate Revocation List: lista de certificados revocados">CRL</abbr>) crecieron de golpe, y los navegadores tenían que descargarlas. CloudFlare revocó todos sus certificados y calculó que publicar su <abbr title="Certificate Revocation List: lista de certificados revocados">CRL</abbr> le costaría a su <abbr title="Certification Authority: autoridad de certificación">CA</abbr>, GlobalSign, unos <strong>400 000 dólares al mes</strong> solo en ancho de banda. Muchos navegadores ni siquiera comprobaban la revocación, o la ignoraban si no podían descargar la lista.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Relación con el secreto hacia adelante</p>
+<p>Con el intercambio de claves <abbr title="Rivest-Shamir-Adleman: algoritmo de cifrado asimétrico">RSA</abbr> que se usaba entonces, quien tuviera la clave privada de un servidor podía <strong>descifrar el tráfico que hubiera grabado antes</strong>, aunque fuera de hacía años. Con el <strong>secreto hacia adelante</strong> (<em>forward secrecy</em>, intercambio Diffie-Hellman efímero), robar la clave privada no permite descifrar las sesiones pasadas. Heartbleed fue uno de los empujones para que se generalizara, y <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> 1.3 ya lo exige siempre. Ver el apartado de <abbr title="Transport Layer Security: protocolo de cifrado de HTTPS y otros servicios">TLS</abbr> en <a href="../UD3/6.c_aplicaciones.html">6. Aplicaciones de la criptografía</a>.</p>
+</div>
+<h2 id="6-datos-sospechosos-fue-un-accidente">6. Datos sospechosos: ¿fue un accidente?<a class="headerlink" href="#6-datos-sospechosos-fue-un-accidente" title="Permanent link">¶</a></h2>
+<p>Un fallo tan grave en una pieza tan importante hizo que mucha gente se preguntara si había sido intencionado. Estos son los datos que alimentaron las sospechas:</p>
+<ul>
+<li><strong>La hora del cambio</strong>: el código se subió a OpenSSL el <strong>31 de diciembre de 2011 a las 23:59:57</strong> (hora central europea), tres segundos antes de las campanadas de Año Nuevo. Lo escribió Robin Seggelmann, un estudiante de doctorado alemán, y lo revisó y subió Stephen Henson, uno de los desarrolladores principales de OpenSSL.</li>
+<li><strong>Una sola revisión</strong>: el cambio solo lo revisó una persona, y no añadía pruebas automáticas que comprobaran mensajes con una longitud falsa.</li>
+<li><strong>La <abbr title="National Security Agency: agencia de seguridad de EE. UU.">NSA</abbr></strong>: en abril de 2014, la agencia Bloomberg publicó, citando a dos fuentes anónimas, que la <abbr title="National Security Agency: agencia de seguridad de EE. UU.">NSA</abbr> (la agencia de inteligencia de señales de EE. UU.) conocía el fallo desde hacía unos dos años y lo usaba para espiar. Era menos de un año después de las revelaciones de Edward Snowden sobre el espionaje masivo de la <abbr title="National Security Agency: agencia de seguridad de EE. UU.">NSA</abbr>, así que la noticia resultaba creíble.</li>
+</ul>
+<p>Y estas son las respuestas:</p>
+<ul>
+<li>Seggelmann explicó públicamente que fue un <strong>error sin querer</strong>: olvidó comprobar una longitud, y el revisor tampoco lo vio.</li>
+<li>La <abbr title="National Security Agency: agencia de seguridad de EE. UU.">NSA</abbr> y la Casa Blanca <strong>negaron</strong> que conocieran el fallo antes de abril de 2014.</li>
+<li>Nunca se ha presentado ninguna prueba de que fuera intencionado.</li>
+</ul>
+<div class="admonition question">
+<p class="admonition-title">Para debatir</p>
+<p>¿Qué es más probable: una puerta trasera muy bien disimulada o un despiste de los que se cometen a diario? En seguridad se suele citar la <strong>navaja de Hanlon</strong>: «no atribuyas a la maldad lo que se explica por un error». Pero que un fallo sea accidental no impide que alguien lo descubra antes y lo aproveche en secreto: eso es exactamente una vulnerabilidad de <strong>día cero</strong> (<a href="zeroday.html"><em>zero-day</em></a>).</p>
+</div>
+<h2 id="7-como-pudo-pasar-lecciones-aprendidas">7. ¿Cómo pudo pasar? Lecciones aprendidas<a class="headerlink" href="#7-como-pudo-pasar-lecciones-aprendidas" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Falta de recursos</strong>: OpenSSL protegía buena parte del comercio electrónico mundial, pero en 2014 lo mantenía un puñado de voluntarios, con apenas una persona a tiempo completo y unos 2000 dólares al año en donaciones. Tras Heartbleed, las grandes empresas tecnológicas crearon la <em>Core Infrastructure Initiative</em> para financiar proyectos de código abierto críticos.</li>
+<li><strong>Falta de pruebas automáticas</strong>: una prueba que enviara un latido con la longitud falsa habría detectado el fallo antes de publicarse. Desde entonces, OpenSSL y otros proyectos usan <em>fuzzing</em> (enviar millones de entradas aleatorias o malformadas para ver si el programa falla).</li>
+<li><strong>Nunca te fíes de los datos que llegan de fuera</strong>: el error de fondo es el mismo que el de un <a href="buffer_overflow.html">desbordamiento de búfer</a> o un <a href="xss.html">XSS</a>. El programa usó un dato del cliente (la longitud) sin validarlo.</li>
+<li><strong>Gestión de actualizaciones</strong>: muchos equipos (routers, cámaras, <abbr title="Network Attached Storage: almacenamiento conectado a la red">NAS</abbr>) siguieron vulnerables durante años porque nadie los actualizaba. Hay que saber qué equipos usan qué software (inventario) para poder parchearlos todos cuando aparece un fallo así.</li>
+<li><strong>Gestión de certificados</strong>: hay que saber dónde está cada certificado, quién lo gestiona y cómo revocarlo y sustituirlo <strong>rápido</strong> y <strong>bien</strong> (clave nueva, revocación del antiguo). Hoy, la renovación automática (por ejemplo, Let's Encrypt con certificados de 90 días) hace esto mucho más fácil.</li>
+<li><strong>Fallos con nombre y logo</strong>: Heartbleed fue la primera vulnerabilidad con nombre pegadizo, logo y web propia. Llegó a los telediarios y consiguió que se parchearan muchos servidores en pocos días. Desde entonces es una práctica habitual (Shellshock, <a href="2018.spectre_meltdown.html">Spectre y Meltdown</a>, Log4Shell...).</li>
+</ul>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://heartbleed.com/">heartbleed.com</a>: web oficial de Codenomicon, con preguntas y respuestas.</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-0160"><abbr title="Common Vulnerabilities and Exposures: identificador único de una vulnerabilidad pública">CVE</abbr>-2014-0160 en el <abbr title="National Institute of Standards and Technology (EE. UU.)">NIST</abbr> NVD</a>.</li>
+<li><a href="https://openssl-library.org/news/secadv/20140407.txt">Aviso de seguridad de OpenSSL del 7 de abril de 2014</a>.</li>
+<li><a href="https://xkcd.com/1354/">xkcd 1354: Heartbleed Explanation</a>, de Randall Munroe (CC BY-NC 2.5).</li>
+<li>Netcraft: <a href="https://www.netcraft.com/blog/half-a-million-widely-trusted-websites-vulnerable-to-heartbleed-bug">Half a million widely trusted websites vulnerable to Heartbleed bug</a>, <a href="https://www.netcraft.com/blog/heartbleed-certificate-revocation-tsunami-yet-to-arrive">Heartbleed certificate revocation tsunami yet to arrive</a> y <a href="https://www.netcraft.com/blog/certificate-revocation-why-browsers-remain-affected-by-heartbleed">Certificate revocation: why browsers remain affected by Heartbleed</a>. El estudio de mayo de 2014 sobre certificados renovados con la misma clave ya no está en su web; sus cifras se recogen en la Wikipedia.</li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20140409-heartbleed">Aviso de Cisco con los productos afectados</a>.</li>
+<li><a href="https://en.wikipedia.org/wiki/Heartbleed">Heartbleed en la Wikipedia (inglés)</a>: cronología detallada y ataques conocidos.</li>
+<li><a href="https://ubuntu.com/security/notices/USN-2165-1">Aviso de Ubuntu USN-2165-1</a>: ejemplo de cómo una distribución corrige el fallo sin cambiar la versión de OpenSSL.</li>
+</ul>
 <!-- Glosario de siglas. Se añade automáticamente al final de cada página
      (pymdownx.snippets, auto_append) y la extensión abbr muestra el
      significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
