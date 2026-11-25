@@ -1195,9 +1195,10 @@
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/suplantacion.svg" data-desc-position="bottom"><img alt="Suplantación de clave pública" class="center" src="img/suplantacion.svg" style="width: 100%;"></a></p>
 <figcaption>
-<p>Si un intruso consigue que Ana use su clave creyendo que es la de Bea, puede leer todo lo que Ana le envíe</p>
+<p>El intruso se pone en medio del intercambio de claves: Ana cifra con la clave del intruso creyendo que es la de Bea, y él lee (y puede cambiar) todo lo que le envía</p>
 </figcaption>
 </figure>
+<p>Es el mismo ataque de <strong>intermediario</strong> (<em>man in the middle</em>) que vimos con Diffie-Hellman (apartado 4.4): el intruso no rompe el cifrado, sino que engaña a Ana con la clave.</p>
 <p>Con un amigo podemos comprobar la huella de su clave en persona (apartado 4.8). Pero con la web de un banco o de Hacienda no es posible. Hace falta <strong>alguien de confianza</strong> que garantice a quién pertenece cada clave pública. Esa es la idea de los <strong>certificados digitales</strong>.</p>
 <h2 id="52-que-es-un-certificado-digital">5.2. Qué es un certificado digital<a class="headerlink" href="#52-que-es-un-certificado-digital" title="Permanent link">¶</a></h2>
 <p>Un <strong>certificado digital</strong> es un documento electrónico que une una <strong>identidad</strong> (una persona, una empresa o una web) con su <strong>clave pública</strong>, y que está <strong>firmado</strong> por una entidad de confianza: la <strong>autoridad de certificación</strong> (<strong><abbr title="Certification Authority: autoridad de certificación">CA</abbr></strong>). Es como un DNI digital.</p>
@@ -1421,7 +1422,7 @@
 <p>Hay dos mecanismos:</p>
 <ul>
 <li><strong><abbr title="Certificate Revocation List: lista de certificados revocados">CRL</abbr></strong> (lista de certificados revocados): la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> publica periódicamente la lista con los números de serie anulados.</li>
-<li><strong><abbr title="Online Certificate Status Protocol: consulta del estado de un certificado">OCSP</abbr></strong>: el navegador pregunta en el momento a la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> por un certificado concreto.</li>
+<li><strong><abbr title="Online Certificate Status Protocol: consulta del estado de un certificado">OCSP</abbr></strong> (<em>Online Certificate Status Protocol</em>, protocolo de estado de certificados en línea): el navegador pregunta en el momento a la <abbr title="Certification Authority: autoridad de certificación">CA</abbr> por un certificado concreto.</li>
 </ul>
 <p>La tendencia actual es emitir certificados de <strong>vida muy corta</strong>: si caducan en pocas semanas, revocarlos importa menos.</p>
 <h2 id="57-formatos-de-fichero">5.7. Formatos de fichero<a class="headerlink" href="#57-formatos-de-fichero" title="Permanent link">¶</a></h2>

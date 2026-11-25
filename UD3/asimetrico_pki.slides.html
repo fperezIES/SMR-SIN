@@ -510,12 +510,10 @@ Ana y Bea tienen cada una su par de claves.
 
 ## 5.1 El problema: ¿de quién es esta clave?
 
-<img class="fig" style="max-height: 422px; margin-bottom: 16px;" src="img/suplantacion.svg" alt="El intruso consigue que Ana use su clave creyendo que es la de Bea">
+<img class="fig" style="max-height: 585px;" src="img/suplantacion.svg" alt="El intruso se interpone en el intercambio de claves, da a Ana su clave en lugar de la de Bea y luego lee el mensaje de Ana">
 
-<div class="cols">
-<div class="callout danger">Si Ana usa la clave del intruso creyendo que es la de Bea, el intruso <b>lee todo</b> lo que Ana le envía.</div>
-<div class="callout">Con un amigo se comprueba la huella en persona. Con un banco o Hacienda no se puede: hace falta <b>alguien de confianza</b>.</div>
-</div>
+Note:
+Con un amigo se comprueba la huella de su clave en persona (apartado 4.8). Con un banco o Hacienda no se puede: hace falta alguien de confianza.
 
 --
 
@@ -662,11 +660,11 @@ Note: PKI (infraestructura de clave pública): todo lo necesario para fiarnos de
 
 ## 5.6 Revocación: anular antes de tiempo
 
-<img class="fig" style="max-height: 378px; margin-bottom: 16px;" src="img/revocacion.svg" alt="El navegador pregunta a la CA si el certificado sigue siendo válido">
+<img class="fig" style="max-height: 370px; margin-bottom: 16px;" src="img/revocacion.svg" alt="El navegador pregunta a la CA si el certificado sigue siendo válido">
 
 <div class="cols c3">
-<div class="card orange"><h4><span class="ms">list_alt</span> CRL</h4>La CA publica cada cierto tiempo la <b>lista</b> de números de serie anulados.</div>
-<div class="card orange"><h4><span class="ms">contact_support</span> OCSP</h4>El navegador <b>pregunta en el momento</b> por un certificado concreto.</div>
+<div class="card orange"><h4><span class="ms">list_alt</span> CRL</h4><i>Certificate Revocation List</i>.<br>La CA publica la <b>lista</b> de números de serie anulados.</div>
+<div class="card orange"><h4><span class="ms">contact_support</span> OCSP</h4><i>Online Certificate Status Protocol</i>.<br>El navegador <b>pregunta en el momento</b> por un certificado.</div>
 <div class="card green"><h4><span class="ms">timer</span> Vida corta</h4>La tendencia: si caducan en semanas, revocar importa menos.</div>
 </div>
 
@@ -807,9 +805,9 @@ openssl x509 -in servidor.crt -text -noout
 
 ## 6.1 HTTP frente a HTTPS en una Wi-Fi pública
 
-<img class="fig" style="max-height: 453px; margin-bottom: 16px;" src="img/http_vs_https.svg" alt="Con HTTP el intruso ve la contraseña; con HTTPS solo ve datos cifrados">
+<img class="fig" style="max-height: 495px; margin-bottom: 16px;" src="img/http_vs_https.svg" alt="Con HTTP el intruso ve la contraseña; con HTTPS solo ve datos cifrados">
 
-<div class="callout"><b>HTTPS</b> = HTTP dentro de una conexión cifrada con <b>TLS</b>. Por costumbre se sigue diciendo «certificado <b>SSL</b>», el nombre antiguo.</div>
+<div class="callout"><b>HTTPS</b> = HTTP cifrado con <b>TLS</b>. Se sigue diciendo «certificado <b>SSL</b>», el nombre antiguo.</div>
 
 --
 
@@ -849,12 +847,11 @@ openssl x509 -in servidor.crt -text -noout
 
 ## Antes de TLS 1.3: grabar hoy, abrir mañana
 
-<img class="fig" style="max-height: 496px; margin-bottom: 16px;" src="img/tls_antes.svg" alt="Con RSA, robar la clave del servidor abre todo lo grabado; con DH efímero, no">
+<img class="fig" style="max-height: 585px;" src="img/tls_antes.svg" alt="Con RSA, robar la clave del servidor abre todo lo grabado; con DH efímero, no">
 
-<div class="cols">
-<div class="callout danger" style="margin-top: 0;"><b>TLS 1.2 con RSA</b>: la clave de sesión viajaba. Robar la privada abre <b>todo lo grabado</b>.</div>
-<div class="callout tip" style="margin-top: 0;"><b>DH efímero</b>: la clave no viaja. Robar la privada no abre el pasado: <b>secreto hacia adelante</b>.</div>
-</div>
+Note:
+TLS 1.2 con RSA: la clave de sesión viajaba. Robar la privada abre todo lo grabado.
+DH efímero: la clave no viaja. Robar la privada no abre el pasado: secreto hacia adelante.
 
 --
 
@@ -880,7 +877,7 @@ openssl x509 -in servidor.crt -text -noout
 | `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256` (TLS 1.2) | <span class="ok">Sí</span> |
 | `TLS_AES_128_GCM_SHA256` (TLS 1.3): siempre ECDHE | <span class="ok">Sí</span> |
 
-<div class="callout tip">Configuración recomendada en un servidor: <b>TLS 1.3</b>, y TLS 1.2 solo con conjuntos <b>ECDHE</b>. Compruébalo con <b>SSL Labs</b>: una web bien configurada saca una <b>A</b>.</div>
+<div class="callout tip">Configuración recomendada en un servidor: <b>TLS 1.3</b>, y TLS 1.2 solo con conjuntos <b>ECDHE</b>. Compruébalo con <a href="https://www.ssllabs.com/ssltest/"><b>SSL Labs</b></a>: una web bien configurada saca una <b>A</b>.</div>
 
 --
 
