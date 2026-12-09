@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" font-family="Roboto, Arial, sans-serif">
+  <style>.t{fill:#263238;} .sub{fill:#546e7a;} .wh{fill:#ffffff;}</style>
+  <rect width="880" height="250" fill="#ffffff"/>
+  <text x="440" y="30" text-anchor="middle" font-size="20" font-weight="700" class="t">Cuatro defensas frente al malware</text>
+
+  <defs>
+    <marker id="f" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8 z" fill="#546e7a"/></marker>
+  </defs>
+
+  <!-- 1 Actualizar -->
+  <g>
+    <circle cx="120" cy="120" r="48" fill="#e1f5fe" stroke="#0288d1" stroke-width="3"/>
+    <!-- icono «refresh» de Material Design (24×24) ampliado -->
+    <path transform="translate(81.6 81.6) scale(3.2)" d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="#0288d1"/>
+    <text x="120" y="200" text-anchor="middle" font-size="15" font-weight="700" class="t">1. Actualizar</text>
+    <text x="120" y="220" text-anchor="middle" font-size="12" class="sub">dnf updateinfo</text>
+  </g>
+
+  <!-- 2 Verificar -->
+  <g>
+    <circle cx="340" cy="120" r="48" fill="#e8f5e9" stroke="#43a047" stroke-width="3"/>
+    <path d="M340 92 l22 10 v16 c0 16 -11 26 -22 30 c-11 -4 -22 -14 -22 -30 v-16 z" fill="#ffffff" stroke="#43a047" stroke-width="3"/>
+    <path d="M330 120 l7 8 l14 -16" fill="none" stroke="#43a047" stroke-width="4"/>
+    <text x="340" y="200" text-anchor="middle" font-size="15" font-weight="700" class="t">2. Verificar</text>
+    <text x="340" y="220" text-anchor="middle" font-size="12" class="sub">firma · gpgcheck</text>
+  </g>
+
+  <!-- 3 Detectar -->
+  <g>
+    <circle cx="560" cy="120" r="48" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/>
+    <circle cx="552" cy="112" r="20" fill="none" stroke="#ef6c00" stroke-width="5"/>
+    <line x1="567" y1="127" x2="583" y2="143" stroke="#ef6c00" stroke-width="6"/>
+    <text x="560" y="200" text-anchor="middle" font-size="15" font-weight="700" class="t">3. Detectar</text>
+    <text x="560" y="220" text-anchor="middle" font-size="12" class="sub">ClamAV · Defender</text>
+  </g>
+
+  <!-- 4 Actuar -->
+  <g>
+    <circle cx="780" cy="120" r="48" fill="#ffebee" stroke="#e53935" stroke-width="3"/>
+    <path d="M780 95 v30" stroke="#e53935" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="780" cy="140" r="4" fill="#e53935"/>
+    <text x="780" y="200" text-anchor="middle" font-size="15" font-weight="700" class="t">4. Actuar</text>
+    <text x="780" y="220" text-anchor="middle" font-size="12" class="sub">aislar · restaurar</text>
+  </g>
+
+  <line x1="172" y1="120" x2="288" y2="120" stroke="#546e7a" stroke-width="3" marker-end="url(#f)"/>
+  <line x1="392" y1="120" x2="508" y2="120" stroke="#546e7a" stroke-width="3" marker-end="url(#f)"/>
+  <line x1="612" y1="120" x2="728" y2="120" stroke="#546e7a" stroke-width="3" marker-end="url(#f)"/>
+</svg>

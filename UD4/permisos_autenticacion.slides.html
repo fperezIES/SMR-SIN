@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>UD4 diapositivas (1/3): Permisos y autenticación</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #01579b 100%)" -->
+
+<div class="box-title">
+<div class="unit">Seguridad informática · UD4 · Diapositivas 1/3</div>
+<h1>¿Quién eres y qué puedes hacer?</h1>
+<p class="subtitle">Cuentas, permisos y ACL; contraseñas, segundo factor y biometría; y qué pasa cuando el atacante tiene el equipo delante.</p>
+<div class="lo">
+<div><b>RA 1 · Seguridad pasiva</b>Aplica medidas de seguridad pasiva en sistemas informáticos describiendo características de entornos y relacionándolas con sus necesidades.</div>
+</div>
+</div>
+<img class="cover" src="img/ud4_capas.svg" alt="Capas de seguridad activa alrededor de un equipo">
+
+--
+
+## Hoja de ruta
+
+<div class="cols">
+<div class="card blue">
+<h4><span class="ms">folder_shared</span> 1. Usuarios, permisos y ACL</h4>
+Identificación, autenticación y autorización. Usuarios y grupos. Mínimo privilegio, <code>sudo</code> y UAC. Permisos <code>rwx</code> y <code>chmod</code>. ACL con <code>setfacl</code> e <code>icacls</code>. La matriz de acceso.
+</div>
+<div class="card orange">
+<h4><span class="ms">passkey</span> 2. Autenticación y acceso físico</h4>
+Los tres factores. Contraseñas y política de contraseñas. MFA: TOTP, llaves y Windows Hello. Biometría: FAR y FRR. UEFI, arranque seguro, GRUB y cifrado de disco.
+</div>
+</div>
+
+<div class="callout">La UD4 tiene tres presentaciones: <a href="permisos_autenticacion.slides.html">1 · Permisos y autenticación</a>, <a href="malware_actualizaciones.slides.html">2 · Malware y actualizaciones</a> y <a href="incidentes.slides.html">3 · Incidentes y repaso</a>.</div>
+
+--
+
+## Cómo usar estas diapositivas
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> diapositiva siguiente / anterior
+- <kbd>↓</kbd> / <kbd>↑</kbd> dentro de una sección
+- <kbd>Esc</kbd> vista general de todas
+- <kbd>F</kbd> pantalla completa
+- <kbd>Alt</kbd> + clic para ampliar
+
+</div>
+<div>
+
+<div class="callout tip">Las cajas <b>Pruébalo</b> son interactivas: haz clic en los botones o mueve el control. Para volver a pasar diapositivas, pulsa <kbd>Esc</kbd> o haz clic fuera de la caja.</div>
+
+<div class="callout">Las diapositivas son un resumen. Los detalles, los ejercicios y sus soluciones están en los <a href="index.html">apuntes de la unidad</a>. El enlace <span class="ms">menu_book</span> del pie abre la parte de los apuntes que resume cada diapositiva.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="index.html" data-ref-title="Seguridad activa en el sistema" -->
+
+## Seguridad activa: evitar que pase
+
+<div class="cols middle wide-left">
+<div>
+<img class="fig" src="img/ud4_capas.svg" alt="Capas de seguridad activa alrededor de un equipo">
+</div>
+<div>
+
+<div class="card grey"><h4><span class="ms">healing</span> UD2 · Seguridad pasiva</h4>Reducir el daño <b>cuando ya ha fallado</b>: copias, RAID, SAI.</div>
+
+<div class="card blue" style="margin-top: 14px;"><h4><span class="ms">shield</span> UD4 · Seguridad activa</h4><b>Evitar</b> que llegue a pasar: cuentas, permisos, contraseñas, actualizaciones, antimalware.</div>
+
+<div class="callout key">Ninguna capa basta sola: cada una para lo que se le escapa a la anterior.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="1 · Usuarios, permisos y ACL" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #0277bd 100%)" -->
+
+<div class="box-divider">
+<div class="num">1</div>
+<h2>Usuarios, permisos y listas de control de acceso</h2>
+<p class="lead">Cada persona, su cuenta. Cada cuenta, solo lo que necesita.</p>
+<div class="chips"><span>Autenticación ≠ autorización</span><span>Usuarios y grupos</span><span>Cuentas especiales</span><span>Mínimo privilegio</span><span>sudo y UAC</span><span>rwx y chmod</span><span>ACL</span><span>icacls</span><span>Matriz de acceso</span></div>
+<a class="notes-link" href="1.control_acceso.html"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#11-quien-eres-y-que-puedes-hacer" data-ref-title="1.1 Quién eres y qué puedes hacer" -->
+
+## 1.1 Cuatro pasos cada vez que alguien usa el equipo
+
+<img class="fig" style="max-height: 250px;" src="img/aaa.svg" alt="Identificación, autenticación, autorización y registro">
+
+<div class="cols c4">
+<div class="card blue center"><span class="ms big-icon">badge</span><b>Identificación</b><br>«Soy elena»</div>
+<div class="card blue center"><span class="ms big-icon">password</span><b>Autenticación</b><br>«¿Eres tú?» Lo demuestra</div>
+<div class="card orange center"><span class="ms big-icon">rule</span><b>Autorización</b><br>«¿Puedes hacer esto?»</div>
+<div class="card grey center"><span class="ms big-icon">receipt_long</span><b>Registro</b><br>Quién hizo qué y cuándo</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#11-quien-eres-y-que-puedes-hacer" data-ref-title="1.1 Autenticación y autorización" -->
+
+## Entrar no es poder hacerlo todo
+
+<div class="cols middle">
+<div>
+
+<div class="callout warning" style="margin-top: 0;"><b>Error típico:</b> confundir <b>autenticación</b> (te deja <b>entrar</b>) con <b>autorización</b> (te deja <b>hacer</b>). Un becario que inicia sesión bien no debería poder abrir las nóminas.</div>
+
+<div class="callout key">Todo el control de acceso se apoya en una idea: <b>cada persona tiene su propia cuenta</b>.</div>
+
+</div>
+<div>
+
+<div class="card red"><h4><span class="ms">group_off</span> Una cuenta para todos: <code>recepcion</code></h4>
+
+- ¿Quién borró el fichero? **No se sabe.**
+- Alguien deja la empresa: hay que cambiar la contraseña **a todos**.
+- La contraseña acaba en un pósit.
+
+</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#12-usuarios-y-grupos" data-ref-title="1.2 Usuarios y grupos" -->
+
+## 1.2 Usuarios y grupos: el ejemplo de la gestoría
+
+<div class="cols middle">
+<div>
+
+| Persona | Grupo | Necesita |
+| :--- | :--- | :--- |
+| <span class="ms">person</span> Elena | `contabilidad` | Leer y modificar facturas |
+| <span class="ms">person</span> Pablo | `contabilidad` | Leer y modificar facturas |
+| <span class="ms">person</span> Sara | — | **Consultar** facturas, sin cambiarlas |
+
+<div class="callout tip"><b>Regla de oro:</b> permisos a <b>grupos</b>, no a personas. Si alguien cambia de puesto, basta con cambiarlo de grupo.</div>
+
+</div>
+<div>
+
+```bash
+sudo groupadd contabilidad
+sudo useradd -m elena
+sudo passwd elena
+sudo usermod -aG contabilidad elena
+id elena
+```
+
+```powershell
+New-LocalGroup Contabilidad
+New-LocalUser elena
+Add-LocalGroupMember Contabilidad -Member elena
+```
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#12-usuarios-y-grupos" data-ref-title="1.2 Usuarios y grupos en Windows" -->
+
+## Usuarios y grupos locales en Windows
+
+<div class="cols middle wide-left">
+<div>
+<img class="fig photo" style="max-height: 440px;" src="img/capturas/usuarios_locales.png" alt="Consola Usuarios y grupos locales de Windows 11">
+</div>
+<div>
+
+`lusrmgr.msc` en Windows 11 Pro.
+
+Las cuentas con una **flecha hacia abajo** (Administrador, Invitado...) están **deshabilitadas**: Windows las trae así por seguridad.
+
+<div class="callout">En Linux, las cuentas están en <code>/etc/passwd</code> y los hashes de las contraseñas en <code>/etc/shadow</code>, que solo lee <code>root</code> (UD3).</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#cuentas-especiales" data-ref-title="1.2 Cuentas especiales" -->
+
+## Cuentas especiales
+
+<div class="cols c4">
+<div class="card red center"><span class="ms big-icon">bolt</span><b><code>root</code></b> (Linux)<br>El superusuario, UID 0. Se salta todos los permisos.</div>
+<div class="card orange center"><span class="ms big-icon">admin_panel_settings</span><b>Administrador</b> (Windows)<br>Viene <b>deshabilitada</b>. Se usa una cuenta personal del grupo <i>Administradores</i>.</div>
+<div class="card grey center"><span class="ms big-icon">no_accounts</span><b>Invitado</b> (Windows)<br>Sin contraseña. Debe seguir <b>deshabilitada</b>.</div>
+<div class="card blue center"><span class="ms big-icon">settings_suggest</span><b>De servicio</b><br><code>apache</code>, <code>mysql</code>, <code>SYSTEM</code>... Las usan los programas. No deben iniciar sesión.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#13-el-principio-de-minimo-privilegio" data-ref-title="1.3 Mínimo privilegio" -->
+
+## 1.3 El principio de mínimo privilegio
+
+<div class="formula">Cada cuenta, <b>solo</b> los permisos que necesita para su trabajo. Ninguno más.</div>
+
+<p>Sara abre un adjunto con <b>ransomware</b>. El malware puede hacer todo lo que puede hacer <b>la cuenta de Sara</b>:</p>
+
+<div class="cols">
+<div class="card green"><h4><span class="ms">person</span> Sara con cuenta normal (solo lectura)</h4>
+<span class="ms big-icon">shield</span>
+El ransomware <b>no puede</b> cifrar las facturas. Se pierde, como mucho, su carpeta personal.
+</div>
+<div class="card red"><h4><span class="ms">admin_panel_settings</span> Sara como administradora</h4>
+<span class="ms big-icon">local_fire_department</span>
+Cifra las facturas, <b>desactiva el antivirus</b> y <b>borra las copias</b> del equipo.
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#13-el-principio-de-minimo-privilegio" data-ref-title="1.3 sudo y UAC" -->
+
+## Administrar solo cuando hace falta
+
+<div class="cols middle">
+<div>
+
+<div class="card blue"><h4><span class="ms">terminal</span> Linux: <code>sudo</code></h4>
+Quien administra está en el grupo <code>wheel</code> (AlmaLinux) o <code>sudo</code> (Debian, Ubuntu) y usa <code>sudo</code> para <b>cada orden</b>. Queda registrado.
+
+```text
+$ sudo -l -U sara
+User sara is not allowed to run sudo on pc-ana.
+```
+
+</div>
+
+<div class="callout warning">No desactives el UAC ni trabajes como <code>root</code>. Si una aplicación «solo va como administrador», el problema es de la aplicación.</div>
+
+</div>
+<div>
+<img class="fig photo" style="max-height: 380px;" src="img/capturas/uac.png" alt="Aviso del Control de cuentas de usuario de Windows">
+<p class="credit"><b>Windows: UAC.</b> Hasta un administrador trabaja sin privilegios y el sistema pide permiso al necesitarlos. «Editor comprobado» = programa <b>firmado</b>.</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#14-permisos-en-linux" data-ref-title="1.4 Permisos en Linux" -->
+
+## 1.4 Permisos en Linux: cómo se lee `ls -l`
+
+<img class="fig" style="max-height: 290px;" src="img/permisos_ls.svg" alt="Cómo se lee una línea de ls -l">
+
+| Permiso | En un fichero | En una carpeta | Valor |
+| :---: | :--- | :--- | :---: |
+| `r` | Leer el contenido | Ver qué hay dentro (`ls`) | **4** |
+| `w` | Modificarlo | Crear, borrar y renombrar dentro | **2** |
+| `x` | Ejecutarlo | Entrar (`cd`) y acceder a sus ficheros | **1** |
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#14-permisos-en-linux" data-ref-title="1.4 chmod" -->
+
+## Construye los permisos de `nominas.ods`
+
+<div class="demo" data-demo="chmod"></div>
+
+<div class="callout tip">Pulsa las letras para activar o quitar cada permiso. El número de cada fila es la <b>suma</b>: <code>r</code> 4 + <code>w</code> 2 + <code>x</code> 1. Prueba los valores típicos: ¿cuál es el bueno para unas nóminas?</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#14-permisos-en-linux" data-ref-title="1.4 Valores típicos" -->
+
+## Los valores que verás siempre
+
+<div class="cols middle">
+<div>
+
+| Número | Permisos | Uso típico |
+| :---: | :--- | :--- |
+| `755` | `rwxr-xr-x` | Programas, carpetas públicas |
+| `644` | `rw-r--r--` | Ficheros normales |
+| `770` | `rwxrwx---` | Carpeta de un departamento |
+| `600` | `rw-------` | Fichero privado (clave SSH) |
+| `777` | `rwxrwxrwx` | <span class="bad">❌ Nunca en un servidor</span> |
+
+</div>
+<div>
+
+```bash
+sudo mkdir -p /srv/facturas
+sudo chown root:contabilidad /srv/facturas
+sudo chmod 2770 /srv/facturas
+ls -ld /srv/facturas
+# drwxrws---. root contabilidad /srv/facturas
+```
+
+<div class="callout">El <b>2</b> de <code>2770</code> es el bit <b>setgid</b>: lo que se crea dentro es del grupo <code>contabilidad</code>. Lo que guarda Elena lo abre Pablo. Se ve como una <code>s</code>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#14-permisos-en-linux" data-ref-title="1.4 El problema de Sara" -->
+
+## El problema de Sara
+
+<div class="chain">
+<div><span class="ms">person</span><b>Propietario</b><br><code>root</code></div>
+<div><span class="ms">group</span><b>Grupo</b><br><code>contabilidad</code></div>
+<div><span class="ms">public</span><b>Resto</b><br>todos los demás</div>
+</div>
+
+<p>Solo hay <b>tres</b> casillas. Sara necesita <b>leer</b> las facturas, pero:</p>
+
+<div class="cols">
+<div class="card red"><h4><span class="ms">group_add</span> ¿La metemos en <code>contabilidad</code>?</h4>Podría <b>modificar</b> las facturas.</div>
+<div class="card red"><h4><span class="ms">public</span> ¿Damos lectura al «resto»?</h4>Las leería <b>cualquier usuario</b> del sistema.</div>
+</div>
+
+<div class="callout key">Ninguna de las dos sirve. Para esto existen las <b>ACL</b>.</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#15-listas-de-control-de-acceso-acl" data-ref-title="1.5 Listas de control de acceso" -->
+
+## 1.5 Listas de control de acceso (ACL)
+
+<img class="fig" style="max-height: 300px;" src="img/acl_gestoria.svg" alt="ACL de la carpeta de facturas">
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">list</span> Una lista pegada a cada fichero</h4>Entradas del tipo «este usuario o grupo puede hacer esto». <b>Tantas como haga falta.</b></div>
+<div class="card orange"><h4><span class="ms">block</span> Quien no aparece, no entra</h4>Se da acceso <b>solo</b> a quien está en la lista, cada uno con su nivel.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#15-listas-de-control-de-acceso-acl" data-ref-title="1.5 ACL en Linux" -->
+
+## ¿Quién entra en `/srv/facturas`?
+
+<div class="demo" data-demo="acl"></div>
+
+<div class="callout tip">Elige una persona y una acción. La línea resaltada es la <b>entrada que decide</b>. Quita la ACL de sara: ¿qué le pasa?</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#15-listas-de-control-de-acceso-acl" data-ref-title="1.5 setfacl y getfacl" -->
+
+## ACL en Linux: `setfacl` y `getfacl`
+
+<div class="cols middle">
+<div>
+
+```bash
+sudo setfacl -m u:sara:rx /srv/facturas
+getfacl /srv/facturas
+ls -ld /srv/facturas
+# drwxrws---+  ← el + avisa: hay ACL
+```
+
+</div>
+<div>
+
+| Orden | Qué hace |
+| :--- | :--- |
+| `setfacl -m u:sara:r f` | Añade o cambia una entrada |
+| `setfacl -m g:auditores:rx d` | Lo mismo, para un grupo |
+| `setfacl -x u:sara f` | Quita la entrada de sara |
+| `setfacl -d -m g:conta:rwx d` | ACL **por defecto**: la heredan los ficheros nuevos |
+| `setfacl -b f` | Borra todas las ACL |
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#15-listas-de-control-de-acceso-acl" data-ref-title="1.5 ACL en Windows" -->
+
+## En Windows, todos los permisos son ACL (NTFS)
+
+<div class="cols">
+<div>
+<img class="fig photo" style="max-height: 400px;" src="img/capturas/ntfs_sara.png" alt="Permisos NTFS de sara: solo lectura">
+<p class="credit">sara: lectura y ejecución</p>
+</div>
+<div>
+<img class="fig photo" style="max-height: 400px;" src="img/capturas/ntfs_contabilidad.png" alt="Permisos NTFS del grupo Contabilidad: modificar">
+<p class="credit">Contabilidad: también modificar y escribir</p>
+</div>
+</div>
+
+<p class="center small">Misma carpeta <code>C:\Gestoria\Facturas</code>. <i>Propiedades</i> → pestaña <b>Seguridad</b>.</p>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#15-listas-de-control-de-acceso-acl" data-ref-title="1.5 icacls" -->
+
+## Desde la línea de órdenes: `icacls`
+
+```bat
+icacls C:\Gestoria\Facturas /inheritance:r
+icacls C:\Gestoria\Facturas /grant "Administradores:(OI)(CI)F" "SYSTEM:(OI)(CI)F"
+icacls C:\Gestoria\Facturas /grant "Contabilidad:(OI)(CI)M" "sara:(OI)(CI)RX"
+```
+
+<div class="anatomy">
+<span class="blue"><code>sara</code><small>usuario o grupo</small></span>
+<span class="sep"><code>:</code></span>
+<span class="green"><code>(OI)(CI)</code><small>se hereda a ficheros y subcarpetas</small></span>
+<span class="orange"><code>RX</code><small>nivel de acceso</small></span>
+</div>
+
+<div class="cols c5">
+<div class="card red center"><b><code>F</code></b><br>Control total</div>
+<div class="card orange center"><b><code>M</code></b><br>Modificar</div>
+<div class="card blue center"><b><code>RX</code></b><br>Leer y ejecutar</div>
+<div class="card grey center"><b><code>(I)</code></b><br>Heredada</div>
+<div class="card grey center"><b><code>/inheritance:r</code></b><br>Empezar de cero</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#herencia-y-permisos-de-denegar" data-ref-title="1.5 Herencia y denegar" -->
+
+## Herencia, denegar y recursos compartidos
+
+<div class="cols c3">
+<div class="card green"><h4><span class="ms">account_tree</span> Herencia</h4>Ficheros y subcarpetas reciben los permisos de su carpeta. Basta con configurar la principal.</div>
+<div class="card orange"><h4><span class="ms">do_not_disturb_on</span> Denegar</h4>En Windows, <b>Denegar gana</b> a Permitir. Úsalo poco: casi siempre es mejor <b>no dar</b> el permiso.</div>
+<div class="card blue"><h4><span class="ms">lan</span> Compartir por la red</h4>Dos capas: permisos del <b>recurso compartido</b> y <b>NTFS</b>. Se aplica <b>la más restrictiva</b>.</div>
+</div>
+
+<div class="callout tip">Lo habitual: <i>Control total</i> a <i>Usuarios autenticados</i> en el recurso compartido, y el acceso real se ajusta con <b>NTFS</b>.</div>
+
+--
+
+## Pregunta rápida
+
+<div class="quiz">
+
+¿Quién puede leer y quién modificar? ¿Algún problema?
+
+```text
+-rw-r-----.  1 elena contabilidad  4521 nominas.ods
+-rwxrwxrwx.  1 root  root          1820 copia.sh
+drwx------.  2 pablo pablo           22 privado
+-rw-r--r--+  1 elena contabilidad   812 tarifas.pdf
+```
+
+</div>
+
+<div class="answer fragment"><b>nominas.ods</b>: elena modifica, el grupo lee, el resto nada. Bien. · <b>copia.sh</b>: <b>cualquiera</b> puede modificar un script de root: si root lo ejecuta, cualquiera ejecuta órdenes como root. Debe ser <code>700</code> o <code>755</code>. · <b>privado</b>: solo pablo. Bien. · <b>tarifas.pdf</b>: todos leen y el <code>+</code> dice que hay ACL: hay que mirar <code>getfacl</code>.</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#16-disenar-una-politica-de-control-de-acceso" data-ref-title="1.6 Matriz de acceso" -->
+
+## 1.6 Primero en papel: la matriz de acceso
+
+| Grupo \ Recurso | Facturas | Nóminas | Clientes | Plantillas |
+| :--- | :---: | :---: | :---: | :---: |
+| `contabilidad` | <span class="pill">Modificar</span> | <span class="pill">Modificar</span> | <span class="pill blue">Leer</span> | <span class="pill blue">Leer</span> |
+| `recepcion` | <span class="pill blue">Leer</span> | <span class="pill grey">—</span> | <span class="pill">Modificar</span> | <span class="pill blue">Leer</span> |
+| `direccion` | <span class="pill blue">Leer</span> | <span class="pill blue">Leer</span> | <span class="pill blue">Leer</span> | <span class="pill">Modificar</span> |
+| Administradores | <span class="pill red">Total</span> | <span class="pill red">Total</span> | <span class="pill red">Total</span> | <span class="pill red">Total</span> |
+
+<div class="steps">
+<div><b>1</b><b>Inventario</b>: qué carpetas hay y qué datos guardan (¿personales?).</div>
+<div><b>2</b><b>Grupos por función</b>, no por persona.</div>
+<div><b>3</b><b>Todo cerrado</b> por defecto: solo entra quien está en la matriz.</div>
+<div><b>4</b><b>Revisión</b>: quien se va, fuera de los grupos <b>ese mismo día</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.control_acceso.html#16-disenar-una-politica-de-control-de-acceso" data-ref-title="1.6 Diseñar una política" -->
+
+## Pregunta rápida
+
+<div class="quiz">
+
+Un profesor deja la academia. Tenía su cuenta en el grupo `profesorado`. ¿Qué haces con su cuenta?
+
+</div>
+
+<div class="answer fragment">Sacarlo de <code>profesorado</code> y <b>deshabilitar</b> la cuenta ese mismo día: <code>sudo usermod -L usuario</code> en Linux o <code>Disable-LocalUser</code> en Windows. <b>Mejor deshabilitar que borrar</b>: se conservan sus ficheros y el registro de lo que hizo.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="2 · Autenticación y acceso físico" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--orange-dark);">2</div>
+<h2>Autenticación y acceso físico al equipo</h2>
+<p class="lead">Demostrar que eres tú. Y que nadie se lo salte arrancando el equipo de otra forma.</p>
+<div class="chips"><span>Tres factores</span><span>Ataques a contraseñas</span><span>Longitud</span><span>Gestor de contraseñas</span><span>Política</span><span>MFA y TOTP</span><span>Llaves FIDO2</span><span>Windows Hello</span><span>Biometría</span><span>FAR y FRR</span><span>UEFI y arranque seguro</span><span>GRUB</span></div>
+<a class="notes-link" href="2.autenticacion.html" style="color: var(--orange-dark);"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#21-los-tres-factores" data-ref-title="2.1 Los tres factores" -->
+
+## 2.1 Los tres factores de autenticación
+
+<img class="fig" style="max-height: 280px;" src="img/factores.svg" alt="Los tres factores de autenticación">
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">psychology</span> Algo que sabes</h4>Contraseña, PIN.<br><span class="bad">Se adivina, se roba, se filtra.</span></div>
+<div class="card orange"><h4><span class="ms">smartphone</span> Algo que tienes</h4>Móvil, llave USB, tarjeta, DNIe.<br><span class="bad">Se pierde o te lo roban.</span></div>
+<div class="card green"><h4><span class="ms">fingerprint</span> Algo que eres</h4>Huella, cara, iris, venas.<br><span class="bad">No se puede cambiar si se copia.</span></div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#21-los-tres-factores" data-ref-title="2.1 MFA" -->
+
+## MFA: factores de tipo distinto
+
+<div class="cols">
+<div class="card red center"><span class="ms big-icon">close</span><b>Contraseña + PIN</b><br>Dos cosas que <b>sabes</b>. <b>No</b> es MFA.</div>
+<div class="card green center"><span class="ms big-icon">check</span><b>Contraseña + código del móvil</b><br>Algo que <b>sabes</b> + algo que <b>tienes</b>. <b>Sí</b> es MFA.</div>
+</div>
+
+<div class="big-nums" style="margin-top: 30px;">
+<div class="green"><b>&gt; 99 %</b>de los ataques automatizados contra cuentas los bloquea la MFA, según Microsoft</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#22-contrasenas" data-ref-title="2.2 Ataques a las contraseñas" -->
+
+## 2.2 Cómo se atacan las contraseñas
+
+| Ataque | Cómo funciona | Qué lo frena |
+| :--- | :--- | :--- |
+| <span class="ms">grid_on</span> **Fuerza bruta** | Probar todas las combinaciones | **Longitud**; bloqueo tras fallos |
+| <span class="ms">menu_book</span> **Diccionario** | `123456`, `qwerty`, nombres, fechas... | No usar palabras ni patrones |
+| <span class="ms">recycling</span> **Relleno de credenciales** | Probar en otras webs las contraseñas filtradas de una | **No repetir**; MFA |
+| <span class="ms">phishing</span> ***Phishing*** | Que la escribas en una web falsa | Formación; MFA con llave |
+| <span class="ms">content_copy</span> **Robo del hash** | Copiar `/etc/shadow` o la SAM y probar sin límite | Contraseña larga; hash lento |
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#que-hace-buena-una-contrasena" data-ref-title="2.2 Qué hace buena una contraseña" -->
+
+## Lo que más cuenta es la longitud
+
+<div class="bars mid">
+<div class="bar-row"><span>8 minúsculas</span><div class="bar red" style="width: 6%;">21 s</div></div>
+<div class="bar-row"><span>8 del teclado</span><div class="bar orange" style="width: 26%;">8 días</div></div>
+<div class="bar-row"><span>5 palabras al azar</span><div class="bar green" style="width: 52%;">90 años</div></div>
+<div class="bar-row"><span>12 del teclado</span><div class="bar green" style="width: 100%;">1,7 millones de años</div></div>
+</div>
+
+<p class="small muted">Atacante con una tarjeta gráfica: 10.000 millones de intentos por segundo contra un hash rápido. Barras en escala logarítmica.</p>
+
+<div class="cols">
+<div class="callout tip" style="margin-top: 0;"><code>grapa-caballo-nube-tambor-lunes</code> se recuerda mejor que <code>Xk#9mP!q</code> y es mucho más difícil de romper. Las palabras, <b>al azar</b>.</div>
+<div class="callout warning" style="margin-top: 0;"><code>Gir@sol2024!</code> cumple todas las reglas... y está en los diccionarios de ataque: <code>a→@</code>, año y exclamación al final.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#que-hace-buena-una-contrasena" data-ref-title="2.2 Qué hace buena una contraseña" -->
+
+## ¿Cuánto aguanta una contraseña?
+
+<div class="demo" data-demo="password"></div>
+
+<div class="callout tip">Prueba los ejemplos. ¿Qué gana más tiempo: añadir un símbolo o añadir cuatro caracteres? Compara <code>Xk#9mP!q</code> con <code>Xk#9mP!qZ2$w</code>.</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#que-hace-buena-una-contrasena" data-ref-title="2.2 Gestores de contraseñas" -->
+
+## La solución práctica: un gestor de contraseñas
+
+<div class="cols middle">
+<div>
+
+<div class="chain">
+<div class="orange"><span class="ms">key</span><b>Una</b> contraseña maestra<br>larga + MFA</div>
+<div class="arrow">→</div>
+<div class="green"><span class="ms">lock</span><b>Bóveda cifrada</b><br>Bitwarden, KeePassXC, el navegador</div>
+<div class="arrow">→</div>
+<div><span class="ms">password</span>Una contraseña <b>larga y distinta</b> para cada sitio</div>
+</div>
+
+</div>
+</div>
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">recycling</span> ¿Por qué distinta?</h4>Si una web se filtra, prueban esa contraseña en tu correo, tu banco... (<b>relleno de credenciales</b>).</div>
+<div class="card orange"><h4><span class="ms">travel_explore</span> ¿Ya me la han robado?</h4><b>Have I Been Pwned</b> dice si tu correo aparece en una filtración. Si sale, cámbiala allí <b>y</b> donde la repitieras.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#la-politica-de-contrasenas" data-ref-title="2.2 La política de contraseñas" -->
+
+## La política de contraseñas
+
+<div class="cols middle wide-left">
+<div>
+
+| Elemento | Recomendación actual |
+| :--- | :--- |
+| **Longitud mínima** | 12 o más (15 si es el único factor) |
+| **Complejidad** | Menos que la longitud. Mejor: comprobar contra **listas de filtradas** |
+| **Historial** | 5 o más |
+| **Caducidad** | Solo si hay sospecha de robo |
+| **Bloqueo** | 5-10 fallos, 10-15 minutos |
+
+</div>
+<div>
+
+<div class="callout warning" style="margin-top: 0;">Obligar a cambiarla cada 90 días lleva a <code>Verano2026!</code>, <code>Otoño2026!</code>...</div>
+
+<div class="callout">El <b>NIST</b> (SP 800-63B, 2025): contraseñas <b>largas</b>, <b>sin</b> reglas de composición, <b>sin</b> caducidad periódica y comprobadas contra listas de filtradas. Muchas empresas siguen con la política antigua: conoce las dos.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#la-politica-de-contrasenas" data-ref-title="2.2 La política en Linux" -->
+
+## La política en Linux: PAM
+
+<div class="cols">
+<div>
+
+<div class="card blue"><h4><span class="ms">rule</span> <code>pam_pwquality</code>: calidad</h4>
+
+```ini
+# /etc/security/pwquality.conf
+minlen = 12
+dictcheck = 1
+usercheck = 1
+```
+
+</div>
+
+<div class="card orange" style="margin-top: 14px;"><h4><span class="ms">lock_clock</span> <code>pam_faillock</code>: bloqueo</h4>
+
+```ini
+# sudo authselect enable-feature with-faillock
+# /etc/security/faillock.conf
+deny = 5
+unlock_time = 600
+```
+
+</div>
+
+</div>
+<div>
+
+```text
+$ echo 123456 | pwscore
+ La contraseña tiene menos de 8 caracteres
+$ echo girasol2024 | pwscore
+56
+$ echo Caballo-Grapa-Bateria-7 | pwscore
+100
+```
+
+| Orden | Para qué |
+| :--- | :--- |
+| `faillock --user sara` | Ver sus fallos |
+| `faillock --user sara --reset` | Desbloquearla |
+| `chage -l sara` | Ver la caducidad |
+| `lastb` | Inicios de sesión fallidos |
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#la-politica-de-contrasenas" data-ref-title="2.2 La política en Windows" -->
+
+## La política en Windows
+
+<div class="cols middle wide-left">
+<div>
+<img class="fig photo" style="max-height: 280px;" src="img/capturas/directiva_contrasenas.png" alt="Directiva de contraseñas en secpol.msc de un Windows 11 recién instalado">
+<p class="credit"><code>secpol.msc</code> en un Windows 11 Pro recién instalado: longitud mínima <b>0</b>, sin complejidad. Está todo por hacer.</p>
+</div>
+<div>
+
+```bat
+net accounts /minpwlen:12 /uniquepw:5
+net accounts /lockoutthreshold:5
+   /lockoutduration:10 /lockoutwindow:10
+net accounts
+```
+
+<div class="callout">En una empresa con <b>Active Directory</b>, la política se define una vez en una <b>GPO</b> y se aplica a todos los equipos.</div>
+
+</div>
+</div>
+
+--
+
+## Pregunta rápida
+
+<div class="quiz">
+
+La recepcionista de una clínica se queja: «Con la política anterior tenía que cambiar la contraseña **cada mes** y ya no me acordaba». ¿Qué cambias?
+
+</div>
+
+<div class="answer fragment">Longitud mínima <b>12</b>, historial <b>5</b>, <b>sin caducidad</b> periódica (se cambia si hay sospecha) y bloqueo de <b>5 intentos / 15 min</b>. Para ella: una <b>frase</b> de palabras al azar y Windows Hello (PIN o huella) para no escribirla a cada momento.<br><code>net accounts /minpwlen:12 /uniquepw:5 /maxpwage:unlimited</code></div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#codigos-temporales-totp" data-ref-title="2.3 Códigos temporales (TOTP)" -->
+
+## 2.3 Códigos temporales (TOTP)
+
+<img class="fig" style="max-height: 300px;" src="img/totp.svg" alt="Cómo funciona un código TOTP">
+
+<div class="cols c3">
+<div class="card green center"><span class="ms big-icon">qr_code_2</span>Al activarlo, móvil y servidor guardan el mismo <b>secreto</b> (el QR)</div>
+<div class="card blue center"><span class="ms big-icon">schedule</span>Cada <b>30 segundos</b>, los dos calculan un código con el secreto y la <b>hora</b></div>
+<div class="card orange center"><span class="ms big-icon">wifi_off</span>Funciona <b>sin conexión</b>: el móvil no habla con el servidor</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#codigos-temporales-totp" data-ref-title="2.3 El reloj importa" -->
+
+## El reloj importa
+
+<div class="demo" data-demo="totp"></div>
+
+<div class="callout tip">Son códigos <b>reales</b>, calculados como Google Authenticator. Desajusta el reloj del móvil: ¿a partir de cuántos segundos deja de funcionar? Es la primera causa de «el código no funciona».</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#comparativa-de-segundos-factores" data-ref-title="2.3 Comparativa de segundos factores" -->
+
+## ¿Qué segundo factor?
+
+<div class="cols c4">
+<div class="card red"><h4><span class="ms">sms</span> SMS</h4><p><span class="pill red">Baja</span></p>Mejor que nada. Se intercepta o piden un duplicado de tu SIM (<i>SIM swapping</i>).</div>
+<div class="card blue"><h4><span class="ms">pin</span> App TOTP</h4><p><span class="pill blue">Buena</span></p>Gratis, sin conexión. Un <i>phishing</i> elaborado te pide también el código.</div>
+<div class="card blue"><h4><span class="ms">notifications_active</span> Notificación</h4><p><span class="pill blue">Buena</span></p>Cómoda. Riesgo: aceptar sin mirar (<i>MFA fatigue</i>). Mejor si pide escribir un número.</div>
+<div class="card green"><h4><span class="ms">key</span> Llave FIDO2 / passkey</h4><p><span class="pill green">Muy buena</span></p>Comprueba el <b>dominio</b>: en una web falsa <b>no funciona</b>. La única resistente al <i>phishing</i>.</div>
+</div>
+
+<div class="cols middle" style="margin-top: 14px;">
+<div class="callout tip" style="margin-top: 0;">Guarda los <b>códigos de recuperación</b> al activar la MFA: si pierdes el móvil, son la única forma de volver a entrar.</div>
+<div>
+<img class="fig photo" style="max-height: 130px;" src="../UD3/img/foto_yubikey.jpg" alt="Llave de seguridad YubiKey">
+<p class="credit">YubiKey 5 NFC. Foto: FelixLadd, CC BY-SA 4.0</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#windows-hello" data-ref-title="2.3 Windows Hello" -->
+
+## Windows Hello: el PIN que no sirve en otro equipo
+
+<div class="cols middle">
+<div>
+<img class="fig photo" style="max-height: 360px;" src="img/capturas/windows_hello.png" alt="Opciones de inicio de sesión de Windows 11">
+</div>
+<div>
+
+<div class="chain">
+<div class="orange"><span class="ms">pin</span>PIN, cara o huella</div>
+<div class="arrow">→</div>
+<div><span class="ms">memory</span>Desbloquea una clave del <b>TPM</b> de <b>este</b> equipo</div>
+</div>
+
+<div class="callout key">Algo que <b>tienes</b> (el equipo) + algo que <b>sabes</b> o <b>eres</b>. Un PIN de Windows Hello robado no sirve desde otro ordenador; una contraseña, sí.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#24-biometria" data-ref-title="2.4 Biometría" -->
+
+## 2.4 Biometría: cómo funciona
+
+<img class="fig" style="max-height: 290px;" src="img/biometria.svg" alt="Fases de un sistema biométrico: registro y verificación">
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">how_to_reg</span> 1. Registro</h4>El sensor lee el rasgo varias veces y guarda una <b>plantilla</b>: los puntos característicos, <b>no la imagen</b>.</div>
+<div class="card orange"><h4><span class="ms">compare</span> 2. Verificación</h4>Se vuelve a leer y se compara. <b>Nunca coinciden al 100 %</b>: acepta si se parecen <b>lo suficiente</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#errores-falsos-aceptados-y-falsos-rechazados" data-ref-title="2.4 FAR y FRR" -->
+
+## ¿Cuánto parecido exigir?
+
+<div class="demo" data-demo="biometria"></div>
+
+<div class="callout tip">Mueve el umbral. Al exigir más, entran menos impostores (<b>FAR</b>) pero te rechaza más a ti (<b>FRR</b>). Un banco busca FAR casi cero; un móvil, que no moleste.</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#tipos" data-ref-title="2.4 Tipos de biometría" -->
+
+## Tipos de biometría
+
+<div class="cols middle wide-left">
+<div>
+
+| Técnica | Precisión | Comentario |
+| :--- | :---: | :--- |
+| <span class="ms">fingerprint</span> **Huella** | Media-alta | Barata. Falla con dedos húmedos o cortes |
+| <span class="ms">face</span> **Cara** | Media-alta | Con cámara normal, se engaña con una foto; con infrarrojos, no |
+| <span class="ms">visibility</span> **Iris** | Muy alta | Cara; hay que acercar el ojo |
+| <span class="ms">back_hand</span> **Venas** | Muy alta | Infrarrojos bajo la piel: casi imposible de copiar |
+| <span class="ms">record_voice_over</span> **Voz** | Baja | Se imita con grabaciones o IA |
+
+</div>
+<div>
+<img class="fig photo" style="max-height: 360px;" src="img/foto_venas_palma.jpg" alt="Lector de venas de la palma en Japón">
+<p class="credit">Lector de venas de la palma. Foto: TECHNO-INSPECTOR, CC BY-SA 4.0</p>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#ventajas-e-inconvenientes" data-ref-title="2.4 Ventajas e inconvenientes" -->
+
+## Biometría: ventajas e inconvenientes
+
+<div class="cols">
+<div class="card green"><h4><span class="ms">thumb_up</span> Ventajas</h4>
+
+- No se olvida ni se pierde
+- Demuestra que **la persona** está presente
+- Rápida y cómoda; no se presta
+
+</div>
+<div class="card red"><h4><span class="ms">thumb_down</span> Inconvenientes</h4>
+
+- **No se puede cambiar**: si copian tu huella, es para siempre
+- Falsos aceptados y rechazados
+- Algunos sensores se engañan con fotos o moldes
+- **Datos de categoría especial** (RGPD)
+
+</div>
+</div>
+
+<div class="cols">
+<div class="callout key">Mejor como <b>segundo factor</b> y con la plantilla <b>en el dispositivo</b>, no en un servidor. Así funcionan Windows Hello y los móviles.</div>
+<div class="callout warning">La <b>AEPD</b> (2023) limita mucho fichar con huella o cara en el trabajo: hay que justificar que no basta con una tarjeta o un PIN.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#25-acceso-fisico-cuando-el-atacante-tiene-el-equipo-delante" data-ref-title="2.5 Acceso físico" -->
+
+## 2.5 Quien tiene acceso físico, tiene el control
+
+<div class="cols c3">
+<div class="card red center"><span class="ms big-icon">edit_note</span><b>Editar el arranque</b><br>En GRUB, una tecla y entra como <code>root</code> sin contraseña.</div>
+<div class="card red center"><span class="ms big-icon">usb</span><b>Arrancar desde un USB</b><br>Un Linux en vivo lee el disco o borra la contraseña de Windows (<code>chntpw</code>).</div>
+<div class="card red center"><span class="ms big-icon">hard_drive</span><b>Sacar el disco</b><br>Y conectarlo a otro ordenador.</div>
+</div>
+
+<div class="callout key" style="margin-top: 30px;">La contraseña de Windows o de Linux solo protege el sistema <b>en marcha</b>. Si el disco no está <b>cifrado</b>, quien tiene el equipo delante lo lee todo.</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#la-cadena-de-arranque" data-ref-title="2.5 La cadena de arranque" -->
+
+## La cadena de arranque: un candado en cada eslabón
+
+<img class="fig" style="max-height: 330px;" src="img/arranque.svg" alt="Cadena de arranque y protecciones de cada eslabón">
+
+<div class="steps">
+<div><b>UEFI</b>Contraseña de administrador, orden de arranque, sin USB ni PXE.</div>
+<div><b>Arranque seguro</b>Solo cargadores <b>firmados</b>.</div>
+<div><b>GRUB</b>Contraseña para editar las entradas.</div>
+<div><b>Disco</b><b>Cifrado</b>: BitLocker o LUKS.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#uefi-el-firmware-de-la-placa-base" data-ref-title="2.5 UEFI" -->
+
+## UEFI: el firmware de la placa base
+
+<div class="cols middle">
+<div>
+<img class="fig photo" style="max-height: 340px;" src="img/capturas/uefi_boot_manager.png" alt="Gestor de arranque UEFI con opciones de disco y PXE">
+<p class="credit">Gestor de arranque UEFI: además del sistema (<code>shimx64.efi</code>), deja arrancar por red (PXE).</p>
+</div>
+<div>
+
+Se entra con <kbd>F2</kbd>, <kbd>Supr</kbd>, <kbd>F10</kbd> o <kbd>F12</kbd> al encender.
+
+- <span class="ms">password</span> **Contraseña de administrador** (*supervisor*)
+- <span class="ms">low_priority</span> **Primero el disco interno**; sin USB ni PXE si no se usan
+- <span class="ms">verified_user</span> **Arranque seguro** activado
+- <span class="ms">system_update</span> **Firmware actualizado**
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#arranque-seguro-secure-boot" data-ref-title="2.5 Arranque seguro" -->
+
+## Arranque seguro (*Secure Boot*)
+
+<div class="cols middle">
+<div>
+
+<div class="chain">
+<div class="green"><span class="ms">memory</span>UEFI</div>
+<div class="arrow">→</div>
+<div class="green"><span class="ms">verified</span><code>shim</code><br>firmado por Microsoft</div>
+<div class="arrow">→</div>
+<div class="green"><span class="ms">verified</span>GRUB y kernel<br>firmados</div>
+</div>
+
+Es la **firma digital** de la UD3 aplicada al arranque: frena los ***bootkits*** y los USB no firmados.
+
+```bash
+mokutil --sb-state        # Linux
+```
+```powershell
+Confirm-SecureBootUEFI    # Windows: True
+```
+
+</div>
+<div>
+<img class="fig photo" style="max-height: 280px;" src="img/capturas/uefi_arranque_seguro.png" alt="Configuración de arranque seguro desactivado en VirtualBox">
+<p class="credit">En esta máquina virtual está <i>Disabled</i>: en un equipo real, activado.</p>
+
+<div class="callout warning"><b>Arranque seguro no es cifrado</b>: muchos Linux en vivo están firmados y arrancan. Hacen falta las dos cosas.</div>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#grub-el-gestor-de-arranque-de-linux" data-ref-title="2.5 GRUB" -->
+
+## GRUB: una tecla y eres `root`
+
+<div class="cols c3">
+<div>
+<img class="fig photo" src="img/capturas/grub_menu.png" alt="Menú de GRUB de AlmaLinux 10">
+<p class="credit"><b>1.</b> Menú de GRUB: pulsa <kbd>e</kbd></p>
+</div>
+<div>
+<img class="fig photo" src="img/capturas/grub_editar.png" alt="Edición de una entrada de GRUB">
+<p class="credit"><b>2.</b> Añade <code>rd.break</code> a la línea <code>linux</code>: consola de root sin contraseña</p>
+</div>
+<div>
+<img class="fig photo" src="img/capturas/grub_contrasena.png" alt="GRUB pide usuario y contraseña">
+<p class="credit"><b>3.</b> Con contraseña, <kbd>e</kbd> pide usuario y contraseña</p>
+</div>
+</div>
+
+```bash
+sudo grub2-setpassword      # AlmaLinux: crea /boot/grub2/user.cfg
+```
+
+<p class="small">Las entradas normales siguen arrancando sin pedir nada. En Windows, con BitLocker, la recuperación (WinRE) pide la <b>clave de recuperación</b>.</p>
+
+--
+
+<!-- .slide: data-ref="2.autenticacion.html#cifrado-de-disco-y-proteccion-fisica" data-ref-title="2.5 Cifrado de disco y protección física" -->
+
+## Cada amenaza física, su medida
+
+| Amenaza | Medida |
+| :--- | :--- |
+| <span class="ms">usb</span> Arrancar desde un USB | Orden de arranque + contraseña de UEFI + arranque seguro |
+| <span class="ms">settings</span> Cambiar la configuración de la UEFI | Contraseña de administrador de la UEFI |
+| <span class="ms">edit_note</span> Editar el arranque de Linux | Contraseña de GRUB |
+| <span class="ms">hard_drive</span> Sacar el disco o robar el portátil | **Cifrado de disco** (BitLocker / LUKS), UD3 |
+| <span class="ms">desktop_windows</span> Sentarse en un equipo con la sesión abierta | Bloqueo automático y <kbd>Win</kbd> + <kbd>L</kbd> al levantarse |
+| <span class="ms">luggage</span> Llevarse el equipo | Candado Kensington, sala cerrada, inventario (UD2) |
+
+--
+
+## Pregunta rápida: el portátil del comercial
+
+<div class="quiz">
+
+Un comercial viaja con los datos de todos los clientes en su portátil (Windows 11 Pro).
+
+1. Se lo roban **apagado**. ¿Qué evita que lean los datos? ¿Sirve la contraseña de Windows?
+2. Se levanta en una cafetería y lo deja **encendido**. ¿Qué haces?
+3. ¿Qué autenticación le recomiendas para el **correo**?
+
+</div>
+
+<div class="answer fragment"><b>1.</b> <b>BitLocker</b> con TPM (mejor con PIN de arranque), con la clave de recuperación guardada fuera. La contraseña de Windows <b>no</b> protege los datos: se saca el disco o se arranca un USB. <b>2.</b> <kbd>Win</kbd> + <kbd>L</kbd>, bloqueo automático en pocos minutos y <b>bloqueo dinámico</b> con el móvil. <b>3.</b> <b>MFA</b>, a ser posible con notificación o llave de seguridad.</div>
+
+---
+
+<!-- .slide: data-section="Resumen" data-ref="index.html" data-ref-title="Apuntes de la unidad" -->
+
+## Resumen: permisos y autenticación
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">person</span> Cada uno, su cuenta</h4>Sin cuentas compartidas. Permisos a <b>grupos</b>.</div>
+<div class="card blue"><h4><span class="ms">remove_moderator</span> Mínimo privilegio</h4>Trabajar sin ser administrador. <code>sudo</code> y UAC.</div>
+<div class="card orange"><h4><span class="ms">folder_shared</span> ACL</h4>Cuando no bastan propietario, grupo y resto: <code>setfacl</code>, <code>icacls</code>. Primero, la <b>matriz</b>.</div>
+<div class="card orange"><h4><span class="ms">straighten</span> Contraseñas largas</h4>Distintas en cada sitio, con un <b>gestor</b>. Política con longitud y bloqueo.</div>
+<div class="card green"><h4><span class="ms">phonelink_lock</span> MFA siempre</h4>Mejor app o llave que SMS. Guarda los códigos de recuperación.</div>
+<div class="card red"><h4><span class="ms">hard_drive</span> Acceso físico</h4>UEFI, arranque seguro, GRUB... y sobre todo <b>cifrado de disco</b>.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Fin" data-background-gradient="linear-gradient(135deg, #43a047 0%, #2e7d32 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--green-dark);"><span class="ms" style="font-size: 1em; vertical-align: 0;">arrow_forward</span></div>
+<h2>Siguiente: malware y actualizaciones</h2>
+<p class="lead">Ya sabemos quién entra y qué puede hacer. Falta lo que entra sin permiso: el software malicioso, y cómo cerrarle la puerta actualizando e instalando solo software de confianza.</p>
+<a class="notes-link" href="malware_actualizaciones.slides.html" style="color: var(--green-dark);"><span class="ms">slideshow</span> Parte 2: malware y actualizaciones</a>
+<a class="notes-link" href="index.html" style="color: var(--green-dark);"><span class="ms">menu_book</span> Volver a los apuntes</a>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/slides.js"></script>
+<script src="js/seguridad_demos.js"></script>
+</body>
+</html>

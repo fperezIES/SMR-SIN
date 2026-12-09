@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" font-family="Roboto, Arial, sans-serif">
+  <style>
+    .lw { stroke:#ffffff; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .ti { font-weight:700; fill:#263238; }
+    .cap { fill:#546e7a; }
+    .mono { font-family:Roboto Mono, Menlo, monospace; }
+  </style>
+  <defs>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#43a047"/></marker>
+    <marker id="ao" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#ef6c00"/></marker>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#0288d1"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#e53935"/></marker>
+    <marker id="am" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#546e7a"/></marker>
+  </defs>
+  <rect width="860" height="420" fill="#ffffff"/>
+  <text x="430" y="34" text-anchor="middle" font-size="20" fill="#263238" font-weight="700">Acceso físico: saltar la contraseña del sistema</text>
+  <g transform="translate(110 222) scale(1.5)"><path d="M-24 24 v-6 c0 -14 10 -20 24 -20 c14 0 24 6 24 20 v6 z" fill="#263238"/><path d="M-17 4 c-4 -26 6 -34 17 -34 c11 0 21 8 17 34 z" fill="#263238"/><ellipse cx="0" cy="-8" rx="10.5" ry="12" fill="#ffccbc"/><path d="M-11 -11 h22 v4 a4 4 0 0 1 -4 4 h-3 a4 4 0 0 1 -4 -4 a4 4 0 0 1 -4 4 h-3 a4 4 0 0 1 -4 -4 z" fill="#263238"/><path d="M-5 2 q5 2 10 0" stroke="#263238" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="-6" y="12" width="12" height="8" rx="1.5" fill="#ef6c00"/></g>
+  <text x="110" y="290" text-anchor="middle" font-size="15" fill="#263238" font-weight="700">Acceso físico</text>
+  <text x="110" y="308" text-anchor="middle" font-size="12.5" fill="#546e7a">al equipo</text>
+  <g transform="translate(312 72)"><circle r="12" fill="#263238"/><g transform="translate(0 0) scale(0.632)"><rect x="-11" y="-8" width="22" height="16" rx="2" class="lw" stroke-width="2"/><path d="M-6 -3 l3.5 3 l-3.5 3 M0 4 h5" class="lw" stroke-width="2"/></g></g>
+  <text x="330" y="77" font-size="15" fill="#0288d1" font-weight="700">Linux</text>
+  <rect x="296" y="90" width="250" height="104" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+  <rect x="312" y="104" width="218" height="76" rx="6" fill="#263238"/>
+  <g fill="#ef5350"><circle cx="324" cy="115" r="3.5"/></g><g fill="#fdd835"><circle cx="336" cy="115" r="3.5"/></g><g fill="#66bb6a"><circle cx="348" cy="115" r="3.5"/></g>
+  <text x="421" y="144" text-anchor="middle" font-size="14" fill="#ffffff">GRUB · tecla e</text>
+  <text x="421" y="166" text-anchor="middle" font-size="12.5" fill="#80cbc4" class="mono">rd.break → passwd</text>
+  <g transform="translate(312 244)"><circle r="12" fill="#0288d1"/><g transform="translate(0 0) scale(0.632)"><g fill="#ffffff"><rect x="-10" y="-10" width="9.3" height="9.3"/><rect x="0.7" y="-10" width="9.3" height="9.3"/><rect x="-10" y="0.7" width="9.3" height="9.3"/><rect x="0.7" y="0.7" width="9.3" height="9.3"/></g></g></g>
+  <text x="330" y="249" font-size="15" fill="#0288d1" font-weight="700">Windows</text>
+  <rect x="296" y="262" width="250" height="104" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+  <g transform="translate(340 318) scale(0.95)"><rect x="-9" y="-36" width="18" height="16" rx="2" fill="#b0bec5"/><rect x="-5" y="-32" width="3.5" height="4" fill="#546e7a"/><rect x="1.5" y="-32" width="3.5" height="4" fill="#546e7a"/><rect x="-15" y="-22" width="30" height="52" rx="6" fill="#546e7a"/><circle cx="0" cy="20" r="3" fill="#69f0ae"/></g>
+  <text x="450" y="306" text-anchor="middle" font-size="14" fill="#263238" font-weight="700">Linux en vivo</text>
+  <text x="450" y="328" text-anchor="middle" font-size="12.5" fill="#546e7a" class="mono">chntpw → borra SAM</text>
+  <g stroke="#ef6c00" stroke-width="4" fill="none">
+    <path d="M160 206 L286 150" marker-end="url(#ao)"/><path d="M160 240 L286 304" marker-end="url(#ao)"/>
+    <path d="M546 150 L620 196" marker-end="url(#ao)"/><path d="M546 306 L620 262" marker-end="url(#ao)"/>
+  </g>
+  <rect x="628" y="172" width="218" height="112" rx="12" fill="#ffebee" stroke="#e53935" stroke-width="2"/>
+  <g transform="translate(737 172)"><circle r="20" fill="#e53935" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(1.053)"><path d="M-11 7 l-1.5 -14 l7 6 l5.5 -9 l5.5 9 l7 -6 l-1.5 14 z" fill="#ffffff"/><rect x="-11" y="9" width="22" height="3" rx="1" fill="#ffffff"/></g></g>
+  <text x="737" y="222" text-anchor="middle" font-size="18" fill="#c62828" font-weight="700">Administrador</text>
+  <text x="737" y="246" text-anchor="middle" font-size="13" fill="#c62828">sin saber la contraseña</text>
+  <g transform="translate(737 268)"><rect x="-30" y="-8" width="60" height="16" rx="8" fill="#c62828"/></g>
+  <text x="737" y="272" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700" class="mono">root</text>
+  <rect x="296" y="380" width="550" height="32" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <g transform="translate(314 396)"><circle r="11" fill="#43a047"/><g transform="translate(0 0) scale(0.579)"><path d="M0 -11 L9 -7 V0 C9 6 5 9.5 0 11.5 C-5 9.5 -9 6 -9 0 V-7 z" fill="#ffffff"/></g></g>
+  <text x="578" y="401" text-anchor="middle" font-size="14" fill="#2e7d32" font-weight="700">Defensa: contraseña de GRUB/UEFI · arranque seguro · cifrado de disco</text>
+</svg>

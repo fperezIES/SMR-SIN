@@ -1,0 +1,2042 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD4/2.autenticacion.html">
+      
+      
+        <link rel="prev" href="1.control_acceso.html">
+      
+      
+        <link rel="next" href="3.malware.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>2. Autenticación y acceso físico al equipo - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-autenticacion-y-acceso-fisico-al-equipo" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Autenticación y acceso físico al equipo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Dark Mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad Informática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación del módulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD1. Introducción
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción a la seguridad informática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Conceptos Fundamentales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. SGSI y Análisis de Riesgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Cumplimiento Legal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD2/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2. Seguridad pasiva
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD2. Seguridad pasiva
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Almacenamiento de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Almacenamiento redundante y en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Copias de seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Borrado seguro y recuperación de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD3/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3. Criptografía
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD3. Criptografía
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción a la criptografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/2.c_simetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Cifrado simétrico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/3.hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Funciones hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/4.c_asimetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Cifrado asimétrico y firma digital
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/5.PKI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Certificados digitales y PKI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/6.c_aplicaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. La criptografía en el día a día
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/7.c_cuantica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Criptografía y ordenadores cuánticos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD4. Seguridad activa
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD4. Seguridad activa
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.control_acceso.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Usuarios, permisos y listas de control de acceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Autenticación y acceso físico al equipo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="2.autenticacion.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Autenticación y acceso físico al equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#21-los-tres-factores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Los tres factores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-contrasenas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Contraseñas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-autenticacion-multifactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Autenticación multifactor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-biometria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Biometría
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-acceso-fisico-cuando-el-atacante-tiene-el-equipo-delante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Acceso físico: cuando el atacante tiene el equipo delante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.malware.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Software malicioso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.actualizaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Actualizaciones y software de confianza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.incidentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Actuar ante un incidente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2-autenticacion-y-acceso-fisico-al-equipo">2. Autenticación y acceso físico al equipo<a class="headerlink" href="#2-autenticacion-y-acceso-fisico-al-equipo" title="Permanent link">¶</a></h1>
+<h2 id="21-los-tres-factores">2.1. Los tres factores<a class="headerlink" href="#21-los-tres-factores" title="Permanent link">¶</a></h2>
+<p><strong>Autenticarse</strong> es demostrar que eres quien dices ser. Hay tres tipos de pruebas, llamadas <strong>factores</strong>:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/factores.svg" data-desc-position="bottom"><img alt="Los tres factores de autenticación" class="center" src="img/factores.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Cada factor tiene su punto débil: lo que sabes se puede adivinar o robar; lo que tienes, perder; lo que eres, no se puede cambiar</p>
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Factor</th>
+<th style="text-align: left;">Ejemplos</th>
+<th style="text-align: left;">Riesgo principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Algo que sabes</strong></td>
+<td style="text-align: left;">Contraseña, <abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr>, respuesta secreta</td>
+<td style="text-align: left;">Se adivina, se roba con <em>phishing</em> o se filtra</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Algo que tienes</strong></td>
+<td style="text-align: left;">Móvil con una app de códigos, llave <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> de seguridad, tarjeta, <abbr title="Documento Nacional de Identidad electrónico">DNIe</abbr></td>
+<td style="text-align: left;">Se pierde o te lo roban</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Algo que eres</strong></td>
+<td style="text-align: left;">Huella, cara, iris, voz, venas de la mano</td>
+<td style="text-align: left;">No se puede cambiar si se copia; falla a veces</td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>autenticación multifactor</strong> (<strong><abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr></strong>) combina factores <strong>de tipo distinto</strong>. Contraseña + <abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr> no es <abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr> (son dos cosas que sabes). Contraseña + código del móvil sí lo es.</p>
+<h2 id="22-contrasenas">2.2. Contraseñas<a class="headerlink" href="#22-contrasenas" title="Permanent link">¶</a></h2>
+<p>La contraseña sigue siendo el factor más usado, y el más atacado.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ataque</th>
+<th style="text-align: left;">Cómo funciona</th>
+<th style="text-align: left;">Qué lo frena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Fuerza bruta</strong></td>
+<td style="text-align: left;">Probar todas las combinaciones posibles</td>
+<td style="text-align: left;">Longitud; bloqueo tras varios fallos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Diccionario</strong></td>
+<td style="text-align: left;">Probar contraseñas habituales: <code>123456</code>, <code>qwerty</code>, nombres, fechas...</td>
+<td style="text-align: left;">No usar palabras ni patrones conocidos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Relleno de credenciales</strong> (<em>credential stuffing</em>)</td>
+<td style="text-align: left;">Probar en otros servicios las parejas usuario/contraseña filtradas de una web</td>
+<td style="text-align: left;"><strong>No repetir</strong> contraseñas; <abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em><strong>Phishing</strong></em></td>
+<td style="text-align: left;">Engañar a la víctima para que la escriba en una web falsa (apartado 3.3)</td>
+<td style="text-align: left;">Formación; <abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr>, mejor con llave física</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Robo del hash</strong></td>
+<td style="text-align: left;">Copiar <code>/etc/shadow</code> o la <abbr title="Security Account Manager: base de datos de usuarios locales de Windows">SAM</abbr> y probar contraseñas sin límite de intentos (UD3, 3.4)</td>
+<td style="text-align: left;">Contraseña larga; hash lento (yescrypt)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="que-hace-buena-una-contrasena">Qué hace buena una contraseña<a class="headerlink" href="#que-hace-buena-una-contrasena" title="Permanent link">¶</a></h3>
+<p>Lo que más cuenta es la <strong>longitud</strong>. Cada carácter extra multiplica el trabajo del atacante; cambiar una letra por un símbolo, mucho menos.</p>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo: contar combinaciones</p>
+<p>Un atacante con una tarjeta gráfica prueba unos <strong>10.000 millones</strong> de contraseñas por segundo (10<sup>10</sup>) contra un hash rápido, como el de Windows.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Contraseña</th>
+<th style="text-align: left;">Combinaciones</th>
+<th style="text-align: left;">Tiempo para probarlas todas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">8 caracteres, solo minúsculas</td>
+<td style="text-align: left;">26<sup>8</sup> ≈ 2·10<sup>11</sup></td>
+<td style="text-align: left;">21 segundos</td>
+</tr>
+<tr>
+<td style="text-align: left;">8 caracteres de los 95 del teclado</td>
+<td style="text-align: left;">95<sup>8</sup> ≈ 6,6·10<sup>15</sup></td>
+<td style="text-align: left;">8 días</td>
+</tr>
+<tr>
+<td style="text-align: left;">12 caracteres de los 95 del teclado</td>
+<td style="text-align: left;">95<sup>12</sup> ≈ 5,4·10<sup>23</sup></td>
+<td style="text-align: left;">1,7 millones de años</td>
+</tr>
+<tr>
+<td style="text-align: left;">5 palabras al azar de una lista de 7.776</td>
+<td style="text-align: left;">7.776<sup>5</sup> ≈ 2,8·10<sup>19</sup></td>
+<td style="text-align: left;">90 años</td>
+</tr>
+</tbody>
+</table>
+<p>Una frase como <code>grapa-caballo-nube-tambor-lunes</code> es más fácil de recordar que <code>Xk#9mP!q</code> y mucho más difícil de romper. Ojo: las palabras deben ser <strong>al azar</strong>, no una frase conocida.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Las contraseñas «ingeniosas» no lo son</p>
+<p><code>Gir@sol2024!</code> cumple todas las reglas de complejidad, pero los diccionarios de ataque ya incluyen esas sustituciones (<code>a</code>→<code>@</code>, <code>o</code>→<code>0</code>) y el año con exclamación al final. Las herramientas como John the Ripper las prueban en las primeras horas.</p>
+</div>
+<p>La solución práctica es un <strong>gestor de contraseñas</strong>: un programa que genera una contraseña larga y distinta para cada sitio y las guarda cifradas. Solo hay que recordar <strong>una</strong> contraseña maestra, que debe ser larga y llevar <abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr>. Ejemplos libres: <a href="https://bitwarden.com/">Bitwarden</a> y <a href="https://keepassxc.org/">KeePassXC</a>. Los navegadores también traen uno.</p>
+<div class="admonition tip">
+<p class="admonition-title">¿Me han robado ya la contraseña?</p>
+<p><a href="https://haveibeenpwned.com/">Have I Been Pwned</a> dice si tu correo aparece en alguna filtración conocida. Si aparece, cambia esa contraseña <strong>y</strong> la de cualquier otro sitio donde la repitieras.</p>
+</div>
+<h3 id="la-politica-de-contrasenas">La política de contraseñas<a class="headerlink" href="#la-politica-de-contrasenas" title="Permanent link">¶</a></h3>
+<p>Una <strong>política de contraseñas</strong> son las reglas que el sistema <strong>obliga</strong> a cumplir. Sin ella, cada persona elige lo que quiere, y muchas eligen <code>123456</code>. Sus elementos son:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Elemento</th>
+<th style="text-align: left;">Qué controla</th>
+<th style="text-align: left;">Recomendación actual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Longitud mínima</strong></td>
+<td style="text-align: left;">Número mínimo de caracteres</td>
+<td style="text-align: left;">12 o más; 15 si la contraseña es el único factor</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Complejidad</strong></td>
+<td style="text-align: left;">Mezclar mayúsculas, dígitos, símbolos</td>
+<td style="text-align: left;">Menos importante que la longitud. Mejor comprobar contra una <strong>lista de contraseñas filtradas</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Historial</strong></td>
+<td style="text-align: left;">Cuántas contraseñas anteriores no se pueden repetir</td>
+<td style="text-align: left;">5 o más</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vigencia máxima</strong></td>
+<td style="text-align: left;">Cada cuánto hay que cambiarla</td>
+<td style="text-align: left;">Solo cuando hay sospecha de robo. Obligar a cambiarla cada 90 días lleva a <code>Verano2026!</code>, <code>Otoño2026!</code>...</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bloqueo de cuenta</strong></td>
+<td style="text-align: left;">Cuántos fallos seguidos bloquean la cuenta y durante cuánto tiempo</td>
+<td style="text-align: left;">5-10 intentos, unos 10-15 minutos. Para la fuerza bruta sin dejar a nadie fuera durante días</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Las recomendaciones han cambiado</p>
+<p>Durante años se exigía complejidad y cambio cada 90 días. Hoy el <abbr title="National Institute of Standards and Technology (EE. UU.)">NIST</abbr> estadounidense (guía SP 800-63B, revisada en 2025) recomienda lo contrario: <strong>contraseñas largas</strong>, <strong>sin reglas de composición</strong> obligatorias, <strong>sin caducidad</strong> periódica y <strong>comprobar</strong> que no estén en listas de contraseñas filtradas. Muchas empresas siguen con la política antigua; conviene conocer las dos.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>AlmaLinux usa dos módulos de <strong><abbr title="Pluggable Authentication Modules: módulos de autenticación de Linux">PAM</abbr></strong> (<em>Pluggable Authentication Modules</em>, la pieza de Linux que gestiona la autenticación):</p>
+<ul>
+<li><strong><code>pam_pwquality</code></strong> comprueba la calidad de las contraseñas nuevas. Se configura en <code>/etc/security/pwquality.conf</code>.</li>
+<li><strong><code>pam_faillock</code></strong> bloquea la cuenta tras varios fallos. Se activa con <code>authselect</code> y se configura en <code>/etc/security/faillock.conf</code>.</li>
+</ul>
+<div class="language-ini highlight"><span class="filename">/etc/security/pwquality.conf</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">minlen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">12</span><span class="w">        </span><span class="c1"># al menos 12 caracteres</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">dictcheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span><span class="w">      </span><span class="c1"># rechaza palabras del diccionario</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">usercheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span><span class="w">      </span><span class="c1"># rechaza contraseñas que contienen el nombre de usuario</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><span class="filename">Activar el bloqueo por intentos fallidos</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>authselect<span class="w"> </span>enable-feature<span class="w"> </span>with-faillock
+</span></code></pre></div>
+<div class="language-ini highlight"><span class="filename">/etc/security/faillock.conf</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">deny</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5</span><span class="w">           </span><span class="c1"># se bloquea al quinto fallo seguido</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">unlock_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">600</span><span class="w">  </span><span class="c1"># durante 10 minutos</span>
+</span></code></pre></div>
+<p><code>pwscore</code> puntúa una contraseña con las reglas actuales, y <code>chage</code> muestra y cambia la caducidad de una cuenta:</p>
+<div class="language-text highlight"><span class="filename">Salidas reales en AlmaLinux 10 (reglas por defecto)</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ echo 123456 | pwscore
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Falló la comprobación de calidad de la contraseña:
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a> La contraseña tiene menos de 8 caracteres
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>$ echo girasol2024 | pwscore
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>56
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>$ echo Caballo-Grapa-Bateria-7 | pwscore
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>100
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>$ sudo chage -l alumno
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>Último cambio de contraseña                         : nov 03, 2026
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>La contraseña caduca                                : nunca
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>Número de días máximo entre cambio de contraseña    : 99999
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Orden</th>
+<th style="text-align: left;">Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sudo faillock --user sara</code></td>
+<td style="text-align: left;">Ver los intentos fallidos de sara</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sudo faillock --user sara --reset</code></td>
+<td style="text-align: left;">Desbloquear a sara</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sudo chage -M 365 sara</code></td>
+<td style="text-align: left;">Caducidad máxima de 365 días</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sudo passwd -l sara</code> / <code>-u</code></td>
+<td style="text-align: left;">Bloquear / desbloquear la cuenta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sudo lastb</code></td>
+<td style="text-align: left;">Últimos inicios de sesión fallidos</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>En un equipo que no está en un dominio, la política está en <strong>Directiva de seguridad local</strong> (<code>secpol.msc</code>) → <em>Directivas de cuenta</em>. Así viene un Windows 11 recién instalado:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/directiva_contrasenas.png" data-desc-position="bottom"><img alt="Directiva de contraseñas en secpol.msc" class="center" src="img/capturas/directiva_contrasenas.png" style="width: 100%;"></a></p>
+<figcaption>
+<p>Directiva de contraseñas de un Windows 11 Pro recién instalado: longitud mínima 0 y sin complejidad. Está todo por hacer</p>
+</figcaption>
+</figure>
+<p>La forma rápida es <code>net accounts</code>, en un símbolo del sistema como administrador:</p>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>net accounts /minpwlen:12 /uniquepw:5
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>net accounts /lockoutthreshold:5 /lockoutduration:10 /lockoutwindow:10
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>net accounts
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">net accounts antes de cambiar nada (salida real)</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Duración máx. de contraseña (días):               Ilimitado
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Longitud mínima de contraseña:                    0
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Duración del historial de contraseñas:            Ninguna
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Umbral de bloqueo:                                Nunca
+</span></code></pre></div>
+<p>En una empresa con <strong>Active Directory</strong>, la política se define una sola vez en una directiva de grupo (<strong><abbr title="Group Policy Object: directiva de grupo de Active Directory">GPO</abbr></strong>) y se aplica a todos los equipos del dominio.</p>
+</div>
+</div>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Elegir la política</p>
+<p>Una clínica dental con 6 ordenadores te pide una política de contraseñas para las cuentas de Windows. La recepcionista se queja de que con la política anterior «tenía que cambiarla cada mes y ya no se acordaba».</p>
+<ol>
+<li>Propón valores para longitud, historial, vigencia y bloqueo, y explica cada uno.</li>
+<li>¿Qué le recomiendas a la recepcionista para no olvidar la contraseña?</li>
+<li>Escribe las órdenes <code>net accounts</code> correspondientes.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<ol>
+<li>Una propuesta razonable:<ul>
+<li><strong>Longitud mínima 12</strong>: una frase de varias palabras es fácil de recordar y difícil de romper.</li>
+<li><strong>Historial 5</strong>: impide volver a la anterior en cuanto caduca.</li>
+<li><strong>Vigencia</strong>: sin caducidad periódica (o muy larga, 365 días); se cambia si hay sospecha de robo. Es lo que provocaba el problema.</li>
+<li><strong>Bloqueo</strong>: 5 intentos, 15 minutos. Frena a quien prueba contraseñas sin dejar a nadie sin trabajar todo el día.</li>
+</ul>
+</li>
+<li>Una <strong>frase de contraseña</strong> con palabras al azar y, para el resto de servicios, un <strong>gestor de contraseñas</strong>. Si la clínica usa Windows Hello, el <abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr> o la huella le evitan escribirla a cada momento (apartado 2.3).</li>
+<li><code>net accounts /minpwlen:12 /uniquepw:5 /maxpwage:unlimited</code> y <code>net accounts /lockoutthreshold:5 /lockoutduration:15 /lockoutwindow:15</code>.</li>
+</ol>
+</details>
+<h2 id="23-autenticacion-multifactor">2.3. Autenticación multifactor<a class="headerlink" href="#23-autenticacion-multifactor" title="Permanent link">¶</a></h2>
+<p>Con <abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr>, robar la contraseña ya no basta: el atacante necesita también el segundo factor. Según Microsoft, la <abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr> bloquea más del 99 % de los ataques automatizados contra cuentas.</p>
+<h3 id="codigos-temporales-totp">Códigos temporales (<abbr title="Time-based One-Time Password: código temporal de un solo uso">TOTP</abbr>)<a class="headerlink" href="#codigos-temporales-totp" title="Permanent link">¶</a></h3>
+<p>Es el segundo factor más común: una app del móvil (Google Authenticator, Microsoft Authenticator, Aegis, FreeOTP...) muestra un código de 6 cifras que cambia cada 30 segundos. Funciona <strong>sin conexión</strong>: el móvil y el servidor comparten un <strong>secreto</strong> (el código QR que escaneas al activarlo) y los dos calculan el código a partir de ese secreto y de la <strong>hora</strong>.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/totp.svg" data-desc-position="bottom"><img alt="Cómo funciona un código TOTP" class="center" src="img/totp.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Móvil y servidor hacen el mismo cálculo con el mismo secreto y la misma hora: si los códigos coinciden, el usuario tiene el móvil</p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">El reloj importa</p>
+<p>Si la hora del móvil o del servidor está desajustada más de un minuto, los códigos no coinciden. Es la primera causa de «el código no funciona».</p>
+</div>
+<h3 id="comparativa-de-segundos-factores">Comparativa de segundos factores<a class="headerlink" href="#comparativa-de-segundos-factores" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Método</th>
+<th style="text-align: center;">Seguridad</th>
+<th style="text-align: left;">Comentario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>SMS</strong> con código</td>
+<td style="text-align: center;">⚠️ Baja</td>
+<td style="text-align: left;">Mejor que nada, pero el SMS se puede interceptar o el atacante puede pedir un duplicado de tu <abbr title="Subscriber Identity Module: tarjeta que identifica una línea de móvil">SIM</abbr> (<em><abbr title="Subscriber Identity Module: tarjeta que identifica una línea de móvil">SIM</abbr> swapping</em>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>App <abbr title="Time-based One-Time Password: código temporal de un solo uso">TOTP</abbr></strong></td>
+<td style="text-align: center;">✅ Buena</td>
+<td style="text-align: left;">Gratis y sin conexión. Un <em>phishing</em> elaborado puede pedirte también el código y usarlo al momento</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Notificación</strong> en el móvil (<em>push</em>)</td>
+<td style="text-align: center;">✅ Buena</td>
+<td style="text-align: left;">Cómoda. Riesgo: aceptar sin mirar cuando el atacante manda notificaciones una y otra vez (<em><abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr> fatigue</em>). Las buenas apps piden escribir un número</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Llave de seguridad</strong> (<abbr title="Estándar de autenticación con llaves de seguridad y llaves de acceso (passkeys)">FIDO2</abbr>) y <strong>llaves de acceso</strong> (<em>passkeys</em>)</td>
+<td style="text-align: center;">✅✅ Muy buena</td>
+<td style="text-align: left;">La llave comprueba el <strong>dominio</strong> de la web: en una web falsa no funciona. Es la única resistente al <em>phishing</em></td>
+</tr>
+</tbody>
+</table>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../UD3/img/foto_yubikey.jpg" data-desc-position="bottom"><img alt="Llave de seguridad USB" class="center" src="../UD3/img/foto_yubikey.jpg" style="width: 30%;"></a></p>
+<figcaption>
+<p>Llave de seguridad YubiKey con <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> y <abbr title="Near Field Communication: comunicación inalámbrica a pocos centímetros">NFC</abbr>. Foto: FelixLadd (<a href="https://commons.wikimedia.org/wiki/File:YubiKey_5_NFC.png">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Códigos de recuperación</p>
+<p>Al activar la <abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr>, los servicios dan unos <strong>códigos de recuperación</strong> de un solo uso. Guárdalos (impresos o en el gestor de contraseñas): si pierdes el móvil, son la única forma de volver a entrar.</p>
+</div>
+<h3 id="windows-hello">Windows Hello<a class="headerlink" href="#windows-hello" title="Permanent link">¶</a></h3>
+<p>En Windows 11, <strong>Windows Hello</strong> permite iniciar sesión con un <strong><abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr></strong>, la <strong>cara</strong> o la <strong>huella</strong>. Aunque parezca un factor único, el <abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr> o la biometría solo desbloquean una clave guardada en el chip <strong><abbr title="Trusted Platform Module: chip de seguridad de la placa base">TPM</abbr></strong> (<em>Trusted Platform Module</em>) de <strong>ese</strong> equipo. Es decir: «algo que tienes» (el equipo) + «algo que sabes o eres». Por eso un <abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr> de Windows Hello robado no sirve desde otro ordenador, mientras que una contraseña sí.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/windows_hello.png" data-desc-position="bottom"><img alt="Opciones de inicio de sesión de Windows 11" class="center" src="img/capturas/windows_hello.png" style="width: 90%;"></a></p>
+<figcaption>
+<p><em>Configuración</em> → <em>Cuentas</em> → <em>Opciones de inicio de sesión</em>. La cara y la huella aparecen como no disponibles porque esta máquina virtual no tiene cámara ni lector</p>
+</figcaption>
+</figure>
+<h2 id="24-biometria">2.4. Biometría<a class="headerlink" href="#24-biometria" title="Permanent link">¶</a></h2>
+<p>Un <strong>sistema biométrico</strong> reconoce a una persona por un rasgo físico (huella, cara, iris, venas, voz) o de comportamiento (forma de teclear, firma). Funciona en dos fases:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/biometria.svg" data-desc-position="bottom"><img alt="Fases de un sistema biométrico" class="center" src="img/biometria.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>El sistema no guarda la foto ni la huella, sino una <strong>plantilla</strong>: una lista de puntos característicos</p>
+</figcaption>
+</figure>
+<ol>
+<li><strong>Registro</strong>: el sensor lee el rasgo varias veces y el sistema guarda una <strong>plantilla</strong> (los puntos característicos, no la imagen).</li>
+<li><strong>Verificación</strong>: en cada acceso se vuelve a leer el rasgo, se extrae la plantilla y se compara con la guardada. Nunca coinciden al 100 %: el sistema acepta si se parecen <strong>lo suficiente</strong>.</li>
+</ol>
+<h3 id="errores-falsos-aceptados-y-falsos-rechazados">Errores: falsos aceptados y falsos rechazados<a class="headerlink" href="#errores-falsos-aceptados-y-falsos-rechazados" title="Permanent link">¶</a></h3>
+<p>Como la comparación es por parecido, el sistema puede equivocarse de dos formas:</p>
+<ul>
+<li><strong><abbr title="False Acceptance Rate: tasa de falsa aceptación de un sistema biométrico">FAR</abbr></strong> (<em>False Acceptance Rate</em>, tasa de falsa aceptación): deja entrar a quien <strong>no</strong> es. Es un fallo de <strong>seguridad</strong>.</li>
+<li><strong><abbr title="False Rejection Rate: tasa de falso rechazo de un sistema biométrico">FRR</abbr></strong> (<em>False Rejection Rate</em>, tasa de falso rechazo): no deja entrar a quien <strong>sí</strong> es. Es un fallo de <strong>comodidad</strong>.</li>
+</ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/far_frr.svg" data-desc-position="bottom"><img alt="Relación entre FAR y FRR" class="center" src="img/far_frr.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Exigir más parecido reduce los falsos aceptados, pero rechaza más veces al usuario legítimo. El punto donde se cruzan las dos curvas (<abbr title="Equal Error Rate: punto en que la tasa de falsa aceptación y la de falso rechazo son iguales">EER</abbr>) sirve para comparar sistemas</p>
+</figcaption>
+</figure>
+<p>Un banco ajusta el umbral para que el <abbr title="False Acceptance Rate: tasa de falsa aceptación de un sistema biométrico">FAR</abbr> sea casi cero, aunque a veces haya que repetir la huella. Un móvil busca un equilibrio para que no moleste.</p>
+<h3 id="tipos">Tipos<a class="headerlink" href="#tipos" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Técnica</th>
+<th style="text-align: left;">Dónde se ve</th>
+<th style="text-align: center;">Precisión</th>
+<th style="text-align: left;">Comentario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Huella dactilar</strong></td>
+<td style="text-align: left;">Portátiles, móviles, control horario</td>
+<td style="text-align: center;">Media-alta</td>
+<td style="text-align: left;">Barata. Falla con dedos húmedos, cortes o desgaste</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cara</strong></td>
+<td style="text-align: left;">Móviles, Windows Hello</td>
+<td style="text-align: center;">Media-alta</td>
+<td style="text-align: left;">Las de cámara normal se engañan con una foto; las de infrarrojos (Windows Hello, Face ID) miden profundidad</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Iris</strong></td>
+<td style="text-align: left;">Fronteras, <abbr title="Centro de Procesamiento de Datos">CPD</abbr> de alta seguridad</td>
+<td style="text-align: center;">Muy alta</td>
+<td style="text-align: left;">Caro; requiere acercar el ojo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Venas de la mano</strong></td>
+<td style="text-align: left;">Cajeros, hospitales, control de acceso</td>
+<td style="text-align: center;">Muy alta</td>
+<td style="text-align: left;">Lee las venas bajo la piel con infrarrojos: casi imposible de copiar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Voz</strong></td>
+<td style="text-align: left;">Banca telefónica</td>
+<td style="text-align: center;">Baja</td>
+<td style="text-align: left;">Se puede imitar con grabaciones o con IA</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/foto_venas_palma.jpg" data-desc-position="bottom"><img alt="Lector de venas de la palma" class="center" src="img/foto_venas_palma.jpg" style="width: 40%;"></a></p>
+<figcaption>
+<p>Lector de venas de la palma en Japón. Ilumina la mano con infrarrojos y reconoce el dibujo de las venas. Foto: TECHNO-INSPECTOR (<a href="https://commons.wikimedia.org/wiki/File:Medal_keeper_palm_vein_recognition_right_hand.jpg">Wikimedia Commons</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</figcaption>
+</figure>
+<h3 id="ventajas-e-inconvenientes">Ventajas e inconvenientes<a class="headerlink" href="#ventajas-e-inconvenientes" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ventajas</th>
+<th style="text-align: left;">Inconvenientes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">No se olvida ni se pierde</td>
+<td style="text-align: left;"><strong>No se puede cambiar</strong>: si alguien copia tu huella, la tienes comprometida para siempre</td>
+</tr>
+<tr>
+<td style="text-align: left;">No se presta: demuestra que <strong>la persona</strong> está presente</td>
+<td style="text-align: left;">Falsos rechazos y falsos aceptados</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rápida y cómoda</td>
+<td style="text-align: left;">Algunos sensores se engañan con fotos, moldes de silicona o voces sintéticas</td>
+</tr>
+<tr>
+<td style="text-align: left;">Difícil de compartir, a diferencia de una contraseña</td>
+<td style="text-align: left;">Son <strong>datos personales de categoría especial</strong> según el <abbr title="Reglamento General de Protección de Datos">RGPD</abbr> (UD1): solo se pueden usar con una base legal clara, y la persona debe tener una alternativa</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Mejor como segundo factor</p>
+<p>Por todo esto, la biometría funciona mejor <strong>combinada</strong> con otro factor (huella + tarjeta, cara + equipo con <abbr title="Trusted Platform Module: chip de seguridad de la placa base">TPM</abbr>) y guardando la plantilla <strong>en el propio dispositivo</strong>, no en un servidor central. Así funcionan Windows Hello y los móviles actuales.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Fichar con la huella en el trabajo</p>
+<p>En 2023 la Agencia Española de Protección de Datos publicó una guía que limita mucho el uso de la huella o la cara para el <strong>control horario</strong>: la empresa debe justificar que no hay una alternativa menos invasiva (una tarjeta, un <abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr>). No basta con que el empleado firme que está de acuerdo.</p>
+</div>
+<h2 id="25-acceso-fisico-cuando-el-atacante-tiene-el-equipo-delante">2.5. Acceso físico: cuando el atacante tiene el equipo delante<a class="headerlink" href="#25-acceso-fisico-cuando-el-atacante-tiene-el-equipo-delante" title="Permanent link">¶</a></h2>
+<p>Todo lo anterior protege el sistema <strong>cuando está en marcha</strong>. Pero quien tiene acceso físico al equipo puede arrancarlo de otra forma y saltarse las contraseñas:</p>
+<ul>
+<li><strong>Editar el arranque de Linux</strong> desde <abbr title="GRand Unified Bootloader: gestor de arranque habitual en Linux">GRUB</abbr> y entrar como <code>root</code> sin contraseña.</li>
+<li><strong>Arrancar desde un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr></strong> con otro sistema (un Linux en vivo) y leer el disco, copiar ficheros o borrar la contraseña de Windows con herramientas como <code>chntpw</code>.</li>
+<li><strong>Sacar el disco</strong> y conectarlo a otro ordenador.</li>
+</ul>
+<p>Por eso se dice que <strong>quien tiene acceso físico, tiene el control</strong>, salvo que el disco esté <strong>cifrado</strong>.</p>
+<h3 id="la-cadena-de-arranque">La cadena de arranque<a class="headerlink" href="#la-cadena-de-arranque" title="Permanent link">¶</a></h3>
+<p>Al encender el equipo se ejecutan varios programas, cada uno de los cuales carga el siguiente. Cada eslabón tiene su protección:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/arranque.svg" data-desc-position="bottom"><img alt="Cadena de arranque y protecciones" class="center" src="img/arranque.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Cada eslabón tiene su protección. La única que protege los datos aunque saquen el disco es el cifrado</p>
+</figcaption>
+</figure>
+<h3 id="uefi-el-firmware-de-la-placa-base"><abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr>: el firmware de la placa base<a class="headerlink" href="#uefi-el-firmware-de-la-placa-base" title="Permanent link">¶</a></h3>
+<p>La <strong><abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr></strong> (<em>Unified Extensible Firmware Interface</em>) es el programa de la placa base que arranca primero; sustituye a la antigua <strong><abbr title="Basic Input/Output System: firmware antiguo de la placa base, sustituido por UEFI">BIOS</abbr></strong>. Se entra en su configuración pulsando una tecla al encender (<span class="keys"><kbd class="key-f2">F2</kbd></span>, <span class="keys"><kbd class="key-delete">Del</kbd></span>, <span class="keys"><kbd class="key-f10">F10</kbd></span> o <span class="keys"><kbd class="key-f12">F12</kbd></span>, según el fabricante). Medidas:</p>
+<ul>
+<li><strong>Contraseña de administrador</strong> (<em>supervisor</em>) para que nadie cambie la configuración. Muchas placas permiten también una contraseña de <strong>arranque</strong>.</li>
+<li><strong>Orden de arranque</strong>: primero el disco interno. Quitar o desactivar el arranque desde <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> y por red (<strong><abbr title="Preboot Execution Environment: arranque de un equipo por la red">PXE</abbr></strong>) si no se usan.</li>
+<li><strong>Arranque seguro</strong> (<em>Secure Boot</em>) activado.</li>
+<li><strong>Firmware actualizado</strong>: también la <abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr> tiene vulnerabilidades (apartado 4).</li>
+</ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/uefi_boot_manager.png" data-desc-position="bottom"><img alt="Gestor de arranque UEFI" class="center" src="img/capturas/uefi_boot_manager.png" style="width: 100%;"></a></p>
+<figcaption>
+<p>Gestor de arranque <abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr> de una máquina virtual AlmaLinux. Además del sistema (<code>shimx64.efi</code>), permite arrancar por red (<abbr title="Preboot Execution Environment: arranque de un equipo por la red">PXE</abbr>). En un equipo real, aquí aparecería también cualquier <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> conectado</p>
+</figcaption>
+</figure>
+<h3 id="arranque-seguro-secure-boot">Arranque seguro (<em>Secure Boot</em>)<a class="headerlink" href="#arranque-seguro-secure-boot" title="Permanent link">¶</a></h3>
+<p>Con el <strong>arranque seguro</strong>, la <abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr> solo ejecuta cargadores de arranque <strong>firmados</strong> con una clave de confianza (la de Microsoft, normalmente). Es la firma digital de la UD3 aplicada al arranque: impide que un <em>bootkit</em> (malware que se instala en el arranque, antes que el antivirus) o un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> no firmado tomen el control.</p>
+<p>Windows 11 exige un equipo compatible con arranque seguro y <abbr title="Trusted Platform Module: chip de seguridad de la placa base">TPM</abbr> 2.0. Linux también arranca con él activado: las distribuciones usan un pequeño cargador firmado por Microsoft, el <strong>shim</strong> (<code>shimx64.efi</code> en la captura anterior), que a su vez comprueba la firma de <abbr title="GRand Unified Bootloader: gestor de arranque habitual en Linux">GRUB</abbr> y del <em>kernel</em>.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/uefi_arranque_seguro.png" data-desc-position="bottom"><img alt="Configuración de arranque seguro en UEFI" class="center" src="img/capturas/uefi_arranque_seguro.png" style="width: 100%;"></a></p>
+<figcaption>
+<p>Pantalla <em>Secure Boot Configuration</em> del firmware de una máquina virtual de VirtualBox. Aquí está desactivado (<em>Disabled</em>); en un equipo real debería estar activo</p>
+</figcaption>
+</figure>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>mokutil<span class="w"> </span>--sb-state<span class="w">      </span><span class="c1"># SecureBoot enabled / disabled</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">Confirm-SecureBootUEFI</span>  <span class="c"># True si está activo (como administrador)</span>
+</span></code></pre></div>
+<p>También aparece en <code>msinfo32</code> → <em>Estado de arranque seguro</em>.</p>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Arranque seguro no es cifrado</p>
+<p>El arranque seguro impide arrancar sistemas <strong>no firmados</strong>, pero muchos Linux en vivo están firmados y arrancan sin problema. Si alguien arranca uno y el disco no está cifrado, puede leerlo todo. Por eso hacen falta las dos cosas.</p>
+</div>
+<h3 id="grub-el-gestor-de-arranque-de-linux"><abbr title="GRand Unified Bootloader: gestor de arranque habitual en Linux">GRUB</abbr>: el gestor de arranque de Linux<a class="headerlink" href="#grub-el-gestor-de-arranque-de-linux" title="Permanent link">¶</a></h3>
+<p><strong><abbr title="GRand Unified Bootloader: gestor de arranque habitual en Linux">GRUB</abbr></strong> muestra el menú de arranque de Linux. Si no está protegido, basta con pulsar <span class="keys"><kbd class="key-e">E</kbd></span> sobre una entrada para editar los parámetros con los que arranca el <em>kernel</em>:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/grub_menu.png" data-desc-position="bottom"><img alt="Menú de GRUB" class="center" src="img/capturas/grub_menu.png" style="width: 80%;"></a></p>
+<figcaption>
+<p>Menú de <abbr title="GRand Unified Bootloader: gestor de arranque habitual en Linux">GRUB</abbr> de AlmaLinux 10. La última línea dice cómo editar una entrada: tecla <code>e</code></p>
+</figcaption>
+</figure>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/grub_editar.png" data-desc-position="bottom"><img alt="Edición de una entrada de GRUB" class="center" src="img/capturas/grub_editar.png" style="width: 80%;"></a></p>
+<figcaption>
+<p>Al pulsar <code>e</code>, se puede cambiar la línea <code>linux ...</code>. Añadiendo <code>rd.break</code> al final, el sistema se detiene antes de pedir contraseña y da una consola de <code>root</code></p>
+</figcaption>
+</figure>
+<p>Para evitarlo se pone <strong>contraseña a <abbr title="GRand Unified Bootloader: gestor de arranque habitual en Linux">GRUB</abbr></strong>. En AlmaLinux basta con una orden:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>grub2-setpassword<span class="w">      </span><span class="c1"># pide la contraseña y crea /boot/grub2/user.cfg</span>
+</span></code></pre></div>
+<p>Las entradas normales siguen arrancando sin pedir nada, pero para <strong>editarlas</strong> hay que identificarse:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/grub_contrasena.png" data-desc-position="bottom"><img alt="GRUB protegido con contraseña" class="center" src="img/capturas/grub_contrasena.png" style="width: 50%;"></a></p>
+<figcaption>
+<p>Con contraseña, la tecla <code>e</code> pide usuario (<code>root</code>) y contraseña antes de dejar editar</p>
+</figcaption>
+</figure>
+<p>En Windows, el equivalente es la <strong>recuperación de Windows</strong> (WinRE): con BitLocker activado, pide la <strong>clave de recuperación</strong> antes de dar acceso al disco.</p>
+<h3 id="cifrado-de-disco-y-proteccion-fisica">Cifrado de disco y protección física<a class="headerlink" href="#cifrado-de-disco-y-proteccion-fisica" title="Permanent link">¶</a></h3>
+<p>El <strong>cifrado de disco completo</strong> (BitLocker en Windows, <abbr title="Linux Unified Key Setup: cifrado de discos en Linux">LUKS</abbr> en Linux) es la única medida que protege los datos aunque saquen el disco o arranquen otro sistema. Lo vimos en la <a href="../UD3/2.c_simetrica.html">UD3, apartado 2.7</a>. Con el chip <abbr title="Trusted Platform Module: chip de seguridad de la placa base">TPM</abbr>, BitLocker comprueba además que la cadena de arranque no ha cambiado: si alguien manipula el arranque, pide la clave de recuperación.</p>
+<p>Y como en la <a href="../UD2/1.fisica_CPD.html">UD2</a>: servidores en un armario o sala cerrada con llave, portátiles con <strong>candado Kensington</strong> y bloqueo de pantalla automático (<span class="keys"><kbd class="key-windows">Win</kbd><span>+</span><kbd class="key-l">L</kbd></span> al levantarse).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Amenaza física</th>
+<th style="text-align: left;">Medida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Arrancar desde un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr></td>
+<td style="text-align: left;">Orden de arranque + contraseña de <abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr> + arranque seguro</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cambiar la configuración de la <abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr></td>
+<td style="text-align: left;">Contraseña de administrador de la <abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;">Editar el arranque de Linux</td>
+<td style="text-align: left;">Contraseña de <abbr title="GRand Unified Bootloader: gestor de arranque habitual en Linux">GRUB</abbr></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sacar el disco o robar el portátil</td>
+<td style="text-align: left;"><strong>Cifrado de disco</strong> (BitLocker / <abbr title="Linux Unified Key Setup: cifrado de discos en Linux">LUKS</abbr>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sentarse en un equipo con la sesión abierta</td>
+<td style="text-align: left;">Bloqueo de pantalla automático (<span class="keys"><kbd class="key-windows">Win</kbd><span>+</span><kbd class="key-l">L</kbd></span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Llevarse el equipo</td>
+<td style="text-align: left;">Candado, sala cerrada, inventario</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: El portátil del comercial</p>
+<p>Un comercial lleva en el portátil (Windows 11 Pro) los datos de todos los clientes. Viaja mucho y trabaja en cafeterías. Su jefe te pregunta:</p>
+<ol>
+<li>Si le roban el portátil apagado, ¿qué medida evita que lean los datos? ¿Sirve de algo la contraseña de Windows?</li>
+<li>Si se levanta un momento y deja el portátil encendido en la mesa, ¿qué puede pasar y cómo se evita?</li>
+<li>¿Qué configurarías en la <abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr>?</li>
+<li>¿Qué método de autenticación le recomiendas para Windows y para el correo?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2</summary>
+<ol>
+<li><strong>BitLocker</strong> con <abbr title="Trusted Platform Module: chip de seguridad de la placa base">TPM</abbr> (y, mejor, con <abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr> de arranque). La contraseña de Windows <strong>no protege</strong> los datos: basta con sacar el disco o arrancar desde un <abbr title="Universal Serial Bus: conector y bus de periféricos">USB</abbr> para leerlos. Hay que guardar la <strong>clave de recuperación</strong> fuera del portátil (en la cuenta de la empresa o impresa en un lugar seguro).</li>
+<li>Cualquiera puede usar la sesión abierta, copiar datos o enviar correos en su nombre. Se evita con <span class="keys"><kbd class="key-windows">Win</kbd><span>+</span><kbd class="key-l">L</kbd></span> al levantarse, bloqueo automático tras pocos minutos y el <strong>bloqueo dinámico</strong> de Windows (bloquea el equipo cuando el móvil emparejado por Bluetooth se aleja).</li>
+<li>Contraseña de administrador de la <abbr title="Unified Extensible Firmware Interface: firmware moderno de la placa base, sustituto de la BIOS">UEFI</abbr>, arranque seguro activado, arranque solo desde el disco interno y firmware actualizado.</li>
+<li><strong>Windows Hello</strong> (<abbr title="Personal Identification Number: número secreto de identificación">PIN</abbr> o huella, ligados al <abbr title="Trusted Platform Module: chip de seguridad de la placa base">TPM</abbr>) para el equipo, y <strong><abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr></strong> para el correo, a ser posible con app de notificaciones o llave de seguridad, que resiste mejor el <em>phishing</em> en redes públicas.</li>
+</ol>
+</details>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/empresas/blog/gestores-de-contrasenas-que-son-y-como-pueden-mejorar-la-seguridad-de-las-empresas">Gestores de contraseñas: qué son y cómo pueden mejorar la seguridad de las empresas</a>.</li>
+<li><abbr title="National Institute of Standards and Technology (EE. UU.)">NIST</abbr>. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">SP 800-63B: Authentication and Lifecycle Management</a> (en inglés): recomendaciones actuales sobre contraseñas y <abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr>.</li>
+<li>Microsoft. <a href="https://learn.microsoft.com/es-es/windows/security/identity-protection/hello-for-business/">Windows Hello para empresas</a>.</li>
+<li>Red Hat. <a href="https://access.redhat.com/solutions/62949">Configurar <code>pam_faillock</code></a> (en inglés).</li>
+<li><abbr title="Agencia Española de Protección de Datos">AEPD</abbr>. <a href="https://www.aepd.es/guias/guia-control-presencia-biometrico.pdf">Guía sobre tratamientos de control de presencia mediante sistemas biométricos</a> (2023).</li>
+<li><a href="https://2fa.directory/es/">2FA Directory</a>: qué servicios admiten cada tipo de segundo factor.</li>
+</ul>
+<!-- Glosario de siglas. Se añade automáticamente al final de cada página
+     (pymdownx.snippets, auto_append) y la extensión abbr muestra el
+     significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "search.highlight", "search.suggest", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../js/katex.js"></script>
+      
+        <script src="../UD2/js/raid_sim.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

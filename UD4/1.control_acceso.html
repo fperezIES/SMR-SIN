@@ -1,0 +1,1984 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD4/1.control_acceso.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="2.autenticacion.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>1. Usuarios, permisos y listas de control de acceso - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-usuarios-permisos-y-listas-de-control-de-acceso" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Usuarios, permisos y listas de control de acceso
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Dark Mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad Informática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación del módulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD1. Introducción
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción a la seguridad informática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Conceptos Fundamentales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. SGSI y Análisis de Riesgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Cumplimiento Legal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD2/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2. Seguridad pasiva
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD2. Seguridad pasiva
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Almacenamiento de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Almacenamiento redundante y en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Copias de seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2/6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Borrado seguro y recuperación de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD3/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3. Criptografía
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD3. Criptografía
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción a la criptografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/2.c_simetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Cifrado simétrico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/3.hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Funciones hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/4.c_asimetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Cifrado asimétrico y firma digital
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/5.PKI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Certificados digitales y PKI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/6.c_aplicaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. La criptografía en el día a día
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3/7.c_cuantica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Criptografía y ordenadores cuánticos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD4. Seguridad activa
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD4. Seguridad activa
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Usuarios, permisos y listas de control de acceso
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="1.control_acceso.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Usuarios, permisos y listas de control de acceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#11-quien-eres-y-que-puedes-hacer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Quién eres y qué puedes hacer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-usuarios-y-grupos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Usuarios y grupos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-el-principio-de-minimo-privilegio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. El principio de mínimo privilegio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-permisos-en-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Permisos en Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-listas-de-control-de-acceso-acl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. Listas de control de acceso (ACL)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-disenar-una-politica-de-control-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6. Diseñar una política de control de acceso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.autenticacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Autenticación y acceso físico al equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.malware.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Software malicioso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.actualizaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Actualizaciones y software de confianza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.incidentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Actuar ante un incidente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1-usuarios-permisos-y-listas-de-control-de-acceso">1. Usuarios, permisos y listas de control de acceso<a class="headerlink" href="#1-usuarios-permisos-y-listas-de-control-de-acceso" title="Permanent link">¶</a></h1>
+<h2 id="11-quien-eres-y-que-puedes-hacer">1.1. Quién eres y qué puedes hacer<a class="headerlink" href="#11-quien-eres-y-que-puedes-hacer" title="Permanent link">¶</a></h2>
+<p>Cada vez que alguien usa un equipo pasan tres cosas, en este orden:</p>
+<ol>
+<li><strong>Identificación</strong>: la persona dice quién es. Escribe su nombre de usuario o elige su cuenta en la pantalla de inicio.</li>
+<li><strong>Autenticación</strong>: demuestra que es quien dice ser. Normalmente, con una contraseña; mejor aún, con un segundo factor (apartado 2).</li>
+<li><strong>Autorización</strong>: el sistema decide <strong>qué puede hacer</strong> esa cuenta. Para eso consulta los <strong>permisos</strong> de cada fichero, carpeta o programa.</li>
+</ol>
+<p>Además, el sistema <strong>registra</strong> lo que pasa (inicios de sesión, fallos, cambios). Es la <strong>trazabilidad</strong> que vimos en la UD1: sin registro no se puede saber quién hizo qué.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/aaa.svg" data-desc-position="bottom"><img alt="Identificación, autenticación, autorización y registro" class="center" src="img/aaa.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>La autenticación responde a «¿eres tú?»; la autorización, a «¿puedes hacer esto?»</p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Error típico: confundir autenticación y autorización</p>
+<p>Que el sistema te deje <strong>entrar</strong> (autenticación) no significa que te deje <strong>hacerlo todo</strong> (autorización). Un becario que inicia sesión correctamente no debería poder abrir las nóminas. Este apartado trata de la autorización; el siguiente, de la autenticación.</p>
+</div>
+<p>Todo el control de acceso se apoya en una idea: <strong>cada persona tiene su propia cuenta</strong>. Si en una oficina todos usan el usuario <code>recepcion</code> con la misma contraseña, no se puede saber quién borró un fichero, ni quitarle el acceso a quien deja la empresa sin cambiárselo a todos.</p>
+<h2 id="12-usuarios-y-grupos">1.2. Usuarios y grupos<a class="headerlink" href="#12-usuarios-y-grupos" title="Permanent link">¶</a></h2>
+<p>Un <strong>usuario</strong> (o cuenta) representa a una persona o a un servicio. Un <strong>grupo</strong> reúne varias cuentas para darles permisos de golpe: en lugar de dar acceso a la carpeta de facturas a Elena, a Pablo y a quien llegue mañana, se lo damos al grupo <code>contabilidad</code> y metemos en él a quien lo necesite.</p>
+<div class="admonition tip">
+<p class="admonition-title">Regla de oro: permisos a grupos, no a personas</p>
+<p>Cuando alguien cambia de puesto, basta con cambiarlo de grupo. Si los permisos están dados persona a persona, hay que revisar carpeta por carpeta, y siempre se olvida alguna.</p>
+</div>
+<p>Usaremos un ejemplo durante todo el apartado: una <strong>gestoría</strong> pequeña con tres empleados.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Persona</th>
+<th style="text-align: left;">Puesto</th>
+<th style="text-align: left;">Grupo</th>
+<th style="text-align: left;">Necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Elena</td>
+<td style="text-align: left;">Contable</td>
+<td style="text-align: left;"><code>contabilidad</code></td>
+<td style="text-align: left;">Leer y modificar facturas</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pablo</td>
+<td style="text-align: left;">Contable</td>
+<td style="text-align: left;"><code>contabilidad</code></td>
+<td style="text-align: left;">Leer y modificar facturas</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sara</td>
+<td style="text-align: left;">Recepción</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Consultar facturas para atender a los clientes, sin cambiarlas</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><span class="filename">Crear el grupo y los usuarios</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>groupadd<span class="w"> </span>contabilidad
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>elena<span class="w">            </span><span class="c1"># -m crea su carpeta personal en /home</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>pablo
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>sara
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sudo<span class="w"> </span>passwd<span class="w"> </span>elena<span class="w">                </span><span class="c1"># le pone contraseña</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>contabilidad<span class="w"> </span>elena<span class="w">   </span><span class="c1"># -aG: añade al grupo sin quitarle los otros</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>contabilidad<span class="w"> </span>pablo
+</span></code></pre></div>
+<p>El comando <code>id</code> muestra a qué grupos pertenece cada cuenta:</p>
+<div class="language-text highlight"><span class="filename">Salida real en AlmaLinux 10</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>$ id elena
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uid=1003(elena) gid=1004(elena) groups=1004(elena),1003(contabilidad)
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>$ id sara
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>uid=1005(sara) gid=1006(sara) groups=1006(sara)
+</span></code></pre></div>
+<p>Cada usuario tiene un número (<strong><abbr title="User Identifier: número que identifica un usuario en Linux">UID</abbr></strong>) y cada grupo otro (<strong><abbr title="Group Identifier: número que identifica un grupo en Linux">GID</abbr></strong>). Las cuentas se guardan en <code>/etc/passwd</code> y los hashes de sus contraseñas, en <code>/etc/shadow</code>, que solo puede leer <code>root</code> (UD3, apartado 3.4).</p>
+</div>
+<div class="tabbed-block">
+<div class="language-powershell highlight"><span class="filename">PowerShell como administrador</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">New-LocalGroup</span> <span class="n">Contabilidad</span> <span class="n">-Description</span> <span class="s2">"Personal de contabilidad"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">New-LocalUser</span> <span class="n">elena</span>    <span class="c"># pide la contraseña</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">New-LocalUser</span> <span class="n">pablo</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">New-LocalUser</span> <span class="n">sara</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">Add-LocalGroupMember</span> <span class="n">Contabilidad</span> <span class="n">-Member</span> <span class="n">elena</span><span class="p">,</span> <span class="n">pablo</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">Add-LocalGroupMember</span> <span class="n">Usuarios</span> <span class="n">-Member</span> <span class="n">elena</span><span class="p">,</span> <span class="n">pablo</span><span class="p">,</span> <span class="n">sara</span>
+</span></code></pre></div>
+<p>También se puede hacer con la consola gráfica <strong>Usuarios y grupos locales</strong> (<code>lusrmgr.msc</code>) o con los comandos clásicos <code>net user</code> y <code>net localgroup</code>.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/usuarios_locales.png" data-desc-position="bottom"><img alt="Consola Usuarios y grupos locales" class="center" src="img/capturas/usuarios_locales.png" style="width: 90%;"></a></p>
+<figcaption>
+<p><code>lusrmgr.msc</code> en Windows 11 Pro. Las cuentas con una flecha hacia abajo (Administrador, Invitado...) están <strong>deshabilitadas</strong>: Windows las trae así por seguridad</p>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<h3 id="cuentas-especiales">Cuentas especiales<a class="headerlink" href="#cuentas-especiales" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Cuenta</th>
+<th style="text-align: left;">Sistema</th>
+<th style="text-align: left;">Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>root</code></td>
+<td style="text-align: left;">Linux</td>
+<td style="text-align: left;">El superusuario (<abbr title="User Identifier: número que identifica un usuario en Linux">UID</abbr> 0). Puede hacerlo todo: saltarse permisos, borrar el sistema...</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Administrador</strong></td>
+<td style="text-align: left;">Windows</td>
+<td style="text-align: left;">La cuenta de administrador integrada. Viene <strong>deshabilitada</strong>: se usa una cuenta personal que pertenece al grupo <em>Administradores</em>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Invitado</strong></td>
+<td style="text-align: left;">Windows</td>
+<td style="text-align: left;">Cuenta sin contraseña para visitas. Debe seguir deshabilitada.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cuentas de servicio</td>
+<td style="text-align: left;">Ambos</td>
+<td style="text-align: left;"><code>apache</code>, <code>mysql</code>, <code>SYSTEM</code>... Las usan los programas, no las personas. No deberían poder iniciar sesión.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-el-principio-de-minimo-privilegio">1.3. El principio de mínimo privilegio<a class="headerlink" href="#13-el-principio-de-minimo-privilegio" title="Permanent link">¶</a></h2>
+<p>El <strong>principio de mínimo privilegio</strong> dice que cada cuenta debe tener <strong>solo</strong> los permisos que necesita para su trabajo, y ninguno más. Así, si alguien se equivoca o si un atacante (o un malware) consigue usar esa cuenta, el daño queda limitado a lo que esa cuenta podía tocar.</p>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo: el mismo correo, dos resultados</p>
+<p>Sara abre un adjunto con <em>ransomware</em> (apartado 3). El programa malicioso hace todo lo que <strong>la cuenta de Sara</strong> puede hacer.</p>
+<ul>
+<li>Si Sara solo puede <strong>leer</strong> las facturas, el ransomware no puede cifrarlas. Se pierde, como mucho, lo que Sara tenga en su carpeta personal.</li>
+<li>Si Sara trabaja con una cuenta de <strong>administrador</strong>, el ransomware puede cifrar las facturas, desactivar el antivirus y borrar las copias de seguridad del equipo.</li>
+</ul>
+</div>
+<p>En la práctica, el mínimo privilegio se aplica así:</p>
+<ul>
+<li><strong>Trabajar con una cuenta normal</strong> y usar la de administrador solo cuando hace falta.</li>
+<li>En <strong>Linux</strong>, las personas que administran pertenecen al grupo <code>wheel</code> (AlmaLinux, Fedora) o <code>sudo</code> (Debian, Ubuntu) y usan <code>sudo</code> para cada orden que lo necesita. Cada uso queda registrado.</li>
+<li>En <strong>Windows</strong>, el <strong><abbr title="User Account Control: Control de cuentas de usuario de Windows">UAC</abbr></strong> (Control de cuentas de usuario) hace que incluso un administrador trabaje normalmente <strong>sin</strong> sus privilegios. Cuando un programa los necesita, aparece este aviso:</li>
+</ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/uac.png" data-desc-position="bottom"><img alt="Aviso del Control de cuentas de usuario" class="center" src="img/capturas/uac.png" style="width: 55%;"></a></p>
+<figcaption>
+<p>El <abbr title="User Account Control: Control de cuentas de usuario de Windows">UAC</abbr> pide confirmación antes de dar privilegios de administrador. «Editor comprobado» quiere decir que el programa está <strong>firmado</strong> (apartado 4.5)</p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">No desactives el <abbr title="User Account Control: Control de cuentas de usuario de Windows">UAC</abbr> ni uses <code>root</code> para todo</p>
+<p>Si una aplicación «solo funciona como administrador», el problema es de la aplicación. Desactivar el <abbr title="User Account Control: Control de cuentas de usuario de Windows">UAC</abbr> o trabajar siempre como <code>root</code> hace que cualquier error o malware tenga el control total del equipo.</p>
+</div>
+<div class="language-text highlight"><span class="filename">sudo en AlmaLinux: sara no puede administrar</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>$ sudo -l -U sara
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>User sara is not allowed to run sudo on pc-ana.
+</span></code></pre></div>
+<h2 id="14-permisos-en-linux">1.4. Permisos en Linux<a class="headerlink" href="#14-permisos-en-linux" title="Permanent link">¶</a></h2>
+<p>Cada fichero y carpeta de Linux tiene un <strong>propietario</strong>, un <strong>grupo</strong> y tres juegos de permisos: para el propietario, para el grupo y para el <strong>resto</strong> (<em>others</em>). Cada juego tiene tres permisos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Permiso</th>
+<th style="text-align: left;">En un fichero</th>
+<th style="text-align: left;">En una carpeta</th>
+<th style="text-align: center;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>r</code> (<em>read</em>)</td>
+<td style="text-align: left;">Leer el contenido</td>
+<td style="text-align: left;">Ver qué ficheros hay (<code>ls</code>)</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w</code> (<em>write</em>)</td>
+<td style="text-align: left;">Modificarlo</td>
+<td style="text-align: left;">Crear, borrar y renombrar ficheros dentro</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>x</code> (<em>execute</em>)</td>
+<td style="text-align: left;">Ejecutarlo como programa</td>
+<td style="text-align: left;">Entrar en ella (<code>cd</code>) y acceder a sus ficheros</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p><code>ls -l</code> los muestra al principio de cada línea:</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/permisos_ls.svg" data-desc-position="bottom"><img alt="Cómo se lee una línea de ls -l" class="center" src="img/permisos_ls.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>La carpeta de facturas: el propietario (<code>root</code>) y el grupo (<code>contabilidad</code>) pueden hacerlo todo; el resto, nada</p>
+</figcaption>
+</figure>
+<p>Los permisos se cambian con <code>chmod</code>, y el propietario y el grupo, con <code>chown</code>. En <code>chmod</code> se suelen escribir con números: se suman los valores de cada juego (<code>r</code>+<code>w</code>+<code>x</code> = 4+2+1 = 7).</p>
+<div class="language-bash highlight"><span class="filename">Preparar la carpeta de facturas</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/facturas
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:contabilidad<span class="w"> </span>/srv/facturas<span class="w">   </span><span class="c1"># propietario root, grupo contabilidad</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">2770</span><span class="w"> </span>/srv/facturas<span class="w">                </span><span class="c1"># rwx para propietario y grupo; nada para el resto</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/srv/facturas
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>drwxrws---. 2 root contabilidad 27 Nov  4 20:13 /srv/facturas
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Número</th>
+<th style="text-align: left;">Permisos</th>
+<th style="text-align: left;">Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>755</code></td>
+<td style="text-align: left;"><code>rwxr-xr-x</code></td>
+<td style="text-align: left;">Programas y carpetas públicas: todos leen, solo el propietario cambia</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>644</code></td>
+<td style="text-align: left;"><code>rw-r--r--</code></td>
+<td style="text-align: left;">Ficheros normales</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>770</code></td>
+<td style="text-align: left;"><code>rwxrwx---</code></td>
+<td style="text-align: left;">Carpeta de un departamento</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>700</code> / <code>600</code></td>
+<td style="text-align: left;"><code>rwx------</code> / <code>rw-------</code></td>
+<td style="text-align: left;">Carpeta o fichero privado (claves <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>, por ejemplo)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>777</code></td>
+<td style="text-align: left;"><code>rwxrwxrwx</code></td>
+<td style="text-align: left;">❌ Todo el mundo puede todo. Nunca en un servidor</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">El 2 de <code>2770</code>: el bit <em>setgid</em></p>
+<p>El primer dígito activa permisos especiales. El <strong>setgid</strong> (<code>2</code>) en una carpeta hace que todo lo que se cree dentro pertenezca al grupo de la carpeta (<code>contabilidad</code>) y no al grupo personal de quien lo crea. Así, lo que guarda Elena lo puede abrir Pablo. En <code>ls -l</code> se ve como una <code>s</code> en lugar de la <code>x</code> del grupo.</p>
+</div>
+<p>Con esto, Sara no puede ni mirar:</p>
+<div class="language-text highlight"><span class="filename">Salida real: sara intenta entrar</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>$ ls /srv/facturas
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ls: no se puede abrir el directorio '/srv/facturas': Permiso denegado
+</span></code></pre></div>
+<p>Pero Sara <strong>necesita leer</strong> las facturas. Con los permisos clásicos solo hay tres opciones (propietario, grupo, resto) y ninguna sirve: si la metemos en <code>contabilidad</code>, podría modificarlas; si damos lectura al «resto», las leería cualquier usuario del sistema. Para esto existen las <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr>.</p>
+<h2 id="15-listas-de-control-de-acceso-acl">1.5. Listas de control de acceso (<abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr>)<a class="headerlink" href="#15-listas-de-control-de-acceso-acl" title="Permanent link">¶</a></h2>
+<p>Una <strong>lista de control de acceso</strong> (<strong><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr></strong>, <em>Access Control List</em>) es una lista, pegada a cada fichero o carpeta, con <strong>entradas</strong> del tipo «este usuario o grupo puede hacer esto». Permite dar permisos a tantas personas y grupos como haga falta, cada uno con su nivel.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/acl_gestoria.svg" data-desc-position="bottom"><img alt="ACL de la carpeta de facturas" class="center" src="img/acl_gestoria.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>La <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> de la carpeta: cada entrada da a un usuario o grupo un nivel de acceso concreto. Quien no aparece, no entra</p>
+</figcaption>
+</figure>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><code>setfacl</code> añade entradas y <code>getfacl</code> las muestra:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>u:sara:rx<span class="w"> </span>/srv/facturas<span class="w">              </span><span class="c1"># sara puede entrar y listar</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>u:sara:r<span class="w">  </span>/srv/facturas/f2026-001.txt<span class="w"> </span><span class="c1"># y leer esta factura</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>getfacl<span class="w"> </span>/srv/facturas
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a># file: srv/facturas
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a># owner: root
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a># group: contabilidad
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a># flags: -s-
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>user::rwx
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>user:sara:r-x
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>group::rwx
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>mask::rwx
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>other::---
+</span></code></pre></div>
+<p>En <code>ls -l</code> aparece un <code>+</code> al final de los permisos para avisar de que hay <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr>: <code>drwxrws---+</code>. Ahora Sara lee, pero no puede modificar ni crear:</p>
+<div class="language-text highlight"><span class="filename">Salida real: sara con su ACL</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$ ls -l /srv/facturas
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>-rw-r--r--+ 1 elena contabilidad 8 Nov  4 20:13 f2026-001.txt
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>$ touch /srv/facturas/nueva.txt
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>touch: no se puede efectuar `touch' sobre '/srv/facturas/nueva.txt': Permiso denegado
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Orden</th>
+<th style="text-align: left;">Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>setfacl -m u:sara:r fichero</code></td>
+<td style="text-align: left;">Añade o cambia (<em>modify</em>) la entrada de un usuario</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>setfacl -m g:auditores:rx carpeta</code></td>
+<td style="text-align: left;">Lo mismo para un grupo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>setfacl -x u:sara fichero</code></td>
+<td style="text-align: left;">Quita la entrada de sara</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>setfacl -d -m g:contabilidad:rwx carpeta</code></td>
+<td style="text-align: left;"><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> <strong>por defecto</strong>: la heredan los ficheros nuevos de la carpeta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>setfacl -b fichero</code></td>
+<td style="text-align: left;">Borra todas las <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>En Windows, <strong>todos</strong> los permisos son <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr>: el sistema de ficheros <strong><abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr></strong> guarda una lista de entradas para cada fichero y carpeta. Se ven en <em>Propiedades</em> → pestaña <strong>Seguridad</strong>:</p>
+<div class="grid" markdown="">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/ntfs_sara.png" data-desc-position="bottom"><img alt="Permisos NTFS de sara" src="img/capturas/ntfs_sara.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/ntfs_contabilidad.png" data-desc-position="bottom"><img alt="Permisos NTFS del grupo Contabilidad" src="img/capturas/ntfs_contabilidad.png"></a></p>
+<figure>
+</figure></div>
+<figcaption>
+<p>La misma carpeta <code>C:\Gestoria\Facturas</code>. A la izquierda, sara: solo lectura. A la derecha, el grupo Contabilidad: también modificar y escribir</p>
+</figcaption>
+
+<p>Desde la línea de comandos se usa <code>icacls</code>:</p>
+<div class="language-bat highlight"><span class="filename">Símbolo del sistema como administrador</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>icacls C:\Gestoria\Facturas /inheritance:r
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>icacls C:\Gestoria\Facturas /grant <span class="s2">"Administradores:(OI)(CI)F"</span> <span class="s2">"SYSTEM:(OI)(CI)F"</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>icacls C:\Gestoria\Facturas /grant <span class="s2">"Contabilidad:(OI)(CI)M"</span> <span class="s2">"sara:(OI)(CI)RX"</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>icacls C:\Gestoria\Facturas
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>C:\Gestoria\Facturas PC-WIN11\sara:(OI)(CI)(RX)
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>                     PC-WIN11\Contabilidad:(OI)(CI)(M)
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>                     NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>                     BUILTIN\Administradores:(OI)(CI)(F)
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Código</th>
+<th style="text-align: left;">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>F</code></td>
+<td style="text-align: left;">Control total (<em>Full</em>): incluye cambiar los permisos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>M</code></td>
+<td style="text-align: left;">Modificar: leer, escribir y borrar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>RX</code></td>
+<td style="text-align: left;">Lectura y ejecución</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>R</code> / <code>W</code></td>
+<td style="text-align: left;">Solo lectura / solo escritura</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>(OI)(CI)</code></td>
+<td style="text-align: left;">Se hereda a los ficheros (<em>Object Inherit</em>) y subcarpetas (<em>Container Inherit</em>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>(I)</code></td>
+<td style="text-align: left;">Esta entrada es <strong>heredada</strong> de la carpeta superior</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/inheritance:r</code></td>
+<td style="text-align: left;">Quita los permisos heredados: la carpeta empieza de cero</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<h3 id="herencia-y-permisos-de-denegar">Herencia y permisos de denegar<a class="headerlink" href="#herencia-y-permisos-de-denegar" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Herencia</strong>: los ficheros y subcarpetas reciben los permisos de la carpeta que los contiene. Así basta con configurar la carpeta principal. En Windows se ve con <code>(I)</code> en <code>icacls</code>; en Linux, con las <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> por defecto (<code>setfacl -d</code>).</li>
+<li><strong>Denegar</strong>: Windows permite entradas de <strong>Denegar</strong>, que ganan a las de Permitir. Úsalas poco: si una persona está en tres grupos y uno deniega, no entrará aunque los otros dos permitan, y cuesta mucho averiguar por qué. Casi siempre es mejor <strong>no dar</strong> el permiso que denegarlo.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Permisos de recurso compartido y permisos <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr></p>
+<p>Cuando se comparte una carpeta por la red en Windows hay <strong>dos</strong> capas: los permisos del <strong>recurso compartido</strong> y los permisos <strong><abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr></strong>. Se aplica <strong>la más restrictiva</strong> de las dos. Lo habitual es dar <em>Control total</em> a <em>Usuarios autenticados</em> en el recurso compartido y ajustar el acceso real con <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr>.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Leer permisos</p>
+<p>Interpreta estas líneas de <code>ls -l</code> en un servidor Linux. Para cada una, di quién puede leer, quién puede modificar y si hay algún problema de seguridad.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>-rw-r-----.  1 elena contabilidad  4521 nov  4 nominas.ods
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>-rwxrwxrwx.  1 root  root          1820 nov  4 copia.sh
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>drwx------.  2 pablo pablo           22 nov  4 privado
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>-rw-r--r--+  1 elena contabilidad   812 nov  4 tarifas.pdf
+</span></code></pre></div>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<ul>
+<li><code>nominas.ods</code>: elena lee y modifica; el grupo <code>contabilidad</code> solo lee; el resto, nada. Correcto.</li>
+<li><code>copia.sh</code>: <strong>cualquier usuario</strong> puede modificar un script de <code>root</code>. Si <code>root</code> lo ejecuta (por ejemplo, desde una tarea programada), cualquiera podría meter órdenes que se ejecutarían como superusuario. Debería ser <code>700</code> o <code>755</code>.</li>
+<li><code>privado</code>: solo pablo puede entrar. Correcto para una carpeta personal.</li>
+<li><code>tarifas.pdf</code>: todos pueden leerlo y, además, el <code>+</code> indica que tiene <strong><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr></strong>. Hay que mirar <code>getfacl tarifas.pdf</code> para saber los permisos completos.</li>
+</ul>
+</details>
+<h2 id="16-disenar-una-politica-de-control-de-acceso">1.6. Diseñar una política de control de acceso<a class="headerlink" href="#16-disenar-una-politica-de-control-de-acceso" title="Permanent link">¶</a></h2>
+<p>Antes de tocar ningún permiso, se hace una <strong>matriz de acceso</strong>: una tabla con los <strong>recursos</strong> en las columnas, los <strong>grupos</strong> en las filas y el nivel de acceso en cada casilla. Es la política de seguridad basada en <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> <strong>por escrito</strong>; luego solo hay que trasladarla a <code>setfacl</code> o <code>icacls</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Grupo  Recurso</th>
+<th style="text-align: center;">Facturas</th>
+<th style="text-align: center;">Nóminas</th>
+<th style="text-align: center;">Clientes</th>
+<th style="text-align: center;">Plantillas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>contabilidad</code></td>
+<td style="text-align: center;">Modificar</td>
+<td style="text-align: center;">Modificar</td>
+<td style="text-align: center;">Leer</td>
+<td style="text-align: center;">Leer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>recepcion</code></td>
+<td style="text-align: center;">Leer</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">Modificar</td>
+<td style="text-align: center;">Leer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>direccion</code></td>
+<td style="text-align: center;">Leer</td>
+<td style="text-align: center;">Leer</td>
+<td style="text-align: center;">Leer</td>
+<td style="text-align: center;">Modificar</td>
+</tr>
+<tr>
+<td style="text-align: left;">Administradores</td>
+<td style="text-align: center;">Control total</td>
+<td style="text-align: center;">Control total</td>
+<td style="text-align: center;">Control total</td>
+<td style="text-align: center;">Control total</td>
+</tr>
+</tbody>
+</table>
+<p>Pasos para aplicarla:</p>
+<ol>
+<li><strong>Inventario</strong>: qué carpetas hay y qué información guardan. Las que tienen datos personales (nóminas, clientes) piden más cuidado, como vimos con el <abbr title="Reglamento General de Protección de Datos">RGPD</abbr> en la UD1.</li>
+<li><strong>Grupos por función</strong>, no por persona.</li>
+<li><strong>Todo cerrado por defecto</strong>: se quitan los permisos heredados y se da acceso solo a quien aparece en la matriz.</li>
+<li><strong>Revisión periódica</strong>: cuando alguien cambia de puesto o deja la empresa, se le quita de los grupos <strong>ese mismo día</strong> y se deshabilita su cuenta.</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2: Matriz de acceso</p>
+<p>Una academia tiene tres carpetas en su servidor: <code>Notas</code>, <code>Material</code> y <code>Matriculas</code>. Trabajan en ella profesorado, dos administrativos y una directora. El profesorado pone notas y sube material; los administrativos gestionan matrículas; la directora debe poder consultarlo todo, pero no cambia nada. El alumnado accede por la red para descargar el material.</p>
+<ol>
+<li>Escribe la matriz de acceso.</li>
+<li>¿Qué órdenes <code>setfacl</code> darías para <code>Material</code>?</li>
+<li>Un profesor deja la academia. ¿Qué haces?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2</summary>
+<ol>
+<li>
+<p>Una posible matriz:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Grupo</th>
+<th style="text-align: center;">Notas</th>
+<th style="text-align: center;">Material</th>
+<th style="text-align: center;">Matriculas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>profesorado</code></td>
+<td style="text-align: center;">Modificar</td>
+<td style="text-align: center;">Modificar</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>administracion</code></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">Leer</td>
+<td style="text-align: center;">Modificar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>direccion</code></td>
+<td style="text-align: center;">Leer</td>
+<td style="text-align: center;">Leer</td>
+<td style="text-align: center;">Leer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>alumnado</code></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">Leer</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Con la carpeta en <code>/srv/Material</code>, propietario <code>root</code> y permisos <code>770</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>g:profesorado:rwx,g:administracion:rx,g:direccion:rx,g:alumnado:rx<span class="w"> </span>/srv/Material
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span>g:profesorado:rwx,g:administracion:rx,g:direccion:rx,g:alumnado:rx<span class="w"> </span>/srv/Material
+</span></code></pre></div>
+<p>La segunda línea es la <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> por defecto, para que los ficheros nuevos la hereden.</p>
+</li>
+<li>
+<p>Sacarlo del grupo <code>profesorado</code> y <strong>deshabilitar</strong> su cuenta (<code>sudo usermod -L usuario</code> en Linux o <code>Disable-LocalUser</code> en Windows). Mejor deshabilitar que borrar: así se conservan sus ficheros y los registros de lo que hizo.</p>
+</li>
+</ol>
+</details>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li>Red Hat. <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-file-system-permissions_configuring-basic-system-settings">Gestión de permisos de ficheros y <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> en RHEL</a> (en inglés).</li>
+<li>Microsoft. <a href="https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/icacls">icacls</a>.</li>
+<li>Microsoft. <a href="https://learn.microsoft.com/es-es/windows/security/application-security/application-control/user-account-control/how-it-works">Cómo funciona el Control de cuentas de usuario</a>.</li>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/empresas/herramientas/politicas">Control de acceso: políticas de seguridad para la pyme</a> (en la sección de políticas, la ficha «Control de acceso»).</li>
+</ul>
+<!-- Glosario de siglas. Se añade automáticamente al final de cada página
+     (pymdownx.snippets, auto_append) y la extensión abbr muestra el
+     significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "search.highlight", "search.suggest", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../js/katex.js"></script>
+      
+        <script src="../UD2/js/raid_sim.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

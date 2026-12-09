@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Roboto, Arial, sans-serif">
+  <style>
+    .lw { stroke:#ffffff; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .ti { font-weight:700; fill:#263238; }
+    .cap { fill:#546e7a; }
+    .mono { font-family:Roboto Mono, Menlo, monospace; }
+  </style>
+  <defs>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#43a047"/></marker>
+    <marker id="ao" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#ef6c00"/></marker>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#0288d1"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#e53935"/></marker>
+    <marker id="am" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#546e7a"/></marker>
+  </defs>
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="18" fill="#263238" font-weight="700">Al encender el equipo</text>
+  <g transform="translate(714 24)"><circle r="9" fill="#ef6c00"/><g transform="translate(0 0) scale(0.474)"><path d="M0 -10 v12" class="lw" stroke-width="3.6"/><circle cx="0" cy="9" r="2.3" fill="#ffffff"/></g></g>
+  <text x="728" y="29" font-size="13" fill="#263238">ataque</text>
+  <g transform="translate(800 24)"><circle r="9" fill="#43a047"/><g transform="translate(0 0) scale(0.474)"><path d="M0 -11 L9 -7 V0 C9 6 5 9.5 0 11.5 C-5 9.5 -9 6 -9 0 V-7 z" fill="#ffffff"/></g></g>
+  <text x="814" y="29" font-size="13" fill="#263238">defensa</text>
+  <rect x="14" y="66" width="200" height="62" rx="10" fill="#546e7a" stroke="#546e7a" stroke-width="0"/>
+  <g transform="translate(114 66)"><circle r="20" fill="#546e7a" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(1.053)"><rect x="-7" y="-7" width="14" height="14" rx="1.5" fill="#ffffff"/><path d="M-3.5 -11 v3 M3.5 -11 v3 M-3.5 8 v3 M3.5 8 v3 M-11 -3.5 h3 M-11 3.5 h3 M8 -3.5 h3 M8 3.5 h3" class="lw" stroke-width="2"/></g></g>
+  <text x="114" y="104" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">Firmware UEFI</text>
+  <text x="114" y="121" text-anchor="middle" font-size="11.5" fill="#e1f5fe">placa base</text>
+  <path d="M218 88 l14 9 l-14 9 z" fill="#546e7a"/>
+  <rect x="14" y="140" width="200" height="52" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <g transform="translate(38 166)"><circle r="13" fill="#ef6c00"/><g transform="translate(0 0) scale(0.684)"><rect x="-5" y="-12" width="10" height="7" fill="none" stroke="#ffffff" stroke-width="2"/><rect x="-8" y="-5" width="16" height="17" rx="2.5" fill="#ffffff"/></g></g>
+  <text x="59" y="162" font-size="12.5" fill="#e65100" font-weight="700">Arrancar desde un USB</text>
+  <text x="59" y="180" font-size="12" fill="#263238">Cambiar la configuración</text>
+  <rect x="14" y="202" width="200" height="52" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <g transform="translate(38 228)"><circle r="13" fill="#43a047"/><g transform="translate(0 0) scale(0.684)"><path d="M-6 -2 v-5 a6 6 0 0 1 12 0 v5" class="lw" stroke-width="2.5"/><rect x="-9" y="-2" width="18" height="13" rx="2" fill="#ffffff"/></g></g>
+  <text x="59" y="224" font-size="12.5" fill="#2e7d32" font-weight="700">Contraseña de UEFI</text>
+  <text x="59" y="242" font-size="12" fill="#263238">Orden de arranque</text>
+  <rect x="238" y="66" width="200" height="62" rx="10" fill="#0288d1" stroke="#0288d1" stroke-width="0"/>
+  <g transform="translate(338 66)"><circle r="20" fill="#0288d1" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(1.053)"><rect x="-11" y="-9" width="22" height="18" rx="2" class="lw" stroke-width="2"/><rect x="-7" y="-5" width="14" height="4" fill="#ffffff"/><path d="M-7 2.5 h10 M-7 6 h7" class="lw" stroke-width="1.8"/></g></g>
+  <text x="338" y="104" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">Gestor de arranque</text>
+  <text x="338" y="121" text-anchor="middle" font-size="11.5" fill="#e1f5fe">GRUB / Windows Boot Manager</text>
+  <path d="M442 88 l14 9 l-14 9 z" fill="#546e7a"/>
+  <rect x="238" y="140" width="200" height="52" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <g transform="translate(262 166)"><circle r="13" fill="#ef6c00"/><g transform="translate(0 0) scale(0.684)"><rect x="-11" y="-8" width="22" height="16" rx="2" class="lw" stroke-width="2"/><path d="M-6 -3 l3.5 3 l-3.5 3 M0 4 h5" class="lw" stroke-width="2"/></g></g>
+  <text x="283" y="162" font-size="12.5" fill="#e65100" font-weight="700">Editar el arranque</text>
+  <text x="283" y="180" font-size="12" fill="#263238">(tecla e, rd.break)</text>
+  <rect x="238" y="202" width="200" height="52" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <g transform="translate(262 228)"><circle r="13" fill="#43a047"/><g transform="translate(0 0) scale(0.684)"><g fill="#ffffff"><circle cx="-7" cy="0" r="2.6"/><circle cx="0" cy="0" r="2.6"/><circle cx="7" cy="0" r="2.6"/></g><rect x="-12" y="-7" width="24" height="14" rx="3" class="lw" stroke-width="2"/></g></g>
+  <text x="283" y="224" font-size="12.5" fill="#2e7d32" font-weight="700">Contraseña de GRUB</text>
+  <text x="283" y="242" font-size="12" fill="#263238">Arranque seguro</text>
+  <rect x="462" y="66" width="200" height="62" rx="10" fill="#0277bd" stroke="#0277bd" stroke-width="0"/>
+  <g transform="translate(562 66)"><circle r="20" fill="#0277bd" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(1.053)"><circle r="7" class="lw" stroke-width="2.4"/><circle r="2.6" fill="#ffffff"/><path d="M0 -11.5 v3.5 M0 8 v3.5 M-11.5 0 h3.5 M8 0 h3.5 M-8.1 -8.1 l2.5 2.5 M5.6 5.6 l2.5 2.5 M-8.1 8.1 l2.5 -2.5 M5.6 -5.6 l2.5 -2.5" class="lw" stroke-width="3.2"/></g></g>
+  <text x="562" y="104" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">Kernel</text>
+  <text x="562" y="121" text-anchor="middle" font-size="11.5" fill="#e1f5fe">núcleo del sistema</text>
+  <path d="M666 88 l14 9 l-14 9 z" fill="#546e7a"/>
+  <rect x="462" y="140" width="200" height="52" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <g transform="translate(486 166)"><circle r="13" fill="#ef6c00"/><g transform="translate(0 0) scale(0.684)"><ellipse cy="2.5" rx="6" ry="8" fill="#ffffff"/><circle cy="-7.5" r="3.6" fill="#ffffff"/><path d="M-6 0 h-5 M6 0 h5 M-6 5 l-4.5 3.5 M6 5 l4.5 3.5 M-4.5 -4 l-4 -4 M4.5 -4 l4 -4" class="lw" stroke-width="1.8"/><path d="M0 -2 v12" stroke="#ef6c00" stroke-width="1.4"/></g></g>
+  <text x="507" y="162" font-size="12.5" fill="#e65100" font-weight="700">Bootkit / rootkit</text>
+  <text x="507" y="180" font-size="12" fill="#263238">antes que el antivirus</text>
+  <rect x="462" y="202" width="200" height="52" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <g transform="translate(486 228)"><circle r="13" fill="#43a047"/><g transform="translate(0 0) scale(0.684)"><path d="M0 -11 L9 -7 V0 C9 6 5 9.5 0 11.5 C-5 9.5 -9 6 -9 0 V-7 z" fill="#ffffff"/></g></g>
+  <text x="507" y="224" font-size="12.5" fill="#2e7d32" font-weight="700">Arranque seguro</text>
+  <text x="507" y="242" font-size="12" fill="#263238">(solo código firmado)</text>
+  <rect x="686" y="66" width="200" height="62" rx="10" fill="#01579b" stroke="#01579b" stroke-width="0"/>
+  <g transform="translate(786 66)"><circle r="20" fill="#01579b" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(1.053)"><circle cy="-4.5" r="5" fill="#ffffff"/><path d="M-9.5 10.5 a9.5 8.5 0 0 1 19 0 z" fill="#ffffff"/></g></g>
+  <text x="786" y="104" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">Inicio de sesión</text>
+  <text x="786" y="121" text-anchor="middle" font-size="11.5" fill="#e1f5fe">usuario + contraseña</text>
+  <rect x="686" y="140" width="200" height="52" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <g transform="translate(710 166)"><circle r="13" fill="#ef6c00"/><g transform="translate(0 0) scale(0.684)"><g class="lw" stroke-width="2.8"><circle cx="-6" cy="0" r="5.5"/><path d="M0 0 h11 M7.5 0 v4.5 M11 0 v3.5"/></g></g></g>
+  <text x="731" y="162" font-size="12.5" fill="#e65100" font-weight="700">Adivinar o robar</text>
+  <text x="731" y="180" font-size="12" fill="#263238">la contraseña</text>
+  <rect x="686" y="202" width="200" height="52" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <g transform="translate(710 228)"><circle r="13" fill="#43a047"/><g transform="translate(0 0) scale(0.684)"><rect x="-7" y="-11.5" width="14" height="23" rx="2.5" class="lw" stroke-width="2.3"/><path d="M-2 7.5 h4" class="lw" stroke-width="2"/></g></g>
+  <text x="731" y="224" font-size="12.5" fill="#2e7d32" font-weight="700">Política de contraseñas</text>
+  <text x="731" y="242" font-size="12" fill="#263238">MFA, bloqueo</text>
+  <rect x="14" y="268" width="872" height="50" rx="10" fill="#263238" stroke="#263238" stroke-width="0"/>
+  <g transform="translate(46 293)"><rect x="-16" y="-14" width="32" height="28" rx="4" fill="#90a4ae"/><circle cx="0" cy="0" r="8" fill="#cfd8dc"/><circle cx="0" cy="0" r="2.5" fill="#546e7a"/></g>
+  <g transform="translate(60 304)"><circle r="10" fill="#43a047"/><g transform="translate(0 0) scale(0.526)"><path d="M-6 -2 v-5 a6 6 0 0 1 12 0 v5" class="lw" stroke-width="2.5"/><rect x="-9" y="-2" width="18" height="13" rx="2" fill="#ffffff"/></g></g>
+  <text x="470" y="298" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">Cifrado de disco (BitLocker / LUKS): protege los datos aunque se saquen del equipo</text>
+</svg>

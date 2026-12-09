@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Roboto, Arial, sans-serif">
+  <style>
+    .lw { stroke:#ffffff; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .ti { font-weight:700; fill:#263238; }
+    .cap { fill:#546e7a; }
+    .mono { font-family:Roboto Mono, Menlo, monospace; }
+  </style>
+  <defs>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#43a047"/></marker>
+    <marker id="ao" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#ef6c00"/></marker>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#0288d1"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#e53935"/></marker>
+    <marker id="am" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#546e7a"/></marker>
+  </defs>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text x="16" y="24" font-size="17" fill="#0288d1" font-weight="700">1. Registro (una vez)</text>
+  <text x="16" y="186" font-size="17" fill="#e65100" font-weight="700">2. Verificación (cada acceso)</text>
+  <g transform="translate(60 70)"><g transform="scale(0.5)" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round"><path d="M-36 4 v-4 a36 36 0 0 1 72 0 v18"/><path d="M-26 34 v-34 a26 26 0 0 1 52 0 v30"/><path d="M-16 40 v-40 a16 16 0 0 1 32 0 v40"/><path d="M-6 44 v-44 a6 6 0 0 1 12 0 v42"/><path d="M-44 -14 a46 46 0 0 1 88 0"/></g></g>
+  <text x="60" y="114" text-anchor="middle" font-size="12.5" fill="#546e7a">Rasgo</text>
+  <path d="M94 76 H124" stroke="#546e7a" stroke-width="3" marker-end="url(#am)"/>
+  <rect x="132" y="36" width="128" height="82" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+  <g transform="translate(196.0 68.0)"><g transform="scale(0.72)"><rect x="-40" y="-24" width="80" height="48" rx="10" fill="#263238"/><rect x="-22" y="-16" width="44" height="32" rx="6" fill="#0d47a1"/><g transform="scale(0.32)"><g transform="scale(1)" fill="none" stroke="#4fc3f7" stroke-width="6" stroke-linecap="round"><path d="M-36 4 v-4 a36 36 0 0 1 72 0 v18"/><path d="M-26 34 v-34 a26 26 0 0 1 52 0 v30"/><path d="M-16 40 v-40 a16 16 0 0 1 32 0 v40"/><path d="M-6 44 v-44 a6 6 0 0 1 12 0 v42"/><path d="M-44 -14 a46 46 0 0 1 88 0"/></g></g><rect x="-22" y="-1.5" width="44" height="3" fill="#69f0ae" opacity="0.9"/><circle cx="30" cy="-14" r="3" fill="#69f0ae"/></g></g>
+  <text x="196.0" y="109" text-anchor="middle" font-size="12.5" fill="#263238">Sensor lee</text>
+  <path d="M260 76 H290" stroke="#546e7a" stroke-width="3" marker-end="url(#am)"/>
+  <rect x="298" y="36" width="136" height="82" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+  <g transform="translate(366.0 68.0)"><g transform="scale(0.6)"><g opacity="0.35"><g transform="scale(0.62)" fill="none" stroke="#90a4ae" stroke-width="4" stroke-linecap="round"><path d="M-36 4 v-4 a36 36 0 0 1 72 0 v18"/><path d="M-26 34 v-34 a26 26 0 0 1 52 0 v30"/><path d="M-16 40 v-40 a16 16 0 0 1 32 0 v40"/><path d="M-6 44 v-44 a6 6 0 0 1 12 0 v42"/><path d="M-44 -14 a46 46 0 0 1 88 0"/></g></g><path d="M-20 -10 L2 -4 L8 -22 M2 -4 L22 4 L14 24 L-8 14 L-26 18 M-8 14 L2 -4" fill="none" stroke="#0288d1" stroke-width="1.5" opacity="0.7"/><circle cx="-20" cy="-10" r="4" fill="#0288d1"/><circle cx="8" cy="-22" r="4" fill="#0288d1"/><circle cx="22" cy="4" r="4" fill="#0288d1"/><circle cx="-8" cy="14" r="4" fill="#0288d1"/><circle cx="14" cy="24" r="4" fill="#0288d1"/><circle cx="-26" cy="18" r="4" fill="#0288d1"/><circle cx="2" cy="-4" r="4" fill="#0288d1"/></g></g>
+  <text x="366.0" y="109" text-anchor="middle" font-size="12.5" fill="#263238">Extrae la plantilla</text>
+  <g transform="translate(60 232)"><g transform="scale(0.5)" fill="none" stroke="#263238" stroke-width="5" stroke-linecap="round"><path d="M-36 4 v-4 a36 36 0 0 1 72 0 v18"/><path d="M-26 34 v-34 a26 26 0 0 1 52 0 v30"/><path d="M-16 40 v-40 a16 16 0 0 1 32 0 v40"/><path d="M-6 44 v-44 a6 6 0 0 1 12 0 v42"/><path d="M-44 -14 a46 46 0 0 1 88 0"/></g></g>
+  <text x="60" y="276" text-anchor="middle" font-size="12.5" fill="#546e7a">Rasgo</text>
+  <path d="M94 238 H124" stroke="#546e7a" stroke-width="3" marker-end="url(#am)"/>
+  <rect x="132" y="198" width="128" height="82" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+  <g transform="translate(196.0 230.0)"><g transform="scale(0.72)"><rect x="-40" y="-24" width="80" height="48" rx="10" fill="#263238"/><rect x="-22" y="-16" width="44" height="32" rx="6" fill="#0d47a1"/><g transform="scale(0.32)"><g transform="scale(1)" fill="none" stroke="#4fc3f7" stroke-width="6" stroke-linecap="round"><path d="M-36 4 v-4 a36 36 0 0 1 72 0 v18"/><path d="M-26 34 v-34 a26 26 0 0 1 52 0 v30"/><path d="M-16 40 v-40 a16 16 0 0 1 32 0 v40"/><path d="M-6 44 v-44 a6 6 0 0 1 12 0 v42"/><path d="M-44 -14 a46 46 0 0 1 88 0"/></g></g><rect x="-22" y="-1.5" width="44" height="3" fill="#69f0ae" opacity="0.9"/><circle cx="30" cy="-14" r="3" fill="#69f0ae"/></g></g>
+  <text x="196.0" y="271" text-anchor="middle" font-size="12.5" fill="#263238">Sensor lee</text>
+  <path d="M260 238 H290" stroke="#546e7a" stroke-width="3" marker-end="url(#am)"/>
+  <rect x="298" y="198" width="136" height="82" rx="10" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+  <g transform="translate(366.0 230.0)"><g transform="scale(0.6)"><g opacity="0.35"><g transform="scale(0.62)" fill="none" stroke="#90a4ae" stroke-width="4" stroke-linecap="round"><path d="M-36 4 v-4 a36 36 0 0 1 72 0 v18"/><path d="M-26 34 v-34 a26 26 0 0 1 52 0 v30"/><path d="M-16 40 v-40 a16 16 0 0 1 32 0 v40"/><path d="M-6 44 v-44 a6 6 0 0 1 12 0 v42"/><path d="M-44 -14 a46 46 0 0 1 88 0"/></g></g><path d="M-20 -10 L2 -4 L8 -22 M2 -4 L22 4 L14 24 L-8 14 L-26 18 M-8 14 L2 -4" fill="none" stroke="#0288d1" stroke-width="1.5" opacity="0.7"/><circle cx="-20" cy="-10" r="4" fill="#0288d1"/><circle cx="8" cy="-22" r="4" fill="#0288d1"/><circle cx="22" cy="4" r="4" fill="#0288d1"/><circle cx="-8" cy="14" r="4" fill="#0288d1"/><circle cx="14" cy="24" r="4" fill="#0288d1"/><circle cx="-26" cy="18" r="4" fill="#0288d1"/><circle cx="2" cy="-4" r="4" fill="#0288d1"/></g></g>
+  <text x="366.0" y="271" text-anchor="middle" font-size="12.5" fill="#263238">Extrae la plantilla</text>
+  <path d="M434 76 C470 76 476 92 486 104" stroke="#546e7a" stroke-width="3" fill="none" marker-end="url(#am)"/>
+  <g transform="translate(540 128)"><path d="M-56.0 -28.0 v56 a56.0 12 0 0 0 112 0 v-56 z" fill="#0288d1"/><ellipse cx="0" cy="-28.0" rx="56.0" ry="12" fill="#4fc3f7"/></g>
+  <text x="540" y="136" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">Plantilla</text>
+  <text x="540" y="153" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">guardada</text>
+  <g transform="translate(612 118)"><circle r="10" fill="#43a047"/><g transform="translate(0 0) scale(0.526)"><path d="M-6 -2 v-5 a6 6 0 0 1 12 0 v5" class="lw" stroke-width="2.5"/><rect x="-9" y="-2" width="18" height="13" rx="2" fill="#ffffff"/></g></g>
+  <text x="628" y="116" font-size="12" fill="#546e7a">mejor en el</text>
+  <text x="628" y="132" font-size="12" fill="#546e7a">propio equipo</text>
+  <path d="M540 170 V192" stroke="#546e7a" stroke-width="3" marker-end="url(#am)"/>
+  <path d="M434 238 H466" stroke="#546e7a" stroke-width="3" marker-end="url(#am)"/>
+  <rect x="474" y="198" width="132" height="82" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <g transform="translate(540.0 230.0)"><g transform="translate(-32 0) scale(0.5)"><g opacity="0.35"><g transform="scale(0.62)" fill="none" stroke="#90a4ae" stroke-width="4" stroke-linecap="round"><path d="M-36 4 v-4 a36 36 0 0 1 72 0 v18"/><path d="M-26 34 v-34 a26 26 0 0 1 52 0 v30"/><path d="M-16 40 v-40 a16 16 0 0 1 32 0 v40"/><path d="M-6 44 v-44 a6 6 0 0 1 12 0 v42"/><path d="M-44 -14 a46 46 0 0 1 88 0"/></g></g><path d="M-20 -10 L2 -4 L8 -22 M2 -4 L22 4 L14 24 L-8 14 L-26 18 M-8 14 L2 -4" fill="none" stroke="#0288d1" stroke-width="1.5" opacity="0.7"/><circle cx="-20" cy="-10" r="4" fill="#0288d1"/><circle cx="8" cy="-22" r="4" fill="#0288d1"/><circle cx="22" cy="4" r="4" fill="#0288d1"/><circle cx="-8" cy="14" r="4" fill="#0288d1"/><circle cx="14" cy="24" r="4" fill="#0288d1"/><circle cx="-26" cy="18" r="4" fill="#0288d1"/><circle cx="2" cy="-4" r="4" fill="#0288d1"/></g><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#ef6c00">≈</text><g transform="translate(32 0) scale(0.5)"><g opacity="0.35"><g transform="scale(0.62)" fill="none" stroke="#90a4ae" stroke-width="4" stroke-linecap="round"><path d="M-36 4 v-4 a36 36 0 0 1 72 0 v18"/><path d="M-26 34 v-34 a26 26 0 0 1 52 0 v30"/><path d="M-16 40 v-40 a16 16 0 0 1 32 0 v40"/><path d="M-6 44 v-44 a6 6 0 0 1 12 0 v42"/><path d="M-44 -14 a46 46 0 0 1 88 0"/></g></g><path d="M-20 -10 L2 -4 L8 -22 M2 -4 L22 4 L14 24 L-8 14 L-26 18 M-8 14 L2 -4" fill="none" stroke="#ef6c00" stroke-width="1.5" opacity="0.7"/><circle cx="-20" cy="-10" r="4" fill="#ef6c00"/><circle cx="8" cy="-22" r="4" fill="#ef6c00"/><circle cx="22" cy="4" r="4" fill="#ef6c00"/><circle cx="-8" cy="14" r="4" fill="#ef6c00"/><circle cx="14" cy="24" r="4" fill="#ef6c00"/><circle cx="-26" cy="18" r="4" fill="#ef6c00"/><circle cx="2" cy="-4" r="4" fill="#ef6c00"/></g></g>
+  <text x="540.0" y="271" text-anchor="middle" font-size="12.5" fill="#e65100" font-weight="700">Compara</text>
+  <path d="M606 238 H640" stroke="#546e7a" stroke-width="3" marker-end="url(#am)"/>
+  <rect x="648" y="206" width="238" height="66" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <g transform="translate(678 239)"><circle r="17" fill="#43a047"/><g transform="translate(0 0) scale(0.895)"><path d="M-8 0 l5.5 5.5 l10 -11" class="lw" stroke-width="3.5"/></g></g>
+  <text x="704" y="234" font-size="14" fill="#2e7d32" font-weight="700">¿Parecido ≥ umbral?</text>
+  <text x="704" y="254" font-size="13" fill="#263238">Sí → acceso</text>
+</svg>

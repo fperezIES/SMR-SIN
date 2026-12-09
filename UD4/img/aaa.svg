@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Roboto, Arial, sans-serif">
+  <style>
+    .lw { stroke:#ffffff; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .card { fill:#ffffff; stroke:#cfd8dc; stroke-width:2; }
+    .ti { font-size:15px; font-weight:700; text-anchor:middle; }
+    .cap { font-size:13px; fill:#546e7a; text-anchor:middle; }
+  </style>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#546e7a"/></marker></defs>
+  <rect width="960" height="300" fill="#ffffff"/>
+
+  <!-- Persona -->
+  <circle cx="60" cy="145" r="34" fill="#0288d1"/><circle cx="60" cy="132" r="12" fill="#ffffff"/><path d="M36 163 a24 24 0 0 1 48 0 z" fill="#ffffff"/>
+  <text x="60" y="203" text-anchor="middle" font-size="14" font-weight="700" fill="#263238">Elena</text>
+
+  <!-- Tarjetas -->
+  <rect x="130" y="60" width="180" height="170" rx="10" class="card"/>
+  <rect x="340" y="60" width="180" height="170" rx="10" class="card"/>
+  <rect x="550" y="60" width="180" height="170" rx="10" class="card"/>
+  <rect x="760" y="60" width="180" height="170" rx="10" class="card"/>
+
+  <!-- Flechas -->
+  <g stroke="#546e7a" stroke-width="2.5" marker-end="url(#a)">
+    <line x1="96" y1="145" x2="126" y2="145"/><line x1="310" y1="145" x2="336" y2="145"/><line x1="520" y1="145" x2="546" y2="145"/><line x1="730" y1="145" x2="756" y2="145"/>
+  </g>
+
+  <!-- 1. Identificación: tarjeta de identidad -->
+  <circle cx="220" cy="60" r="26" fill="#0288d1" stroke="#ffffff" stroke-width="3"/>
+  <g transform="translate(220 60)">
+    <rect x="-13" y="-9.5" width="26" height="19" rx="2.5" class="lw" stroke-width="2"/>
+    <circle cx="-5.5" cy="-2" r="3" fill="#ffffff"/><path d="M-10 6 a4.5 4.5 0 0 1 9 0 z" fill="#ffffff"/>
+    <line x1="2" y1="-3" x2="9" y2="-3" class="lw" stroke-width="2"/><line x1="2" y1="3" x2="7" y2="3" class="lw" stroke-width="2"/>
+  </g>
+  <text x="220" y="108" class="ti" fill="#0288d1">1. Identificación</text>
+  <rect x="150" y="126" width="140" height="30" rx="4" fill="#eceff1" stroke="#cfd8dc"/>
+  <circle cx="166" cy="137" r="4" fill="#546e7a"/><path d="M159 149 a7 7 0 0 1 14 0 z" fill="#546e7a"/>
+  <text x="180" y="146" font-size="13" fill="#263238">elena</text>
+  <text x="220" y="200" class="cap">«Soy Elena»</text>
+
+  <!-- 2. Autenticación: llave -->
+  <circle cx="430" cy="60" r="26" fill="#0288d1" stroke="#ffffff" stroke-width="3"/>
+  <g transform="translate(430 60)" class="lw" stroke-width="2.8"><circle cx="-6" cy="0" r="6"/><path d="M0 0 h13 M8.5 0 v5 M12.5 0 v4"/></g>
+  <text x="430" y="108" class="ti" fill="#0288d1">2. Autenticación</text>
+  <rect x="352" y="126" width="104" height="30" rx="4" fill="#eceff1" stroke="#cfd8dc"/>
+  <g fill="#263238"><circle cx="366" cy="141" r="3.5"/><circle cx="379" cy="141" r="3.5"/><circle cx="392" cy="141" r="3.5"/><circle cx="405" cy="141" r="3.5"/><circle cx="418" cy="141" r="3.5"/><circle cx="431" cy="141" r="3.5"/></g>
+  <text x="470" y="146" text-anchor="middle" font-size="16" font-weight="700" fill="#546e7a">+</text>
+  <rect x="482" y="118" width="26" height="46" rx="4" fill="#263238"/>
+  <rect x="485" y="124" width="20" height="33" rx="1" fill="#e1f5fe"/>
+  <text x="495" y="137" text-anchor="middle" font-size="8" font-weight="700" fill="#0277bd">482</text>
+  <text x="495" y="149" text-anchor="middle" font-size="8" font-weight="700" fill="#0277bd">913</text>
+  <text x="430" y="200" class="cap">«Y lo demuestro»</text>
+
+  <!-- 3. Autorización: candado -->
+  <circle cx="640" cy="60" r="26" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/>
+  <g transform="translate(640 60)">
+    <path d="M-7 -2 v-6 a7 7 0 0 1 14 0 v6" class="lw" stroke-width="3"/>
+    <rect x="-11" y="-2" width="22" height="16" rx="2.5" fill="#ffffff"/>
+    <circle cx="0" cy="5" r="2.6" fill="#ef6c00"/>
+  </g>
+  <text x="640" y="108" class="ti" fill="#ef6c00">3. Autorización</text>
+  <!-- Facturas: sí -->
+  <path d="M566 125 h9 l3 4 h12 v13 a2 2 0 0 1 -2 2 h-20 a2 2 0 0 1 -2 -2 z" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+  <text x="598" y="140" font-size="13" fill="#263238">Facturas</text>
+  <circle cx="704" cy="135" r="10" fill="#43a047"/><path d="M699 135 l3.5 3.5 l6 -7" class="lw" stroke-width="2.4"/>
+  <!-- Nóminas: no -->
+  <path d="M566 157 h9 l3 4 h12 v13 a2 2 0 0 1 -2 2 h-20 a2 2 0 0 1 -2 -2 z" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+  <text x="598" y="172" font-size="13" fill="#263238">Nóminas</text>
+  <circle cx="704" cy="167" r="10" fill="#e53935"/><path d="M700 163 l8 8 M708 163 l-8 8" class="lw" stroke-width="2.4"/>
+  <text x="640" y="208" class="cap">Permisos y ACL</text>
+
+  <!-- 4. Registro: lista -->
+  <circle cx="850" cy="60" r="26" fill="#546e7a" stroke="#ffffff" stroke-width="3"/>
+  <g transform="translate(850 60)">
+    <rect x="-10" y="-13" width="20" height="26" rx="2.5" class="lw" stroke-width="2.2"/>
+    <g class="lw" stroke-width="2"><path d="M-5 -6 h10 M-5 0 h10 M-5 6 h6"/></g>
+  </g>
+  <text x="850" y="108" class="ti" fill="#546e7a">4. Registro</text>
+  <rect x="772" y="120" width="156" height="66" rx="4" fill="#263238"/>
+  <g font-size="10.5" font-family="Roboto Mono, monospace">
+    <text x="780" y="138" fill="#cfd8dc">09:02 elena <tspan fill="#a5d6a7">login OK</tspan></text>
+    <text x="780" y="156" fill="#cfd8dc">09:15 elena <tspan fill="#80deea">abre F-001</tspan></text>
+    <text x="780" y="174" fill="#cfd8dc">09:31 sara <tspan fill="#ef9a9a">login FALLO</tspan></text>
+  </g>
+  <text x="850" y="208" class="cap">Trazabilidad</text>
+
+  <!-- Qué apartado trata cada parte -->
+  <path d="M130 246 v8 h390 v-8" fill="none" stroke="#0288d1" stroke-width="3"/>
+  <path d="M550 246 v8 h180 v-8" fill="none" stroke="#ef6c00" stroke-width="3"/>
+  <text x="325" y="280" text-anchor="middle" font-size="14" fill="#263238">Apartado 2: ¿eres quien dices ser?</text>
+  <text x="640" y="280" text-anchor="middle" font-size="14" fill="#263238">Apartado 1: ¿qué puedes hacer?</text>
+</svg>

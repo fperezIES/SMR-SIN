@@ -1,0 +1,2127 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/SMR-SIN/UD4/Tareas/4.T1.usuarios.permisos.contrasenas.html">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Tarea 4.T1: Usuarios, permisos y contraseñas - 2SMR Seguridad Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tarea-4t1-usuarios-permisos-y-contrasenas" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-header__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2SMR Seguridad Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tarea 4.T1: Usuarios, permisos y contraseñas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Dark Mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="light-blue" aria-label="Light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="2SMR Seguridad Informática" class="md-nav__button md-logo" aria-label="2SMR Seguridad Informática" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    2SMR Seguridad Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguridad Informática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación del módulo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD1/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD1. Introducción
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/1.introduccion.seguridad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción a la seguridad informática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/2.conceptos.fundamentales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Conceptos Fundamentales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/3.SGSI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. SGSI y Análisis de Riesgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD1/4.cumplimiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Cumplimiento Legal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD2/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2. Seguridad pasiva
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD2. Seguridad pasiva
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/1.fisica_CPD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Seguridad física en centros de procesamiento de datos (CPD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/2.SAI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Sistemas de Alimentación Ininterrumpida (SAI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/3.almacenamiento.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Almacenamiento de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/4.raid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Almacenamiento redundante y en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/5.backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Copias de seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD2/6.borradoyrecuperacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Borrado seguro y recuperación de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD3/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3. Criptografía
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD3. Criptografía
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/1.introduccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción a la criptografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/2.c_simetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Cifrado simétrico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/3.hash.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Funciones hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/4.c_asimetrica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Cifrado asimétrico y firma digital
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/5.PKI.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Certificados digitales y PKI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/6.c_aplicaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. La criptografía en el día a día
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD3/7.c_cuantica.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Criptografía y ordenadores cuánticos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD4. Seguridad activa
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD4. Seguridad activa
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.control_acceso.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Usuarios, permisos y listas de control de acceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.autenticacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Autenticación y acceso físico al equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.malware.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Software malicioso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.actualizaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Actualizaciones y software de confianza
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.incidentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Actuar ante un incidente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tarea-4t1-usuarios-permisos-y-contrasenas">Tarea 4.T1: Usuarios, permisos y contraseñas<a class="headerlink" href="#tarea-4t1-usuarios-permisos-y-contrasenas" title="Permanent link">¶</a></h1>
+<div class="center">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/john_logo.jpg" data-desc-position="bottom"><img alt="Logo de John the Ripper" src="img/john_logo.jpg" style="width: 26%; vertical-align: middle;"></a></p>
+</div>
+<h2 id="1-objetivos">1. Objetivos<a class="headerlink" href="#1-objetivos" title="Permanent link">¶</a></h2>
+<p>La clínica dental de las tareas anteriores tiene un problema: <strong>todos usan el mismo ordenador de recepción y la misma cuenta</strong>. La recepcionista, la doctora y el técnico que va una vez al mes comparten usuario y contraseña (<code>clinica</code> / <code>clinica</code>). Esto significa que:</p>
+<ul>
+<li>Cualquiera puede leer las historias clínicas, aunque no las necesite para su trabajo.</li>
+<li>Si alguien borra o cambia un fichero, no hay forma de saber quién ha sido.</li>
+<li>La contraseña es tan débil que se adivina en segundos.</li>
+</ul>
+<p>En esta tarea vas a <strong>separar las cuentas</strong> y dar a cada persona <strong>solo los permisos que necesita</strong> (principio de <em>mínimo privilegio</em>), en Linux y en Windows. Después comprobarás, con una herramienta real de auditoría, lo rápido que se rompe una contraseña débil.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/esquema_4T1.svg" data-desc-position="bottom"><img alt="Esquema de la tarea 4.T1" class="center" src="img/esquema_4T1.svg" style="width: 100%;"></a></p>
+<figcaption>
+<p>Cada persona con su cuenta y solo los permisos de su trabajo</p>
+</figcaption>
+</figure>
+<p>La práctica tiene dos partes:</p>
+<ul>
+<li><strong>Parte 1 (guiada)</strong>: creas usuarios y grupos, repartes permisos con <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> en Linux y en Windows, aplicas una política de contraseñas y rompes contraseñas débiles con John the Ripper.</li>
+<li><strong>Parte 2 (reto)</strong>: añades un segundo factor de autenticación al acceso por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr>.</li>
+</ul>
+<p>Al terminar serás capaz de:</p>
+<ul>
+<li>Crear <strong>usuarios y grupos</strong> y repartir el trabajo entre ellos.</li>
+<li>Dar permisos finos con <strong><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr></strong>: <code>setfacl</code> en Linux y <code>icacls</code> en Windows.</li>
+<li>Aplicar el principio de <strong>mínimo privilegio</strong> con <code>sudo</code> y con los grupos.</li>
+<li>Configurar una <strong>política de contraseñas</strong> y el <strong>bloqueo por intentos fallidos</strong>.</li>
+<li>Explicar por qué una contraseña débil no protege nada, viéndolo con <strong>John the Ripper</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio de evaluación</th>
+<th style="text-align: left;">Dónde se trabaja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1g (RA1). Política de seguridad basada en listas de control de acceso</td>
+<td style="text-align: left;"><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> en Linux (<code>setfacl</code>) y en Windows (<code>icacls</code>); permisos de grupo y mínimo privilegio</td>
+</tr>
+<tr>
+<td style="text-align: left;">1h (RA1). Importancia de una política de contraseñas</td>
+<td style="text-align: left;"><code>pwquality</code> y <code>faillock</code> en Linux; <code>net accounts</code> en Windows; John the Ripper</td>
+</tr>
+<tr>
+<td style="text-align: left;">1i (RA1). Ventajas de los sistemas biométricos / <abbr title="Multi-Factor Authentication: autenticación con más de un factor">MFA</abbr></td>
+<td style="text-align: left;">Reto: segundo factor (<abbr title="Time-based One-Time Password: código temporal de un solo uso">TOTP</abbr>) en el acceso por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-punto-de-partida">2. Punto de partida<a class="headerlink" href="#2-punto-de-partida" title="Permanent link">¶</a></h2>
+<h3 id="21-que-necesitas">2.1. Qué necesitas<a class="headerlink" href="#21-que-necesitas" title="Permanent link">¶</a></h3>
+<ul>
+<li>La máquina virtual <strong>AlmaLinux 10</strong> de las tareas anteriores (2.T4, 2.T5, 3.T1), con conexión a Internet y acceso por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> desde tu equipo.</li>
+<li>Para la parte de Windows: tu equipo con <strong>Windows 11</strong> (o una máquina virtual Windows). Sirve cualquier edición.</li>
+<li>Para el reto: un <strong>teléfono</strong> con una app de códigos (Google Authenticator, Aegis, FreeOTP...).</li>
+</ul>
+<h3 id="22-conceptos-previos">2.2. Conceptos previos<a class="headerlink" href="#22-conceptos-previos" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Término</th>
+<th style="text-align: left;">Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Usuario y grupo</strong></td>
+<td style="text-align: left;">Cada persona tiene su <strong>usuario</strong>. Los <strong>grupos</strong> reúnen a varios usuarios para darles permisos de golpe (por ejemplo, el grupo <code>clinica</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Permisos Unix</strong> (<code>rwx</code>)</td>
+<td style="text-align: left;">Cada fichero tiene permisos para su <strong>propietario</strong>, su <strong>grupo</strong> y el <strong>resto</strong>. <code>r</code> leer, <code>w</code> escribir, <code>x</code> ejecutar (o entrar, en carpetas).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr></strong> (<em>Access Control List</em>)</td>
+<td style="text-align: left;">Lista de permisos extra, además de los <code>rwx</code> de siempre. Permite decir «<strong>este usuario</strong> concreto puede leer esto», sin cambiar el propietario ni el grupo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Permisos <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr></strong></td>
+<td style="text-align: left;">Lo mismo en Windows: el sistema de ficheros <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr> guarda, para cada carpeta o fichero, qué puede hacer cada usuario o grupo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mínimo privilegio</strong></td>
+<td style="text-align: left;">Dar a cada cuenta <strong>solo</strong> los permisos que necesita para su trabajo, y nada más. Así un error o un ataque hacen el menor daño posible.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hash de contraseña</strong></td>
+<td style="text-align: left;">El sistema no guarda tu contraseña, sino su <strong>hash</strong> (huella, como viste en la 3.T1). Al entrar, calcula el hash de lo que escribes y lo compara.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fuerza bruta / diccionario</strong></td>
+<td style="text-align: left;">Probar muchas contraseñas hasta acertar. Un <strong>diccionario</strong> es una lista de contraseñas habituales. Es lo que hace John the Ripper.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-como-se-evalua">2.3. Cómo se evalúa<a class="headerlink" href="#23-como-se-evalua" title="Permanent link">¶</a></h3>
+<ol>
+<li>Al final de la parte guiada de Linux ejecutas el script <a href="assets/acceso/evidencias_4T1.sh"><code>evidencias_4T1.sh</code></a>. Genera <code>~/acceso/evidencias_4T1_tuequipo.txt</code> y muestra un resumen <code>[OK]</code> / <code>[FALTA]</code>.</li>
+<li>Entregas ese fichero, las capturas de la parte de Windows y una hoja de respuestas.</li>
+</ol>
+<details class="example">
+<summary>Contenido del script</summary>
+<div class="language-bash highlight"><span class="filename">evidencias_4T1.sh</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/bin/bash</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Recoge las evidencias de la tarea 4.T1 en ~/acceso/evidencias_4T1_&lt;equipo&gt;.txt</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Uso (con tu usuario, que debe poder usar sudo):</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">#     bash evidencias_4T1.sh</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Puedes ejecutarlo tantas veces como quieras: cada vez rehace el fichero.</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Las comprobaciones usan LC_ALL=C para no depender del idioma del sistema.</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">C</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/acceso"</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">EQUIPO</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>hostname<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nv">SALIDA</span><span class="o">=</span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/evidencias_4T1_</span><span class="nv">$EQUIPO</span><span class="s2">.txt"</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nv">OK</span><span class="o">=()</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nv">FALTA</span><span class="o">=()</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>seccion<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\n========== %s ==========\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>bien<span class="o">()</span><span class="w">    </span><span class="o">{</span><span class="w"> </span><span class="nv">OK</span><span class="o">+=(</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>mal<span class="o">()</span><span class="w">     </span><span class="o">{</span><span class="w"> </span><span class="nv">FALTA</span><span class="o">+=(</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="o">)</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>enGrupo<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>id<span class="w"> </span>-nG<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="s1">'\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-qx<span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Ejecuta el script con tu usuario, no como root: bash evidencias_4T1.sh"</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="k">fi</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">"</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Para leer /etc/shadow y /srv/clinica se necesita sudo."</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>sudo<span class="w"> </span>-v<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Sin sudo no se pueden recoger las evidencias."</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="o">{</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"EQUIPO"</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Equipo:  </span><span class="k">$(</span>hostname<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usuario: </span><span class="k">$(</span>whoami<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Fecha:   </span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%F %T %Z'</span><span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Sistema: </span><span class="k">$(</span>cat<span class="w"> </span>/etc/almalinux-release<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>uname<span class="w"> </span>-sr<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"1. USUARIOS Y GRUPOS"</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span>u<span class="w"> </span><span class="k">in</span><span class="w"> </span>recepcion<span class="w"> </span>doctora<span class="w"> </span>tecnico<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span>id<span class="w"> </span><span class="s2">"</span><span class="nv">$u</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usuario </span><span class="nv">$u</span><span class="s2">: </span><span class="k">$(</span>id<span class="w"> </span><span class="s2">"</span><span class="nv">$u</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Falta el usuario </span><span class="nv">$u</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span><span class="k">done</span>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">    </span>getent<span class="w"> </span>group<span class="w"> </span>clinica
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span>id<span class="w"> </span>recepcion<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>id<span class="w"> </span>doctora<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>id<span class="w"> </span>tecnico<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">        </span>bien<span class="w"> </span><span class="s2">"Existen los usuarios recepcion, doctora y tecnico"</span>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"Faltan usuarios (recepcion, doctora o tecnico)"</span>
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">    </span>getent<span class="w"> </span>group<span class="w"> </span>clinica<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bien<span class="w"> </span><span class="s2">"Existe el grupo clinica"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>mal<span class="w"> </span><span class="s2">"No existe el grupo clinica"</span>
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"2. MÍNIMO PRIVILEGIO (sudo solo para tecnico)"</span>
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span>enGrupo<span class="w"> </span>tecnico<span class="w"> </span>wheel<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w">        </span>bien<span class="w"> </span><span class="s2">"tecnico está en wheel (puede usar sudo)"</span>
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"tecnico NO está en wheel"</span>
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span>enGrupo<span class="w"> </span>recepcion<span class="w"> </span>wheel<span class="w"> </span><span class="o">||</span><span class="w"> </span>enGrupo<span class="w"> </span>doctora<span class="w"> </span>wheel<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"recepcion o doctora están en wheel: tienen sudo sin necesitarlo"</span>
+</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="w">        </span>bien<span class="w"> </span><span class="s2">"recepcion y doctora NO tienen sudo (mínimo privilegio)"</span>
+</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Permisos de /srv/clinica:"</span>
+</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a><span class="w">    </span>sudo<span class="w"> </span>ls<span class="w"> </span>-ld<span class="w"> </span>/srv/clinica<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="w">    </span><span class="nv">PERM</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>stat<span class="w"> </span>-c<span class="w"> </span><span class="s1">'%A %G'</span><span class="w"> </span>/srv/clinica<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span>
+</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"stat: </span><span class="nv">$PERM</span><span class="s2">"</span>
+</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PERM</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s1">'rws'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PERM</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-qw<span class="w"> </span>clinica<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PERM</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s1">'\----$\|--- clinica'</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a><span class="w">        </span>bien<span class="w"> </span><span class="s2">"/srv/clinica tiene SGID, grupo clinica y nada para 'otros'"</span>
+</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a><span class="w">        </span><span class="c1"># comprobación más tolerante: grupo clinica y otros sin permisos</span>
+</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>sudo<span class="w"> </span>stat<span class="w"> </span>-c<span class="w"> </span><span class="s1">'%G'</span><span class="w"> </span>/srv/clinica<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>clinica<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>sudo<span class="w"> </span>stat<span class="w"> </span>-c<span class="w"> </span><span class="s1">'%a'</span><span class="w"> </span>/srv/clinica<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2770</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a><span class="w">            </span>bien<span class="w"> </span><span class="s2">"/srv/clinica es 2770 y del grupo clinica"</span>
+</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a><span class="w">            </span>mal<span class="w"> </span><span class="s2">"/srv/clinica no es 2770 del grupo clinica (revisa chmod 2770 y chgrp)"</span>
+</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-0-72"><a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-73"><a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a>
+</span><span id="__span-0-74"><a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-75"><a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"3. ACL DEL INFORME (solo doctora)"</span>
+</span><span id="__span-0-76"><a id="__codelineno-0-76" name="__codelineno-0-76" href="#__codelineno-0-76"></a><span class="w">    </span><span class="nv">F</span><span class="o">=</span>/srv/clinica/informe_medico.txt
+</span><span id="__span-0-77"><a id="__codelineno-0-77" name="__codelineno-0-77" href="#__codelineno-0-77"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span>sudo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$F</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-78"><a id="__codelineno-0-78" name="__codelineno-0-78" href="#__codelineno-0-78"></a><span class="w">        </span>sudo<span class="w"> </span>getfacl<span class="w"> </span><span class="s2">"</span><span class="nv">$F</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-0-79"><a id="__codelineno-0-79" name="__codelineno-0-79" href="#__codelineno-0-79"></a><span class="w">        </span><span class="nv">ACL</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>getfacl<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="nv">$F</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span>
+</span><span id="__span-0-80"><a id="__codelineno-0-80" name="__codelineno-0-80" href="#__codelineno-0-80"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ACL</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-qE<span class="w"> </span><span class="s1">'^user:recepcion:---'</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-81"><a id="__codelineno-0-81" name="__codelineno-0-81" href="#__codelineno-0-81"></a><span class="w">            </span>bien<span class="w"> </span><span class="s2">"ACL correcta: recepcion denegada con una entrada de usuario"</span>
+</span><span id="__span-0-82"><a id="__codelineno-0-82" name="__codelineno-0-82" href="#__codelineno-0-82"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-0-83"><a id="__codelineno-0-83" name="__codelineno-0-83" href="#__codelineno-0-83"></a><span class="w">            </span>mal<span class="w"> </span><span class="s2">"La ACL de informe_medico.txt no es la esperada (u:recepcion:---)"</span>
+</span><span id="__span-0-84"><a id="__codelineno-0-84" name="__codelineno-0-84" href="#__codelineno-0-84"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-0-85"><a id="__codelineno-0-85" name="__codelineno-0-85" href="#__codelineno-0-85"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span>sudo<span class="w"> </span>-u<span class="w"> </span>recepcion<span class="w"> </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$F</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-86"><a id="__codelineno-0-86" name="__codelineno-0-86" href="#__codelineno-0-86"></a><span class="w">            </span>mal<span class="w"> </span><span class="s2">"recepcion PUEDE leer el informe: la ACL no está bien"</span>
+</span><span id="__span-0-87"><a id="__codelineno-0-87" name="__codelineno-0-87" href="#__codelineno-0-87"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-0-88"><a id="__codelineno-0-88" name="__codelineno-0-88" href="#__codelineno-0-88"></a><span class="w">            </span>bien<span class="w"> </span><span class="s2">"recepcion no puede leer el informe (Permiso denegado)"</span>
+</span><span id="__span-0-89"><a id="__codelineno-0-89" name="__codelineno-0-89" href="#__codelineno-0-89"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-0-90"><a id="__codelineno-0-90" name="__codelineno-0-90" href="#__codelineno-0-90"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span>sudo<span class="w"> </span>-u<span class="w"> </span>doctora<span class="w"> </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$F</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-91"><a id="__codelineno-0-91" name="__codelineno-0-91" href="#__codelineno-0-91"></a><span class="w">            </span>bien<span class="w"> </span><span class="s2">"doctora sí puede leer el informe"</span>
+</span><span id="__span-0-92"><a id="__codelineno-0-92" name="__codelineno-0-92" href="#__codelineno-0-92"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-0-93"><a id="__codelineno-0-93" name="__codelineno-0-93" href="#__codelineno-0-93"></a><span class="w">            </span>mal<span class="w"> </span><span class="s2">"doctora NO puede leer el informe (la ACL ha bloqueado de más)"</span>
+</span><span id="__span-0-94"><a id="__codelineno-0-94" name="__codelineno-0-94" href="#__codelineno-0-94"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-0-95"><a id="__codelineno-0-95" name="__codelineno-0-95" href="#__codelineno-0-95"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-96"><a id="__codelineno-0-96" name="__codelineno-0-96" href="#__codelineno-0-96"></a><span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No existe </span><span class="nv">$F</span><span class="s2">"</span>
+</span><span id="__span-0-97"><a id="__codelineno-0-97" name="__codelineno-0-97" href="#__codelineno-0-97"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"Falta /srv/clinica/informe_medico.txt con su ACL"</span>
+</span><span id="__span-0-98"><a id="__codelineno-0-98" name="__codelineno-0-98" href="#__codelineno-0-98"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-99"><a id="__codelineno-0-99" name="__codelineno-0-99" href="#__codelineno-0-99"></a>
+</span><span id="__span-0-100"><a id="__codelineno-0-100" name="__codelineno-0-100" href="#__codelineno-0-100"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-101"><a id="__codelineno-0-101" name="__codelineno-0-101" href="#__codelineno-0-101"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"4. POLÍTICA DE CONTRASEÑAS Y BLOQUEO"</span>
+</span><span id="__span-0-102"><a id="__codelineno-0-102" name="__codelineno-0-102" href="#__codelineno-0-102"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"--- /etc/security/pwquality.conf ---"</span>
+</span><span id="__span-0-103"><a id="__codelineno-0-103" name="__codelineno-0-103" href="#__codelineno-0-103"></a><span class="w">    </span>grep<span class="w"> </span>-vE<span class="w"> </span><span class="s1">'^\s*#|^\s*$'</span><span class="w"> </span>/etc/security/pwquality.conf<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</span><span id="__span-0-104"><a id="__codelineno-0-104" name="__codelineno-0-104" href="#__codelineno-0-104"></a><span class="w">    </span><span class="nv">MIN</span><span class="o">=</span><span class="k">$(</span>grep<span class="w"> </span>-oP<span class="w"> </span><span class="s1">'^\s*minlen\s*=\s*\K[0-9]+'</span><span class="w"> </span>/etc/security/pwquality.conf<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1<span class="k">)</span>
+</span><span id="__span-0-105"><a id="__codelineno-0-105" name="__codelineno-0-105" href="#__codelineno-0-105"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$MIN</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$MIN</span><span class="s2">"</span><span class="w"> </span>-ge<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-106"><a id="__codelineno-0-106" name="__codelineno-0-106" href="#__codelineno-0-106"></a><span class="w">        </span>bien<span class="w"> </span><span class="s2">"pwquality: minlen = </span><span class="nv">$MIN</span><span class="s2"> (&gt;= 12)"</span>
+</span><span id="__span-0-107"><a id="__codelineno-0-107" name="__codelineno-0-107" href="#__codelineno-0-107"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-108"><a id="__codelineno-0-108" name="__codelineno-0-108" href="#__codelineno-0-108"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"pwquality: minlen no está en 12 o más"</span>
+</span><span id="__span-0-109"><a id="__codelineno-0-109" name="__codelineno-0-109" href="#__codelineno-0-109"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-110"><a id="__codelineno-0-110" name="__codelineno-0-110" href="#__codelineno-0-110"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"--- faillock ---"</span>
+</span><span id="__span-0-111"><a id="__codelineno-0-111" name="__codelineno-0-111" href="#__codelineno-0-111"></a><span class="w">    </span>sudo<span class="w"> </span>grep<span class="w"> </span>-vE<span class="w"> </span><span class="s1">'^\s*#|^\s*$'</span><span class="w"> </span>/etc/security/faillock.conf<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</span><span id="__span-0-112"><a id="__codelineno-0-112" name="__codelineno-0-112" href="#__codelineno-0-112"></a><span class="w">    </span>authselect<span class="w"> </span>current<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>faillock<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">FL</span><span class="o">=</span><span class="m">1</span>
+</span><span id="__span-0-113"><a id="__codelineno-0-113" name="__codelineno-0-113" href="#__codelineno-0-113"></a><span class="w">    </span><span class="nv">DENY</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>grep<span class="w"> </span>-oP<span class="w"> </span><span class="s1">'^\s*deny\s*=\s*\K[0-9]+'</span><span class="w"> </span>/etc/security/faillock.conf<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1<span class="k">)</span>
+</span><span id="__span-0-114"><a id="__codelineno-0-114" name="__codelineno-0-114" href="#__codelineno-0-114"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$FL</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$DENY</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DENY</span><span class="s2">"</span><span class="w"> </span>-le<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-115"><a id="__codelineno-0-115" name="__codelineno-0-115" href="#__codelineno-0-115"></a><span class="w">        </span>bien<span class="w"> </span><span class="s2">"faillock activo con deny = </span><span class="nv">$DENY</span><span class="s2">"</span>
+</span><span id="__span-0-116"><a id="__codelineno-0-116" name="__codelineno-0-116" href="#__codelineno-0-116"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-117"><a id="__codelineno-0-117" name="__codelineno-0-117" href="#__codelineno-0-117"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"faillock no está activo o deny no está configurado (&lt;=5)"</span>
+</span><span id="__span-0-118"><a id="__codelineno-0-118" name="__codelineno-0-118" href="#__codelineno-0-118"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-119"><a id="__codelineno-0-119" name="__codelineno-0-119" href="#__codelineno-0-119"></a>
+</span><span id="__span-0-120"><a id="__codelineno-0-120" name="__codelineno-0-120" href="#__codelineno-0-120"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-121"><a id="__codelineno-0-121" name="__codelineno-0-121" href="#__codelineno-0-121"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"5. JOHN THE RIPPER"</span>
+</span><span id="__span-0-122"><a id="__codelineno-0-122" name="__codelineno-0-122" href="#__codelineno-0-122"></a><span class="w">    </span><span class="nv">JOHN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>john<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-123"><a id="__codelineno-0-123" name="__codelineno-0-123" href="#__codelineno-0-123"></a><span class="w">    </span><span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$JOHN</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-x<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/john/run/john"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">JOHN</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/john/run/john"</span>
+</span><span id="__span-0-124"><a id="__codelineno-0-124" name="__codelineno-0-124" href="#__codelineno-0-124"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$JOHN</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-125"><a id="__codelineno-0-125" name="__codelineno-0-125" href="#__codelineno-0-125"></a><span class="w">        </span>bien<span class="w"> </span><span class="s2">"John the Ripper disponible (</span><span class="nv">$JOHN</span><span class="s2">)"</span>
+</span><span id="__span-0-126"><a id="__codelineno-0-126" name="__codelineno-0-126" href="#__codelineno-0-126"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/objetivos.txt"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-127"><a id="__codelineno-0-127" name="__codelineno-0-127" href="#__codelineno-0-127"></a><span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"--- john --show objetivos.txt ---"</span>
+</span><span id="__span-0-128"><a id="__codelineno-0-128" name="__codelineno-0-128" href="#__codelineno-0-128"></a><span class="w">            </span><span class="s2">"</span><span class="nv">$JOHN</span><span class="s2">"</span><span class="w"> </span>--show<span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/objetivos.txt"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</span><span id="__span-0-129"><a id="__codelineno-0-129" name="__codelineno-0-129" href="#__codelineno-0-129"></a><span class="w">            </span><span class="nv">N</span><span class="o">=</span><span class="k">$(</span><span class="s2">"</span><span class="nv">$JOHN</span><span class="s2">"</span><span class="w"> </span>--show<span class="w"> </span><span class="s2">"</span><span class="nv">$C</span><span class="s2">/objetivos.txt"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-oP<span class="w"> </span><span class="s1">'^\K[0-9]+(?= password hash)'</span><span class="k">)</span>
+</span><span id="__span-0-130"><a id="__codelineno-0-130" name="__codelineno-0-130" href="#__codelineno-0-130"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$N</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$N</span><span class="s2">"</span><span class="w"> </span>-ge<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-0-131"><a id="__codelineno-0-131" name="__codelineno-0-131" href="#__codelineno-0-131"></a><span class="w">                </span>bien<span class="w"> </span><span class="s2">"John ha roto </span><span class="nv">$N</span><span class="s2"> contraseña(s) débil(es)"</span>
+</span><span id="__span-0-132"><a id="__codelineno-0-132" name="__codelineno-0-132" href="#__codelineno-0-132"></a><span class="w">            </span><span class="k">else</span>
+</span><span id="__span-0-133"><a id="__codelineno-0-133" name="__codelineno-0-133" href="#__codelineno-0-133"></a><span class="w">                </span>mal<span class="w"> </span><span class="s2">"John no muestra contraseñas rotas (¿ejecutaste 'john objetivos.txt'?)"</span>
+</span><span id="__span-0-134"><a id="__codelineno-0-134" name="__codelineno-0-134" href="#__codelineno-0-134"></a><span class="w">            </span><span class="k">fi</span>
+</span><span id="__span-0-135"><a id="__codelineno-0-135" name="__codelineno-0-135" href="#__codelineno-0-135"></a><span class="w">        </span><span class="k">else</span>
+</span><span id="__span-0-136"><a id="__codelineno-0-136" name="__codelineno-0-136" href="#__codelineno-0-136"></a><span class="w">            </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No existe </span><span class="nv">$C</span><span class="s2">/objetivos.txt"</span>
+</span><span id="__span-0-137"><a id="__codelineno-0-137" name="__codelineno-0-137" href="#__codelineno-0-137"></a><span class="w">            </span>mal<span class="w"> </span><span class="s2">"Falta objetivos.txt con los usuarios débiles"</span>
+</span><span id="__span-0-138"><a id="__codelineno-0-138" name="__codelineno-0-138" href="#__codelineno-0-138"></a><span class="w">        </span><span class="k">fi</span>
+</span><span id="__span-0-139"><a id="__codelineno-0-139" name="__codelineno-0-139" href="#__codelineno-0-139"></a><span class="w">    </span><span class="k">else</span>
+</span><span id="__span-0-140"><a id="__codelineno-0-140" name="__codelineno-0-140" href="#__codelineno-0-140"></a><span class="w">        </span>mal<span class="w"> </span><span class="s2">"John the Ripper no está instalado"</span>
+</span><span id="__span-0-141"><a id="__codelineno-0-141" name="__codelineno-0-141" href="#__codelineno-0-141"></a><span class="w">    </span><span class="k">fi</span>
+</span><span id="__span-0-142"><a id="__codelineno-0-142" name="__codelineno-0-142" href="#__codelineno-0-142"></a>
+</span><span id="__span-0-143"><a id="__codelineno-0-143" name="__codelineno-0-143" href="#__codelineno-0-143"></a><span class="w">    </span><span class="c1"># -----------------------------------------------------------------------</span>
+</span><span id="__span-0-144"><a id="__codelineno-0-144" name="__codelineno-0-144" href="#__codelineno-0-144"></a><span class="w">    </span>seccion<span class="w"> </span><span class="s2">"RESUMEN"</span>
+</span><span id="__span-0-145"><a id="__codelineno-0-145" name="__codelineno-0-145" href="#__codelineno-0-145"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span>m<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OK</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"[OK]    </span><span class="nv">$m</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</span><span id="__span-0-146"><a id="__codelineno-0-146" name="__codelineno-0-146" href="#__codelineno-0-146"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span>m<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">FALTA</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"[FALTA] </span><span class="nv">$m</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</span><span id="__span-0-147"><a id="__codelineno-0-147" name="__codelineno-0-147" href="#__codelineno-0-147"></a><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</span><span id="__span-0-148"><a id="__codelineno-0-148" name="__codelineno-0-148" href="#__codelineno-0-148"></a>
+</span><span id="__span-0-149"><a id="__codelineno-0-149" name="__codelineno-0-149" href="#__codelineno-0-149"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'/= RESUMEN =/,$p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SALIDA</span><span class="s2">"</span>
+</span><span id="__span-0-150"><a id="__codelineno-0-150" name="__codelineno-0-150" href="#__codelineno-0-150"></a><span class="nb">echo</span>
+</span><span id="__span-0-151"><a id="__codelineno-0-151" name="__codelineno-0-151" href="#__codelineno-0-151"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Evidencias guardadas en: </span><span class="nv">$SALIDA</span><span class="s2">"</span>
+</span></code></pre></div>
+</details>
+<h2 id="3-parte-1-practica-guiada">3. Parte 1: práctica guiada<a class="headerlink" href="#3-parte-1-practica-guiada" title="Permanent link">¶</a></h2>
+<h3 id="31-preparar-la-maquina">3.1. Preparar la máquina<a class="headerlink" href="#31-preparar-la-maquina" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Arranca la máquina virtual AlmaLinux y conéctate por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> desde tu equipo, como en las tareas anteriores. Comprueba que el nombre del equipo lleva tu apellido:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>hostname
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span class="w"> </span>pc-tuapellido<span class="w">   </span><span class="c1"># solo si hace falta</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Crea la carpeta de trabajo y descarga el script de evidencias (lo usarás al final):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/acceso
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>~/acceso
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>curl<span class="w"> </span>-O<span class="w"> </span>https://fperezies.github.io/SMR-SIN/UD4/Tareas/assets/acceso/evidencias_4T1.sh
+</span></code></pre></div>
+</li>
+</ol>
+<h3 id="32-un-usuario-para-cada-persona">3.2. Un usuario para cada persona<a class="headerlink" href="#32-un-usuario-para-cada-persona" title="Permanent link">¶</a></h3>
+<p>En la clínica trabajan tres personas. Vas a darles una cuenta a cada una y meterlas en un grupo común <code>clinica</code>.</p>
+<ol>
+<li>
+<p>Crea el grupo y los usuarios. El usuario <code>tecnico</code> será el único con permiso de administración (<code>sudo</code>), porque es quien mantiene el equipo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>groupadd<span class="w"> </span>clinica
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>-G<span class="w"> </span>clinica<span class="w"> </span>-c<span class="w"> </span><span class="s2">"Recepción"</span><span class="w">    </span>recepcion
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>-G<span class="w"> </span>clinica<span class="w"> </span>-c<span class="w"> </span><span class="s2">"Doctora"</span><span class="w">      </span>doctora
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>-G<span class="w"> </span>clinica,wheel<span class="w"> </span>-c<span class="w"> </span><span class="s2">"Técnico"</span><span class="w"> </span>tecnico
+</span></code></pre></div>
+<p><code>-m</code> crea su carpeta personal, <code>-G</code> los mete en grupos y <code>-c</code> es una descripción. En AlmaLinux, pertenecer al grupo <strong><code>wheel</code></strong> es lo que da permiso de <code>sudo</code>.</p>
+</li>
+<li>
+<p>Ponles una contraseña. Para la práctica usa contraseñas sencillas de teclear, pero <strong>distintas</strong> para cada uno:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'recepcion:Recep.2026'</span><span class="w">  </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>chpasswd
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'doctora:Doctora.2026'</span><span class="w">  </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>chpasswd
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'tecnico:Tecnico.2026'</span><span class="w">  </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>chpasswd
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba a qué grupos pertenece cada uno y quién puede usar <code>sudo</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>id<span class="w"> </span>recepcion
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>id<span class="w"> </span>tecnico
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>getent<span class="w"> </span>group<span class="w"> </span>clinica<span class="w"> </span>wheel
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 1</p>
+<p>a) ¿Por qué es mejor que cada persona tenga su cuenta, en lugar de compartir una? Da dos motivos de seguridad.</p>
+<p>b) Solo <code>tecnico</code> está en el grupo <code>wheel</code>. ¿Qué principio de seguridad estás aplicando al no dar <code>sudo</code> a la recepcionista ni a la doctora?</p>
+</div>
+<h3 id="33-una-carpeta-compartida-con-permisos-de-grupo">3.3. Una carpeta compartida con permisos de grupo<a class="headerlink" href="#33-una-carpeta-compartida-con-permisos-de-grupo" title="Permanent link">¶</a></h3>
+<p>Las tres personas necesitan una carpeta común para los documentos de la clínica. El resto del equipo (y cualquier otro usuario) no debe poder entrar.</p>
+<ol>
+<li>
+<p>Crea la carpeta, ponla en el grupo <code>clinica</code> y ajusta los permisos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/clinica
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sudo<span class="w"> </span>chgrp<span class="w"> </span>clinica<span class="w"> </span>/srv/clinica
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">2770</span><span class="w"> </span>/srv/clinica
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/srv/clinica
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dígito</th>
+<th style="text-align: left;">Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>2</code> (<abbr title="Set Group ID: bit que hace heredar el grupo en una carpeta">SGID</abbr>)</td>
+<td style="text-align: left;">Lo que se cree dentro hereda el grupo <code>clinica</code>, no el grupo del que lo crea.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>7</code> (propietario <code>root</code>: <code>rwx</code>)</td>
+<td style="text-align: left;">El administrador puede todo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>7</code> (grupo <code>clinica</code>: <code>rwx</code>)</td>
+<td style="text-align: left;">Los del grupo pueden leer, escribir y entrar.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0</code> (otros: <code>---</code>)</td>
+<td style="text-align: left;">El resto no puede ni entrar.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Comprueba el mínimo privilegio. Crea un usuario de prueba que <strong>no</strong> esté en el grupo y mira que no puede entrar:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>fisio
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>-u<span class="w"> </span>fisio<span class="w"> </span>ls<span class="w"> </span>/srv/clinica<span class="w">      </span><span class="c1"># Permiso denegado</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>sudo<span class="w"> </span>-u<span class="w"> </span>doctora<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/srv/clinica<span class="w">   </span><span class="c1"># la doctora sí entra</span>
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 2</p>
+<p><code>sudo -u fisio ls /srv/clinica</code> da <code>Permiso denegado</code>, pero <code>sudo -u doctora</code> funciona. ¿Por qué? Fíjate en el grupo de la carpeta y en los grupos de cada usuario.</p>
+</div>
+<h3 id="34-permisos-finos-con-acl">3.4. Permisos finos con <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr><a class="headerlink" href="#34-permisos-finos-con-acl" title="Permanent link">¶</a></h3>
+<p>Los permisos de grupo reparten el acceso en bloque. A veces necesitas una excepción para <strong>una sola persona</strong>. Eso son las <strong><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr></strong>.</p>
+<p>Caso: la recepcionista lleva la <strong>facturación</strong>, no los datos clínicos. En la carpeta compartida hay un informe médico que el resto del equipo (la doctora y el técnico) sí puede ver, pero la recepcionista <strong>no</strong>, aunque esté en el grupo <code>clinica</code>. La clave es que una entrada <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> <strong>de usuario</strong> tiene prioridad sobre la del grupo.</p>
+<ol>
+<li>
+<p>La doctora crea el informe y deja que el grupo lo lea. Comprueba que, de momento, la recepcionista lo lee <strong>por el grupo</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>-u<span class="w"> </span>doctora<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'echo "Informe confidencial del paciente 7" &gt; /srv/clinica/informe_medico.txt'</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">660</span><span class="w"> </span>/srv/clinica/informe_medico.txt
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sudo<span class="w"> </span>-u<span class="w"> </span>recepcion<span class="w"> </span>cat<span class="w"> </span>/srv/clinica/informe_medico.txt<span class="w">   </span><span class="c1"># aún lo lee</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Deniega el acceso a la recepcionista con una <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> <strong>de usuario</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>u:recepcion:---<span class="w"> </span>/srv/clinica/informe_medico.txt
+</span></code></pre></div>
+<p><code>setfacl -m</code> (<em>modify</em>) añade o cambia una entrada. <code>u:recepcion:---</code> le quita todo a esa usuaria en concreto. Como es una entrada de <strong>usuario</strong>, se aplica <strong>antes</strong> que la del grupo: por eso gana, aunque el grupo tenga <code>rw</code>.</p>
+</li>
+<li>
+<p>Mira las <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr>. La <code>+</code> al final de los permisos en <code>ls -l</code> avisa de que el fichero tiene <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>/srv/clinica/informe_medico.txt
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>getfacl<span class="w"> </span>/srv/clinica/informe_medico.txt
+</span></code></pre></div>
+</li>
+<li>
+<p>Comprueba quién puede leerlo ahora:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>-u<span class="w"> </span>doctora<span class="w">   </span>cat<span class="w"> </span>/srv/clinica/informe_medico.txt<span class="w">   </span><span class="c1"># lo lee (es la propietaria)</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sudo<span class="w"> </span>-u<span class="w"> </span>tecnico<span class="w">   </span>cat<span class="w"> </span>/srv/clinica/informe_medico.txt<span class="w">   </span><span class="c1"># lo lee (por el grupo)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>sudo<span class="w"> </span>-u<span class="w"> </span>recepcion<span class="w"> </span>cat<span class="w"> </span>/srv/clinica/informe_medico.txt<span class="w">   </span><span class="c1"># Permiso denegado</span>
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 3</p>
+<p>a) La recepcionista está en el grupo <code>clinica</code> y el fichero permite al grupo <code>rw</code>. Aun así, no puede leerlo, pero el técnico (también del grupo) sí. ¿Qué lo impide en el caso de la recepcionista?</p>
+<p>b) ¿Qué ventaja tiene usar una <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> en vez de sacar a la recepcionista del grupo <code>clinica</code>?</p>
+</div>
+<h3 id="35-politica-de-contrasenas">3.5. Política de contraseñas<a class="headerlink" href="#35-politica-de-contrasenas" title="Permanent link">¶</a></h3>
+<p>La contraseña débil es la puerta de entrada más habitual. Vas a exigir contraseñas decentes y a <strong>bloquear</strong> la cuenta tras varios fallos, para frenar los ataques de fuerza bruta.</p>
+<ol>
+<li>
+<p>Exige una longitud mínima y algo de complejidad. Edita <code>/etc/security/pwquality.conf</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/security/pwquality.conf<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s">minlen = 12</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="s">dcredit = -1</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="s">ucredit = -1</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s">lcredit = -1</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="s">ocredit = -1</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="s">EOF</span>
+</span></code></pre></div>
+<p><code>minlen = 12</code>: al menos 12 caracteres. Los <code>credit = -1</code> exigen <strong>al menos</strong> un dígito, una mayúscula, una minúscula y un carácter especial.</p>
+</li>
+<li>
+<p>Pruébalo. Intenta poner una contraseña mala a <code>fisio</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'fisio:1234'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>chpasswd<span class="w">   </span><span class="c1"># chpasswd no comprueba calidad</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>passwd<span class="w"> </span>fisio<span class="w">                    </span><span class="c1"># passwd sí: prueba a escribir "1234"</span>
+</span></code></pre></div>
+<p>Con <code>passwd</code>, al escribir <code>1234</code> responde <code>CONTRASEÑA INCORRECTA:</code> y el motivo (por ejemplo, <code>The password is shorter than 12 characters</code> o <code>contains less than 1 uppercase letters</code>). <code>chpasswd</code> se la salta sin avisar: por eso las contraseñas de verdad se ponen con <code>passwd</code>, no por lotes.</p>
+</li>
+<li>
+<p>Configura el <strong>bloqueo por intentos fallidos</strong> con <code>faillock</code>. En AlmaLinux se activa con <code>authselect</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>authselect<span class="w"> </span>enable-feature<span class="w"> </span>with-faillock
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/security/faillock.conf<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="s">deny = 3</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="s">unlock_time = 600</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="s">EOF</span>
+</span></code></pre></div>
+<p>Tras <strong>3</strong> fallos, la cuenta se bloquea <strong>600</strong> segundos (10 minutos).</p>
+</li>
+<li>
+<p>Comprueba el bloqueo. Falla tres veces el <code>su</code> a <code>fisio</code> y mira el contador:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"mal"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>su<span class="w"> </span>-<span class="w"> </span>fisio<span class="w"> </span>-c<span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo<span class="w"> </span>faillock<span class="w"> </span>--user<span class="w"> </span>fisio
+</span></code></pre></div>
+<p>Verás tres intentos (<code>V</code> de <em>valid</em> en la columna). Desbloquéala:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>faillock<span class="w"> </span>--user<span class="w"> </span>fisio<span class="w"> </span>--reset
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 4</p>
+<p>a) ¿Para qué sirve bloquear la cuenta tras 3 intentos? ¿Qué tipo de ataque frena?</p>
+<p>b) Un bloqueo de 10 minutos tras 3 fallos puede usarse <strong>en tu contra</strong>. ¿Se te ocurre cómo? (Busca «ataque de denegación de servicio por bloqueo de cuentas»).</p>
+</div>
+<h3 id="36-romper-contrasenas-debiles-con-john-the-ripper">3.6. Romper contraseñas débiles con John the Ripper<a class="headerlink" href="#36-romper-contrasenas-debiles-con-john-the-ripper" title="Permanent link">¶</a></h3>
+<p>Vas a ponerte en el lugar de un atacante que ha conseguido el fichero <code>/etc/shadow</code> (donde están los hashes de las contraseñas) y comprobar qué contraseñas caen enseguida.</p>
+<div class="admonition warning">
+<p class="admonition-title">Solo en tu máquina de prácticas</p>
+<p>Usar John the Ripper contra contraseñas que no son tuyas, sin permiso, es ilegal. Aquí lo haces sobre tus propios usuarios, en tu máquina, para entender el riesgo.</p>
+</div>
+<ol>
+<li>
+<p>Crea dos usuarios con contraseñas débiles <strong>a propósito</strong> (con <code>chpasswd</code>, que no comprueba la calidad):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>pablo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'pablo:123456'</span><span class="w">   </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>chpasswd
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>sudo<span class="w"> </span>useradd<span class="w"> </span>-m<span class="w"> </span>pedro<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'pedro:girasol'</span><span class="w">  </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>chpasswd
+</span></code></pre></div>
+</li>
+<li>
+<p>Instala John the Ripper. En AlmaLinux 10 <strong>no hay paquete</strong> en los repositorios, así que se <strong>compila</strong> desde el código fuente (es rápido). Instala primero las herramientas de compilación:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>git<span class="w"> </span>make<span class="w"> </span>gcc<span class="w"> </span>openssl-devel
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nb">cd</span><span class="w"> </span>~
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="o">=</span><span class="m">1</span><span class="w"> </span>https://github.com/openwall/john
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="nb">cd</span><span class="w"> </span>john/src
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>./configure<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>-s<span class="w"> </span>-j<span class="s2">"</span><span class="k">$(</span>nproc<span class="k">)</span><span class="s2">"</span>
+</span></code></pre></div>
+<p>El programa queda en <code>~/john/run/john</code>. Compruébalo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>~/john/run/john<span class="w"> </span>--list<span class="o">=</span>build-info<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Crear un atajo</p>
+<p>Para no escribir la ruta entera, crea un alias en esta sesión: <code>alias john=~/john/run/john</code>. Los comandos siguientes lo usan.</p>
+</div>
+</li>
+<li>
+<p>Junta <code>passwd</code> y <code>shadow</code> en un fichero que John entienda, y quédate solo con tus dos usuarios:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nb">cd</span><span class="w"> </span>~/acceso
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>sudo<span class="w"> </span>~/john/run/unshadow<span class="w"> </span>/etc/passwd<span class="w"> </span>/etc/shadow<span class="w"> </span>&gt;<span class="w"> </span>unshadowed.txt
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(pablo|pedro):'</span><span class="w"> </span>unshadowed.txt<span class="w"> </span>&gt;<span class="w"> </span>objetivos.txt
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>cut<span class="w"> </span>-d:<span class="w"> </span>-f1<span class="w"> </span>objetivos.txt
+</span></code></pre></div>
+</li>
+<li>
+<p>Lánzalo. Sin diccionario, John empieza por las contraseñas más probables (modo <em>single</em> y la lista que trae):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>~/john/run/john<span class="w"> </span>objetivos.txt
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>~/john/run/john<span class="w"> </span>--show<span class="w"> </span>objetivos.txt
+</span></code></pre></div>
+<p>En un par de minutos descubre <code>123456</code> y <code>girasol</code>: son contraseñas de diccionario. (AlmaLinux guarda los hashes con <strong>yescrypt</strong>, un algoritmo <strong>lento a propósito</strong> para dificultar estos ataques; por eso no es instantáneo, pero aun así caen enseguida.)</p>
+</li>
+<li>
+<p>Ahora comprueba que una contraseña <strong>fuerte</strong> no cae. Cambia la de <code>pedro</code> por una larga y aleatoria y vuelve a intentarlo unos minutos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'pedro:v7$Kq2!mWz9#pLx4'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>chpasswd
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>sudo<span class="w"> </span>~/john/run/unshadow<span class="w"> </span>/etc/passwd<span class="w"> </span>/etc/shadow<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^pedro:'</span><span class="w"> </span>&gt;<span class="w"> </span>pedro.txt
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>timeout<span class="w"> </span><span class="m">120</span><span class="w"> </span>~/john/run/john<span class="w"> </span>pedro.txt<span class="w"> </span><span class="p">;</span><span class="w"> </span>~/john/run/john<span class="w"> </span>--show<span class="w"> </span>pedro.txt
+</span></code></pre></div>
+<p>Al cabo de dos minutos, <code>john --show</code> dice <code>0 password hashes cracked</code>: no la ha encontrado. Una contraseña aleatoria no está en ningún diccionario y habría que probarla <strong>por fuerza bruta</strong>, lo que llevaría años.</p>
+</li>
+<li>
+<p>Ejecuta el script de evidencias:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nb">cd</span><span class="w"> </span>~/acceso
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>bash<span class="w"> </span>evidencias_4T1.sh
+</span></code></pre></div>
+<p>Si sale alguna línea <code>[FALTA]</code>, corrígela y vuelve a ejecutarlo.</p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Pregunta 5</p>
+<p>a) ¿Cuánto ha tardado John en sacar <code>123456</code>? ¿Y <code>girasol</code>? ¿Por qué caen tan rápido?</p>
+<p>b) La de <code>pedro</code> reforzada no cae en dos minutos. Explica, con lo que viste del <em>efecto avalancha</em> y la <em>sal</em> en la 3.T1, por qué una contraseña larga y aleatoria es tan difícil de romper.</p>
+<p>c) Relaciona esta práctica con la política del apartado 3.5: ¿qué <code>minlen</code> habría impedido poner <code>123456</code>?</p>
+</div>
+<h2 id="4-parte-de-windows-permisos-ntfs-y-politica-de-contrasenas">4. Parte de Windows: permisos <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr> y política de contraseñas<a class="headerlink" href="#4-parte-de-windows-permisos-ntfs-y-politica-de-contrasenas" title="Permanent link">¶</a></h2>
+<p>En el portátil con <strong>Windows 11</strong> de la clínica vas a hacer lo mismo: una carpeta con permisos para un grupo y una política de contraseñas. Trabaja con una cuenta de <strong>administrador</strong> y abre <strong>PowerShell como administrador</strong> (botón derecho → <em>Ejecutar como administrador</em>).</p>
+<h3 id="41-usuarios-grupo-y-carpeta">4.1. Usuarios, grupo y carpeta<a class="headerlink" href="#41-usuarios-grupo-y-carpeta" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Crea dos usuarios locales y un grupo, y mete a los usuarios en el grupo:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">net</span> <span class="n">user</span> <span class="n">recepcion</span> <span class="n">Recep</span><span class="p">.</span><span class="n">2026</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">net</span> <span class="n">user</span> <span class="n">doctora</span>   <span class="n">Doctora</span><span class="p">.</span><span class="n">2026</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">net</span> <span class="n">localgroup</span> <span class="n">clinica</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="n">net</span> <span class="n">localgroup</span> <span class="n">clinica</span> <span class="n">recepcion</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="n">net</span> <span class="n">localgroup</span> <span class="n">clinica</span> <span class="n">doctora</span> <span class="p">/</span><span class="n">add</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Crea la carpeta compartida de la clínica:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span>
+</span></code></pre></div>
+</li>
+</ol>
+<h3 id="42-permisos-ntfs-con-icacls">4.2. Permisos <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr> con icacls<a class="headerlink" href="#42-permisos-ntfs-con-icacls" title="Permanent link">¶</a></h3>
+<p><code>icacls</code> es el equivalente de <code>setfacl</code> en Windows.</p>
+<ol>
+<li>
+<p><strong>Quita la herencia</strong> de permisos y deja solo administradores, para partir de cero:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span> <span class="p">/</span><span class="n">inheritance</span><span class="p">:</span><span class="nb">r</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span> <span class="p">/</span><span class="n">grant</span> <span class="s2">"Administradores:(OI)(CI)F"</span>
+</span></code></pre></div>
+<p><code>/inheritance:r</code> quita los permisos heredados; <code>(OI)(CI)</code> los aplica a ficheros y subcarpetas; <code>F</code> es control total.</p>
+<div class="admonition note">
+<p class="admonition-title">Si tu Windows está en inglés</p>
+<p>El grupo se llama <code>Administrators</code> en vez de <code>Administradores</code>. Usa el nombre que corresponda a tu idioma.</p>
+</div>
+</li>
+<li>
+<p>Da al grupo <code>clinica</code> permiso de modificar, y comprueba:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span> <span class="p">/</span><span class="n">grant</span> <span class="s2">"clinica:(OI)(CI)M"</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span>
+</span></code></pre></div>
+<p><code>M</code> es <em>Modify</em> (leer, escribir, borrar). Verás una línea por cada usuario o grupo con permisos.</p>
+</li>
+<li>
+<p>Comprueba el mínimo privilegio: crea un usuario fuera del grupo y mira que no está en la lista de la carpeta:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">net</span> <span class="n">user</span> <span class="n">fisio</span> <span class="n">Fisio</span><span class="p">.</span><span class="n">2026</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span>
+</span></code></pre></div>
+<p><code>fisio</code> no aparece: no tiene ningún permiso sobre <code>C:\Clinica</code>.</p>
+</li>
+</ol>
+<p><strong>Captura 1</strong>: la salida de <code>icacls C:\Clinica</code> donde se vean los permisos del grupo <code>clinica</code> y que <code>fisio</code> no está.</p>
+<h3 id="43-politica-de-contrasenas-y-bloqueo">4.3. Política de contraseñas y bloqueo<a class="headerlink" href="#43-politica-de-contrasenas-y-bloqueo" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Mira la política actual y endurécela con <code>net accounts</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">net</span> <span class="n">accounts</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="n">net</span> <span class="n">accounts</span> <span class="p">/</span><span class="n">minpwlen</span><span class="p">:</span><span class="n">12</span> <span class="p">/</span><span class="n">maxpwage</span><span class="p">:</span><span class="n">90</span> <span class="p">/</span><span class="n">uniquepw</span><span class="p">:</span><span class="n">5</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="n">net</span> <span class="n">accounts</span> <span class="p">/</span><span class="n">lockoutthreshold</span><span class="p">:</span><span class="n">3</span> <span class="p">/</span><span class="n">lockoutduration</span><span class="p">:</span><span class="n">10</span> <span class="p">/</span><span class="n">lockoutwindow</span><span class="p">:</span><span class="n">10</span>
+</span></code></pre></div>
+<ul>
+<li><code>minpwlen:12</code>: mínimo 12 caracteres.</li>
+<li><code>maxpwage:90</code>: caduca a los 90 días.</li>
+<li><code>lockoutthreshold:3</code>: bloqueo tras 3 fallos, durante 10 minutos.</li>
+</ul>
+</li>
+<li>
+<p>La <strong>complejidad</strong> (mayúsculas, dígitos...) se activa en la directiva de seguridad local, <code>secpol.msc</code> → <em>Directivas de cuenta</em> → <em>Directiva de contraseñas</em> → <em>La contraseña debe cumplir los requisitos de complejidad</em> → <em>Habilitada</em>. Vuelve a mirar <code>net accounts</code>.</p>
+</li>
+<li>
+<p>Comprueba que rechaza una contraseña mala:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">net</span> <span class="n">user</span> <span class="n">fisio</span> <span class="n">1234</span>
+</span></code></pre></div>
+<p>Responde que la contraseña no cumple los requisitos.</p>
+</li>
+</ol>
+<p><strong>Captura 2</strong>: la salida de <code>net accounts</code> con la política endurecida.</p>
+<h2 id="5-parte-2-reto">5. Parte 2: reto<a class="headerlink" href="#5-parte-2-reto" title="Permanent link">¶</a></h2>
+<h3 id="51-reto-a-segundo-factor-en-el-acceso-por-ssh">5.1. Reto A: segundo factor en el acceso por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr><a class="headerlink" href="#51-reto-a-segundo-factor-en-el-acceso-por-ssh" title="Permanent link">¶</a></h3>
+<p>La doctora entra por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> desde casa. Una contraseña robada bastaría para colarse. Añade un <strong>segundo factor</strong>: un código temporal (<abbr title="Time-based One-Time Password: código temporal de un solo uso">TOTP</abbr>) que genera una app del móvil y cambia cada 30 segundos. Así, aunque roben la contraseña, falta el código.</p>
+<p><strong>Requisitos</strong>:</p>
+<ol>
+<li>
+<p>Instala Google Authenticator <abbr title="Pluggable Authentication Modules: módulos de autenticación de Linux">PAM</abbr> y genera el secreto para tu usuario. El secreto se guarda en <code>~/.ssh/</code> porque SELinux no deja que el servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> escriba en otro sitio de tu carpeta personal (y el módulo lo reescribe en cada acceso para recordar los códigos ya usados):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>epel-release
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>google-authenticator<span class="w"> </span>qrencode
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>-m<span class="w"> </span><span class="m">700</span><span class="w"> </span>~/.ssh
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>google-authenticator<span class="w"> </span>-t<span class="w"> </span>-d<span class="w"> </span>-f<span class="w"> </span>-r<span class="w"> </span><span class="m">3</span><span class="w"> </span>-R<span class="w"> </span><span class="m">30</span><span class="w"> </span>-w<span class="w"> </span><span class="m">3</span><span class="w"> </span>-s<span class="w"> </span>~/.ssh/.google_authenticator
+</span></code></pre></div>
+<p>Escanea el código QR con la app del móvil, escribe el código que te muestra cuando lo pida (<em>Enter code from app</em>) y guarda los códigos de emergencia (<em>emergency scratch codes</em>).</p>
+</li>
+<li>
+<p>Configura <abbr title="Pluggable Authentication Modules: módulos de autenticación de Linux">PAM</abbr> para pedir el código. Añade como <strong>segunda línea</strong> de <code>/etc/pam.d/sshd</code>, justo debajo de <code>#%PAM-1.0</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>auth required pam_google_authenticator.so secret=/home/${USER}/.ssh/.google_authenticator
+</span></code></pre></div>
+</li>
+<li>
+<p>Configura <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> para que use ese método. Crea el fichero <code>/etc/ssh/sshd_config.d/10-2fa.conf</code>:</p>
+<div class="language-text highlight"><span class="filename">/etc/ssh/sshd_config.d/10-2fa.conf</span><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>KbdInteractiveAuthentication yes
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>UsePAM yes
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>AuthenticationMethods keyboard-interactive
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">El nombre del fichero importa</p>
+<p>En <code>sshd_config</code> vale el <strong>primer</strong> valor que se lee de cada opción. AlmaLinux trae <code>50-redhat.conf</code> con <code>ChallengeResponseAuthentication no</code> (el nombre antiguo de <code>KbdInteractiveAuthentication</code>). Si pones tus líneas al final de <code>/etc/ssh/sshd_config</code> o en un fichero que se llame <code>60-...</code>, gana el <code>no</code> de Red Hat y <strong>sshd no arranca</strong>. Por eso el fichero empieza por <code>10-</code>.</p>
+</div>
+</li>
+<li>
+<p>Comprueba la configuración <strong>antes</strong> de reiniciar el servicio. Si <code>sshd -t</code> muestra algún error, corrígelo primero:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>sshd
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-T<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(kbdinteractiveauthentication|authenticationmethods)'</span>
+</span></code></pre></div>
+<p>Debe salir <code>kbdinteractiveauthentication yes</code> y <code>authenticationmethods keyboard-interactive</code>.</p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">No te quedes fuera</p>
+<p><strong>No cierres la sesión <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> actual hasta confirmar que puedes entrar</strong> en una nueva. Ten en cuenta que <code>AuthenticationMethods keyboard-interactive</code> desactiva el acceso con <strong>clave pública</strong>: si entrabas con clave, ahora te pedirá código y contraseña. Si algo falla, mira <code>sudo ausearch -m avc -ts recent</code> (denegaciones de SELinux) y <code>sudo journalctl -u sshd -n 20</code>.</p>
+</div>
+<p><strong>Cómo comprobarlo</strong>: una captura de una conexión <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> nueva en la que se pida primero el <code>Verification code:</code> y luego la contraseña.</p>
+<details class="tip">
+<summary>Pistas del reto A</summary>
+<ul>
+<li>Prueba el nuevo acceso en una <strong>segunda</strong> terminal, sin cerrar la que ya tienes abierta. Si algo falla, desde la sesión abierta puedes deshacer los cambios.</li>
+<li>Si usas <code>AuthenticationMethods keyboard-interactive</code>, el código y la contraseña se piden en el mismo método interactivo. Para forzar <strong>clave pública + código</strong>, usa <code>publickey,keyboard-interactive</code>.</li>
+</ul>
+</details>
+<h2 id="6-preguntas">6. Preguntas<a class="headerlink" href="#6-preguntas" title="Permanent link">¶</a></h2>
+<p>Responde en la hoja de respuestas. Respuestas cortas: de tres a seis líneas cada una.</p>
+<ol>
+<li><strong>Preguntas 1 a 5</strong> de la parte guiada.</li>
+<li>
+<p><strong>Pregunta 6</strong>: completa la tabla con el mecanismo adecuado en cada caso. Elige entre: permisos de grupo, <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> (<code>setfacl</code> / <code>icacls</code>), <code>sudo</code> / grupo <code>wheel</code>, política de contraseñas, bloqueo por intentos (<code>faillock</code>), segundo factor (<abbr title="Time-based One-Time Password: código temporal de un solo uso">TOTP</abbr>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Situación</th>
+<th style="text-align: left;">Mecanismo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Que solo la doctora lea un informe dentro de una carpeta compartida</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Que la recepcionista no pueda instalar programas</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Frenar a quien prueba miles de contraseñas contra una cuenta</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Que una contraseña robada no baste para entrar por <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Dar acceso a la carpeta de la clínica a las tres personas de golpe</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Pregunta 7</strong>: un compañero dice que, como la clínica es pequeña, «con una sola cuenta de administrador para todos basta». Dale dos argumentos en contra usando lo que has visto (trazabilidad y mínimo privilegio).</p>
+</li>
+</ol>
+<h2 id="7-entrega-y-evaluacion">7. Entrega y evaluación<a class="headerlink" href="#7-entrega-y-evaluacion" title="Permanent link">¶</a></h2>
+<h3 id="71-que-entregar">7.1. Qué entregar<a class="headerlink" href="#71-que-entregar" title="Permanent link">¶</a></h3>
+<p>Un <strong>zip</strong> llamado <code>Apellido_Nombre_4T1.zip</code> con:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fichero</th>
+<th style="text-align: left;">Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>evidencias_4T1_tuequipo.txt</code></td>
+<td style="text-align: left;">Generado por <code>evidencias_4T1.sh</code>. <strong>No lo edites.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>respuestas.pdf</code></td>
+<td style="text-align: left;">Preguntas 1 a 7.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>win_icacls.png</code>, <code>win_netaccounts.png</code></td>
+<td style="text-align: left;">Capturas 1 y 2 de la parte de Windows.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>retoA_ssh2fa.png</code></td>
+<td style="text-align: left;">Solo si haces el reto A.</td>
+</tr>
+</tbody>
+</table>
+<p>Para sacar el fichero de evidencias de la máquina virtual, usa <code>scp</code> desde tu equipo:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">acceso</span><span class="p">/</span><span class="n">evidencias_4T1_</span><span class="p">*.</span><span class="n">txt</span> <span class="p">.</span>
+</span></code></pre></div>
+<h3 id="72-rubrica">7.2. Rúbrica<a class="headerlink" href="#72-rubrica" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: center;">Puntos</th>
+<th style="text-align: left;">Dónde se comprueba</th>
+<th style="text-align: left;">Completo</th>
+<th style="text-align: left;">Parcial</th>
+<th style="text-align: left;">No conseguido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Usuarios, grupos y mínimo privilegio</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Evidencias (apartados 1 y 2) y preguntas 1 y 2</td>
+<td style="text-align: left;">Tres usuarios, grupo <code>clinica</code>, solo <code>tecnico</code> con <code>sudo</code> y carpeta <code>2770</code></td>
+<td style="text-align: left;">Falta algún usuario o el <code>sudo</code> mal repartido</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> en Linux</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Evidencias (apartado 3) y pregunta 3</td>
+<td style="text-align: left;"><code>informe_medico.txt</code> legible solo por <code>doctora</code></td>
+<td style="text-align: left;"><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> puesta pero el grupo aún lee</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Política de contraseñas y bloqueo</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Evidencias (apartado 4) y pregunta 4</td>
+<td style="text-align: left;"><code>minlen</code> y complejidad activos y <code>faillock</code> bloqueando a los 3 fallos</td>
+<td style="text-align: left;">Solo una de las dos</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">John the Ripper</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Evidencias (apartado 5) y pregunta 5</td>
+<td style="text-align: left;">Rompe las dos débiles y la fuerte resiste</td>
+<td style="text-align: left;">Rompe alguna pero sin explicar</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Parte de Windows</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Capturas 1 y 2</td>
+<td style="text-align: left;">Permisos <abbr title="New Technology File System: sistema de ficheros de Windows">NTFS</abbr> del grupo y política endurecida</td>
+<td style="text-align: left;">Solo una de las dos capturas</td>
+<td style="text-align: left;">No realizado</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preguntas 6 y 7</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: left;">Hoja de respuestas</td>
+<td style="text-align: left;">Mecanismo adecuado en cada caso y argumentos correctos</td>
+<td style="text-align: left;">Algún caso sin justificar</td>
+<td style="text-align: left;">No entregado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reto A (opcional)</td>
+<td style="text-align: center;">+1</td>
+<td style="text-align: left;">Captura</td>
+<td style="text-align: left;"><abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> pide código y contraseña</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li>Red Hat. <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_file_systems/">Managing file permissions</a> y <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> con <code>setfacl</code> (en inglés).</li>
+<li>Microsoft. <a href="https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/icacls">icacls</a> y <a href="https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/net-accounts">net accounts</a>.</li>
+<li>John the Ripper. <a href="https://www.openwall.com/john/">Página oficial</a> (en inglés).</li>
+<li><abbr title="Instituto Nacional de Ciberseguridad">INCIBE</abbr>. <a href="https://www.incibe.es/empresas/blog/politica-de-contrasenas">Políticas de contraseñas</a>.</li>
+<li>OWASP. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">Authentication Cheat Sheet</a> (en inglés).</li>
+</ul>
+<!-- Glosario de siglas. Se añade automáticamente al final de cada página
+     (pymdownx.snippets, auto_append) y la extensión abbr muestra el
+     significado al pasar el ratón. Solo afecta a la sigla exacta, en mayúsculas.
+     Formato: *[SIGLA]: Significado
+     SMR no se define a propósito: es el ciclo (Sistemas Microinformáticos
+     y Redes) y, en UD2, la grabación Shingled Magnetic Recording. -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026-2027 Francisco Pérez Rodríguez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "search.highlight", "search.suggest", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.tooltips", "announce.dismiss"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="../../UD2/js/raid_sim.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

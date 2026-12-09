@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Roboto, Arial, sans-serif">
+  <style>
+    .lw { stroke:#ffffff; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .ti { font-weight:700; fill:#263238; }
+    .cap { fill:#546e7a; }
+    .mono { font-family:Roboto Mono, Menlo, monospace; }
+  </style>
+  <defs>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#43a047"/></marker>
+    <marker id="ao" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#ef6c00"/></marker>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#0288d1"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#e53935"/></marker>
+    <marker id="am" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#546e7a"/></marker>
+  </defs>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <rect x="80" y="122" width="250" height="56" fill="#ffebee"/>
+  <rect x="370" y="122" width="330" height="56" fill="#fff3e0"/>
+  <rect x="700" y="122" width="160" height="56" fill="#e8f5e9"/>
+  <line x1="40" y1="150" x2="870" y2="150" stroke="#263238" stroke-width="3"/>
+  <path d="M870 142 L886 150 L870 158 z" fill="#263238"/>
+  <text x="880" y="200" text-anchor="end" font-size="13" fill="#546e7a">tiempo</text>
+  <g transform="translate(80 150)"><circle r="17" fill="#546e7a" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(0.895)"><ellipse cy="2.5" rx="6" ry="8" fill="#ffffff"/><circle cy="-7.5" r="3.6" fill="#ffffff"/><path d="M-6 0 h-5 M6 0 h5 M-6 5 l-4.5 3.5 M6 5 l4.5 3.5 M-4.5 -4 l-4 -4 M4.5 -4 l4 -4" class="lw" stroke-width="1.8"/><path d="M0 -2 v12" stroke="#546e7a" stroke-width="1.4"/></g></g>
+  <g transform="translate(330 150)"><circle r="17" fill="#e53935" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(0.895)"><path d="M-11 -3.5 h4 l11 -7 v21 l-11 -7 h-4 z" fill="#ffffff"/><path d="M-7 6 l2 5.5" class="lw" stroke-width="2.4"/><path d="M8 -4 a5 5 0 0 1 0 8" class="lw" stroke-width="2"/></g></g>
+  <g transform="translate(370 150)"><circle r="17" fill="#0288d1" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(0.895)"><g transform="rotate(-45)"><rect x="-13" y="-5.5" width="26" height="11" rx="5.5" fill="#ffffff"/><rect x="-4.5" y="-5.5" width="9" height="11" fill="#0288d1" opacity="0.3"/><circle cx="-1.5" cy="-1.5" r="0.9" fill="#0288d1"/><circle cx="1.5" cy="1.5" r="0.9" fill="#0288d1"/></g></g></g>
+  <g transform="translate(610 150)"><circle r="17" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(0.895)"><circle cx="-2" cy="3" r="8" fill="#ffffff"/><path d="M3.5 -3 l3 -3 q2.5 -3 5.5 -1.5" class="lw" stroke-width="2"/><path d="M11 -11 v-2.5 M13.5 -8.5 h2.5 M13 -11 l1.6 -1.6" class="lw" stroke-width="1.6"/></g></g>
+  <g transform="translate(700 150)"><circle r="17" fill="#43a047" stroke="#ffffff" stroke-width="3"/><g transform="translate(0 0) scale(0.895)"><path d="M0 -11 L9 -7 V0 C9 6 5 9.5 0 11.5 C-5 9.5 -9 6 -9 0 V-7 z" fill="#ffffff"/></g></g>
+  <text x="80" y="105" text-anchor="middle" font-size="13" fill="#263238" font-weight="700">Error en el código</text>
+  <text x="80" y="88" text-anchor="middle" font-size="12" fill="#546e7a">(nadie lo sabe)</text>
+  <text x="320" y="105" text-anchor="middle" font-size="13" fill="#263238" font-weight="700">Se descubre</text>
+  <text x="320" y="88" text-anchor="middle" font-size="12" fill="#546e7a">se publica el CVE</text>
+  <text x="390" y="225" text-anchor="middle" font-size="13" fill="#0288d1" font-weight="700">Sale el parche</text>
+  <text x="390" y="242" text-anchor="middle" font-size="12" fill="#546e7a">WannaCry: 14/03/2017</text>
+  <text x="610" y="105" text-anchor="middle" font-size="13" fill="#e65100" font-weight="700">Ataque masivo</text>
+  <text x="610" y="88" text-anchor="middle" font-size="12" fill="#546e7a">WannaCry: 12/05/2017</text>
+  <text x="745" y="105" text-anchor="middle" font-size="13" fill="#263238" font-weight="700">Instalas el parche</text>
+  <path d="M80 200 v10 h250 v-10" fill="none" stroke="#e53935" stroke-width="2"/>
+  <text x="205" y="230" text-anchor="middle" font-size="13" fill="#c62828" font-weight="700">Si lo explotan aquí:</text>
+  <text x="205" y="248" text-anchor="middle" font-size="13" fill="#c62828">día cero (sin parche posible)</text>
+  <path d="M370 255 v10 h330 v-10" fill="none" stroke="#ef6c00" stroke-width="2"/>
+  <text x="535" y="285" text-anchor="middle" font-size="13" fill="#e65100" font-weight="700">Ventana de exposición: el riesgo depende de ti</text>
+  <text x="780" y="225" text-anchor="middle" font-size="13" fill="#2e7d32" font-weight="700">Protegido</text>
+</svg>

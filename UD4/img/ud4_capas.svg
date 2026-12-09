@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Roboto, Arial, sans-serif">
+  <style>
+    .lw { stroke:#ffffff; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .thr { fill:#fff3e0; stroke:#ef6c00; stroke-width:1.5; }
+    .tt  { font-size:13px; fill:#263238; }
+    .ct  { font-size:13px; font-weight:700; fill:#ffffff; text-anchor:middle; }
+  </style>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 z" fill="#ef6c00"/></marker>
+    <g id="stop"><circle r="14" fill="#ffffff" stroke="#ef6c00" stroke-width="3"/><path d="M-5 -5 l10 10 M5 -5 l-10 10" stroke="#ef6c00" stroke-width="3" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#263238">Seguridad activa: cada capa para un tipo de ataque</text>
+
+  <!-- ===== Capas ===== -->
+  <rect x="220" y="56" width="100" height="356" rx="8" fill="#0288d1"/>
+  <rect x="330" y="56" width="100" height="356" rx="8" fill="#0277bd"/>
+  <rect x="440" y="56" width="100" height="356" rx="8" fill="#01579b"/>
+  <rect x="550" y="56" width="100" height="356" rx="8" fill="#546e7a"/>
+  <rect x="660" y="56" width="100" height="356" rx="8" fill="#37474f"/>
+
+  <!-- Permisos: candado -->
+  <g transform="translate(270 98)">
+    <path d="M-8 -2 v-7 a8 8 0 0 1 16 0 v7" class="lw" stroke-width="3.5"/>
+    <rect x="-13" y="-2" width="26" height="20" rx="3" fill="#ffffff"/>
+    <circle cx="0" cy="6" r="3" fill="#0288d1"/><rect x="-1.3" y="7" width="2.6" height="6" fill="#0288d1"/>
+  </g>
+  <text x="270" y="146" class="ct">Permisos</text>
+
+  <!-- Contraseña y MFA: campo de contraseña + móvil -->
+  <g transform="translate(380 98)">
+    <rect x="-24" y="-8" width="30" height="16" rx="3" class="lw" stroke-width="2.5"/>
+    <circle cx="-17" cy="0" r="2" fill="#ffffff"/><circle cx="-9" cy="0" r="2" fill="#ffffff"/><circle cx="-1" cy="0" r="2" fill="#ffffff"/>
+    <rect x="11" y="-15" width="14" height="26" rx="3" fill="#ffffff"/>
+    <rect x="13.5" y="-11" width="9" height="15" fill="#0277bd"/>
+    <circle cx="18" cy="7.5" r="1.5" fill="#0277bd"/>
+  </g>
+  <text x="380" y="140" class="ct">Contraseña</text>
+  <text x="380" y="156" class="ct" font-size="12">y MFA</text>
+
+  <!-- Arranque y cifrado: botón de encendido + candado pequeño -->
+  <g transform="translate(486 98)">
+    <path d="M-8 -9 a13 13 0 1 0 16 0" class="lw" stroke-width="3.5"/>
+    <line x1="0" y1="-16" x2="0" y2="-2" class="lw" stroke-width="3.5"/>
+    <g transform="translate(17 8)">
+      <path d="M-4 -1 v-3 a4 4 0 0 1 8 0 v3" class="lw" stroke-width="2"/>
+      <rect x="-6" y="-1" width="12" height="9" rx="1.5" fill="#ffffff"/>
+    </g>
+  </g>
+  <text x="490" y="140" class="ct">Arranque</text>
+  <text x="490" y="156" class="ct" font-size="12">y cifrado</text>
+
+  <!-- Sistema actualizado: icono «refresh» de Material Design -->
+  <path transform="translate(577.2 75.2) scale(1.9)" d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="#ffffff"/>
+  <text x="600" y="140" class="ct">Sistema</text>
+  <text x="600" y="156" class="ct" font-size="12">actualizado</text>
+
+  <!-- Antimalware: escudo con un bicho -->
+  <g transform="translate(710 98)">
+    <path d="M0 -19 l16 6 v10 c0 11 -7 18 -16 22 c-9 -4 -16 -11 -16 -22 v-10 z" fill="#ffffff"/>
+    <g fill="#37474f" stroke="#37474f" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="0" cy="-7" r="3"/>
+      <ellipse cx="0" cy="2" rx="5" ry="7"/>
+      <line x1="-5" y1="-1" x2="-9" y2="-4"/><line x1="5" y1="-1" x2="9" y2="-4"/>
+      <line x1="-5" y1="3" x2="-10" y2="3"/><line x1="5" y1="3" x2="10" y2="3"/>
+      <line x1="-5" y1="7" x2="-9" y2="10"/><line x1="5" y1="7" x2="9" y2="10"/>
+    </g>
+  </g>
+  <text x="710" y="146" class="ct">Antimalware</text>
+
+  <!-- ===== Amenazas ===== -->
+  <text x="95" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#ef6c00">Amenazas</text>
+
+  <!-- Compañero curioso: ojo -->
+  <rect x="10" y="172" width="170" height="38" rx="8" class="thr"/>
+  <circle cx="31" cy="191" r="13" fill="#ef6c00"/>
+  <g transform="translate(31 191)"><path d="M-8 0 q8 -8 16 0 q-8 8 -16 0 z" class="lw" stroke-width="1.8"/><circle r="2.6" fill="#ffffff"/></g>
+  <text x="52" y="196" class="tt">Compañero curioso</text>
+
+  <!-- Contraseña robada: llave -->
+  <rect x="10" y="222" width="170" height="38" rx="8" class="thr"/>
+  <circle cx="31" cy="241" r="13" fill="#ef6c00"/>
+  <g transform="translate(31 241)" class="lw" stroke-width="2"><circle cx="-4" cy="0" r="3.5"/><path d="M-0.5 0 h9 M5 0 v3.5 M8.5 0 v3"/></g>
+  <text x="52" y="246" class="tt">Contraseña robada</text>
+
+  <!-- USB de arranque: memoria USB -->
+  <rect x="10" y="272" width="170" height="38" rx="8" class="thr"/>
+  <circle cx="31" cy="291" r="13" fill="#ef6c00"/>
+  <g transform="translate(31 291)"><rect x="-3" y="-8" width="6" height="5" class="lw" stroke-width="1.5"/><rect x="-4.5" y="-3" width="9" height="11" rx="1.5" fill="#ffffff"/></g>
+  <text x="52" y="296" class="tt">USB de arranque</text>
+
+  <!-- Gusano de red: equipos conectados -->
+  <rect x="10" y="322" width="170" height="38" rx="8" class="thr"/>
+  <circle cx="31" cy="341" r="13" fill="#ef6c00"/>
+  <g transform="translate(31 341)"><path d="M0 -5 L-6 5 L6 5 Z" class="lw" stroke-width="1.5"/><circle cx="0" cy="-5" r="2.6" fill="#ffffff"/><circle cx="-6" cy="5" r="2.6" fill="#ffffff"/><circle cx="6" cy="5" r="2.6" fill="#ffffff"/></g>
+  <text x="52" y="346" class="tt">Gusano de red</text>
+
+  <!-- Adjunto malicioso: sobre con clip -->
+  <rect x="10" y="372" width="170" height="38" rx="8" class="thr"/>
+  <circle cx="31" cy="391" r="13" fill="#ef6c00"/>
+  <g transform="translate(31 391)" class="lw" stroke-width="1.6"><rect x="-8" y="-5.5" width="16" height="11" rx="1"/><path d="M-8 -5.5 L0 1 L8 -5.5"/></g>
+  <text x="52" y="396" class="tt">Adjunto malicioso</text>
+
+  <!-- ===== Flechas: cada ataque se para en su capa ===== -->
+  <g stroke="#ef6c00" stroke-width="3" marker-end="url(#a)">
+    <line x1="182" y1="191" x2="252" y2="191"/>
+    <line x1="182" y1="241" x2="362" y2="241"/>
+    <line x1="182" y1="291" x2="472" y2="291"/>
+    <line x1="182" y1="341" x2="582" y2="341"/>
+    <line x1="182" y1="391" x2="692" y2="391"/>
+  </g>
+  <use href="#stop" x="270" y="191"/>
+  <use href="#stop" x="380" y="241"/>
+  <use href="#stop" x="490" y="291"/>
+  <use href="#stop" x="600" y="341"/>
+  <use href="#stop" x="710" y="391"/>
+
+  <!-- ===== Equipo y datos ===== -->
+  <rect x="790" y="170" width="150" height="100" rx="6" fill="#263238"/>
+  <rect x="800" y="180" width="130" height="80" rx="2" fill="#e1f5fe"/>
+  <rect x="850" y="270" width="30" height="16" fill="#546e7a"/>
+  <rect x="825" y="286" width="80" height="8" rx="3" fill="#546e7a"/>
+  <!-- carpeta y documento en pantalla -->
+  <path d="M812 198 h18 l5 6 h25 v34 a3 3 0 0 1 -3 3 h-42 a3 3 0 0 1 -3 -3 z" fill="#ffe0b2" stroke="#ef6c00" stroke-width="1.5"/>
+  <rect x="870" y="194" width="30" height="40" rx="2" fill="#ffffff" stroke="#0288d1" stroke-width="1.5"/>
+  <line x1="876" y1="204" x2="894" y2="204" stroke="#0288d1" stroke-width="1.5"/>
+  <line x1="876" y1="212" x2="894" y2="212" stroke="#0288d1" stroke-width="1.5"/>
+  <line x1="876" y1="220" x2="888" y2="220" stroke="#0288d1" stroke-width="1.5"/>
+  <!-- escudo de protegido -->
+  <path d="M916 222 l12 4.5 v8 c0 8 -5 13 -12 16 c-7 -3 -12 -8 -12 -16 v-8 z" fill="#43a047" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M911 236 l3.5 4 l6.5 -7" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="865" y="320" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Equipo y datos</text>
+
+  <!-- ===== Plan ante incidentes ===== -->
+  <rect x="220" y="428" width="720" height="60" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <!-- portapapeles con lista -->
+  <g transform="translate(262 458)">
+    <rect x="-13" y="-17" width="26" height="34" rx="3" fill="#ffffff" stroke="#43a047" stroke-width="2"/>
+    <rect x="-6" y="-21" width="12" height="7" rx="2" fill="#43a047"/>
+    <path d="M-8 -6 l2.5 2.5 l4 -4.5 M-8 4 l2.5 2.5 l4 -4.5" stroke="#43a047" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="2" y1="-5" x2="9" y2="-5" stroke="#43a047" stroke-width="2"/><line x1="2" y1="5" x2="9" y2="5" stroke="#43a047" stroke-width="2"/>
+  </g>
+  <!-- copia de seguridad: disco -->
+  <g transform="translate(306 458)" fill="#ffffff" stroke="#43a047" stroke-width="2">
+    <path d="M-13 -12 v24 a13 5 0 0 0 26 0 v-24"/>
+    <ellipse cx="0" cy="-12" rx="13" ry="5"/>
+    <path d="M-13 0 a13 5 0 0 0 26 0" fill="none"/>
+  </g>
+  <text x="600" y="453" text-anchor="middle" font-size="15" font-weight="700" fill="#2e7d32">5. Plan ante incidentes + copias de seguridad</text>
+  <text x="600" y="473" text-anchor="middle" font-size="12" fill="#2e7d32">si algo atraviesa todas las capas: aislar, limpiar y restaurar</text>
+</svg>

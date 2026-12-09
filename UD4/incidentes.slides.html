@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>UD4 diapositivas (3/3): Incidentes y repaso</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #01579b 100%)" -->
+
+<div class="box-title">
+<div class="unit">Seguridad informática · UD4 · Diapositivas 3/3</div>
+<h1>Cuando algo falla a pesar de todo</h1>
+<p class="subtitle">El plan de respuesta, sus fases, un ransomware paso a paso, otros incidentes habituales y a quién pedir ayuda. Y un repaso de toda la unidad.</p>
+<div class="lo">
+<div><b>RA 3 · Seguridad activa</b>Aplica mecanismos de seguridad activa describiendo sus características y relacionándolas con las necesidades de uso del sistema informático.</div>
+</div>
+</div>
+<img class="cover" src="img/fases_incidente.svg" alt="Fases de la respuesta a un incidente">
+
+--
+
+## Hoja de ruta
+
+<div class="cols">
+<div class="card red">
+<h4><span class="ms">emergency</span> 5. Actuar ante un incidente</h4>
+Por qué hace falta un plan y qué contiene. Las seis fases. Aislar no es apagar. Caso práctico: ransomware en la gestoría. Otros incidentes. Documentar y conservar pruebas. Dónde pedir ayuda: 017, INCIBE-CERT, AEPD.
+</div>
+<div class="card blue">
+<h4><span class="ms">quiz</span> Repaso de la UD4</h4>
+Todas las capas de seguridad activa juntas y un caso que las une: qué falló y qué lo habría evitado.
+</div>
+</div>
+
+<div class="callout">La UD4 tiene tres presentaciones: <a href="permisos_autenticacion.slides.html">1 · Permisos y autenticación</a>, <a href="malware_actualizaciones.slides.html">2 · Malware y actualizaciones</a> y <a href="incidentes.slides.html">3 · Incidentes y repaso</a>.</div>
+
+--
+
+## Cómo usar estas diapositivas
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> diapositiva siguiente / anterior
+- <kbd>↓</kbd> / <kbd>↑</kbd> dentro de una sección
+- <kbd>Esc</kbd> vista general de todas
+- <kbd>F</kbd> pantalla completa
+- <kbd>Alt</kbd> + clic para ampliar
+
+</div>
+<div>
+
+<div class="callout tip">Las cajas <b>Pruébalo</b> son interactivas: haz clic en lo que se indica. Para volver a pasar diapositivas, pulsa <kbd>Esc</kbd> o haz clic fuera de la caja.</div>
+
+<div class="callout">Las diapositivas son un resumen. Los detalles, los ejercicios y sus soluciones están en los <a href="index.html">apuntes de la unidad</a>. El enlace <span class="ms">menu_book</span> del pie abre la parte de los apuntes que resume cada diapositiva.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="5 · Actuar ante un incidente" data-background-gradient="linear-gradient(135deg, #e53935 0%, #c62828 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #c62828;">5</div>
+<h2>Actuar ante un incidente</h2>
+<p class="lead">El día que algo entra, hay prisa y nervios. Por eso se decide antes qué hacer.</p>
+<div class="chips"><span>Plan de contingencia</span><span>Qué contiene</span><span>Seis fases</span><span>Aislar, no apagar</span><span>Ransomware paso a paso</span><span>No pagar</span><span>Otros incidentes</span><span>Registro</span><span>Pruebas</span><span>017 e INCIBE-CERT</span></div>
+<a class="notes-link" href="5.incidentes.html" style="color: #c62828;"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#51-cuando-algo-falla-a-pesar-de-todo" data-ref-title="5.1 Cuando algo falla" -->
+
+## 5.1 El riesgo baja, pero no llega a cero
+
+<div class="cols c3">
+<div class="card orange center"><span class="ms big-icon">attach_file</span>Alguien <b>abre un adjunto</b></div>
+<div class="card orange center"><span class="ms big-icon">laptop_chromebook</span>Un portátil <b>desaparece</b></div>
+<div class="card orange center"><span class="ms big-icon">dns</span>Un servidor <b>se comporta raro</b></div>
+</div>
+
+<p>Es un <b>incidente de seguridad</b>: pone en peligro la confidencialidad, la integridad o la disponibilidad (UD1).</p>
+
+<div class="cols">
+<div class="card red"><h4><span class="ms">sentiment_stressed</span> Improvisando</h4>Apagar el servidor con las pruebas, restaurar una copia también infectada, pagar el rescate...</div>
+<div class="card green"><h4><span class="ms">assignment</span> Con un plan de contingencia</h4><b>Qué</b> hacer, <b>quién</b> lo hace y <b>en qué orden</b>. Decidido antes, con calma.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#52-que-contiene-el-plan" data-ref-title="5.2 Qué contiene el plan" -->
+
+## 5.2 Qué contiene el plan
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">contact_phone</span> Contactos</h4>Responsable, dirección, soporte, seguro, INCIBE, policía. <b>Con teléfonos.</b></div>
+<div class="card blue"><h4><span class="ms">inventory</span> Inventario</h4>Equipos, servicios y qué datos guarda cada uno.</div>
+<div class="card green"><h4><span class="ms">backup</span> Copias</h4>Dónde están, cómo se restauran y cuándo se <b>probó</b> la última (UD2).</div>
+<div class="card orange"><h4><span class="ms">checklist</span> Procedimientos</h4>Para lo más probable: ransomware, robo de equipo, cuenta robada, fuga.</div>
+<div class="card orange"><h4><span class="ms">campaign</span> Comunicación</h4>Qué se dice a empleados, clientes y, si hay datos personales, a la AEPD.</div>
+<div class="card grey"><h4><span class="ms">edit_note</span> Registro</h4>Plantilla para anotar todo lo que pasa, con la hora.</div>
+</div>
+
+<div class="callout warning">Pocas páginas e <b>impreso</b> o fuera de los sistemas: si el ransomware cifra el servidor, el plan guardado allí no sirve.</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#53-las-fases-de-la-respuesta" data-ref-title="5.3 Las fases de la respuesta" -->
+
+## 5.3 Las seis fases de la respuesta
+
+<img class="fig" style="max-height: 360px;" src="img/fases_incidente.svg" alt="Ciclo de las fases de respuesta a un incidente">
+
+<div class="callout">Todas las guías (NIST, INCIBE, CCN-CERT) siguen las mismas fases. Lo aprendido en cada incidente mejora la <b>preparación</b> para el siguiente.</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#53-las-fases-de-la-respuesta" data-ref-title="5.3 Las fases de la respuesta" -->
+
+## Una pregunta por fase
+
+<div class="steps">
+<div><b>1 · Preparación</b>¿Estamos listos?<br><span class="muted">Plan, copias probadas, antimalware, formación</span></div>
+<div><b>2 · Detección</b>¿Qué ha pasado y cómo de grave es?<br><span class="muted">Confirmar, ver a qué afecta</span></div>
+<div><b>3 · Contención</b>¿Cómo evito que vaya a más?<br><span class="muted"><b>Aislar</b>, bloquear la cuenta</span></div>
+</div>
+<div class="steps orange">
+<div><b>4 · Erradicación</b>¿Cómo lo elimino del todo?<br><span class="muted">Quitar el malware, cerrar la puerta</span></div>
+<div><b>5 · Recuperación</b>¿Cómo vuelvo a la normalidad?<br><span class="muted"><b>Restaurar</b> una copia limpia, vigilar</span></div>
+<div><b>6 · Lecciones</b>¿Qué cambio para que no se repita?<br><span class="muted">Informe y mejoras</span></div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#53-las-fases-de-la-respuesta" data-ref-title="5.3 Aislar no es apagar" -->
+
+## Aislar no es apagar
+
+<div class="cols">
+<div class="card green"><h4><span class="ms">wifi_off</span> Aislar: lo primero</h4>
+<span class="ms big-icon">cable</span>
+Quitar el <b>cable</b>, desactivar la <b>Wi-Fi</b> o aislarlo desde la consola del antivirus.<br>Deja de propagarse y de hablar con el atacante.
+</div>
+<div class="card red"><h4><span class="ms">power_settings_new</span> Apagar: casi nunca</h4>
+<span class="ms big-icon">delete_forever</span>
+Borra la <b>memoria</b>: procesos, conexiones, a veces la clave del cifrado. <b>Son pruebas.</b>
+</div>
+</div>
+
+<div class="callout key">Se deja <b>encendido y aislado</b> hasta que decida el responsable. Excepción: un ransomware cifrando en ese momento y sin otra forma de pararlo.</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#54-caso-practico-ransomware-en-un-pc-de-la-oficina" data-ref-title="5.4 Caso práctico: ransomware" -->
+
+## 5.4 Caso: «Mis ficheros están cifrados»
+
+<div class="cols middle">
+<div>
+
+<div class="callout case" style="margin-top: 0;"><b>Sara</b>, de recepción de la gestoría, llama: «Me aparece una nota que dice que mis ficheros están cifrados y no puedo abrir nada».</div>
+
+<div class="big-nums" style="margin-top: 20px;">
+<div class="red"><b>Minutos</b>lo que tarda en saltar a las carpetas compartidas</div>
+</div>
+
+</div>
+<div>
+
+<div class="card red"><h4><span class="ms">timer</span> Contención: los primeros minutos</h4>
+
+- <span class="ms">wifi_off</span> **Desconectar** de la red. No apagar
+- <span class="ms">photo_camera</span> **Foto** de la nota con el móvil
+- <span class="ms">call</span> Avisar al **responsable**
+- <span class="ms">folder_shared</span> ¿Otros equipos o carpetas cifradas? Desconectarlos
+- <span class="ms">save</span> Desconectar los **discos de copia**
+- <span class="ms">password</span> **Cambiar contraseñas** desde otro equipo
+
+</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#54-caso-practico-ransomware-en-un-pc-de-la-oficina" data-ref-title="5.4 Análisis, erradicación y recuperación" -->
+
+## Análisis, erradicación y recuperación
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">search</span> Análisis</h4>
+
+- **Identificar** la familia: ID Ransomware, No More Ransom
+- ¿Hay **descifrador** gratis?
+- ¿**Cómo entró**? Correo, antivirus, registros
+- ¿**Robó datos**? Si son personales, brecha
+
+</div>
+<div class="card orange"><h4><span class="ms">restart_alt</span> Erradicación</h4>
+
+- **Formatear y reinstalar**: «pasar el antivirus» no basta
+- **Actualizar** y comprobar el antimalware **antes** de volver a la red
+
+</div>
+<div class="card green"><h4><span class="ms">settings_backup_restore</span> Recuperación</h4>
+
+- Restaurar la copia **anterior a la infección**, comprobando que está limpia
+- **Vigilar** los días siguientes
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#54-caso-practico-ransomware-en-un-pc-de-la-oficina" data-ref-title="5.4 Después" -->
+
+## Después: notificar y aprender
+
+<div class="cols middle">
+<div>
+
+<div class="big-nums">
+<div class="red"><b>72 h</b>para notificar a la AEPD si hay datos personales afectados (RGPD)</div>
+</div>
+
+- <span class="ms">local_police</span> **Denuncia**: Policía Nacional o Guardia Civil
+- <span class="ms">security</span> Aviso a **INCIBE-CERT**
+- <span class="ms">description</span> **Informe** y mejoras: formación, permisos, copias desconectadas
+
+</div>
+<div>
+
+<div class="callout danger" style="margin-top: 0;"><b>No pagues el rescate.</b> No garantiza recuperar nada, financia el delito, te marca como «pagador» y los datos robados pueden publicarse igual.</div>
+
+<div class="callout case"><b>NotPetya (2017)</b>: Maersk perdió 45.000 PC y 4.000 servidores. Se salvó por un controlador de dominio en <b>Ghana</b> que estaba <b>desconectado</b> por un corte de luz. Sin copias desconectadas, es cuestión de suerte.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#55-otros-incidentes-habituales" data-ref-title="5.5 Otros incidentes habituales" -->
+
+## 5.5 Otros incidentes habituales
+
+| Incidente | Contención inmediata | Después |
+| :--- | :--- | :--- |
+| <span class="ms">phonelink_erase</span> **Portátil o móvil perdido** | Bloquear o borrar en remoto; cambiar contraseñas; revocar sesiones | Sin cifrar y con datos personales: brecha. Denuncia |
+| <span class="ms">no_accounts</span> **Cuenta de correo robada** | Cambiar contraseña, **cerrar todas las sesiones**, revisar **reglas de reenvío**, activar MFA | Avisar a los contactos si se enviaron fraudes |
+| <span class="ms">gpp_maybe</span> **Antivirus pone algo en cuarentena** | Comprobar que funcionó y de dónde vino | Si se ejecutó: tratarlo como infección |
+| <span class="ms">usb</span> **USB desconocido conectado** | Desconectarlo y analizar el equipo | Recordarlo en la formación |
+| <span class="ms">forward_to_inbox</span> **Datos enviados por error** | Pedir que lo borren; retirar el mensaje | ¿Brecha que notificar a la AEPD? |
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#56-documentar-el-incidente" data-ref-title="5.6 Documentar el incidente" -->
+
+## 5.6 Apúntalo todo, con la hora
+
+<div class="cols middle wide-left">
+<div>
+
+| Campo | Ejemplo |
+| :--- | :--- |
+| Detección | 12/01/2027, 09:42 · Sara: nota de rescate |
+| Afectados | PC-RECEPCION; carpeta `Clientes` (datos personales) |
+| Acciones | 09:45 desconectado · 09:50 aviso · 10:05 servidor desconectado... |
+| Origen | Adjunto de «Mensajería Rápida» del 11/01 |
+| Recuperación | Reinstalado; copia del 11/01, 22:00 |
+| Notificaciones | AEPD, denuncia, INCIBE-CERT |
+| Mejoras | Formación; sara sin escritura en `Clientes`; NAS desconectado |
+
+</div>
+<div>
+
+<div class="cols" style="grid-template-columns: 1fr;">
+<div class="card blue center"><span class="ms big-icon">repeat</span>No repetir pasos</div>
+<div class="card blue center"><span class="ms big-icon">gavel</span>Prueba para el seguro y la denuncia</div>
+</div>
+
+<div class="callout"><b>Conservar pruebas</b>: antes de formatear, imagen exacta del disco y su <b>hash</b> (forense, UD1).</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#57-donde-pedir-ayuda" data-ref-title="5.7 Dónde pedir ayuda" -->
+
+## 5.7 Dónde pedir ayuda
+
+<div class="cols middle">
+<div>
+<div class="big-nums">
+<div class="green"><b>017</b>Línea de ayuda en ciberseguridad de INCIBE. Gratis y confidencial. WhatsApp 900 116 117</div>
+</div>
+</div>
+<div>
+
+| Quién | Para qué |
+| :--- | :--- |
+| **INCIBE-CERT** | Notificar incidentes de empresas y ciudadanos |
+| **CCN-CERT** | Incidentes en administraciones públicas |
+| **No More Ransom** | Identificar ransomware y descifradores gratis |
+| **AEPD** | Brechas de datos personales (72 h) |
+| **Policía / Guardia Civil** | Denunciar el delito |
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#57-donde-pedir-ayuda" data-ref-title="Ejercicio 1: Ordenar la respuesta" -->
+
+## Viernes, 18:00: ficheros `.locked`
+
+<p class="small">El antivirus del servidor de ficheros avisa: los documentos de <code>Proyectos</code> se están renombrando a <code>.locked</code>. ¿En qué fase va cada acción? ¿Cuáles <b>no</b> harías?</p>
+
+<div class="demo" data-demo="incidente"></div>
+
+--
+
+<!-- .slide: data-ref="5.incidentes.html#57-donde-pedir-ayuda" data-ref-title="Ejercicio 1: Ordenar la respuesta" -->
+
+## ¿Por qué ese orden?
+
+<div class="cols">
+<div class="card orange"><h4><span class="ms">lan</span> El cifrado viene de otro equipo</h4>Cuando los ficheros compartidos se cifran por la red, el culpable suele ser <b>un PC</b>, no el servidor. Hay que aislar el servidor <b>y</b> encontrar ese equipo.</div>
+<div class="card green"><h4><span class="ms">fact_check</span> Comprobar antes de restaurar</h4>Una copia también cifrada o infectada te devuelve al principio.</div>
+</div>
+
+<div class="cols">
+<div class="card red"><h4><span class="ms">money_off</span> No pagar</h4>No garantiza nada y financia el delito.</div>
+<div class="card red"><h4><span class="ms">weekend</span> No apagar todo hasta el lunes</h4>Destruye pruebas y regala dos días al atacante. Se aísla la red y se trabaja el fin de semana.</div>
+</div>
+
+--
+
+## Pregunta rápida: el correo del director
+
+<div class="quiz">
+
+Un proveedor llama al director de una academia: «Nos ha llegado un correo vuestro con un **cambio de cuenta bancaria** para pagar la factura». El director no lo ha enviado.
+
+1. ¿Qué incidente sospechas?
+2. ¿Qué haces en la primera hora?
+3. ¿Qué lo habría evitado?
+
+</div>
+
+<div class="answer fragment"><b>1.</b> <b>Cuenta de correo robada</b>: fraude del cambio de cuenta (o del CEO). <b>2.</b> Que el proveedor <b>no pague</b>; cambiar la contraseña desde un equipo limpio; <b>cerrar todas las sesiones</b>; revisar <b>reglas de reenvío</b> y enviados; activar MFA; analizar su equipo (¿infostealer?); anotarlo todo; valorar denuncia. <b>3.</b> <b>MFA</b> en el correo y confirmar <b>por teléfono</b> cualquier cambio de cuenta.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Repaso de la UD4" data-background-gradient="linear-gradient(135deg, #0288d1 0%, #01579b 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">quiz</span></div>
+<h2>Repaso de la UD4</h2>
+<p class="lead">Todas las capas juntas: cada una para lo que se le escapa a la anterior.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Índice de los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="index.html" data-ref-title="Seguridad activa en el sistema" -->
+
+## Las capas de la seguridad activa
+
+<div class="cols middle wide-left">
+<div>
+<img class="fig" src="img/ud4_capas.svg" alt="Capas de seguridad activa alrededor de un equipo">
+</div>
+<div>
+
+<ol class="small">
+<li><b>Cuentas y permisos</b>: cada uno, su cuenta; mínimo privilegio; ACL</li>
+<li><b>Autenticación</b>: contraseñas largas, gestor, MFA</li>
+<li><b>Acceso físico</b>: UEFI, arranque seguro, GRUB, cifrado</li>
+<li><b>Actualizaciones</b>: cerrar la ventana de exposición</li>
+<li><b>Software de confianza</b>: firmas y hashes</li>
+<li><b>Antimalware</b>: en tiempo real y al día</li>
+<li><b>Plan de respuesta</b>: y copias desconectadas</li>
+</ol>
+
+</div>
+</div>
+
+--
+
+## Un caso que lo une todo
+
+<div class="callout case" style="margin-top: 0;">En una tienda, el dependiente trabaja con una cuenta de <b>administrador</b> compartida (<code>tienda</code> / <code>tienda2024</code>). El PC tiene <b>Windows 10</b> y el antivirus lleva desactivado desde que «iba lento». Un día descarga un «activador» de Office y, al día siguiente, los ficheros de la tienda tienen la extensión <code>.locked</code>. La única copia estaba en un USB <b>siempre conectado</b>.</div>
+
+<div class="quiz">¿Cuántos fallos encuentras? Para cada uno, ¿qué medida de la unidad lo habría evitado?</div>
+
+<div class="answer fragment"><b>Cuenta compartida</b> → una por persona (1.1). <b>Administrador</b> → cuenta normal, mínimo privilegio (1.3). <b>Contraseña débil</b> → política y MFA (2.2). <b>Windows 10</b> sin soporte → Windows 11 o Linux (4.2). <b>Antivirus desactivado</b> → tiempo real y al día (3.4). <b>Activador pirata</b> → solo software de confianza (4.5). <b>Copia conectada</b> → copias desconectadas (UD2). Y ahora: <b>aislar</b>, no pagar, reinstalar (5.4).</div>
+
+--
+
+<!-- .slide: data-section="Resumen" data-ref="index.html" data-ref-title="Apuntes de la unidad" -->
+
+## Resumen: actuar ante un incidente
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">assignment</span> Plan antes</h4>Contactos, inventario, copias, procedimientos. <b>Impreso.</b></div>
+<div class="card blue"><h4><span class="ms">sync</span> Seis fases</h4>Preparación, detección, contención, erradicación, recuperación, lecciones.</div>
+<div class="card green"><h4><span class="ms">wifi_off</span> Aislar, no apagar</h4>Cortar la red; la memoria guarda pruebas.</div>
+<div class="card orange"><h4><span class="ms">restart_alt</span> Reinstalar y restaurar</h4>Tras un ransomware, formatear. Copia anterior a la infección, comprobada.</div>
+<div class="card red"><h4><span class="ms">money_off</span> No pagar</h4>Y notificar: AEPD en 72 h, denuncia, INCIBE-CERT.</div>
+<div class="card grey"><h4><span class="ms">edit_note</span> Anotarlo todo</h4>Con la hora. Imagen del disco y hash si hay denuncia.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Fin" data-background-gradient="linear-gradient(135deg, #43a047 0%, #2e7d32 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--green-dark);"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Fin de la UD4</h2>
+<p class="lead">Hemos protegido el equipo y el servidor. En la UD5 salimos a la red: riesgos de la red local, Wi-Fi seguras, cortafuegos, ingeniería social y acceso remoto seguro.</p>
+<a class="notes-link" href="index.html" style="color: var(--green-dark);"><span class="ms">menu_book</span> Volver a los apuntes</a>
+<a class="notes-link" href="Tareas/4.T1.usuarios.permisos.contrasenas.html" style="color: var(--green-dark);"><span class="ms">assignment</span> Tareas de la unidad</a>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script src="../js/slides.js"></script>
+<script src="js/seguridad_demos.js"></script>
+</body>
+</html>
