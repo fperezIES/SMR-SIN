@@ -302,6 +302,13 @@
 
 .reveal .cols > * { min-width: 0; }
 
+/* Bloques seguidos (filas de columnas, tarjetas sueltas, cadenas...): nunca pegados.
+   Solo entre hermanos directos de la diapositiva o de .vfill, no dentro de una fila */
+.reveal :is(.slides section, .vfill) > :is(.cols, .card, .callout, .chain, .steps, .big-nums, .formula, .quiz, .demo, table, pre)
+  + :is(.cols, .card, .callout, .chain, .steps, .big-nums, .formula, .quiz, .demo, table, pre) {
+  margin-top: 16px;
+}
+
 .reveal .card {
   padding: 14px 18px;
   font-size: 0.8em;
@@ -608,12 +615,48 @@
   height: auto;
   max-height: 470px;
   object-fit: contain;
-  margin: 6px auto 0;
+  margin: 6px auto 16px;
 }
 
 .reveal img.fig.tall { max-height: 540px; }
 .reveal img.fig.short { max-height: 330px; }
 .reveal img.fig.xshort { max-height: 250px; }
+
+/* Figura que ocupa todo el alto libre: <div class="vfill"> con la figura (class="fig grow")
+   y, debajo, las cajas o el texto. La figura crece hasta llenar lo que dejan las demás.
+   La altura supone un título de una línea; con dos, ajustar con style="height: ...". */
+.reveal .vfill {
+  display: flex;
+  flex-direction: column;
+  height: 572px;
+}
+
+.reveal .vfill > * { flex: none; }
+
+.reveal .vfill > .grow {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+  width: 100%;
+  object-fit: contain;
+  margin: 0 0 16px;
+}
+
+/* Foto que crece: el borde y la sombra se pintarían alrededor de toda la caja, así que van sin ellos */
+.reveal .vfill > img.photo.grow { border-radius: 0; box-shadow: none; }
+
+/* Pie de figura de tamaño normal (para explicaciones; .credit queda para créditos y licencias) */
+.reveal .caption {
+  margin: -8px 0 12px;
+  font-size: 0.72em;
+  text-align: center;
+  color: var(--text-2);
+}
+
+/* Diapositiva de solo texto con poco contenido: letra más grande (el título no cambia) */
+.reveal .slides section.grande { font-size: 1.15em; }
+.reveal .slides section.grande h2 { font-size: calc(var(--r-main-font-size) * 1.45); }
+.reveal .slides section.grande table { font-size: 0.82em; }
 
 /* Fotos: ancho propio (no el 100 % de .fig) para que el borde y la sombra se ajusten a la imagen */
 .reveal img.photo {
@@ -969,7 +1012,7 @@
 .reveal .acl-res.ok { color: var(--green); }
 .reveal .acl-res.bad { color: var(--red); }
 .reveal .demo pre.acl-facl { margin: 0; width: 100%; font-size: 0.95em; box-shadow: none; }
-.reveal .acl-facl span { display: inline-block; width: 100%; padding: 0 6px; border-radius: 4px; }
+.reveal .acl-facl span { display: inline-block; box-sizing: border-box; width: 100%; padding: 0 6px; border-radius: 4px; }
 .reveal .acl-facl .hit-ok { color: #ffffff; background: var(--green); }
 .reveal .acl-facl .hit-bad { color: #ffffff; background: var(--red); }
 
