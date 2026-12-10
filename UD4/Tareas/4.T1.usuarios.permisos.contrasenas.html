@@ -1676,6 +1676,7 @@
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">660</span><span class="w"> </span>/srv/clinica/informe_medico.txt
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sudo<span class="w"> </span>-u<span class="w"> </span>recepcion<span class="w"> </span>cat<span class="w"> </span>/srv/clinica/informe_medico.txt<span class="w">   </span><span class="c1"># aún lo lee</span>
 </span></code></pre></div>
+<p>El <code>chmod 660</code> hace dos cosas: deja leer y escribir al grupo, y <strong>quita la lectura al resto</strong>. Por la <code>umask</code> (normalmente <code>022</code>), el fichero había nacido <code>644</code> (<code>rw-r--r--</code>), legible por cualquiera que llegue hasta él. Lo tienes explicado en la caja sobre la <code>umask</code> del <a href="../1.control_acceso.html#15-listas-de-control-de-acceso-acl">apartado 1.5 de los apuntes</a>.</p>
 </li>
 <li>
 <p>Deniega el acceso a la recepcionista con una <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> <strong>de usuario</strong>:</p>

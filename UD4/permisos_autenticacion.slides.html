@@ -348,14 +348,42 @@ ls -ld /srv/facturas      # drwxrws---. root contabilidad /srv/facturas
 
 --
 
-<!-- .slide: class="grande" data-ref="1.control_acceso.html#15-listas-de-control-de-acceso-acl" data-ref-title="1.5 setfacl y getfacl" -->
+<!-- .slide: data-ref="1.control_acceso.html#15-listas-de-control-de-acceso-acl" data-ref-title="1.5 Paso 1: cerrar el resto" -->
 
-## ACL en Linux: `setfacl` y `getfacl`
+## Antes de abrir la carpeta a sara, cierra el resto
+
+<div class="cols">
+<div class="card orange"><h4><span class="ms">warning</span> El problema</h4>
+
+- Elena crea las facturas con `rw-r--r--`: lo decide su **umask**
+- Si sara entra en la carpeta, en cada factura cuenta como «resto»: **las lee todas**
+
+</div>
+<div class="card green"><h4><span class="ms">lock</span> La solución</h4>
+
+- `chmod`: nada para el resto en lo que ya existe
+- ACL **por defecto**: lo nuevo nace igual, sin depender de la umask
+
+</div>
+</div>
 
 ```bash
-sudo setfacl -m u:sara:rx /srv/facturas
-getfacl /srv/facturas
-ls -ld /srv/facturas      # drwxrws---+  ← el + avisa: hay ACL
+sudo chmod -R o-rwx /srv/facturas          # lo que ya existe
+sudo setfacl -d -m o::--- /srv/facturas    # lo que se cree después
+```
+
+<div class="callout"><b>umask</b>: los permisos que se quitan al crear un fichero. Con <code>022</code>, los ficheros nacen <code>644</code> (el resto lee).</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="1.control_acceso.html#15-listas-de-control-de-acceso-acl" data-ref-title="1.5 Paso 2: setfacl y getfacl" -->
+
+## Paso 2: a sara, lo justo con `setfacl`
+
+```bash
+sudo setfacl -m u:sara:rx /srv/facturas               # carpeta: entrar y ver nombres
+sudo setfacl -m u:sara:r  /srv/facturas/f2026-001.txt # fichero: leer solo esta
+getfacl /srv/facturas         # en ls -ld: drwxrws---+  ← el + avisa: hay ACL
 ```
 
 | Orden | Qué hace |

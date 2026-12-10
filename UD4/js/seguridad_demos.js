@@ -110,7 +110,7 @@
         <div>
           <div class="acl-pick"><span class="muted">¿Quién?</span> ${PEOPLE.map((p) => `<button data-u="${p.id}"><b>${p.label}</b><small>${p.sub}</small></button>`).join("")}</div>
           <div class="acl-pick"><span class="muted">¿Qué intenta?</span>
-            <button data-a="r"><span class="ms">visibility</span> Ver y leer facturas</button>
+            <button data-a="r"><span class="ms">visibility</span> Entrar y ver las facturas</button>
             <button data-a="w"><span class="ms">edit</span> Crear o modificar</button>
           </div>
           <label class="acl-toggle"><input type="checkbox" checked> La ACL de sara está puesta (<code>setfacl -m u:sara:rx</code>)</label>
@@ -143,7 +143,7 @@
         why = `<b>${user}</b> está en el grupo <code>contabilidad</code>, que tiene <code>rwx</code>.`;
       } else if (user === "sara" && acl) {
         hit = "sara"; ok = act === "r";
-        why = ok ? "La ACL da a <b>sara</b> <code>r-x</code>: puede entrar y leer."
+        why = ok ? "La ACL da a <b>sara</b> <code>r-x</code> en la carpeta: puede entrar y ver los nombres. Para <b>leer</b> una factura necesita, además, <code>r</code> en ese fichero."
                  : "La ACL da a <b>sara</b> <code>r-x</code>: falta la <code>w</code>. Puede leer, pero no cambiar nada.";
       } else {
         hit = "other"; ok = false;

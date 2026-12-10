@@ -1697,27 +1697,93 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><code>setfacl</code> añade entradas y <code>getfacl</code> las muestra:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>u:sara:rx<span class="w"> </span>/srv/facturas<span class="w">              </span><span class="c1"># sara puede entrar y listar</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>u:sara:r<span class="w">  </span>/srv/facturas/f2026-001.txt<span class="w"> </span><span class="c1"># y leer esta factura</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>getfacl<span class="w"> </span>/srv/facturas
+<p><code>setfacl</code> añade entradas y <code>getfacl</code> las muestra.</p>
+<p><strong>Paso 1: cerrar la puerta al resto.</strong> Las facturas que crea Elena salen con <code>rw-r--r--</code>: el resto (<em>otros</em>) puede leerlas. Hasta ahora no importaba, porque la carpeta (<code>2770</code>) no deja entrar a nadie de fuera. Pero en cuanto abramos la carpeta a Sara, ella cuenta como «resto» en cada factura y podría leerlas <strong>todas</strong>:</p>
+<div class="language-text highlight"><span class="filename">Salida real: sara con la carpeta abierta y sin cerrar el resto</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ cat /srv/facturas/f2026-002.txt
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Factura 2
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a># file: srv/facturas
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a># owner: root
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a># group: contabilidad
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a># flags: -s-
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>user::rwx
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>user:sara:r-x
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>group::rwx
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>mask::rwx
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>other::---
+<p>Por eso, antes de dar permisos, se quita todo al resto: a lo que ya existe, con <code>chmod</code>, y a lo que se cree después, con una <strong><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> por defecto</strong> (<code>-d</code>), que es una plantilla que la carpeta aplica a todo lo nuevo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>-R<span class="w"> </span>o-rwx<span class="w"> </span>/srv/facturas<span class="w">          </span><span class="c1"># lo que ya existe: nada para el resto</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span>o::---<span class="w"> </span>/srv/facturas<span class="w">    </span><span class="c1"># lo que se cree a partir de ahora, igual</span>
 </span></code></pre></div>
-<p>En <code>ls -l</code> aparece un <code>+</code> al final de los permisos para avisar de que hay <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr>: <code>drwxrws---+</code>. Ahora Sara lee, pero no puede modificar ni crear:</p>
-<div class="language-text highlight"><span class="filename">Salida real: sara con su ACL</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$ ls -l /srv/facturas
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>-rw-r--r--+ 1 elena contabilidad 8 Nov  4 20:13 f2026-001.txt
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>$ touch /srv/facturas/nueva.txt
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>touch: no se puede efectuar `touch' sobre '/srv/facturas/nueva.txt': Permiso denegado
+<div class="admonition note">
+<p class="admonition-title">La <code>umask</code>: los permisos con los que nace un fichero</p>
+<p>Al crear un fichero, los programas piden <code>rw-rw-rw-</code> (666), y las carpetas, <code>rwxrwxrwx</code> (777). La <strong><code>umask</code></strong> del usuario dice qué permisos se <strong>quitan</strong> de ahí:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><code>umask</code></th>
+<th style="text-align: center;">Ficheros</th>
+<th style="text-align: center;">Carpetas</th>
+<th style="text-align: left;">Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>022</code></td>
+<td style="text-align: center;"><code>644</code> <code>rw-r--r--</code></td>
+<td style="text-align: center;"><code>755</code></td>
+<td style="text-align: left;">Lo habitual en Linux: el resto puede leer</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>002</code></td>
+<td style="text-align: center;"><code>664</code> <code>rw-rw-r--</code></td>
+<td style="text-align: center;"><code>775</code></td>
+<td style="text-align: left;">El grupo también puede escribir</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>027</code></td>
+<td style="text-align: center;"><code>640</code> <code>rw-r-----</code></td>
+<td style="text-align: center;"><code>750</code></td>
+<td style="text-align: left;">El resto no ve nada</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>077</code></td>
+<td style="text-align: center;"><code>600</code> <code>rw-------</code></td>
+<td style="text-align: center;"><code>700</code></td>
+<td style="text-align: left;">Solo el propietario</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>umask</code> muestra la actual (<code>0022</code>, por ejemplo) y <code>umask 027</code> la cambia hasta cerrar la sesión. Para que dure, se pone en el <code>~/.bashrc</code> del usuario.</li>
+<li>Depende de cada usuario y de cómo cree el fichero (terminal, Samba, un servicio...). Por eso aquí no la usamos: la <strong><abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> por defecto de la carpeta sustituye a la <code>umask</code></strong> para lo que se crea dentro, sea quien sea quien lo cree.</li>
+<li>Ojo con <code>mv</code>: un fichero que se <strong>mueve</strong> a la carpeta conserva sus permisos de origen y no recibe la <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> por defecto. Con <code>cp</code> se crea un fichero nuevo y sí la recibe.</li>
+</ul>
+</div>
+<p><strong>Paso 2: dar a Sara lo justo.</strong> Para leer una factura hacen falta dos permisos: <code>x</code> en la carpeta, para llegar hasta el fichero, y <code>r</code> en el fichero, para leerlo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>u:sara:rx<span class="w"> </span>/srv/facturas<span class="w">               </span><span class="c1"># carpeta: puede entrar y ver los nombres</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>u:sara:r<span class="w">  </span>/srv/facturas/f2026-001.txt<span class="w"> </span><span class="c1"># fichero: puede leer solo esta factura</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>getfacl<span class="w"> </span>/srv/facturas
 </span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a># file: srv/facturas
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a># owner: root
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a># group: contabilidad
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a># flags: -s-
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>user::rwx
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>user:sara:r-x
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>group::rwx
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>mask::rwx
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>other::---
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>default:user::rwx
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>default:group::rwx
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>default:other::---
+</span></code></pre></div>
+<p>Las líneas <code>default:</code> son la plantilla para lo nuevo. En <code>ls -l</code> aparece un <code>+</code> al final de los permisos para avisar de que hay <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr>: <code>drwxrws---+</code>. Ahora Sara lee esa factura y ninguna otra, y no puede modificar ni crear:</p>
+<div class="language-text highlight"><span class="filename">Salida real: sara con su ACL</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$ ls -l /srv/facturas
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>-rw-r-----+ 1 elena contabilidad 10 dic 10 10:33 f2026-001.txt
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>-rw-r-----. 1 elena contabilidad 10 dic 10 10:33 f2026-002.txt
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>$ cat /srv/facturas/f2026-001.txt
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>Factura 1
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>$ cat /srv/facturas/f2026-002.txt
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>cat: /srv/facturas/f2026-002.txt: Permiso denegado
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>$ touch /srv/facturas/nueva.txt
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>touch: no se puede efectuar `touch' sobre '/srv/facturas/nueva.txt': Permiso denegado
+</span></code></pre></div>
+<p>Y lo que Elena guarde a partir de ahora ya nace cerrado para el resto, sin depender de su <code>umask</code>:</p>
+<div class="language-text highlight"><span class="filename">Salida real: una factura nueva de elena</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>-rw-rw----. 1 elena contabilidad 10 dic 10 10:33 f2026-003.txt
+</span></code></pre></div>
+<p>Si Sara tuviera que leer <strong>todas</strong> las facturas, también las futuras: <code>setfacl -R -m u:sara:rX /srv/facturas</code> y <code>setfacl -d -m u:sara:rX /srv/facturas</code> (la <code>X</code> mayúscula da <code>x</code> solo a las carpetas).</p>
 <table>
 <thead>
 <tr>
@@ -1761,15 +1827,15 @@
 </figcaption>
 
 <p>Desde la línea de comandos se usa <code>icacls</code>:</p>
-<div class="language-bat highlight"><span class="filename">Símbolo del sistema como administrador</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>icacls C:\Gestoria\Facturas /inheritance:r
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>icacls C:\Gestoria\Facturas /grant <span class="s2">"Administradores:(OI)(CI)F"</span> <span class="s2">"SYSTEM:(OI)(CI)F"</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>icacls C:\Gestoria\Facturas /grant <span class="s2">"Contabilidad:(OI)(CI)M"</span> <span class="s2">"sara:(OI)(CI)RX"</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>icacls C:\Gestoria\Facturas
+<div class="language-bat highlight"><span class="filename">Símbolo del sistema como administrador</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>icacls C:\Gestoria\Facturas /inheritance:r
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>icacls C:\Gestoria\Facturas /grant <span class="s2">"Administradores:(OI)(CI)F"</span> <span class="s2">"SYSTEM:(OI)(CI)F"</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>icacls C:\Gestoria\Facturas /grant <span class="s2">"Contabilidad:(OI)(CI)M"</span> <span class="s2">"sara:(OI)(CI)RX"</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>icacls C:\Gestoria\Facturas
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>C:\Gestoria\Facturas PC-WIN11\sara:(OI)(CI)(RX)
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>                     PC-WIN11\Contabilidad:(OI)(CI)(M)
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>                     NT AUTHORITY\SYSTEM:(OI)(CI)(F)
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>                     BUILTIN\Administradores:(OI)(CI)(F)
+<div class="language-text highlight"><span class="filename">Salida real</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>C:\Gestoria\Facturas PC-WIN11\sara:(OI)(CI)(RX)
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>                     PC-WIN11\Contabilidad:(OI)(CI)(M)
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>                     NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>                     BUILTIN\Administradores:(OI)(CI)(F)
 </span></code></pre></div>
 <table>
 <thead>
@@ -1824,10 +1890,10 @@
 <div class="admonition question">
 <p class="admonition-title">Ejercicio 1: Leer permisos</p>
 <p>Interpreta estas líneas de <code>ls -l</code> en un servidor Linux. Para cada una, di quién puede leer, quién puede modificar y si hay algún problema de seguridad.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>-rw-r-----.  1 elena contabilidad  4521 nov  4 nominas.ods
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>-rwxrwxrwx.  1 root  root          1820 nov  4 copia.sh
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>drwx------.  2 pablo pablo           22 nov  4 privado
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>-rw-r--r--+  1 elena contabilidad   812 nov  4 tarifas.pdf
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>-rw-r-----.  1 elena contabilidad  4521 nov  4 nominas.ods
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>-rwxrwxrwx.  1 root  root          1820 nov  4 copia.sh
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>drwx------.  2 pablo pablo           22 nov  4 privado
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>-rw-r--r--+  1 elena contabilidad   812 nov  4 tarifas.pdf
 </span></code></pre></div>
 </div>
 <details class="success">
@@ -1942,8 +2008,8 @@
 </li>
 <li>
 <p>Con la carpeta en <code>/srv/Material</code>, propietario <code>root</code> y permisos <code>770</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>g:profesorado:rwx,g:administracion:rx,g:direccion:rx,g:alumnado:rx<span class="w"> </span>/srv/Material
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span>g:profesorado:rwx,g:administracion:rx,g:direccion:rx,g:alumnado:rx<span class="w"> </span>/srv/Material
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-m<span class="w"> </span>g:profesorado:rwx,g:administracion:rx,g:direccion:rx,g:alumnado:rx<span class="w"> </span>/srv/Material
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>sudo<span class="w"> </span>setfacl<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span>g:profesorado:rwx,g:administracion:rx,g:direccion:rx,g:alumnado:rx<span class="w"> </span>/srv/Material
 </span></code></pre></div>
 <p>La segunda línea es la <abbr title="Access Control List: lista de permisos de un fichero o carpeta">ACL</abbr> por defecto, para que los ficheros nuevos la hereden.</p>
 </li>
