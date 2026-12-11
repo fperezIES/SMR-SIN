@@ -1764,15 +1764,27 @@
 </span></code></pre></div>
 </li>
 <li>
-<p>Instala John the Ripper. En AlmaLinux 10 <strong>no hay paquete</strong> en los repositorios, así que se <strong>compila</strong> desde el código fuente (es rápido). Instala primero las herramientas de compilación:</p>
+<p>Instala John the Ripper. En AlmaLinux 10 <strong>no hay paquete</strong> en los repositorios, así que se <strong>compila</strong> desde el código fuente (es rápido). Instala primero las herramientas de compilación, clona el repositorio y compila:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>git<span class="w"> </span>make<span class="w"> </span>gcc<span class="w"> </span>openssl-devel
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nb">cd</span><span class="w"> </span>~
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="o">=</span><span class="m">1</span><span class="w"> </span>https://github.com/openwall/john
 </span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="nb">cd</span><span class="w"> </span>john/src
 </span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>./configure<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>-s<span class="w"> </span>-j<span class="s2">"</span><span class="k">$(</span>nproc<span class="k">)</span><span class="s2">"</span>
 </span></code></pre></div>
+<details class="tip">
+<summary>Si el <code>git clone</code> se corta: descarga el tarball</summary>
+<p><code>git clone</code> manda todo el repositorio en un flujo largo que, en redes inestables o detrás de un proxy/cortafuegos, se corta a mitad (<code>unexpected disconnect while reading sideband packet</code>). Si te pasa, baja el código como un <strong>único fichero comprimido</strong> por <abbr title="HTTP Secure: HTTP cifrado con TLS">HTTPS</abbr>, que es más fiable:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nb">cd</span><span class="w"> </span>~
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>curl<span class="w"> </span>-L<span class="w"> </span>-o<span class="w"> </span>john.tar.gz<span class="w"> </span>https://codeload.github.com/openwall/john/tar.gz/refs/heads/bleeding-jumbo
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>tar<span class="w"> </span>xzf<span class="w"> </span>john.tar.gz
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>mv<span class="w"> </span>john-bleeding-jumbo<span class="w"> </span>john
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="nb">cd</span><span class="w"> </span>john/src
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>./configure<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>-s<span class="w"> </span>-j<span class="s2">"</span><span class="k">$(</span>nproc<span class="k">)</span><span class="s2">"</span>
+</span></code></pre></div>
+<p>Si <strong>también</strong> se corta el tarball, reanúdalo con <code>wget -c -O john.tar.gz https://codeload.github.com/openwall/john/tar.gz/refs/heads/bleeding-jumbo</code>: continúa donde iba en vez de empezar de cero. Y si la red del aula no lo permite, pídele el fichero a tu profesor/a y ve directamente al <code>tar xzf</code>.</p>
+</details>
 <p>El programa queda en <code>~/john/run/john</code>. Compruébalo:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>~/john/run/john<span class="w"> </span>--list<span class="o">=</span>build-info<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>~/john/run/john<span class="w"> </span>--list<span class="o">=</span>build-info<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Crear un atajo</p>
@@ -1781,31 +1793,31 @@
 </li>
 <li>
 <p>Junta <code>passwd</code> y <code>shadow</code> en un fichero que John entienda, y quédate solo con tus dos usuarios:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nb">cd</span><span class="w"> </span>~/acceso
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>sudo<span class="w"> </span>~/john/run/unshadow<span class="w"> </span>/etc/passwd<span class="w"> </span>/etc/shadow<span class="w"> </span>&gt;<span class="w"> </span>unshadowed.txt
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(pablo|pedro):'</span><span class="w"> </span>unshadowed.txt<span class="w"> </span>&gt;<span class="w"> </span>objetivos.txt
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>cut<span class="w"> </span>-d:<span class="w"> </span>-f1<span class="w"> </span>objetivos.txt
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nb">cd</span><span class="w"> </span>~/acceso
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>sudo<span class="w"> </span>~/john/run/unshadow<span class="w"> </span>/etc/passwd<span class="w"> </span>/etc/shadow<span class="w"> </span>&gt;<span class="w"> </span>unshadowed.txt
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(pablo|pedro):'</span><span class="w"> </span>unshadowed.txt<span class="w"> </span>&gt;<span class="w"> </span>objetivos.txt
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>cut<span class="w"> </span>-d:<span class="w"> </span>-f1<span class="w"> </span>objetivos.txt
 </span></code></pre></div>
 </li>
 <li>
 <p>Lánzalo. Sin diccionario, John empieza por las contraseñas más probables (modo <em>single</em> y la lista que trae):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>~/john/run/john<span class="w"> </span>objetivos.txt
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>~/john/run/john<span class="w"> </span>--show<span class="w"> </span>objetivos.txt
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>~/john/run/john<span class="w"> </span>objetivos.txt
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>~/john/run/john<span class="w"> </span>--show<span class="w"> </span>objetivos.txt
 </span></code></pre></div>
 <p>En un par de minutos descubre <code>123456</code> y <code>girasol</code>: son contraseñas de diccionario. (AlmaLinux guarda los hashes con <strong>yescrypt</strong>, un algoritmo <strong>lento a propósito</strong> para dificultar estos ataques; por eso no es instantáneo, pero aun así caen enseguida.)</p>
 </li>
 <li>
 <p>Ahora comprueba que una contraseña <strong>fuerte</strong> no cae. Cambia la de <code>pedro</code> por una larga y aleatoria y vuelve a intentarlo unos minutos:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'pedro:v7$Kq2!mWz9#pLx4'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>chpasswd
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>sudo<span class="w"> </span>~/john/run/unshadow<span class="w"> </span>/etc/passwd<span class="w"> </span>/etc/shadow<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^pedro:'</span><span class="w"> </span>&gt;<span class="w"> </span>pedro.txt
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>timeout<span class="w"> </span><span class="m">120</span><span class="w"> </span>~/john/run/john<span class="w"> </span>pedro.txt<span class="w"> </span><span class="p">;</span><span class="w"> </span>~/john/run/john<span class="w"> </span>--show<span class="w"> </span>pedro.txt
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'pedro:v7$Kq2!mWz9#pLx4'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>chpasswd
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>sudo<span class="w"> </span>~/john/run/unshadow<span class="w"> </span>/etc/passwd<span class="w"> </span>/etc/shadow<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^pedro:'</span><span class="w"> </span>&gt;<span class="w"> </span>pedro.txt
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>timeout<span class="w"> </span><span class="m">120</span><span class="w"> </span>~/john/run/john<span class="w"> </span>pedro.txt<span class="w"> </span><span class="p">;</span><span class="w"> </span>~/john/run/john<span class="w"> </span>--show<span class="w"> </span>pedro.txt
 </span></code></pre></div>
 <p>Al cabo de dos minutos, <code>john --show</code> dice <code>0 password hashes cracked</code>: no la ha encontrado. Una contraseña aleatoria no está en ningún diccionario y habría que probarla <strong>por fuerza bruta</strong>, lo que llevaría años.</p>
 </li>
 <li>
 <p>Ejecuta el script de evidencias:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nb">cd</span><span class="w"> </span>~/acceso
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>bash<span class="w"> </span>evidencias_4T1.sh
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">cd</span><span class="w"> </span>~/acceso
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>bash<span class="w"> </span>evidencias_4T1.sh
 </span></code></pre></div>
 <p>Si sale alguna línea <code>[FALTA]</code>, corrígela y vuelve a ejecutarlo.</p>
 </li>
@@ -1822,16 +1834,16 @@
 <ol>
 <li>
 <p>Crea dos usuarios locales y un grupo, y mete a los usuarios en el grupo:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">net</span> <span class="n">user</span> <span class="n">recepcion</span> <span class="n">Recep</span><span class="p">.</span><span class="n">2026</span> <span class="p">/</span><span class="n">add</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">net</span> <span class="n">user</span> <span class="n">doctora</span>   <span class="n">Doctora</span><span class="p">.</span><span class="n">2026</span> <span class="p">/</span><span class="n">add</span>
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="n">net</span> <span class="n">localgroup</span> <span class="n">clinica</span> <span class="p">/</span><span class="n">add</span>
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="n">net</span> <span class="n">localgroup</span> <span class="n">clinica</span> <span class="n">recepcion</span> <span class="p">/</span><span class="n">add</span>
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="n">net</span> <span class="n">localgroup</span> <span class="n">clinica</span> <span class="n">doctora</span> <span class="p">/</span><span class="n">add</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">net</span> <span class="n">user</span> <span class="n">recepcion</span> <span class="n">Recep</span><span class="p">.</span><span class="n">2026</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">net</span> <span class="n">user</span> <span class="n">doctora</span>   <span class="n">Doctora</span><span class="p">.</span><span class="n">2026</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="n">net</span> <span class="n">localgroup</span> <span class="n">clinica</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="n">net</span> <span class="n">localgroup</span> <span class="n">clinica</span> <span class="n">recepcion</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="n">net</span> <span class="n">localgroup</span> <span class="n">clinica</span> <span class="n">doctora</span> <span class="p">/</span><span class="n">add</span>
 </span></code></pre></div>
 </li>
 <li>
 <p>Crea la carpeta compartida de la clínica:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span>
 </span></code></pre></div>
 </li>
 </ol>
@@ -1840,8 +1852,8 @@
 <ol>
 <li>
 <p><strong>Quita la herencia</strong> de permisos y deja solo administradores, para partir de cero:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span> <span class="p">/</span><span class="n">inheritance</span><span class="p">:</span><span class="nb">r</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span> <span class="p">/</span><span class="n">grant</span> <span class="s2">"Administradores:(OI)(CI)F"</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span> <span class="p">/</span><span class="n">inheritance</span><span class="p">:</span><span class="nb">r</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span> <span class="p">/</span><span class="n">grant</span> <span class="s2">"Administradores:(OI)(CI)F"</span>
 </span></code></pre></div>
 <p><code>/inheritance:r</code> quita los permisos heredados; <code>(OI)(CI)</code> los aplica a ficheros y subcarpetas; <code>F</code> es control total.</p>
 <div class="admonition note">
@@ -1851,15 +1863,15 @@
 </li>
 <li>
 <p>Da al grupo <code>clinica</code> permiso de modificar, y comprueba:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span> <span class="p">/</span><span class="n">grant</span> <span class="s2">"clinica:(OI)(CI)M"</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span> <span class="p">/</span><span class="n">grant</span> <span class="s2">"clinica:(OI)(CI)M"</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span>
 </span></code></pre></div>
 <p><code>M</code> es <em>Modify</em> (leer, escribir, borrar). Verás una línea por cada usuario o grupo con permisos.</p>
 </li>
 <li>
 <p>Comprueba el mínimo privilegio: crea un usuario fuera del grupo y mira que no está en la lista de la carpeta:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">net</span> <span class="n">user</span> <span class="n">fisio</span> <span class="n">Fisio</span><span class="p">.</span><span class="n">2026</span> <span class="p">/</span><span class="n">add</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">net</span> <span class="n">user</span> <span class="n">fisio</span> <span class="n">Fisio</span><span class="p">.</span><span class="n">2026</span> <span class="p">/</span><span class="n">add</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">Clinica</span>
 </span></code></pre></div>
 <p><code>fisio</code> no aparece: no tiene ningún permiso sobre <code>C:\Clinica</code>.</p>
 </li>
@@ -1869,9 +1881,9 @@
 <ol>
 <li>
 <p>Mira la política actual y endurécela con <code>net accounts</code>:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">net</span> <span class="n">accounts</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="n">net</span> <span class="n">accounts</span> <span class="p">/</span><span class="n">minpwlen</span><span class="p">:</span><span class="n">12</span> <span class="p">/</span><span class="n">maxpwage</span><span class="p">:</span><span class="n">90</span> <span class="p">/</span><span class="n">uniquepw</span><span class="p">:</span><span class="n">5</span>
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="n">net</span> <span class="n">accounts</span> <span class="p">/</span><span class="n">lockoutthreshold</span><span class="p">:</span><span class="n">3</span> <span class="p">/</span><span class="n">lockoutduration</span><span class="p">:</span><span class="n">10</span> <span class="p">/</span><span class="n">lockoutwindow</span><span class="p">:</span><span class="n">10</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">net</span> <span class="n">accounts</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="n">net</span> <span class="n">accounts</span> <span class="p">/</span><span class="n">minpwlen</span><span class="p">:</span><span class="n">12</span> <span class="p">/</span><span class="n">maxpwage</span><span class="p">:</span><span class="n">90</span> <span class="p">/</span><span class="n">uniquepw</span><span class="p">:</span><span class="n">5</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="n">net</span> <span class="n">accounts</span> <span class="p">/</span><span class="n">lockoutthreshold</span><span class="p">:</span><span class="n">3</span> <span class="p">/</span><span class="n">lockoutduration</span><span class="p">:</span><span class="n">10</span> <span class="p">/</span><span class="n">lockoutwindow</span><span class="p">:</span><span class="n">10</span>
 </span></code></pre></div>
 <ul>
 <li><code>minpwlen:12</code>: mínimo 12 caracteres.</li>
@@ -1884,7 +1896,7 @@
 </li>
 <li>
 <p>Comprueba que rechaza una contraseña mala:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">net</span> <span class="n">user</span> <span class="n">fisio</span> <span class="n">1234</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">net</span> <span class="n">user</span> <span class="n">fisio</span> <span class="n">1234</span>
 </span></code></pre></div>
 <p>Responde que la contraseña no cumple los requisitos.</p>
 </li>
@@ -1897,23 +1909,23 @@
 <ol>
 <li>
 <p>Instala Google Authenticator <abbr title="Pluggable Authentication Modules: módulos de autenticación de Linux">PAM</abbr> y genera el secreto para tu usuario. El secreto se guarda en <code>~/.ssh/</code> porque SELinux no deja que el servicio <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> escriba en otro sitio de tu carpeta personal (y el módulo lo reescribe en cada acceso para recordar los códigos ya usados):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>epel-release
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>google-authenticator<span class="w"> </span>qrencode
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>-m<span class="w"> </span><span class="m">700</span><span class="w"> </span>~/.ssh
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>google-authenticator<span class="w"> </span>-t<span class="w"> </span>-d<span class="w"> </span>-f<span class="w"> </span>-r<span class="w"> </span><span class="m">3</span><span class="w"> </span>-R<span class="w"> </span><span class="m">30</span><span class="w"> </span>-w<span class="w"> </span><span class="m">3</span><span class="w"> </span>-s<span class="w"> </span>~/.ssh/.google_authenticator
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>epel-release
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>google-authenticator<span class="w"> </span>qrencode
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>-m<span class="w"> </span><span class="m">700</span><span class="w"> </span>~/.ssh
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>google-authenticator<span class="w"> </span>-t<span class="w"> </span>-d<span class="w"> </span>-f<span class="w"> </span>-r<span class="w"> </span><span class="m">3</span><span class="w"> </span>-R<span class="w"> </span><span class="m">30</span><span class="w"> </span>-w<span class="w"> </span><span class="m">3</span><span class="w"> </span>-s<span class="w"> </span>~/.ssh/.google_authenticator
 </span></code></pre></div>
 <p>Escanea el código QR con la app del móvil, escribe el código que te muestra cuando lo pida (<em>Enter code from app</em>) y guarda los códigos de emergencia (<em>emergency scratch codes</em>).</p>
 </li>
 <li>
 <p>Configura <abbr title="Pluggable Authentication Modules: módulos de autenticación de Linux">PAM</abbr> para pedir el código. Añade como <strong>segunda línea</strong> de <code>/etc/pam.d/sshd</code>, justo debajo de <code>#%PAM-1.0</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>auth required pam_google_authenticator.so secret=/home/${USER}/.ssh/.google_authenticator
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>auth required pam_google_authenticator.so secret=/home/${USER}/.ssh/.google_authenticator
 </span></code></pre></div>
 </li>
 <li>
 <p>Configura <abbr title="Secure Shell: conexión remota cifrada">SSH</abbr> para que use ese método. Crea el fichero <code>/etc/ssh/sshd_config.d/10-2fa.conf</code>:</p>
-<div class="language-text highlight"><span class="filename">/etc/ssh/sshd_config.d/10-2fa.conf</span><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>KbdInteractiveAuthentication yes
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>UsePAM yes
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>AuthenticationMethods keyboard-interactive
+<div class="language-text highlight"><span class="filename">/etc/ssh/sshd_config.d/10-2fa.conf</span><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>KbdInteractiveAuthentication yes
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>UsePAM yes
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>AuthenticationMethods keyboard-interactive
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">El nombre del fichero importa</p>
@@ -1922,8 +1934,8 @@
 </li>
 <li>
 <p>Comprueba la configuración <strong>antes</strong> de reiniciar el servicio. Si <code>sshd -t</code> muestra algún error, corrígelo primero:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>sshd
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-T<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(kbdinteractiveauthentication|authenticationmethods)'</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>sshd
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-T<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(kbdinteractiveauthentication|authenticationmethods)'</span>
 </span></code></pre></div>
 <p>Debe salir <code>kbdinteractiveauthentication yes</code> y <code>authenticationmethods keyboard-interactive</code>.</p>
 </li>
@@ -2011,7 +2023,7 @@
 </tbody>
 </table>
 <p>Para sacar el fichero de evidencias de la máquina virtual, usa <code>scp</code> desde tu equipo:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">acceso</span><span class="p">/</span><span class="n">evidencias_4T1_</span><span class="p">*.</span><span class="n">txt</span> <span class="p">.</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">scp</span> <span class="n">tuusuario</span><span class="nv">@IP_DE_LA_VM</span><span class="p">:</span><span class="n">acceso</span><span class="p">/</span><span class="n">evidencias_4T1_</span><span class="p">*.</span><span class="n">txt</span> <span class="p">.</span>
 </span></code></pre></div>
 <h3 id="72-rubrica">7.2. Rúbrica<a class="headerlink" href="#72-rubrica" title="Permanent link">¶</a></h3>
 <table>
