@@ -49,10 +49,16 @@
 </div>
 
 <div class="card orange" style="margin-top: 16px;">
-<h4><span class="ms">passkey</span> 2. Autenticación y acceso físico</h4>
+<h4><span class="ms">passkey</span> 2. Autenticación</h4>
 
 - Los tres factores; contraseñas y su política
 - MFA (autenticación multifactor): códigos temporales, llaves y Windows Hello; biometría
+
+</div>
+
+<div class="card red" style="margin-top: 16px;">
+<h4><span class="ms">hard_drive</span> 2.5 Acceso físico al equipo</h4>
+
 - Arranque protegido: firmware, arranque seguro, GRUB y cifrado de disco
 
 </div>
@@ -523,13 +529,13 @@ Un profesor deja la academia. Tenía su cuenta en el grupo `profesorado`. ¿Qué
 
 ---
 
-<!-- .slide: class="divider" data-state="divider" data-section="2 · Autenticación y acceso físico" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
+<!-- .slide: class="divider" data-state="divider" data-section="2 · Autenticación" data-background-gradient="linear-gradient(135deg, #ef6c00 0%, #e65100 100%)" -->
 
 <div class="box-divider">
 <div class="num" style="color: var(--orange-dark);">2</div>
-<h2>Autenticación y acceso físico al equipo</h2>
-<p class="lead">Demostrar que eres tú. Y que nadie se lo salte arrancando el equipo de otra forma.</p>
-<div class="chips"><span>Tres factores</span><span>Ataques a contraseñas</span><span>Longitud</span><span>Gestor de contraseñas</span><span>Política</span><span>Segundo factor</span><span>Códigos temporales</span><span>Llaves de seguridad</span><span>Windows Hello</span><span>Biometría</span><span>Falsos aceptados y rechazados</span><span>Firmware y arranque seguro</span><span>GRUB</span></div>
+<h2>Autenticación</h2>
+<p class="lead">Demostrar que eres tú: con algo que sabes, algo que tienes o algo que eres.</p>
+<div class="chips"><span>Tres factores</span><span>Ataques a contraseñas</span><span>Longitud</span><span>Gestor de contraseñas</span><span>Política</span><span>Segundo factor</span><span>Códigos temporales</span><span>Llaves de seguridad</span><span>Windows Hello</span><span>Biometría</span><span>Falsos aceptados y rechazados</span></div>
 <a class="notes-link" href="2.autenticacion.html" style="color: var(--orange-dark);"><span class="ms">menu_book</span> Abrir los apuntes</a>
 </div>
 
@@ -875,6 +881,18 @@ La recepcionista de una clínica se queja: «Con la política anterior tenía qu
 <div class="callout key">Mejor como <b>segundo factor</b> y con la plantilla <b>en el dispositivo</b>, no en un servidor. Así funcionan Windows Hello y los móviles.</div>
 <div class="callout warning">La <b>AEPD</b> (Agencia Española de Protección de Datos) limita desde 2023 fichar con huella o cara en el trabajo: hay que justificar que no basta con una tarjeta o un PIN.</div>
 
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="2.5 · Acceso físico al equipo" data-background-gradient="linear-gradient(135deg, #e53935 0%, #c62828 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: var(--red);"><span class="ms" style="font-size: 1em; vertical-align: 0;">hard_drive</span></div>
+<h2>Acceso físico al equipo</h2>
+<p class="lead">Que nadie se salte la autenticación arrancando el equipo de otra forma o llevándose el disco.</p>
+<div class="chips"><span>Editar el arranque</span><span>Arrancar desde USB</span><span>Firmware UEFI</span><span>Arranque seguro</span><span>GRUB</span><span>Cifrado de disco</span></div>
+<a class="notes-link" href="2.autenticacion.html#25-acceso-fisico-cuando-el-atacante-tiene-el-equipo-delante" style="color: var(--red);"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
 --
 
 <!-- .slide: class="grande" data-ref="2.autenticacion.html#25-acceso-fisico-cuando-el-atacante-tiene-el-equipo-delante" data-ref-title="2.5 Acceso físico" -->
@@ -963,7 +981,7 @@ Confirm-SecureBootUEFI    # Windows: True
 </div>
 <div>
 <img class="fig photo" src="img/capturas/grub_editar.png" alt="Edición de una entrada de GRUB">
-<p class="caption" style="margin-top: 8px;"><b>2.</b> Añade <code>rd.break</code> a la línea <code>linux</code>: consola de root sin contraseña</p>
+<p class="caption" style="margin-top: 8px;"><b>2.</b> Añade <code>init=/bin/bash</code> a la línea <code>linux</code>: consola de root sin contraseña</p>
 </div>
 <div>
 <img class="fig photo" src="img/capturas/grub_contrasena.png" alt="GRUB pide usuario y contraseña">
@@ -975,6 +993,7 @@ Confirm-SecureBootUEFI    # Windows: True
 sudo grub2-setpassword      # AlmaLinux: crea /boot/grub2/user.cfg
 ```
 
+<div class="callout warning">¿<code>rd.break</code>? En AlmaLinux 10 pide la contraseña de root; en Debian y Ubuntu no existe.</div>
 <div class="callout">Las entradas normales siguen arrancando sin pedir nada. En Windows, con BitLocker, el entorno de recuperación (WinRE) pide la <b>clave de recuperación</b>.</div>
 
 --

@@ -1938,9 +1938,19 @@
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="img/capturas/grub_editar.png" data-desc-position="bottom"><img alt="Edición de una entrada de GRUB" class="center" src="img/capturas/grub_editar.png" style="width: 80%;"></a></p>
 <figcaption>
-<p>Al pulsar <code>e</code>, se puede cambiar la línea <code>linux ...</code>. Añadiendo <code>rd.break</code> al final, el sistema se detiene antes de pedir contraseña y da una consola de <code>root</code></p>
+<p>Al pulsar <code>e</code>, se puede cambiar la línea <code>linux ...</code>. Añadiendo <code>init=/bin/bash</code> al final, el sistema arranca directamente una consola de <code>root</code> sin pedir contraseña</p>
 </figcaption>
 </figure>
+<p>Normalmente, el primer programa que arranca el <em>kernel</em> es <code>systemd</code>, que monta los discos, lanza los servicios y pide usuario y contraseña. Con <code>init=/bin/bash</code> arranca en su lugar una <strong>shell de <code>root</code></strong>, y no hay nada que pida contraseña. Funciona igual en AlmaLinux, Debian y Ubuntu.</p>
+<div class="admonition note">
+<p class="admonition-title">¿Y <code>rd.break</code>?</p>
+<p>En muchos manuales verás <code>rd.break</code>, que detiene el arranque antes de montar el sistema. Depende de qué programa prepare el arranque (el <em>initramfs</em>):</p>
+<ul>
+<li><strong>AlmaLinux 10</strong> (y Rocky, Fedora) usa <em>dracut</em>: <code>rd.break</code> abre la shell de emergencia, que ahora pide la <strong>contraseña de <code>root</code></strong>. Para este ataque ya no sirve.</li>
+<li><strong>Debian y Ubuntu</strong> usan <em>initramfs-tools</em>: <code>rd.break</code> no hace nada. El equivalente es <code>break</code>, que deja una consola <code>(initramfs)</code> sin contraseña, pero con el disco aún sin montar. Las instalaciones de escritorio desde Ubuntu 25.10 ya usan <em>dracut</em>.</li>
+</ul>
+<p><code>init=/bin/bash</code> no depende del <em>initramfs</em>: por eso es el que se usa aquí.</p>
+</div>
 <p>Para evitarlo se pone <strong>contraseña a <abbr title="GRand Unified Bootloader: gestor de arranque habitual en Linux">GRUB</abbr></strong>. En AlmaLinux basta con una orden:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>grub2-setpassword<span class="w">      </span><span class="c1"># pide la contraseña y crea /boot/grub2/user.cfg</span>
 </span></code></pre></div>
